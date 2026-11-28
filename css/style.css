@@ -4683,12 +4683,8 @@ body.beta #minStadaSvaedi .viku-ahersla h3 {
 }
 
 #serverkefniSvaedi .serverkefni-bordi h3 {
-  margin: 8px 0 6px;
-  font-family: "UnifrakturCook", "Jost", serif;
-  font-weight: 700;
-  font-size: 2rem;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
+  margin: 6px 0 4px;
+  font-size: 1.35rem;
   color: white;
 }
 
