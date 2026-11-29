@@ -409,6 +409,10 @@ async function endurheimtaAefingarDrog() {
     const merktar = valdarAefingSpurningar.filter((x) => x.rett !== null).length;
     const kl = new Date(drog.t);
     aefingStada.textContent = `↺ Óvistuð æfing endurheimt (${valdarAefingSpurningar.length} spurningar, ${merktar} merktar, síðast breytt kl. ${String(kl.getHours()).padStart(2, "0")}:${String(kl.getMinutes()).padStart(2, "0")}).`;
+    if (merktar && drog.dagsetning && drog.dagsetning < dagsIso(new Date())) {
+      const [, m, d] = drog.dagsetning.split("-");
+      aefingStada.textContent = `⚠️ Æfingin frá ${Number(d)}.${Number(m)}. hefur ekki verið vistuð (${merktar} merktar spurningar) - ýttu á "Vista æfingu" svo hún komi í söguna.`;
+    }
     aefingDrogVirk = true;
     renderValdarAefingSpurningar();
     saekjaAefingaSvor();
@@ -1101,10 +1105,59 @@ function birtaMerkingu() {
   upplestur.efni.scrollTop = skrun;
 }
 
-function opnaUpplestur() {
+// Merktar spurningar frá fyrri degi sem voru aldrei vistaðar sem æfing (t.d. gleymdist að ýta á "Vista æfingu"):
+// vistaðar sem æfing þess dags; ólesnu spurningarnar haldast í listanum fyrir nýju æfinguna.
+async function vistaGamlaAefingu() {
+  const merktar = valdarAefingSpurningar.filter((x) => x.rett !== null);
+  await saekjaAefingaSvor();
+  await addDoc(collection(db, "graenadeildinAefingar"), {
+    dagsetning: aefingDagsetning.value,
+    maettir: [...maettirGatlisti.querySelectorAll("input:checked")].map((i) => i.value),
+    spurningar: merktar.map((x) => ({
+      questionId: x.questionId,
+      texti: x.texti,
+      svar: aefingaSvar.get(x.questionId) || "",
+      grNr: x.grNr || null,
+      rett: x.rett
+    })),
+    minnisblad: [],
+    createdAt: serverTimestamp()
+  });
+  valdarAefingSpurningar = valdarAefingSpurningar.filter((x) => x.rett === null);
+  aefingDagsetning.value = dagsIso(new Date());
+  renderValdarAefingSpurningar();
+  merkjaAefingBreytta();
+  hladaAefingasogu();
+}
+
+async function opnaUpplestur() {
   if (valdarAefingSpurningar.length === 0) {
     aefingStada.textContent = "Dragðu fyrst spurningar (eða bættu þeim við).";
     return;
+  }
+  const merktarAdur = valdarAefingSpurningar.filter((x) => x.rett !== null).length;
+  const dags = aefingDagsetning.value;
+  if (merktarAdur && dags && dags < dagsIso(new Date())) {
+    const [, m, d] = dags.split("-");
+    if (
+      confirm(
+        `${merktarAdur} merktar spurningar eru frá æfingunni ${Number(d)}.${Number(m)}. sem hefur ekki verið vistuð.\n\n` +
+          "OK = vista hana sem æfingu þess dags og byrja nýja æfingu í dag (ólesnu spurningarnar fylgja með).\n" +
+          "Hætta við = halda áfram í sama lista."
+      )
+    ) {
+      try {
+        await vistaGamlaAefingu();
+      } catch (villa) {
+        console.error(villa);
+        aefingStada.textContent = `Villa við að vista fyrri æfingu (${villa.code || villa.message}).`;
+        return;
+      }
+      if (valdarAefingSpurningar.length === 0) {
+        aefingStada.textContent = "Fyrri æfingin var vistuð. Dragðu spurningar fyrir nýju æfinguna.";
+        return;
+      }
+    }
   }
   aefingStada.textContent = "";
   // Byrjar á fyrstu ómerktu spurningunni
