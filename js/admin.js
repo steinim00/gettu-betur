@@ -792,6 +792,7 @@ renderValdarAefingSpurningar();
 const aefingaSvar = new Map(); // spurningaID -> svar til að sýna upplesara
 let notadarAefingaSpurningar = new Set(); // hafa komið á fyrri æfingu
 let nadustEkkiAdur = []; // [{ questionId, texti }] sem náðust ekki á fyrri æfingum (nýjasta fyrst)
+let nadustEkkiSidustuTvaer = []; // náðust ekki á síðustu tveimur æfingum (og ekki náð seinna) - fara með í næstu
 
 function synilegtSvar(svor) {
   const s = (svor || [])[0] || "";
@@ -822,17 +823,38 @@ function stokka(fylki) {
   return fylki;
 }
 
+// Draga hraðapakka: ~25 spurningar í pakka (sjá UMFERD_STAERD). Spurningar sem náðust ekki á síðustu tveimur
+// æfingum fara alltaf með (nema þær hafi náðst seinna skiptið) og dreifast um fremri hluta listans svo þær
+// komi örugglega upp; ólesnar spurningar sem eru þegar á listanum ganga svo fyrir, síðan nýjar, síðan notaðar.
+const AEFING_PAKKI = 25;
 document.getElementById("aefingDragaBtn").addEventListener("click", async () => {
   await finnaGraenadeildarVerkefni();
-  const fjoldi = Math.max(1, Math.min(500, parseInt(aefingFjoldi.value, 10) || 50));
-  const valdir = new Set(valdarAefingSpurningar.map((s) => s.questionId));
-  const lausar = graenadeildarSpurningar.filter((s) => !valdir.has(s.id));
-  const nyjar = stokka(lausar.filter((s) => !notadarAefingaSpurningar.has(s.id)));
-  const notadar = stokka(lausar.filter((s) => notadarAefingaSpurningar.has(s.id)));
-  const dregnar = [...nyjar, ...notadar].slice(0, fjoldi);
-  dregnar.forEach((s) => valdarAefingSpurningar.push({ questionId: s.id, texti: s.text, grNr: s.grNr, rett: null }));
-  aefingDragaStada.textContent = `${dregnar.length} spurningar dregnar (${Math.min(dregnar.length, nyjar.length)} nýjar). ${nyjar.length - Math.min(dregnar.length, nyjar.length)} ónotaðar eftir af ${graenadeildarSpurningar.length}.`;
+  const pakkar = Math.max(1, Math.min(20, parseInt(aefingFjoldi.value, 10) || 10));
+  const mark = pakkar * AEFING_PAKKI;
+  const merktar = valdarAefingSpurningar.filter((s) => s.rett !== null);
+  const olesnar = valdarAefingSpurningar.filter((s) => s.rett === null);
+  const iNotkun = new Set(merktar.map((s) => s.questionId));
+  const missir = nadustEkkiSidustuTvaer
+    .filter((s) => !iNotkun.has(s.questionId))
+    .map((s) => ({ questionId: s.questionId, texti: s.texti, grNr: s.grNr || null, rett: null }));
+  missir.forEach((s) => iNotkun.add(s.questionId));
+  const adurOlesnar = olesnar.filter((s) => !iNotkun.has(s.questionId));
+  adurOlesnar.forEach((s) => iNotkun.add(s.questionId));
+  const lausar = graenadeildarSpurningar.filter((s) => !iNotkun.has(s.id));
+  const sem = (s) => ({ questionId: s.id, texti: s.text, grNr: s.grNr, rett: null });
+  const nyjar = stokka(lausar.filter((s) => !notadarAefingaSpurningar.has(s.id))).map(sem);
+  const notadar = stokka(lausar.filter((s) => notadarAefingaSpurningar.has(s.id))).map(sem);
+  const adrar = [...adurOlesnar, ...nyjar, ...notadar];
+  const fremst = stokka([...missir, ...adrar.slice(0, missir.length)]);
+  const listi = [...fremst, ...adrar.slice(missir.length)].slice(0, Math.max(mark, missir.length));
+  valdarAefingSpurningar = [...merktar, ...listi];
+  const fjNyjar = listi.filter((s) => !notadarAefingaSpurningar.has(s.questionId)).length;
+  aefingDragaStada.textContent =
+    `${listi.length} spurningar í ${pakkar} hraðapökkum: ${missir.length} sem náðust ekki á síðustu tveimur æfingum` +
+    ` + ${listi.length - missir.length} aðrar (${fjNyjar} hafa aldrei komið á æfingu). ` +
+    `${graenadeildarSpurningar.filter((s) => !notadarAefingaSpurningar.has(s.id) && !valdarAefingSpurningar.some((v) => v.questionId === s.id)).length} ónotaðar eftir af ${graenadeildarSpurningar.length}.`;
   renderValdarAefingSpurningar();
+  merkjaAefingBreytta();
   saekjaAefingaSvor();
 });
 
@@ -963,7 +985,7 @@ function byrjaUmferd(byrjun, umferd) {
 function birtaLestur() {
   const byrjun = upplestur.umferdByrjun;
   const fjoldi = valdarAefingSpurningar.length;
-  upplestur.stada.textContent = `Umferð ${upplestur.umferd}`;
+  upplestur.stada.textContent = `Hraðapakki ${upplestur.umferd}`;
   upplestur.timi.hidden = false;
   upplestur.efni.innerHTML = "";
   upplestur.efni.scrollTop = 0;
@@ -1014,7 +1036,7 @@ function birtaMerkingu() {
   const lok = upplestur.umferdEnd;
   const umf = valdarAefingSpurningar.slice(byrjun, lok);
   const omerktar = umf.filter((s) => s.rett === null).length;
-  upplestur.stada.textContent = `Umferð ${upplestur.umferd} · yfirferð`;
+  upplestur.stada.textContent = `Hraðapakki ${upplestur.umferd} · yfirferð`;
   upplestur.timi.hidden = true;
   const skrun = upplestur.efni.scrollTop;
   upplestur.efni.innerHTML = "";
@@ -1291,7 +1313,11 @@ async function hladaAefingasogu() {
   const aefingar = snap.docs
     .filter((d) => !d.id.startsWith("_")) // _minnisblad, _drog
     .map((d) => ({ id: d.id, ...d.data() }))
-    .sort((a, b) => (a.dagsetning || "").localeCompare(b.dagsetning || ""));
+    .sort(
+      (a, b) =>
+        (a.dagsetning || "").localeCompare(b.dagsetning || "") ||
+        (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0)
+    );
 
   // Fyrir "Draga spurningar" (ónotaðar ganga fyrir) og "Bæta við þeim sem náðust ekki áður".
   // Spurning sem náðist seinna telst ekki lengur "náðist ekki".
@@ -1308,6 +1334,10 @@ async function hladaAefingasogu() {
     sidastaStada.set(sp.questionId, sp);
   }));
   nadustEkkiAdur = [...sidastaStada.values()].filter((sp) => sp.rett === false).reverse();
+  // Síðustu tvær æfingar: nýjasta niðurstaða hverrar spurningar ræður (náðist hún seinna skiptið er henni sleppt).
+  const tvaer = new Map();
+  aefingar.slice(-2).forEach((a) => (a.spurningar || []).forEach((sp) => tvaer.set(sp.questionId, sp)));
+  nadustEkkiSidustuTvaer = [...tvaer.values()].filter((sp) => sp.rett === false);
   const haestaNr = Math.max(0, ...[...sidastaStada.values()].map((sp) => sp.grNr || 0));
   if (haestaNr) {
     aefingFraNr.value = haestaNr + 1;

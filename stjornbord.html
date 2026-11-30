@@ -458,10 +458,10 @@
         <label>Hverjir mættu</label>
         <div id="maettirGatlisti" class="gatlisti-net"></div>
 
-        <label for="aefingFjoldi">Draga hraðaspurningar af handahófi</label>
+        <label for="aefingFjoldi">Hraðapakkar á æfingunni (~25 spurningar í pakka)</label>
         <div class="aefing-draga-rod">
-          <input type="number" id="aefingFjoldi" min="1" max="500" value="50" aria-label="Fjöldi spurninga">
-          <button type="button" class="smabtn" id="aefingDragaBtn">🎲 Draga spurningar</button>
+          <input type="number" id="aefingFjoldi" min="1" max="20" value="10" aria-label="Fjöldi hraðapakka">
+          <button type="button" class="smabtn" id="aefingDragaBtn">🎲 Draga hraðapakka</button>
           <button type="button" class="smabtn" id="aefingNadustEkkiBtn">↺ Bæta við þeim sem náðust ekki áður</button>
           <button type="button" class="smabtn" id="aefingHreinsaBtn">Hreinsa</button>
         </div>
@@ -470,7 +470,7 @@
           <input type="number" id="aefingFraNr" min="1" max="2000" value="910" aria-label="Frá spurningu nr.">
           <button type="button" class="smabtn" id="aefingIRodBtn">📄 Allar í röð frá þessu nr.</button>
         </div>
-        <p class="undirtitill-vinstri" id="aefingDragaStada" style="margin:4px 0 0;">Spurningar sem hafa ekki komið á æfingu áður ganga fyrir.</p>
+        <p class="undirtitill-vinstri" id="aefingDragaStada" style="margin:4px 0 0;">Spurningar sem náðust ekki á síðustu tveimur æfingum koma sjálfkrafa með; annars ganga nýjar spurningar fyrir.</p>
 
         <label for="aefingSpurningaLeit">Eða leita að ákveðinni spurningu</label>
         <input type="text" id="aefingSpurningaLeit" placeholder="Skrifaðu hluta af spurningunni…" autocomplete="off">
