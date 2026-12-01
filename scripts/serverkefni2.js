@@ -1,4 +1,4 @@
-// Sérverkefni 2 (fyrir prófið í des. 2026): ný glærusöfn + 20 spurningar fyrir Júlíu (listaverk), Hinrik
+// Sérverkefni 2 (fyrir prófið í des. 2026): ný glærusöfn + 35 spurningar fyrir Júlíu (listaverk), Hinrik
 // (sumarólympíuleikar) og Heklu (erlend dægurlög 5 og 6). Fyrri sérverkefni þeirra eru falin (active: false) en gögnin haldast - til að sýna þau
 // aftur: setja active: true á verkefni/serverkefni-julia, -hinrik eða -hekla. Keyra má aftur (sama skjal-ID = uppfærsla).
 // Notkun: NODE_PATH=... node serverkefni2.js  (keyrðu svo samstilla-spurningayfirlit.js)
@@ -25,7 +25,7 @@ const VERKEFNI = [
   const grunn = Date.now();
   for (const v of VERKEFNI.filter((x) => !ADEINS || x.nemandi === ADEINS)) {
     const ref = db.doc(`verkefni/${v.id}`);
-    const til = await ref.get();
+    const tilV = await ref.get();
     const slides = GLAERUR[v.nemandi];
     await ref.set({
       title: v.title,
@@ -33,11 +33,16 @@ const VERKEFNI = [
       active: true,
       serverkefni: true,
       leyfdirNotendur: [NEMENDUR[v.nemandi]],
-      createdAt: til.exists ? til.data().createdAt : admin.firestore.Timestamp.now()
+      createdAt: tilV.exists ? tilV.data().createdAt : admin.firestore.Timestamp.now()
     });
     const batch = db.batch();
+    // Spurningar sem eru þegar til með sama texta eru látnar óhreyfðar (createdAt og röð haldast).
+    const til = new Map((await db.collection("questions").where("verkefniId", "==", v.id).get()).docs.map((d) => [d.id, d.data().text]));
+    let nyjar = 0;
     SPURNINGAR[v.nemandi].forEach(([texti, svor], i) => {
       const qid = `${v.id}-${String(i + 1).padStart(2, "0")}`;
+      if (til.get(qid) === texti) return;
+      nyjar++;
       batch.set(db.doc(`questions/${qid}`), {
         text: texti,
         verkefniId: v.id,
@@ -54,6 +59,6 @@ const VERKEFNI = [
     }
     batch.update(db.doc(`verkefni/${v.gamla}`), { active: false });
     await batch.commit();
-    console.log(`${v.title}: ${slides.length} glærur (${slides.filter((s) => s.image).length} með mynd), ${SPURNINGAR[v.nemandi].length} spurningar; ${v.gamla} falið`);
+    console.log(`${v.title}: ${slides.length} glærur (${slides.filter((s) => s.image).length} með mynd), ${SPURNINGAR[v.nemandi].length} spurningar (${nyjar} nýjar/breyttar); ${v.gamla} falið`);
   }
 })();

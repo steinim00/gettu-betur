@@ -1,4 +1,4 @@
-// Sérverkefni 2 (fyrir prófið í des. 2026): 20 spurningar á nemanda - sjá scripts/serverkefni2.js.
+// Sérverkefni 2 (fyrir prófið í des. 2026): 35 spurningar á nemanda - sjá scripts/serverkefni2.js.
 // Glærurnar sjálfar eru í data/serverkefni2-glaerur.json (úr "51 FRÆGUSTU LISTAVERK SÖGUNNAR", "51 MINNA ÞEKKT
 // VERK Í LISTASÖGU VERALDAR" og "SVIPMYNDIR AF SUMARÓLYMPÍULEIKUM" á Drive).
 const SPURNINGAR = {
@@ -32,7 +32,12 @@ const SPURNINGAR = {
     ["Hvaða japanski listamaður gerði Risaölduna við Kanagawa?", ["hokusai", "katsushika hokusai"]],
     ["Hvaða listamaður er höfundur Fountain (hlandskálarinnar) frá 1917?", ["marcel duchamp", "duchamp"]],
     ["Hver málaði Nátthrafna (Nighthawks) árið 1942?", ["edward hopper", "hopper"]],
-    ["Hvaða tákn sést skakkt fyrir miðju í Sendiherrunum eftir Hans Holbein?", ["hauskúpa", "hauskúpan", "höfuðkúpa"]]
+    ["Hvaða tákn sést skakkt fyrir miðju í Sendiherrunum eftir Hans Holbein?", ["hauskúpa", "hauskúpan", "höfuðkúpa"]],
+    ["Hvaða bandaríski listamaður slettir málningu á strigann í verkinu Nr. 5, 1948?", ["jackson pollock", "pollock"]],
+    ["Hvaða belgíski súrrealisti málaði Son mannsins, sjálfsmynd með epli fyrir andlitinu?", ["rené magritte", "rene magritte", "magritte"]],
+    ["Hvaða austurríski listamaður málaði Kossinn á sínu „gyllta“ tímabili?", ["gustav klimt", "klimt"]],
+    ["Hver málaði Förumann í þokunni árið 1818?", ["caspar david friedrich", "friedrich"]],
+    ["Hvaða bandaríski listamaður málaði myndaröðina Hundar að spila póker?", ["cassius coolidge", "coolidge"]]
   ],
   hekla: [
     ["Hvað heitir söluhæsta plata allra tíma, sem Michael Jackson gaf út 1982?", ["thriller"]],
@@ -64,7 +69,12 @@ const SPURNINGAR = {
     ["Hver var Spice Girl-stúlkan sem var kölluð tengdadóttir Íslands?", ["melanie brown", "mel b", "scary spice"]],
     ["Af hvaða herflugvelli dregur Rammstein nafn sitt?", ["ramstein", "rammstein", "ramstein herflugvellinum"]],
     ["Úr hvaða kvikmynd er lagið My Heart Will Go On með Celine Dion?", ["titanic"]],
-    ["Hvaða þýska dúó var svipt Grammy-verðlaununum þegar í ljós kom að þeir sungu ekki sjálfir?", ["milli vanilli"]]
+    ["Hvaða þýska dúó var svipt Grammy-verðlaununum þegar í ljós kom að þeir sungu ekki sjálfir?", ["milli vanilli"]],
+    ["Hver var söngvari og forsprakki Nirvana?", ["kurt cobain", "cobain"]],
+    ["Hvaða íslensk hljómsveit er sögð hafa haft áhrif á lagið Song 2 með Blur?", ["botnleðja"]],
+    ["Hver samdi lagið Nothing Compares 2 U sem Sinéad O'Connor gerði frægt?", ["prince"]],
+    ["Hvaða sænski lagahöfundur samdi ...Baby One More Time fyrir Britney Spears?", ["max martin"]],
+    ["Hvaða lag Rage Against the Machine sló í gegn árið 1992?", ["killing in the name", "killing in the name of"]]
   ],
   hinrik: [
     ["Hver er talinn faðir nútíma ólympíuleika?", ["pierre de coubertin", "coubertin", "de coubertin"]],
@@ -96,14 +106,21 @@ const SPURNINGAR = {
     ["Hvaða kanadíski spretthlaupari var sviptur gullinu í 100 m hlaupi í Seoul 1988?", ["ben johnson", "johnson"]],
     ["Í hvaða grein vann Vala Flosadóttir brons í Sydney 2000?", ["stangarstökk", "stangastökk", "stangarstökki", "stangastökki"]],
     ["Fyrir hvaða þjóð tapaði íslenska handboltalandsliðið úrslitaleiknum í Peking 2008?", ["frakklandi", "frakkland", "frökkum", "frakkar"]],
-    ["Hver vann átta gullverðlaun í sundi á leikunum í Peking 2008?", ["michael phelps", "phelps"]]
+    ["Hver vann átta gullverðlaun í sundi á leikunum í Peking 2008?", ["michael phelps", "phelps"]],
+    ["Hvaða bandaríski kringlukastari vann gull á fernum leikum í röð, 1956–1968?", ["al oerter", "oerter"]],
+    ["Hvaða sovéska fimleikakona var kölluð Spörfuglinn frá Minsk?", ["olga korbut", "olga korbút", "korbut", "korbút"]],
+    ["Hvað var körfuboltalið Bandaríkjanna á leikunum í Barcelona 1992 kallað?", ["draumaliðið", "dream team", "the dream team", "draumalið"]],
+    ["Hvaða breski róðrarkappi vann gull á fimm leikum í röð, 1984–2000?", ["steve redgrave", "sir steve redgrave", "redgrave"]],
+    ["Í hvaða norska bæ voru vetrarólympíuleikarnir 1994 haldnir?", ["lillehammer"]]
   ]
 };
-// Notaðar eru 20 spurningar á nemanda (vísar í listana hér að ofan); hinar eru geymdar til vara.
+// Röðin ræður spurninga-ID (serverkefni2-{nemandi}-01, -02, ...): fyrstu 20 voru fyrsta útgáfan, svo bættust
+// við 15 (1. des.): 10 sem höfðu verið geymdar til vara + 5 nýjar (vísar 30-34). Nýjum er bætt AFTAST svo
+// ID eldri spurninga (og svör nemenda við þeim) haldist.
 const VALDAR = {
-  julia: [0, 2, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 22, 23, 24, 25, 26, 27, 28, 29],
-  hekla: [0, 1, 2, 4, 5, 8, 11, 12, 13, 17, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29],
-  hinrik: [0, 1, 2, 5, 7, 8, 10, 11, 14, 15, 16, 17, 19, 20, 22, 24, 25, 27, 28, 29]
+  julia: [0, 2, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 22, 23, 24, 25, 26, 27, 28, 29, 1, 3, 9, 11, 13, 15, 17, 19, 20, 21, 30, 31, 32, 33, 34],
+  hekla: [0, 1, 2, 4, 5, 8, 11, 12, 13, 17, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 3, 6, 7, 9, 10, 14, 15, 16, 18, 21, 30, 31, 32, 33, 34],
+  hinrik: [0, 1, 2, 5, 7, 8, 10, 11, 14, 15, 16, 17, 19, 20, 22, 24, 25, 27, 28, 29, 3, 4, 6, 9, 12, 13, 18, 21, 23, 26, 30, 31, 32, 33, 34]
 };
 Object.keys(VALDAR).forEach((n) => (SPURNINGAR[n] = VALDAR[n].map((i) => SPURNINGAR[n][i])));
 
