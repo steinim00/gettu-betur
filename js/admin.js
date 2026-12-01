@@ -1496,11 +1496,17 @@ function formatDagsStutt(ms) {
 // bragði hvers "einkaverkefni" hvert er. Séu notendurnir fleiri en einn
 // blandast litir þeirra. Handvirkur listi sem bætt er við eftir þörfum, engin
 // tengsl við gögnin sjálf.
+// Lykill = fornafn án broddstafa/hástafa, svo liturinn haldist þó nafninu sé breytt (t.d. "julia sigurdard" ->
+// "Júlía Dís Sigurðardóttir").
 const NOTENDA_LITIR = {
-  "Hekla Kristin Bjornsdottir": "#cffafe",
-  "Hinrik Hugi Runarsson": "#dcfce7",
-  "julia sigurdard": "#fae8ff"
+  hekla: "#cffafe",
+  hinrik: "#dcfce7",
+  julia: "#fae8ff"
 };
+function notendaLitur(nafn) {
+  const fyrsta = (nafn || "").trim().split(/\s+/)[0] || "";
+  return NOTENDA_LITIR[fyrsta.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()];
+}
 
 // Meðaltal hex-lita (#rrggbb) - notað þegar verkefni er takmarkað við fleiri en
 // einn notanda svo liturinn sé blanda af litum þeirra.
@@ -2887,7 +2893,7 @@ async function hladaVerkefnayfirlit() {
   // lita verkefni sem eru takmörkuð við nákvæmlega einn þeirra.
   const litirPerUid = new Map();
   notendaLitaSnap.forEach((d) => {
-    const litur = NOTENDA_LITIR[d.data().nafn];
+    const litur = notendaLitur(d.data().nafn);
     if (litur) litirPerUid.set(d.id, litur);
   });
 

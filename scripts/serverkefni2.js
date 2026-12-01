@@ -46,10 +46,11 @@ const VERKEFNI = [
       });
       batch.set(db.doc(`answers/${qid}`), { correctAnswers: svor.map((s) => s.toLowerCase()) });
     });
-    // Spurningar umfram fjöldann (t.d. 21-30 frá fyrri keyrslu) eru gerðar óvirkar.
+    // Spurningar umfram fjöldann (t.d. 21-30 frá fyrstu keyrslu) eru fjarlægðar.
     for (let i = SPURNINGAR[v.nemandi].length + 1; i <= 30; i++) {
       const qid = `${v.id}-${String(i).padStart(2, "0")}`;
-      if ((await db.doc(`questions/${qid}`).get()).exists) batch.update(db.doc(`questions/${qid}`), { active: false });
+      batch.delete(db.doc(`questions/${qid}`));
+      batch.delete(db.doc(`answers/${qid}`));
     }
     batch.update(db.doc(`verkefni/${v.gamla}`), { active: false });
     await batch.commit();
