@@ -1,0 +1,952 @@
+{
+ "julia": [
+  {
+   "title": "3. hluti: Líffræði",
+   "body": "Vísindasaga",
+   "image": ""
+  },
+  {
+   "title": "Hippókrates",
+   "body": "Hippókrates (u.þ.b. 460-370 f. kr.) var grískur læknir sem er oft kallaður faðir (vestrænna) lækninga. Í dag sverja læknar Hippókratesareiðinn og er hann rakinn til Hippókratesar þó það sé umdeilt. Honum er eignuð um 60 ritgerðir um læknisfræði, Corpus Hippocraticum þar sem hjátrú og töfralækningum er hafnað og grunnur lagður að nútíma læknisfræði sem vísindagrein.\n\nUpphaf Hippókratusar eiðsins á íslensku er á þessa leið:\n\nÉg sem rita nafn mitt hér undir, lofa því og legg við drengskap minn að beita kunnáttu minni með fullri alúð og samviskusemi að láta mér ávallt annt um sjúklinga mína án manngreinarálits að gera mér far um að auka kunnáttu mína í læknafræðum að kynna mér og halda vandlega öll lög og fyrirmæli er lúta að störfum lækna\n\nMeðal nýmæla sem hann fann upp á var að mæla púls sem og að koma jafnvægi á líkams vessana.",
+   "image": "images/visindasaga/75.jpg"
+  },
+  {
+   "title": "Hrafn Sveinbjarnarson",
+   "body": "Hrafn Sveinbjarnarson (1166?-1213) var íslenskur goðorðsmaður og læknir. Sem ungur maður ferðaðist hann um Evrópu, m.a. England, Ítalíu og Spánar. Hann mun hafa lært það helsta í lækningafræðum í Evrópu og hafa menn getið sér þess til að hann hafi lært við háskólann í Salernisborg (Salerno) á Ítalíu þó þess sé hvergi getið. Hrafn bjó á Eyri við Arnarfjörð sem síðar nefndist Hrafnseyri. Hann féll árið 1213 eftir viðskipti sín við Þorvald Snorrason Vatnsfirðing.",
+   "image": "images/visindasaga/76.jpg"
+  },
+  {
+   "title": "William Harvey",
+   "body": "William Harvey (1578-1657) var enskur læknir sem fyrstur útskýrði hringrás blóðsins. Á tímum Harvey voru hugmyndir grísk læknis, Galens, enn ráðandi en Harvey sýndi fram á með tilraunum að blóð ferðast  um mannslíkamann og það sé hjartað sem pumpar því um líkamann í hringrás. Þetta setti hann fram í riti árið 1628.",
+   "image": "images/visindasaga/77.jpg"
+  },
+  {
+   "title": "Merkar uppfinningar á sviði líffræði á 18. öld",
+   "body": "Árið 1747 uppgötvaði enski læknirinn James Lind að sitrus ávextir lækna skyrbjúg, sem við vitum í dag er að völdum C-vítamíns en hörgull þess orsakar skyrbjúg.\n\nÁrið 1779 sýndi hollenskur læknir fram á ljóstilífun í plöntum með einfaldri tilraun; þar sem hann setti plöntur í glas ílát sem hann fyllti svo með vatni; hann veitti því athygli að lauf plöntunnar gáfu frá sér loftkúlur – súrefni; en aðeins þegar sólarljós skein á flöskuna.\n\nSvissneski náttúrufræðingurinn Jean Senebier útskýrði hvað fælist í ljóstillífun, þ.e. að planta tæki koltvíoxíð úr loftinu og breytti því í súrefni.",
+   "image": ""
+  },
+  {
+   "title": "Edward Jenner",
+   "body": "Edward Jenner (1749-1823) var enskur læknir sem uppgötvaði bólusetningu gegn bólusótt. Bólusótt var einn skæðasti sjúkdómur um aldir um allann heim. Þeir sem lifðu af báru um alla ævi örvar í andliti og á líkama. Í Kína lærðu menn fljótt að þeir sem hefðu einu sinni fengið bólusótt og lifað það af voru ekki líklegir til að fá hana aftur. Kínverskir læknar gerðu þá í því að nudda sýkta efnisbúta við sár á fólki. Þessi aðferð dugði þó ekki alltaf þar sem margir dóu af sýkingunni sem þessu fylgdi en þeir sem lifðu fengu ekki bólusótt og því um einskonar bólusetningu að ræða. Um 1720 varð þessi kínverska aðferð þekkt í Evrópu og þá einkum fyrir skrif Mary Montagu sem var gift breska sendiherranum í Konstantínópel.\n\nInnblásinn af reynslu Mary Montagu þróaði Jenner leið til að bólusetja á öruggari hátt. Jenner veitti því athygli að mjaltakonur væru ólíklegri til að fá bólusótt; sem var mjög skæð á 18. öld. Jenner dró þá ályktun að mjaltakonurnar fengu útbrot af vægari afbrigði bólusóttar sem nefnist kúabóla og þar með yrðu þær ónæmari fyrir bólusótt. Árið 1796 sannaði Jenner kenningu sína þegar hann smitaði ungan dreng að vægri bólusótt og sýndi fram á að drengurinn yrði ónæmur fyrir sjúkdómnum.  Árið 1797 gerði hann það sama við sinn eigin 11 mánaða gamla son til að sýna fram á að það væri enginn hætta.",
+   "image": "images/visindasaga/78.jpg"
+  },
+  {
+   "title": "Prótein & ensím & hormón",
+   "body": "Prótein (eða eggjahvíta) er lífrænt efnasamband sem samanstendur af fjölda amínósýra sem tengjast. Prótein eru nauðsynleg fyrir vöxt og viðgang allra lifandi frumna og veira.\n\nGerardus Mulder, hollenskur efnafræðingur, uppgötvaði prótein árið 1838; en nafnið kom frá Svíanum Jöns Jakob Berzelius.\n\nEnsím eða lífhvatar eru prótein sem hraða efnahvörfum í frumum. Fyrsta einsím sem var uppgötvað var diastase árið 1833 af franska efnafræðingnum Anselme Payen. Diastase er ensím í bjór hrati sem hjálpar sterkjunni í bygg kjarna til að verða að sykri. Þýski lífeðlisfræðingurinn Wilhelm Kuhne uppgötvaði árið 1876 ensímið trypsín, og gaf ensímum það nafn.\n\nHormón er lífrænt efnasamband sem myndast í innkirtlum og hefur áhrif á ákveðinn þátt í líkamsstarfsemi m.a. vöxt og kynþroska. Meðal algengara hormóna í mannslíkamanum eru vaxtarhormón, kynhormón og adrenalín.",
+   "image": ""
+  },
+  {
+   "title": "Theodor Schwann",
+   "body": "Theodor Schwann (1810-1882) var þýskur lífeðlisfræðingur sem ásamt Matthias Schleiden eru höfundar frumukenningarinnar. Kenning þeirra gengur út á að allar lífverur eru byggðar upp af frumum.\n\nSchwann uppgövataði einnig ensímið pepsin og útskýrði virkni gers í brauði og öli.",
+   "image": "images/visindasaga/79.jpg"
+  },
+  {
+   "title": "John Snow",
+   "body": "John Snow (1813-1858) var enskur læknir sem sýndi fram á að kólera smitaðist með drykkjarvatni. Snow veitti því athygli að í kóleru faraldri í Lundúnum árið 1832 dóu margir sem bjuggu í nálægð við tiltekið vatnsból. Með því að fjarlægja handfangið af pumpunni snarlækkaði dánartíðnin.\n\nJohn Snow lagði þar með grunninn að faraldsfræði innan læknavísindanna en það var hins vegar Robert Koch sem síðar átti eftir að uppgötva kóleru bakteríuna (sýkillinn).",
+   "image": "images/visindasaga/80.jpg"
+  },
+  {
+   "title": "Gregor Mendel",
+   "body": "Gregor Mendel (1822-1884) var austurrískur vísindamaður og munkur sem hefur verið kallaður faðir erfðafræðinnar. Á árunum 1856-1863 gerði Mendel tilraunir með kynblöndun á baunum í klausturgarðinum í Brunn (nú Brno í Tékklandi). Niðurstöður hans birtust í grein þar sem grunnurinn var lagður að erfðafræði nútímans. Í niðurstöðum sínum setti hann fram tvær tilgátur sem hafa verið kallaður Mendelslögmál. Fyrsta lögmálið fjallar um aðskilnað gena, en samkvæmt því þá hlýtur hver kynfruma aðeins annað genanna í hverjum genapari. Annað lögmálið snýr að óháðum samröðun gena, en samvæmt því erfist hvert genapar óháð öðrum, þ.e.a.s. uppröðun og aðskilnaður litninganna er algjörlega tilviljunarkenndur.",
+   "image": "images/visindasaga/81.jpg"
+  },
+  {
+   "title": "Uppgötvanir á sviði læknisfræði",
+   "body": "Allt fram á 19. öld höfðu sjúklingar einkum dáið af völdum sýkinga, sem orsakaðist einkum vegna skortst á hreinlætis við aðgerðir. Ungverski læknirinn Ignaz Semmelweis uppgötvaði að ef læknar myndu þvo hendur sínar þá myndi dánartíðni kvenna við fæðingar snarlega minnkað. Þessa uppgötvun setti Semmelweiz fram 1847, en þó liðu enn mörg ár þar til að þetta varð almennt regla.\n\nBandaríski læknirinn William Morton framkvæmdi skurðaðgerð og notaði fyrstur manna svæfingalyfið, eter, (CH3-CH2-O-CH2-CH3), árið 1846. Sama ár afmlimaði enski skurðlæknirinn Joseph Lister sjúkling undir svæfingu. Árið 1865 en dró Lister ályktun af rannsóknum Louis Pasteur (sjá næstu glæru) á sýklum, að blóðsýking í sjúklingum orsakaðist af sýklum og hóf að dauðhreinsa skurðlækninga áhöld sín, fyrstur lækna.\n\nAuk eters notuðu menn hláturgas (N 2O) sem svæfilyf en skoski læknirinn James Simpson sýndi fram á að með notkun klóróforms mætti svæfa sjúklinga lengur, og var það notað lengi sem svæfilyf.\n\nÁrið 1853 uppgötvuðu tveir læknar, óháð hvorum öðrum, þeir Charles Pravaz og Alexander Wood, upp á sprautunni.\n\nÁrið 1858 kom út kennslubókin Anatomy: Descriptive and Surgical, eða betur þekkt sem Grey´s Anatomy; eftir enska skurðlækninn Henry Greys. Hún var eitt áhrifamesta rit á sínu sviði næstu áratugina.\n\nÁrið 1881 framkvæmdi þýski kvensjúkdómalæknirinn Ferdinand Adolf Kehrer fyrsta nútíma keisaraskurðin. Frásagnir eru um slíkar skurðaðgerðir, einkum þegar móðirin var þegar látin, en þó eru frásagnir um að móðir og barn hafi lifað af slíka aðgerð. Tengsl við Júlíus Sesar, eru óljós og raunar röng, Plini eldri notaði þetta heiti um afkomenda hans, ótengt Sesar (sem var auðvitað aldrei keisari)",
+   "image": ""
+  },
+  {
+   "title": "Louis Pasteur",
+   "body": "Louis Pasteur (1822-1895) var franskur efnafræðingur sem lagði grunninn að gerilsneyðingu. Í margar aldir töldu menn að smitsjúkdómar orsökuðust af miasmas sem var eitur í andrúmsloftinu. Árið 1878 sýndi Louis Pasteur fram á að gerjun, rotnun og sýking eru orsökuð af lifandi örverum, þ.e. sýklum (gerlum) eða öðru nafni bakteríum. Rannsóknir Pasteur urðu til þess að bjarga frönskum silkiiðnaði með því að uppgötva smáar lífverur sem lögðust á silkiormana. Með gerilsneyðingu hjálpaði hann frönskum vínræktendum og kom í veg fyrir súrnun víns. Það kom þó í hlut annarra fræðimanna að uppgötva hvaða sýklar yllu hvaða sjúkdómum. Árið 1881 þróaði hann bóluefni gegn miltisbrandi (Anthrax) og notaði sama hugtak og Edward Janner hafði notað þegar hann þróaði bóluefni gegn bólusótt. Árið 1886 þróaði hann bóluefni gegn hundaæði.\n\nÍtalski náttúrufræðingurinn Lazzaro Spallanzani (1729-1799) hafði að mörgu leyti gert svipaðar uppgötvanir og Pasteur um öld fyrr, en niðurstöður hans vöktu litla athygli. Við Pasteur er kennd Pasteur stofnunin í Frakklandi, París, stofnuð 1887.",
+   "image": "images/visindasaga/82.jpg"
+  },
+  {
+   "title": "Robert Koch",
+   "body": "Robert Koch (1843-1910) var þýskur læknir og örverufræðingur sem hefur verið kallaður faðir bakteríufræðanna. Hann uppgötvaði orsakavalda miltisbrands, berkla og kóleru. Hann hlaut nóbelsverðlaun í læknisfræði árið 1905 fyrir að uppgötva berklabakteríuna.",
+   "image": "images/visindasaga/83.jpg"
+  },
+  {
+   "title": "Walther Flemming",
+   "body": "Walther Flemming (1843-1905) var þýskur örverufræðingur og upphafsmaður frumuerfðafræðinnar. Walther Flemming útskýrðu fyrstur tilvist litninga í frumukjarna manna. Belgískur vísindamaður, Edouard van Beneden, komst að sömu niðurstöðu á sama tíma. Annar þjóðverji, Wilhelm von Waldeyer-Hartz, gaf litningum nafnið chromosomos sem er sótt í grísku og merkir litur (chroma) og líkami (Soma).\n\nLitningur samanstendur af DNA og próteinum fyrirfinnst í frumum. Í mönnum eru 46 litningar – þar af 22 pör samlitninga og eitt par kynlitninga.",
+   "image": "images/visindasaga/84.jpg"
+  },
+  {
+   "title": "Ivan Pavlov",
+   "body": "Ivan Pavlov (1849-1936) var rússneskur lífeðlisfræðingur Ivan Pavlov uppgötvaði „skilyrt viðbrögð“ í hundum þegar hann rannsakaði meltingafæri þeirra. Hundar framleiða munnvatn og meltingavökva ekki aðeins við að sjá mat heldur einnig þegar þeir heyra bjölluhljóm eða/og ljósglampa.\n\nPavlov hlaut nóbelsverðlaun í læknisfræði árið 1904.",
+   "image": "images/visindasaga/85.jpg"
+  },
+  {
+   "title": "(Hermann) Emil Fischer",
+   "body": "Hermann Emil Fischer (1852-1919) var þýskur efnafræðingur sem fyrstur útskýrði virkni ensíma. Ensími eru náttúrulegir efnahvatar sem auka hraða efnahvarfa. Virkni ensíma var mikið ráðgáta sem margir fræðimenn reyndu að ráða á 19. öld en rannsóknir Fischer sýndu fram á virkni og uppbyggingu ensíma. Hann uppgötvaði einnig uppbyggingu ensíma, sem kallast aminosýrur, árið 1907.\n\nFischer framdi sjálfsmorð árið 1919 þunglyndur og farinn að heilsu. Fischer hlaut nóbelsverðlaun í læknifræði árið 1902.",
+   "image": "images/visindasaga/86.jpg"
+  },
+  {
+   "title": "Dmitri Ivanovsky",
+   "body": "Dmitri Ivanovsky (1864-1920) var rússneskur grasafræðingur sem árið 1892 uppgötvaði fyrstur tilvist vírusa (veirur). Árið 1887 var honum falið að kanna sjúkdóm sem lagðist á tóbaksplöntur í Úkraínu og Bessarbíu (nú hluta af Rúmeníu og Úkraínu). Þremur árum síðar var hann sendur til Kákasus héraðanna til að kanna sjúkdóma í tóbaksplöntum og þar gerði hann sér grein fyrir því að agnarsmár orsakavaldur stóð að baki sjúkdómunum í plöntunum.\n\nHollenskur líffræðingur, Martinus Beijerinck, útskýrði síðar og gaf fyrirbærinu heitið vírus.",
+   "image": ""
+  },
+  {
+   "title": "Karl Landsteiner",
+   "body": "Karl Landsteiner (1868-1943) var austurrískur líffræðingur og læknir sem fyrstur útskýrði tilvist blóðflokkanna árið 1900. Læknar höfðu prófað sig áfram við blógjafir milli dýra og manna á 18. og 19. öld en slíkar lækningar vildu ekki alltaf virka og sjúklingarnar gátu stundum orðið alvarlega veikir og dáið. Landsteiner veitti því athygli að blóðvökvi í mönnum fékk rauð blóðkorn í sumu mannsblóði til að kekkjast en ekki í öðru. Hann uppgötvaði að prótein, sem hann kallaði andefni, verja líkama manna gegn andskotahlutum. Sum blóðkorn bæru í sér A en önnur B, sum væru með hvort tveggja og enn önnur með hvorugt. Þar með var komið flokkunarkerfið A, B, AB og O.",
+   "image": "images/visindasaga/87.jpg"
+  },
+  {
+   "title": "Alexander Fleming",
+   "body": "Alexander Fleming (1881-1955) var skoskur líffræðingur og lyfjafræðingur sem árið 1928 uppgötvaði lækningamátt pensilíns af slysni. Árið 1921 hafði Fleming uppgötvað efni sem eytt gat sýklum og hann nefndi lýsósím en ekki reyndist að hreinsa það svo það kæmi að gagni við lækningar. Árið 1928 tók hann eftir því að sýklar af stafílókokkategund gátu ekki vaxið í ræktun þar sem myglusveppurinn Penicillium notatum hafði tekið sér bólfestu af slysni en sveppurinn framleiddi efni sem hindraði vöxt sýkla. Fleming tókst ekki að framleiða efnið í neinu magni og það var ekki síðar sem mönnum tókst að framleiða lyf byggt á sveppnum, pensilín, sem var mikil bylting innan læknavísindanna. Howard Florey og Ernst Chain tókst að framleiða sýklalyfið og þeir ásamt Fleming skiptu með sér nóbelsverðlaununum í læknisfræði árið 1945.",
+   "image": "images/visindasaga/88.jpg"
+  },
+  {
+   "title": "Casimir Funk",
+   "body": "Casimir Funk (1884-1967) var pólskur lífefnafræðingur sem bjó til hugtakið vítamín (eða fjörefni eins og það nefndist upprunalega á Íslandi). Hollendingurinn Christiaan Eijkman og Frederick Hopkin höfðu ásamt fleirum uppgötvað vítamín en það var Pólverjinn Casimir Funk  sem fyrstum sem tókst að einangra vítamín árið 1912. Funk skilgreindi það kerfi vítamína sem við þekkjum í dag auk þess að gefa þeim heitið vítamín eða vital amines (lífsnauðsynleg amín).",
+   "image": "images/visindasaga/89.jpg"
+  },
+  {
+   "title": "Frederick Banting",
+   "body": "Frederick Banting (1891-1941) var kanadískur læknir sem fyrstur notaði insúlín við lækningar. Sykursýki hafði verið kunn frá 2. öld e. Kr.; en það var ekki fyrr en á 19. öld sem menn tengdu briskirtilinn við sjúkdóminn.Í brisinu eru „eyjar Langerhans“ sem virtust veslast upp í sykursýkissjúklingum og því taldar gefa frá sér efni sem stillti sykurinnihald blóðs. Banting, ásamt Charles Best (1899-1978) einangraði brisið í lifandi hundi árið 1921 og náði að draga frumuvökva úr „eyjunum“ til þess að sprauta í dauðvona hund sem þjáðist af sykursýki. Tilraunin leiddi til þess að hann hjarnaði við á skömmum tíma.\n\nBest átti sinn þátt í uppgötvuninni en vegna mistaka hlaut hann ekki nóbelsverðlaun í læknisfræði sem var veitt Frederick Banting og John Macleod en Macleod átti rannsóknarstofuna þar sem tilraunin fór fram.",
+   "image": ""
+  },
+  {
+   "title": "Linus Pauling",
+   "body": "Linus Pauling (1901-1994) var bandarískur efnafræðingur, líf-efnafræðingur og friðarsinni. Pauling var einn af fremstu efnafræðingum 20. aldar og hlaut árið 1954 Nóbelsverðlaun í efnafræði. Árið 1962 hlaut hann Friðarverðlaun Nóbels fyrir baráttu sína gegn kjarnavopnum. Hann er eini maðurinn í sögunni til að fá tvenn verðlaun sem einstaklingur og er einn af fimm einstaklingum sem hafa hlotið tvenn Nóbelsverðlaun. Síðar á ferlinum var hann einkum þekktur fyrir ofurtrú sína á C-vítamíni en hlaut ekki hljómgrunn meðal vísindasamfélagsins.",
+   "image": ""
+  },
+  {
+   "title": "Francis Crick & James Watson",
+   "body": "Francis Crick (1916-2004) & James Watson (1928-)  útskýrðu samsetningu DNA sameindarinnar. James Watson er Bandaríkjamaður sem árið 1951 hitti fyrir Francis Crick, Englending, í Cambridge. Þeir settu sér það markmið að útskýra uppbyggingu DNA. DNA hafði verið uppgtövað af Friedrich Miescher árið 1869. DNA (Deoxýríbónúkleisýra) er sameind ber með sér erfðir í lífverum. Sameindin er of lítil svo hægt sé að nema hana berum augum. Erwin Chargaff hafði uppgtövað að DNA samanstæði af einingum sem eru táknaðar með bókstöfunum A, C, G og T. Crick og Watson töldu að DNA væri samansett úr tveimur lengjum þar sem einingin G í annarri væri bundin C í hinni og með sama lagi tengdist A og T. Ennfremur sýndu þeir fram á að lengjurnar hringuðu sig líkt og í skrúfu. Niðurstöður sínar birtu þeir félagar í tímaritinu Nature árið 1953.\n\nCrick, Watson og Maurice Wilkins hlutu nóbelsverðlaunin í lífeðlisfræði árið 1962. Wilkins hafði áður lagt grunn að rannsóknum þeirra félaga, sem og Rosalind Franklin, en þar sem hún var látin var henni ekki veitt nóbelsverðlaun fyrir sinn þátt.",
+   "image": "images/visindasaga/90.jpg"
+  },
+  {
+   "title": "Christiaan Barnard",
+   "body": "Christiaan Barnard (1922-2001) var suður-afrískur hjartaskurðlæknir sem árið 1967 framkvæmdi fyrstur hjartaígræðsluna. Sjúklingurinn var Louis Washansky en hann dó 18 dögum seinna af völdum lungnabólgu en ofnæmiskerfi hans hafði veikst verulega í kjölfar aðgerðarinnar.",
+   "image": "images/visindasaga/91.jpg"
+  },
+  {
+   "title": "Kindin Dolly",
+   "body": "Kindin Dolly (1996-2003) var fyrsta lífveran til að vera klónuð, en það gerðist 1996 skammt frá Edinburg í Skotlandi. Dolly hafði verið klónuð úr einni frumu úr júgri sex vetra gamallar kindar, hún var því erfðafræðilegur tvífari óþekktrar ær. Ian Wilmut stýrði teyminu og gaf henni nafnið Dolly eftir bandarísku söngkonunni Dolly Parton, en tengingin var sú að Dolly var klónuð af júgurfrumum og sagði Wilmut að hann vissi ekki um glæsilegri júgur en Dolly Parton.",
+   "image": "images/visindasaga/92.jpg"
+  },
+  {
+   "title": "4. hluti: Stjörnufræði",
+   "body": "Vísindasaga",
+   "image": ""
+  },
+  {
+   "title": "Evdoxos frá Knídos",
+   "body": "Evdoxos frá Knídos (410/408-355/347 f. kr.) var grískur heimspekingur, stærðfræðingur og stjörnufræðingur. Almennt talinn mestur grísku stærðfræðinganna að Arkimedes einum undanskyldum. Hann starfaði náið með Platon í Akademíunni í Aþenu.\n\nEkkert rit hefur varðveist eftir hann en Aristóteles vitnar í hann og af þeim skrifum höfum við þekkingu á verkum hans. Evdoxos stakk upp á að jörðin snérist á öxli, og þar með myndi það útskýra árstíðirnar.",
+   "image": ""
+  },
+  {
+   "title": "Aristarkus frá Samos",
+   "body": "Aristarkus frá Samos (u.þ.b. 310-230 f. Kr.) var grískur stjörnu- og stærðfræðingur. Aristarkus mun hafa sett þá hugmynd fram í fornöld að sólin væri í miðju vetrarbrautarinnar (Sólmiðjukenningin) og stjörnur væru í raun aðrar sólir. Arkimídes vitnar í Aristarkus en ekkert hefur varðveist frá honum sjálfum.\n\nÁ miðöldum voru kenningar hans löngu týndar og almennt talið að jörðin væri í miðju vetrarbrautarinnar, sbr. Kenningu Aristóteles og var það ekki í raun fyrr en Kópernikus setti fram þá kenningu að sólin væri í miðju vetrarbrautarinnar sem þeirri hugmynd var endanlega hafnað.",
+   "image": "images/visindasaga/93.jpg"
+  },
+  {
+   "title": "Eratosþenes frá Kýrene",
+   "body": "Eratosþenes frá Kýrene (nú Líbýu) (um 276-194 f. kr.) var grískur stærðfræðingur og forstöðumaður Bókasafnsins í Alexandríu (nú Egyptalandi). Hann las að í bænum Sýene sunnarlega í núverandi Egyptalandi um sumarsólstöður varpaði sólin ekki skugga af priki og jafnvel að menn sæju endurskin sólarinnar í djúpum vatnsbrunnum. Þetta var eitthvað sem hann veitti ekki athygli í Alexandríu. Hann borgaði manni til að mæla nákvæmlega vegalengdina milli sín og þorpsins, og setti upp súlu í Alexandríu til að mæla úr skuggalengdina. Út frá þessu komst hann að þeirri niðurstöðu að jörðin væri kúla, og reiknaði stærð hennar svo ekki skeikaði nema fáeinum hundraðshlutum á réttri niðurstöðu.\n\nÁður hafði Pýþagóras komist að þeirri niðurstöðu að jörðin væri hnöttótt.",
+   "image": "images/visindasaga/94.jpg"
+  },
+  {
+   "title": "Hipparkos",
+   "body": "Hipparkos (u.þ.b. 190-120 f. Kr.) var grískur stjörnu-, landa- og stærðfræðingur. Hipparkos mældi lengd ársins, fjarlægðar jarðar frá sólu og lengd mánaðanna. Í mælingum sínum á lengd mánaðanna skeikaði aðeins einni sekúndu. Hipparkos tók upp 360° gráðu hringinn sem Babýlóníumenn höfðu þróað fyrr.",
+   "image": ""
+  },
+  {
+   "title": "Claudius Ptólemeus",
+   "body": "Claudius Ptólemeus (u.þ.b. 100-170 e. Kr.) var grískur-egypskur stærð-, stjörnu- og landafræðingur. Ptólemeus var einn áhrifamesti stjarnfræðingur í nærri 1400 ár og rit hans Almagest helsta rit um stjörnufræði. Í Almagest eru heiti á 44 stjörnumerkjum sem enn eru notuð í dag, s.s. Óríón og Ljónið.\n\nPtólemeus setti fram þá kenningu að jörðin væri í miðju alheimsins og hann hélt því einnig fram að jörðin gæti ekki snúist. Ptólemeus reiknaði út brautir reikistjarnanna og komst nokkuð nálægt réttri niðurstöðu þrátt fyrir að misskilja eðli heimsins.",
+   "image": "images/visindasaga/95.jpg"
+  },
+  {
+   "title": "Nicolas Kópernikus",
+   "body": "Nicolas Kópernikus (1473-1543) var fæddur í Póllandi og var einn helsti stjörnufræðingur sögunnar. Hann nam lög- og læknisfræði á Ítalíu en fékk áhuga á stjörnufræði. Í nærri 1400 ár hafði stjörnufræði Ptólemeusar staðið óhögguð en á 15. öld voru komnar fram efasemdir um ágæti hennar. Reikningar hans á árinu voru rangar, hann hafði ekki hlaupár, og því var kominn skekkja í tímatal hins kaþólska heims, júlíanska tímatalið.\n\nKóperníkus sneri aftur til Póllands árið 1503 og gerðist kórbróðir (munkur) við kirkju þar. Þar naut hann þess að stunda rannsóknir sínar og útbjó nýja heimsmynd sem var mjög ólík kenningum Ptólemeusar. Samkvæmt Ptólemeusar hafði sólin verið ein af sjö himintunglum sem gengu á braut um jörðu en nú var sólin sett í miðjuna – Sólmiðjukenningin -  og jörðin var færð og varð þriðja reikistjarnan frá sólu. Kópernikus skipti þekktum reikistjörnum (alls sex þá) heimsins í tvo flokka, þær sem voru fyrir innan jörðu og hinar sem voru fyrir utan jörðu. Hugmyndir Kópernikusar birtust á prenti í bókinni De Revolutionibus árið 1543 í ritstjórn Rheticus og leysti Almagest að hólmi að mestu leyti.",
+   "image": "images/visindasaga/96.jpg"
+  },
+  {
+   "title": "Tycho Brahe",
+   "body": "Tycho Brahe (1546-1601) var danskur stjörnufræðingur. Með stuðningi Friðriks II, Danakonungs, reisti hann stjörnuskoðunarstöð á eyjunni Hven (nú Ven) í Eystrasaltinu. Hann gerði sér grein fyrir því að reikistjörnurnar fylgdu ekki nákæmlega brautunum sem Kópernikus hafði mælt fyrir um. Árið 1573 tók hann eftir því að ný stjarna var að fæðast á himnum. Raunar var þetta gömul sólstjarna sem sprakk, súpernóva, en niðurstaða hans fór gegn hugmyndum Aristóteles um að stjörnuhimininn væri óbreytanlegur.\n\nÁrið 1577 rannsakaði hann halastjörnur, sem Aristóteles hafði talið veðurfræðileg fyrirbæri en Brahe sýndi fram á að halastjörnur urðu til langt út í geim og væru handan tunglsins. Brahe setti einnig fram sína kenningu um afstöðu himintunglanna, sólar og jarðar. Sú kenning var gölluð en hann sameinaði eldra kerfi Ptólemeusar og Kópernikusar þar sem jörðin var kyrr og sólin og tunglið gengu á braut um hana; en hinar fimm þekktu reikistjörnur áttu svo að snúast um sólina. Eftir að hafa sinnast við Kristján IV, flutti hann til Prag í boði Rúdólfs II Keisara heilaga rómverska ríkisins þar sem Johannes Kepler var aðstoðarmaður hans. Hann mun hafa haft nef úr málmi eftir að hafa misst nefið sitt í kjölfar einvígis.",
+   "image": "images/visindasaga/97.jpg"
+  },
+  {
+   "title": "Galileó Galílei",
+   "body": "Galileo Galilei (1564-1642) var ítalskur eðlis-, stærð- og stjörnufræðingur. Hollendingarnir Hans Lippershey og Zacharias Janssen höfðu fundið upp fyrsta nútíma sjónaukan um 1608. Galilei smíðaði ári seinna sinn eigin sjónauka sem gat stækkað tuttugu sinnum. Árið 1610 uppgötvaði hann fjögur stærstu tungl Júpiters sem hann kallaði Medínastjörnur til heiðurs Medici ættinni í Flórens.Hann gaf út árið 1610 ritið Siderus Nunicus eða Sendiboði stjarnanna sem var eitt áhrifamesta rit um stjörnufræði í margar aldir. Hann uppgötvaði einnig kvartilaskipti Venusar. Rannsóknir hans færðu sannanir á Sólmiðjukenningu Kóperníkusar, en kaþólska kirkjan lét hann afneita þeim árið 1633.\n\nGalílei gerði sér grein fyrir því að Vetrarbrautin væri í raun samsett úr gífurlegum fjölda daufra stjarna. Einnig áttaði hann sig á því að reikistjörnur væru með hringi um sig miðja, sbr. Júpíter og Satúrnus. Hann áttaði sig einnig á því að Sólin snérist um sig sjálfa á 25 dögum auk þess að uppgötva sólbletti; sem áður var talið stjarnfræðileg fyrirbæri.",
+   "image": "images/visindasaga/98.jpg"
+  },
+  {
+   "title": "Johannes Kepler",
+   "body": "Johannes Kepler (1571-1630) var þýskur stærð- og stjörnufræðingur. Árið 1598 hélt hann til Prag og gerðist lærisveinn Tycho Brahe og tók við af honum árið 1601. Í margar aldir höfðu menn reynt sig við að reikna út brautir reikistjarnanna en það var sama hvað Kepler reyndi hann gat ekki fengið niðurstöðuna til að standast. Hann komst þá að þeirri byltingakenndu niðurstöðu að brautir reikistjarnanna væru sporöskjulaga og að sólin er í öðrum tveggja keilusniðspunkta hennar. Þetta varð fyrsta lögmál Kepplers. Annað lögmál hans lýsir því hvernig geisli frá sólu til reikistjörnu markar jafnstóra þríhyrningsfleti á jafnlöngum tíma hvar sem er í brautinni en það skýrist af því að reikistjarnan gengur hraðar en ella nær sólinni. Þessi lögmál birti hann í ritinu Astronomia Nova (Nýja stjörnufræðin) sem kom út árið 1609.\n\nMeð aðstoð nýrra hugmynda John Napiers um logra (lógariþma) gat hann reiknað stöðu reikistjarnanna í fortíð og framtíð. Hann setti einnig fram, rangar, kenningar um að hreyfing reikistjarnanna komi til af segulkrafti milli þeirra og sólarinnar.",
+   "image": "images/visindasaga/99.jpg"
+  },
+  {
+   "title": "Giovanni Cassini",
+   "body": "Giovanni Cassini (1625-1712) var ítalskur stærð- og stjörnufræðingur sem fyrstur reiknaði fjarlægð reikistjarnanna frá sólu. Árið 1671 mynduðu sólin, jörðin og Mars beina línu og Mars var eins nálægt jörðu og mögulegt var. Cassini sendi aðstoðarmann sinn til Cayenne á norðausturströnd Suður-Ameríku til að mæla hornstöðu Mars og Cassini gerði það sama í París. Á milli þeirra voru 10.000 km og með þríhyrningafræði gat Cassini reiknað vegalengdina milli Mars og jarðar og með lögmáli Keplers; um að umferðartími reikistjörnu um sól í öðru veldi væri í beinu hlutfalli við meðalfjarlægð hennar til sólar í þriðja veldi. Niðurstaðan var að fjarlægð sólar frá jörðu væru 138.000.000 km sem reyndist aðeins vera 7% frá réttu gildi.",
+   "image": "images/visindasaga/100.jpg"
+  },
+  {
+   "title": "Christiaan Huygens",
+   "body": "Christiaan Huygens (1629-1695) var hollenskur stærðfræðingur og vísindamaður. Hann fékkst einnig við stjörnufræði og fleiri greinar. Hann uppgötvaði hringi Satúrnusar og uppgötvaði jafnframt tunglið Títan, stærsta tungl Satúrnusar.\n\nVið þá Cassini og Huygens er svo kennt Cassini-Huygens geimkanninn sem fór til Satúrnusar á 21. öld.\n\nMeðal þess sem Huygens stakk upp á var að líf gæti reynst á öðrum reikistjörnum.",
+   "image": "images/visindasaga/101.jpg"
+  },
+  {
+   "title": "Edmund Halley",
+   "body": "Edmund Halley (1656-1742) var enskur stjarnfræðingur sem uppgötvaði Halley halastjörnuna. Isaac Newton rannsakaði m.a. brautir halastjarna en árið 1696 lét hann af rannsóknum sínum vegna tímaskorts og lét vin sinn, Halley, hafa gögn sín. Halley komst að þeirri niðurstöðu að halastjarnan sem birtist á himni árið 1531, væri sú sama og hefði sést 1607 og aftur 1682. Halastjarnan umrædda birtist reglulega á himnum á u.þ.b. 76 ára fresti og nefnist Halley-halastjarnan í dag.\n\nNiðurstaða Halley sannaði að þyngdarlögmál Newtons á a.m.k. við innan endimarka sólkerfisins.\n\nJafnframt fann hann út aðferð til að reikna fjarlægðar milli jarðarinnar og sólarinnar. Það var ekki fyrr en 1761 að hægt var að sannreyna tilgátu Halley þegar Venus gekk fyrir sólu og úr varð Stjarnfræðieiningin eða AU. Vegalengdin er u.þ.b. 150 milljónir km.",
+   "image": ""
+  },
+  {
+   "title": "William Herschel",
+   "body": "William Herschel (1738-1822) var fæddur í Þýskalandi en starfaði einkum á Bretlandi. Allt frá fornöld þekktu menn sjö fyrirbæri sem sáust á himnum: tunglið, sólina, Merkúr, Venus, Mars, Júpiter og Satúrnus. Þann 13. mars 1781 bættist Úranus við þegar Herschel uppgötvaði hana. Hann nefndi hana Georgium Sidus eða Stjörnu Georgs (eftir Georg III Englandskonungi). Herschel gerði einnig mikla skrá yfir stjörnuþokur, alls 2.500.\n\nJohan Bode stakk upp á nýju nafní árið 1850, Úranus, faðir Satúrnusar, í grískri goðafræði.\n\nHerchel uppgötvaði líka innrauða geislun með því að brjóta sólarljós í gegnum gler strending og mæla mismunandi hitastig litanna.",
+   "image": "images/visindasaga/102.jpg"
+  },
+  {
+   "title": "Friedrich Bessel",
+   "body": "Friedrich Bessel (1784-1846) var þýskur stjörnu- og stærðfræðingur. Um aldamótin 1800 höfðu mótast hugmyndir manna um sólkerfi, og að sólkerfið okkar væri eitt þeirra. Almennt var talið að næsta fastastjarna við okkar væri Svanurinn (61 Cygni) en Bessel þróaði aðferð til að mæla fjarlægð hennar frá sólu, með því að mæla hliðrun (parallax) og komst að því að Svanurinn væri í 10 ljósára fjarlægð.\n\nMeð þessum aðferðum tókst öðrum stjarnfræðingum að komast að því að Alfa Centauri eða Proxima Kentári væri næsta fastastjarna við sólu, „aðeins“ fjórum ljósárum frá sólu.",
+   "image": ""
+  },
+  {
+   "title": "Johann Galle",
+   "body": "Johann Galle (1812-1910) var þýskur stjörnufræðingur sem árið 1846 uppgötvaði Neptúnus. Á 18. öld höfðu menn uppgötvað Úranús og árið 1801 fann Giuseppe Piazzi Seres milli Júpiter og Mars, þá talið til reikistjarna en nú dvergreikistjarna.\n\nÁ fyrri hluta 19. aldar gerðu menn sér grein fyrir að Úranús hagaði sér ekki eins og skyldi. Stjörnufræðinga grunaði að önnur reikistjarna hefði áhrif á sporgöngu Úranusar. Á Englandi og í Þýskalandi upphófst kapphlaup um hvorir yrði fyrri til að uppgötva þessa dularfullu reikistjörnu.\n\nUrbain Jean Joseph Le Verrier reiknaði út stöðu reikistjörnunar og fól Johann Galle að leita að henni. Urðu Þjóðverjar fyrri til, en þó hafði James Challis fundið hana þrisvar án þess að átta sig á að um Neptúnus væri að ræða; var því um að kenna að hirðstjörnufræðingurinn John Airy hafði talið Neptúnus 20 sinnum daufari en hún reyndist á endanum vera.",
+   "image": "images/visindasaga/103.jpg"
+  },
+  {
+   "title": "Léon Foucault",
+   "body": "Léon Foucault (1819-1868) var franskur eðlisfræðingur sem smíðaði frægan pendúl sem við hann er kenndur. Árið 1851 setti hann á svið óvenjulega tilraun í Algyðishofinu, Pantheon, í París. Hann festi málmkúlu á stærð við grasker í 67 m langan stálþráð sem hann hengdi svo neðan í hvolfþak musterisins og lét þennan búnað sveiflast líkt og pendúl í klukku. Foucault veitti því athygli að pendúllinn sveiflaðist 11° á klukkustund sólarsinnis og sýndi þar með fram á möndulsnúning jarðarinnar.\n\nVæri þessi tilraun gerð á suðurhveli jarðar þá myndi pendúllinn sveiflast andsælis og væri tilraunin framkvæmd á norðurpólnum færi pendúllinn 360°á sólarhring. Í París tekur það hins vegar pendúlinn 32 klukkustundir að sveiflast 360° vegna mismunandi breiddargráðu.",
+   "image": "images/visindasaga/104.jpg"
+  },
+  {
+   "title": "Giovanni Schiaparelli",
+   "body": "Giovanni Schiaparelli (1835-1910) var ítalskur stjörnufræðingur sem óvart bjó til hugmyndina um að líf reyndist á mars. Á árunum 1877-1890 kortlagði Schiaparelli yfirborð Mars og fann út að þar var að finna fjölda skurða, sem hann kallaði canali. Canali geta merkt hvers konar skurðir og þegar niðurstöður hans voru þýddar á ensku misskildu margir niðurstöðurnar um að á Mars væri að finna forna skipa- og/eða áveituskurði.\n\nBandaríski stjörnufræðingurinn Percival Lowell var helsti talsmaður kenningarinnarum að líf reyndist á Mars og kannaði Mars – með sjónauka - í þeim tilgangi að sanna kenningu sína. Hugmyndir Lowell voru loks afsannaðar þegar könnunarflaugin Mariner IV flaug fram hjá Mars árið 1965.",
+   "image": "images/visindasaga/105.jpg"
+  },
+  {
+   "title": "Victor Hess",
+   "body": "Victor Hess (1883-1964) var austurrískur stjörnufræðingur sem starfaði í Bandaríkjunum og uppgötvaði geimgeisla. Í byrjun 20. aldar töldu menn að geislavirkni ætti uppruna sinn að rekja til geislavirkra bergtegunda í jarðlögum. Á árunum 1911 til 1913 fór Victor Hess margar ferðir í loftbelg til að sannreyna þessa hugmynd. Með í för hafði hann tæki, rafsjá, til að mæla rafhleðslu og aukningu hennar. Niðurstaða Hess var að jónir (frumeindir/sameindir sem eru rafhlaðnar út á við) fækkar í lofti eftir sem fer loftbelgurinn fór hærra en ofan við 1500 m hæð tók þeim að fjölga hratt. Hess taldi að jónirnar ættu uppruna sinn að rekja utan úr geim, þ.e. væru geimgeislar.\n\nGeimgeislar eru í raun ákaflega orkumiklar agnir, aðallega róteindir. Uppruna þeirra er líklega að rekja til sprengistjarna (súpernóva) en frá þeim berst mikið af geislavirku efni þegar þær springa. Sólin ber ábyrgð á um 5%. Geimgeislar geta verið banvænir. Norðurljósin eru dæmi um geimsgeisla.",
+   "image": "images/visindasaga/106.jpg"
+  },
+  {
+   "title": "Edwin Hubble",
+   "body": "Edwin Hubble (1889-1953) var bandarískur stjarnfræðingur sem árið 1924 uppgötvaði Andrómedustjörnuþokuna sem er næsta stjörnuþoka við Vetrarbrautina. Fram að þeim tíma þekktust stjörnuþokur; en almennt var talið að þær væru innan vetrarbrautarinnar „okkar“; en í dag vitum við að alheimurinn er samansettur af miklum fjölda stjörnuþoka. Rannsóknir Hubble sýndu fram á að stjörnuþokur (vetrarbrautir) eru á ógnarhraða og fjarlægjast okkar vetrarbraut „hratt“.\n\nHubble sjónaukinn sem tók til starfa árið 1990 er kenndur við Hubble.",
+   "image": "images/visindasaga/107.jpg"
+  },
+  {
+   "title": "Georges Lemaitre",
+   "body": "Georges Lemaitre (1894-1966) var belgískur prestur og stjörnufræðingur sem setti fram kenningar um útþennslu alheimsins (sem oft eru ranglega eignaður Edwin Hubble). Lemaitre setti einnig fram hugmyndina um Miklahvell; sem upphaf alheimsins. Árið 1927 setti Lemaitre fram kenningu um að alheimurinn hafi hafist með sprenginu frumatóms. Kenning Lemaitre byggði á þeirri forsendu að stjörnuþokur væru stöðugt að þenjast út, líkt og Edwin Hubble sýndi fram á árið 1929.\n\nÝmsar kenningar voru uppi um upphaf alheimsins um miðja 20. öld en almennt er talið að Miklahvellskenninginn standist í dag.",
+   "image": "images/visindasaga/108.jpg"
+  },
+  {
+   "title": "Stephen Hawking",
+   "body": "Stephen Hawking (1942-2018 ) var breskur eðlis- og heimsfræðingur. Árið 1784 setti sr. John Mitchell fram hugmyndina um Svarthol, þ.e.: að massamestu fyrirbæri alheimsins gætu verið ósýnileg af því að „allt ljós frá slíku fyrirbæri sneri óhjákvæmilega til baka undan eigin þyngartogi hlutarins.“\n\nSólir sem vega meira en þrjá sólmassa (2x1030 kg) verða að svartholum. Falli hlutur í átt að svartholi eykst hraði hans æ meir og þegar fjarlægðin frá miðju svartholsins er orðinn lítill er hraðinn jafn ljóshraðanum. Á þessum „atburðarsjóndeildarhring“ hverfur fyrirbærið og er ósýnilegt eftir það. Stephen Hawking sannaði  að flatarmál atburða sjóndeildarhringsins er fasti. Árið 1974 komst Hawking að því að svarthol geti gufað upp, þ.e.a.s. þegar par af rafeind og jáeind verður til nálægt „atburðarsjóndeildarhringnum“ getur önnur eindin horfið ofan í hítina en hin sloppið. Jafnframt sýndi hann fram á að svarthol gefa frá sér geisla sem kallast Hawking-geislun.\n\nStephen Hawking gaf út árið 1988 mjög áhrifamikla bók, Saga tímans (A Brief history of time).",
+   "image": "images/visindasaga/109.jpg"
+  },
+  {
+   "title": "Hvítir dvergar & Dulstirni",
+   "body": "Árið 1844 uppgötvuðu menn að Siríus, bjartasta stjarnan á himnum (að sólinni frátalinni) var í raun tvístirni, þ.e.a.s. daufari sólstjarna togar í Siríus en sést ekki eins vel. Stjörnurnar fengu heitin Siríus A og Siríus B. Í fyrstu töldu menn að sólirnar væru svipað stórar en rannsóknir á 20. öld sýndu fram á að Siríus B væri Hvítur dvegur og væri margfalt minni en Siríus A (á myndinni er ör á Siríus B). Hvítur dvergur er sól sem hefur fallið saman og þó þær séu minni en aðrar stjörnur eru þær oftast þyngri.\n\nÁrið 1960 uppgötvuðu menn nýja tegund af stjörnum, sem á íslensku hafa verið kallaður dulstirni (quasar (kvasar) á ensku). Slíkar stjörnur gefa frá sér útvarpsbylgjur en þær fjarlægjast jörðina á ógnarhraða – og munu hafa verið ungar þegar þær byrjuðu að senda frá sér bylgjurnar en eru nú orðnar fjörgamlar.",
+   "image": "images/visindasaga/110.jpg"
+  },
+  {
+   "title": "Sprengistjörnur & Tifstjörnur",
+   "body": "Talið er að kínverskir stjörnufræðingar hafi lýst sprengistjörnu árið 185 e. Kr. Árið 1054 urðu menn aftur varir við sprengistjörnu, þá sem myndaði Krabbaþokuna. Tvær sprengistjörnur voru skráðar árið 1572 (Tycho Brahe) og aftur 1604 (Kepler). Menn þekktu ekki fyrirbærið í þessi skipti en hugtakið Sprengistjarna (Súpernóva) varð til árið 1931; og á fjórða áratugnum útskýrðu menn eðli sprengistjörnu. Árið 1987 var í fyrsta sinn sem menn gátu fylgst með sprengistjörnu með nútíma stjörnuskoðunartækjum.\n\nÁrið 1967 fann nemi við Cambridge, Jocelyn Bell, reglulegar útvarpsbylgjur utan úr geim sem í fyrstu voru taldar vera möglegar sendingar geimvera. Stuttu síðar uppgötvaði hún sömu tíðni  úr annarri átt. Bell hafði uppgötvað stjörnur sem kallast Tifstjörnur sem eru segulmagnaðar nifteindastjörnur sem snúast ofsahratt um möndul sinn; þær eru ofurþéttir kjarnar úr gömlum sprengistjörnum.",
+   "image": "images/visindasaga/111.jpg"
+  },
+  {
+   "title": "Hubble-geimsjónaukinn",
+   "body": "Hubble geimsjónaukinn var komið á sporbaug um jörðu árið 1990. Verkefnið er samvinnuverkefni bandarísku geimferðastofnunarinnar NASA og Geimferðastofnun Evrópu ESA. Sjónaukinn er kenndur við Edwin Hubble. Með sjónaukanum er hægt að skoða stjörnur og stjörnuþokur í magra ljósára fjarlægð sem sjónaukar á jörðu niðri ráða ekki við. Stefnt er að því að nýr sjónauki leysi Hubble sjónaukan af árið 2021, James Webb geimsjónaukinn. Hann mun ganga á sporbaug um sólina.",
+   "image": "images/visindasaga/112.jpg"
+  }
+ ],
+ "hekla": [
+  {
+   "title": "101 áhrifamestu skáldverk sögunnar",
+   "body": "Gettu Betur 2017–2018",
+   "image": ""
+  },
+  {
+   "title": "Gilgameshar-kviða",
+   "body": "Gilgameshar-kviða er söguljóð frá Mesopótamíu og er talið vera frá um 2100 f. Kr. Það er almennt talið vera elsta varðveitta bókmenntaverk heims. Gilgamesh var konungur af borgríkinu Úrúk. Í fyrri hluta verksins segir frá samskiptum Gilgamesh við Enkidu, mann sem guðirnir hafa skapað til að koma í veg fyrir að Gilgamesh kúgi þjóð sína. Þær fyriráætlanir guðanna mistakast þegar þeir verða góðir vinir. Í seinni hluta kviðunnar segir frá löngu og ströngu ferðalagi Gilgameshar þar sem hann reynir að uppgötva eilíft líf. Að lokum kemst hann að því að líf það sem hann leitar mun hann aldrei finna.\n\nÍ yngri útgáfum af verkinu kemur fyrir frásögn af miklu flóði sem sumir fræðimenn telja að sé fyrirmyndin að Nóa flóðinu í gamla testamentinu.",
+   "image": "images/skaldverk/2.jpg"
+  },
+  {
+   "title": "Illíonskviða",
+   "body": "Illíons- og Ódysseifskviður eru eignaðar gríska skáldinu Hómer sem annars er lítið vitað um fyrir utan að hann hafi verið blindur. Talið er að kviðurnar hafi verið samdar á 8. öld f. Kr. Bragarhátturinn sem kviðurnar eru samdar undir eru ýmist kallaður Sexliðaháttur (Hexameter), hetjulagi eða sjöttabrag.\n\nÍ Illíonskviðu er sagt frá síðustu vikum í umsátrinu um borgina Tróju en einnig fjallað um atburði sem hafa gerst eða munu gerast. Deilur eru uppi milli Grikkja, einkum leiðtoga þeirra Agamemnons og helstu hetjunnar Akkilesar. Akkiles fer í fýlu; en eftir að vinur hans Patrókels er myrtur af Hektor, prins af Trjóju, kemur mikið æði yfir Akkiles sem hefnir vinar síns. Í bakgrunni stjórna guðirnir atburðarásinni.\n\nSveinbjörn Egilsson þýddi kviðurnar yfir á íslensku.",
+   "image": "images/skaldverk/3.jpg"
+  },
+  {
+   "title": "Ódysseifskviða",
+   "body": "Ódysseifskviða er framhald af Illíonskviðu og hefst með frásögn af Trjójuhestinum en með honum tókst Agmamenon og bandamenn að sigra Tróju. Sagan greinir svo frá tíu ára ferðalagi Ódysseifs aftur heim til Íþöku. Á Íþöku bíður Penelópa ásamt syni þeirra Telemakkusi; en 108 vonbiðlar sitja um hana og vona að hún taki hönd eins þeirra. Telemakkus fer því að leita föður síns. Ódysseifur er strandaglópur á eyju þar sem Kalýpsó ræður ríkjum; en hún elskar Ódysseif og bíður honum eilíft líf gegn því að gangast henni á hönd. Með hjálp Aþenu kemst hann þaðan. Ódysseifur rifjar upp 10 ára ferðalag sitt, þar sem hann hitti m.a. fyrir óvættin Pólyfemus sem borðaði stóran hluta áhafnar hans, vindaguðinn Aelous, sem gaf honum allarvindáttur nema vestlægan, þann sem gæti komið honum heim; einnig hittir hann fyrir Kirku sem breytir mönnum hans í svín; Ódysseifur og áhöfn sigla framhjá landi sírenanna en söngur þeirra veldur mönnum sjóskaða; þeir hitta sjóskrímslið Skylla með sex höfuðið og hringiðuna sem hún gætti. Með aðstoð Aþenu kemst Ódysseifur loks til Íþöku þar sem hann dulbýst sem betlari. Hundur hans kemur næstum upp um hann, því hann verður svo æstur við heimkomu Ódysseifs, en deyr af völdum þess; og kemur ekki upp um Ódysseif. Hann drepur svo vonbiðlanna einn af öðrum og bregður gervinu fyrir Penelópu.",
+   "image": ""
+  },
+  {
+   "title": "Ödipus konungur",
+   "body": "Ödipus konungur er harmleikur eftir gríska harmleikjaskáldið Sófókles. Talið er að verkið hafi verið flutt fyrst í kringum 429 f. Kr. Leikritið byggir á grískum sögnum og fjalla um prinsinn Ödipus. Faðir hans, Laos konungur af Þebu, fær þær fréttir frá véfrétt að sonur hans verði honum að bana. Ödipus er því borinn út en er bjargað frá dauða. Hann heldur aftur til Þebu en á leið sinni hittir hann fyrir Sfinxinn sem leggur fyrir hann gátu. Gátan er þessi: Hvað er það sem gengur fyrst á fjórum fótum, næst tveimur en að lokum þremur? Svarið er: Maður sem skríður fyrst sem barn á fjórum fótum, næst gengur á tveimur en endar á að ganga við staf í ellinni. Fyrir slysni drepur hann föður sinn og giftist móður sinni; Jóköstu; sem hann veit auðvitað ekki að sé móðir hans. Hann heitir að hefna föður síns; en kemst að lokum að hann sjálfur sé morðinginn. Móðir hans hengir sig en Ödipus stingur úr sér augun.\n\nAðeins 28 ára gamall vann Sófókles Æskilos í árlegri samkeppni í harmleikjum. Æskilos var fyrir þann tíma talinn mestur harmleikjaskálda grikkja. Sjálfur tapaði Sófókles síðar fyrir Evrípídes í sömu keppni. Hann er sagður hafa samið 123 verk en aðeins hafa sjö þeirra varðveist í heilu lagi. Sófókles innleiddi ýmislegt nýtt s.s fjölgun leikara úr tveimur í þrjá og máluðum leikmyndatjöldum.",
+   "image": "images/skaldverk/5.jpg"
+  },
+  {
+   "title": "Lýsistrata",
+   "body": "Lýsistrata er grískur gamanleikur eftir gríska gamanleikjaskáldið Aristófanis. Titill verksins þýðir „sú sem leysir upp her“. Talið er að verkið hafi fyrst verið sýnt í Aþenu árið 411 f. Kr. Í verkinu sannfærir Lýsistrata konur Aþenuborgar um að neita körlum sínum um kynlíf til að neyða þá til að semja frið i Pelopsskagastríðinu. Verkið er oft sett á svið sem ádeila á hernaðarbrölt í samtímanum.\n\nEftir Aristófanis hafa varðveist 11 gamanleikir af um 40 sem taldir eru að hann hafi samið. Gamanleikir hans einkennast af fyndni, miklu hugarflugi og hvassri ádeilu á menn og málefni, ekki síst á hernaðarstefnu Aþeninga í Pelopsskagastríðinu.",
+   "image": "images/skaldverk/6.jpg"
+  },
+  {
+   "title": "Ríkið",
+   "body": "Ríkið er heimspeki- og stjórnspekirit í tíu bókum eftir gríska heimspekinginn Platon (Plató). Verkið mun hafa verið samið um 380 f. Kr. Verkið er samið í formi samræðu milli Sókratesar, Platon, Glákons og Adeimantosar ásamt fleirum. Sögusviðið er Píraíos, hafnarborg Aþenu. Í verkinu setur Platón fram kenningar um æskilega skipan ríkisins sem hann telur hliðstæða samsetningu sálarinnar. Hann telur að stéttir samfélagsins eigi að vera þrjár, framleiðendur, varðmenn og stjórnendur. Hlutverk þessara þriggja stétta samsvara hlutverkum sálargáfnanna þriggja, fýsna, skaps og skynsemi.",
+   "image": "images/skaldverk/7.jpg"
+  },
+  {
+   "title": "Enesarkviða",
+   "body": "Enesarkviða er eitt þekktasta sögukvæði á latínu samið af Virgil líkleg á árabilinu 29 og 19 f. Kr. Sagan segir frá Eneasi Trójuverja sem kemst lifandi úr Trójustríðinu og synti til Ítalíuskagans og varð forfaðir Rómverja. Eneas kemur fyrir í Illíonskviðu Hómers.",
+   "image": "images/skaldverk/8.jpg"
+  },
+  {
+   "title": "Ummyndanir (Metamorphoses)",
+   "body": "Ummyndanir (Hamskiptin) eða Metamorphoses er ljóð eftir rómverska ljóðskáldið Óvídíus (Ovid) og samanstendur af fimmtán bókum. Talið er að Óvídíus hafi lokið við verkið á milli 2 og 8 f. Kr. Verkið er samansafn goðsagna þar sem menn eða guðir skipta um ham og verða önnur form s.s. dýr eða plöntur.\n\nJón Espólín þýddi verkið um 1800 en sú þýðing hefur aldrei verið gefinn út. Kristján Árnason þýddi loks verkið og gaf út árið 2009, þó ekki í bundnu máli.",
+   "image": "images/skaldverk/9.jpg"
+  },
+  {
+   "title": "Sagan um Genji",
+   "body": "Sagan um Genji er japanskt verk eftir hirðdömuna Murasaki Shikibu frá fyrri hluta 11. aldar. Verkið er stundum kallað fyrsta nútíma skáldsagan. Sagan hefur yfir fjögur hundruð persónur og engan eiginlegan söguþráð. Sagan segir frá Hikaru Genji, sem er sonur keisarans en er fjarlægður úr erfðaröðinni",
+   "image": "images/skaldverk/10.jpg"
+  },
+  {
+   "title": "Guðdómlegi gleðileikurinn",
+   "body": "Guðdómlegi gleðileikurinn eða Divina Commedia á ítölsku er söguljóð eftir Dante Alighieri. Dante hóf að semja verkið í kringum 1308 og lauk við það 1321. Verkið er talið eitt áhrifamesta skáldverk í sögunni. Verkið skiptist í þrjá hluta, Inferno (Víti), Purgatorio (Hreinsunareldinn) og Paradiso (Himnaríki). Dante nefndi verkið einfaldlega Gleðileikinn en ítalska endurreisnar skáldið Giovanni Boccaccio bætti við viðurnefninu Guðdómlegi. Dante sjálfur er aðalsöguhetjan. Í fyrstu tveimur hlutunum er leiðsögumaður hans rómverska skáldið Virgill en í þeim síðasta draumastúlkan Beatrís.\n\nGuðdómlegi gleðileikurinn hefur verið þýddur á íslensku þ.á.m. í lausamálsþýðingu Erlings E. Halldórsson frá 2010.",
+   "image": "images/skaldverk/11.jpg"
+  },
+  {
+   "title": "Tídægra",
+   "body": "Tídægra eða Dekameron er þekktasta verk ítalska skáldsins Giovanni Boccaccio (frmb. Bókatsó). Verkið gerist í Flórens en hópur sjö kvenna og þriggja karla hafa flúið Svarta dauða sem geisar í borginni og til að stytta sér stundir skiptast þau á að segja sögur, alls 100 á tíu dögum. Verkið mun hafa verið samið á árabilinu 1348 til 1353.",
+   "image": "images/skaldverk/12.jpg"
+  },
+  {
+   "title": "Kantaraborgarsögur",
+   "body": "Kantaraborgarsögur eru eftir enska skáldið Geoffrey Chaucer og samanstanda af 24 sögum. Verkið er samið á fyrri hluta 14. aldar, líklega á árabilinu 1386 til 1389. Verkið fjallar um hóp pílagríma sem halda til Kantaraborgar til að sjá helgan dóm dýrlingsins Tómasar Becket; sem hafði verið tekinn af lífi árið 1170. Verkið er samið á mið-ensku (Middle English) og er ýmist í bundnu máli eða óbundnu.",
+   "image": "images/skaldverk/13.jpg"
+  },
+  {
+   "title": "Lof heimskunnar",
+   "body": "Lof heimskunnar er ritgerð eftir hollenska heimspekinginn Erasmus frá Rotterdam (1469-1536) sem kom út árið 1511. Verkið samdi Erasmus á einni viku meðan hann dvaldi hjá Thomas More á Englandi. Ritið er ádeilurit þar sem Heimskan kveður sér hljóðs og rekur hvernig mennirnir megi þakka henni allt það sem einhvers virði er.\n\nHeimskan gerir grín að kaþólsku kirkjunni, og þó hélt Erasmus ávallt trausti sínu á kirkjuna meðan siðaskiptin gengu yfir.",
+   "image": "images/skaldverk/14.jpg"
+  },
+  {
+   "title": "Útópía",
+   "body": "Útópía er rit eftir enska klerkinn og húmanistann Thomas More (1478-1535) sem var gefið út árið 1516. Ritið er heimspekirit og vettvangur þess er tilbúin eyja, Útópía. Orðið er grískt og merkir „hvergi-land“; stundum kallað staðleysa á íslensku. Í ritinu segir af ímyndaðri ferð til fjarlægrar eyjar í Nýja heiminum. Á þessari eyju hafa menn það almennt betra en í veruleikanum, allir hafa mat og föt; og græðgi, öfund og fátækt hefur verið útrýmt.\n\nÁ 20. öld var algengt að semja ritverk sem voru þveröfug við útópíur, svo kallaður dystópía.",
+   "image": "images/skaldverk/15.jpg"
+  },
+  {
+   "title": "Gargantúa & Pantelgrúl",
+   "body": "Sögurnar um Gargantúa og Pantelgrúl voru gefnar út á 16. öld (1532-1564), og urðu alls fimm talsins. Þær eru eftir franska höfundinn Francois Rebelais. Þær fjalla um tvo risa, Garganatúa og son hans Pantagrúl. Sögurnar þykja mjög grófar, húmorinn svartur og ofbeldisfullar. Sorbonne háskóli bannaði þær t.a.m.",
+   "image": "images/skaldverk/16.jpg"
+  },
+  {
+   "title": "Furstinn",
+   "body": "Furstinn (Il Principe) er lang þekktasta rit Niccolós Machiavelli (1469-1527) en bókina skrifaði hann 1513. Bókin er leiðarvísir handa furstum (prinsum) hvernig á að halda völdum og hvaða brögðum er hægt að beita til þess. Machiavelli var embættismaður í Flórenska lýðveldinu; sem hafði verið stofnað eftir að Medici ættinni var komið frá völdum en árið 1512 komst hún aftur til valda. Machiavelli var varpað í fangelsi grunaður um samsæri gegn ættinni en sleppt að lokum. Hann settist í helgan stein og byrjaði að rita heimspekiverk, þekktast Furstann. Machiavelli tileinkaði ritið Lorenzo di Medici.",
+   "image": "images/skaldverk/17.jpg"
+  },
+  {
+   "title": "Hamlet",
+   "body": "Hamlet er harmleikur og með frægustu verkum leikbókmenntanna. Sagan er lauslega byggð á sögunni um danska fornaldar konunginn Amlóða sem Saxi málspaki skráði á miðöldum. Hamlet gerist á Helsingjaeyri í Danmörku og fjallar um krónprinsinn Hamlet. Faðir Hamlets og nafni er dáinn áður en verkið hefst. Hann birtist syni sínum sem draugur og tjáir honum að Kládíus bróðir sinn og helsti ráðgjafi hafi myrt sig með eitri og krefst þess að Hamlet hefni sín. Kládíus hefur í millitíðinni gengið að eiga ekkju og móður Hamlets, Geirþrúði. Til að forðast grunsemdir þykist Hamlet vera brjálaður. Til að sannreyna frásögn draugsins sviðsetur hann morð föður síns og af viðbrögðum Kládíusar að dæma telur Hamlet sig hafa sönnun fyrir sekt hans. Ófelía dóttir Póloníusar (ráðgjafa Kládíusar) er ástfanginn af Hamlet en verður vitstola eftir að Hamlet, óvart, drepur föður hennar og fremur sjálfsmorð. Hamlet er kennt um dauða Póloníusar og Ófelía og sonur Póloníusar Leartes skorar Hamlet til einvígis. Hamlet fellur í einvíginu, Geirþrúður drekkur eitur og deyr. Norski prinsinn Fortinbras mætir á svæðið og tekur við krúnunni.\n\nTil hægri má sjá hið kunna atriði þar sem Hamlet talar til hauskúpu hirðfíflsins Yorick, „að vera eða ekki vera, þar er efinn“",
+   "image": "images/skaldverk/18.jpg"
+  },
+  {
+   "title": "Rómeó og Júlía – Romeo and Juliet",
+   "body": "Rómeó og Júlía er eitt allra þekktasta verk Shakespeare. Það er harmleikur sem fjallar um forboðna ást tveggja elskenda. Söguþráður verksins er fenginn að láni úr ítalskri sögu. Verkið fjallar um Júlíu Kapúlett sem er 14 ára mær í Veróna á Ítalíu sem verður ástfanginn af Rómeó Montagú. Eini gallinn er að Kapúlett fjölskyldan og Montagú fjölskyldan eru erkióvinir og því er ást þeirra forboðinn. Rómeó er sendur í útlegð eftir að hafa banað manni og Júlía er neydd til að giftast vonbiðli hennar París. Kvöldinu fyrir brúðkaup tekur hún inn seyð sem veldur því að hún fellur í tímabundið dá í von um að kaupa sér tíma svo hún geti gifst Rómeó. En áður að Rómeó fær fréttir af þessu ráðabruggi fær hann þær fréttir að Júlía sé dáin, sem allir halda, og í örvæntingu tekur hann inn eitur og heldur til Veróna. Hann hittir París, drepur hann, tekur inn eitrið og verður þá var við að Júlía vakni; en það er of seint og hann deyr af völdum eitursins. Júlía stingur sig banasári í kjölfarið og deyr einnig.",
+   "image": "images/skaldverk/19.jpg"
+  },
+  {
+   "title": "Don Kíkóti",
+   "body": "Don Kíkóti er skáldsaga eftir spænska höfundinn Miguel de Cervantes og oft talinn fyrsta vestræna nútíma skáldsagan. Sagan kom út í tveimur bindum, fyrst 1605 og svo 1615. Sagan fjallar um aðalsmann frá La Mancha héraðinu á Spáni sem hefur lesið svo margar riddarasögur að hann hefur misst tengslin við raunveruleikann og ákveður að halda út í heim á bykkjunni Rósinant og endurvekja riddarahugmyndina undir heitinu don Kíkóti frá Mancha. Með honum slæst í lið einfaldur bóndi, Sancho Panza, sem verður skjaldsveinn hans. Á ferðalagi sínu hittir hann fyrir risa sem eru í raun og veru vindmyllur, hann reynir að ganga í augun á sveitastúlkunni í næsta húsi sem hann ímyndar sér að sé stóra ástin í lífi sínu og kallar Dúlsíneu frá Toboso; án þess að hún viti neitt um þetta. (réttu nafni Aldonza Lorenzo).\n\nGuðbergur Bergsson hefur þýtt heildarverkið á íslensku.\n\nSagan hefst svo (í þýðingu Guðbergs): „Á stað einum í Mancha, sem ég hirði ekki um að nafngreina bjó ekki fyrir óralöngu þess konar höfðingi sem á lélega lensu, slitinn skjöld, horaðan jálk og fráan mjóhund.“",
+   "image": "images/skaldverk/20.jpg"
+  },
+  {
+   "title": "Paradísarmissir",
+   "body": "Paradísarmissir er ljóðabálkur eftir enska skáldið John Milton (1608-1674) sem kom upphaflega út árið 1667 í tíu bindum með yfir 10 þúsund línum. Ljóðabálkurinn endursegir biblíusögunum um fall mannsins, freistingu Adams og Evu, kynni þeirra við Satan og brottrekstur þeirra úr Eden garði.\n\nJón Þorláksson lengi prestur á Bægisá í Öxnadal, þýddi verkið og kom það út í lok 18. aldar. Jón þýddi það undir fornyðislagi og þykir þetta vera ein merkasta ljóðaþýðing íslenskra bókmennta sögu. Hér er brot úr þýðingunni.\n\nEigi var þeim báðum einn veg háttað, sýndist hvort um sig í sinn legg vera, hann til hárra gjörr hugleiðinga og stórra starfa fyrir styrkleik sinn.",
+   "image": "images/skaldverk/21.jpg"
+  },
+  {
+   "title": "Róbinson Krúsó",
+   "body": "Róbinson Krúsó kom út árið 1719 og var í fyrstu talinn raunveruleg ferðasaga raunverulegs manns. Höfundur verksins var hinsvegar Daniel Defoe en hann byggði söguna líklega á ævintýrum skosk sjómanns Alexander Selkirk sem sinnaðist við skipstjóra sinn og var settur í land á eyðieyju í Kyrrahafinu. (Eyjan heitir núna Robinson Krúsó eyja- hluti af Chile) Sagan af Róbinson Krúsó gerist hinsvegar í Karíbahafinu, þar sem skip hans ferst og Krúsó skolar upp á eyðieyju. Þar hittir hann fyrir mannætur, uppreisnarmenn og fleiri. Hann hittir fyrir mann, frá S-Ameríku, sem hefur sloppið úr haldi mannæta og nefnir hann Frjádag (þeir hittast á föstudegi). Í allt dvaldi Róbinson í 28 ár á eyjunni.",
+   "image": "images/skaldverk/22.jpg"
+  },
+  {
+   "title": "Ferðir Gúlivers (um ókunn lönd)",
+   "body": "Ferðir Gúlivers er skáldsaga eftir írska klerkinn Jonathan Swift, sem er háðsádeila bæði á eðli mannsins sem og „ferðalanga“ bókaflokka sem voru vinsælir á 18. öld. Sagan kom fyrst út árið 1726. Sagan segir frá Lemúel Gúliver sem ferðast til fjögra furðulanda, frægast eflaust Putaland (Lilliput í nýlegri þýðingu) þar sem óvinaþjóðirnar mjóendingar og digurendingar búa. Í fjórða furðulandinu, Houhnhnms, ráða hestar lofum og lögum og mannkynið – sem kallast Yahoos - eru afskræmd ímynd mannsins.\n\nBókin kom út (undir titlinum Reisubók Gúllivers) árið 2011 í þýðingu Jóns St. Kristjánssonar.",
+   "image": "images/skaldverk/23.jpg"
+  },
+  {
+   "title": "Tilraun um manninn",
+   "body": "Tilraun um manninn er ljóð eftir enska skáldið Alexander Pope (1688-1734) sem var gefið út á árunum 1733-34. Verkið er eitt af höfuðverkum upplýsingarstefnunnar í Evrópu og var vel tekið í fyrstu m.a. af Voltaire sem snérist síðar gegn því og gerði m.a. grín af því í frægu ádeiluriti sínu Birtíngi. Inntak verksins er staða mannsins í heiminum.\n\nBókin kom út í íslenskri þýðingu sr. Jóns Þorlákssonar á Bægisá árið 1798.",
+   "image": "images/skaldverk/24.jpg"
+  },
+  {
+   "title": "Birtíngur",
+   "body": "Hinn kunni franski heimspekingur Voltaire gaf út árið 1759 út ritið Birtíng sem var ádeila á kenningar ýmissa kunnra fræðinga á 18. öld. Sagan segir frá Birtíngi sem er innrættur af mikilli bjartsýni lærimeistara síns dr. Altúnug, sem er ódulbúinn ádeila á kenningar hins virta þýska heimspekings- og stærðfræðings Gottfried Leibniz. Birtíngur verður efins um hugmyndir dr. Altúngu því hann verður reglulega vitni af hryllingum atburðum allt í kringum sig. Með háði ræðst Birtíngur á trúarbrögð og heimspeki svo eitthvað sé nefnt. Birtíngur þvælist um heiminn, þjónar m.a. í her Búlgaríu, er hýddur af spænska rannsóknarréttinum, fer til Nýja heimsins og kemur til El Dorado borgarinnar sem hefur enga presta, göturnar eru gerðar úr geimsteinum og allir brandarar konungsins eru fyndnir. Stóra ástin hans í bókinni er Kúnígúnd. Sagan þótti umdeild þegar hún kom út og var víða bönnuð.\n\nKunnasta þýðing verksins á íslensku er eftir Halldór Laxness.",
+   "image": "images/skaldverk/25.jpg"
+  },
+  {
+   "title": "Raunir Werthers unga",
+   "body": "Raunir Werthers unga er lauslega byggð á ævi höfundarins Johann Wolfgang von Goethe og kom út árið 1779. Verkið sló í gegn og var t.a.m. algengt að ungir menn sem tóku sér Evrópu-reisu heimsæktu sögusvið sögunnar, þýsku borgina Weimar. Sagan er sett saman úr bréfum sem Werther skrifar vini sínum. Hinn ungi Werther yfirgefur heimaþorp sitt þar sem hann elskar konu, Charlotte, sem er trúlofuð öðrum. Hann fer til Weimar og kemst að því að hann á ekki heima þar enda ekki aðalsmaður og snýr hann því aftur heim. Stúlkan sem hann elskaði hefur nú gengið að eiga unnasta sinn og ákveður Werther því að taka eigin líf. Sagan hafði slík áhrif að sjálfsmorð meðal ungra manna komust í „tísku“ í kjölfar bókarinnar.\n\nSagan var ein af fáum verkum Goethe sem var saminn undir áhrifum Sturm og Drang hreyfingarinnar sem þá var móðins í Þýskalandi á 18. öld. Goethe sá síðar eftir að hafa skrifað bókina enda færði hún Charlotte Buff mikla athygli; en hún var fyrirmynd stúlkunnar sem Werther var svo ástfanginn af.\n\nNapóleon Bónaparte var mikill aðdáandi bókarinnar.",
+   "image": "images/skaldverk/26.jpg"
+  },
+  {
+   "title": "Vilhjálmur Tell",
+   "body": "Vilhjálmur Tell er leikrit eftir þýska höfundinn Friedrich von Schiller, eitt höfuðskálda þýskra bókmennta. Schiller var þvingaður til náms í herskóla og olli það óbeit hans á harðstjórn en fremur áhuga á frelsishugsjónum síns tíma. Verkið var frumflutt árið 1804. Það byggir á svissneskri þjóðsögu um Vilhjálm Tell sem á að hafa verið uppi um 1300. Vilhjálmur var að sögn neyddur til að skjóta epli af höfði sonar síns með boga vegna þess að hann neitaði að beygja sig fyrir ofríki landfógeta Habsborgara.\n\nFriedrich von Schiller er einnig þekktur fyrir ljóð sitt Óður til gleðinnar sem Ludwig van Beethoven notaði í 9. sinfóníu sinni og er nú opinber þjóðsöngur Evrópusambandsins.\n\nRossini byggði fræga óperu sína á franski þýðingu á leikritinu, en forspilið úr þeirri óperu er eitt þekktasta verk hans.",
+   "image": "images/skaldverk/27.jpg"
+  },
+  {
+   "title": "Sense and Sensibility",
+   "body": "Jane Austen (1775-1817) er líklegast þekktasti kvenrithöfundur Breta. Hún skrifaði einkum skáldsögur um mið- og yfirstéttarkonur. Þrátt fyrir að hafa verið uppi á rómantíska tímanum, fylgdi hún ekki rómantísku stefnunni heldur skrifaði frekar í anda raunsæis. Hún gaf verk sín út nafnlaust og þau vöktu töluverða athygli. Það var þó ekki fyrr en eftir dauða hennar sem hún varð talin með mestu rithöfundum á enska tungu, en hún var upphafin á viktoríska tímanum.\n\nSense and Sensibility kom út árið 1811 en höfundar var ekki getið (aðeins „By a lady“). Sagan segir frá Dashwood systrum, Elinor og Marianna sem eru komnar á giftingaaldurinn og þroskasögu þeirra, ástum, sigrum og ósigrum. Sagan hefur ekki verið þýdd á Íslensku en vinsæl kvikmynd sem byggði á bókinni var íslenskuð sem Vonir og væntingar.",
+   "image": "images/skaldverk/28.jpg"
+  },
+  {
+   "title": "Hroki og hleypidómar",
+   "body": "Pride and prejudice (Hroki og hleypidómar) er líklega þekktasta saga Jane Austen. Hún kom út árið 1813 og sem fyrr er höfundar ekki getið á bókakápunni. Sagan er þroskasaga Elísabetar Bennet. Hún leitar sér mannsefnis en á það til að koma sér í klandur með óheflaðri framkomu sinni. Aðal karlpersónan er hinn stundum fráhrindandi herra Darcy; en þau ná þó saman að lokum.\n\nBókin kom fyrst út á íslensku árið 1956 undir titlinum Ást og hleypidómar en var endurútgefinn í nýrri þýðingu Silju Aðalsteinsdóttur árið 1988 og þá sem Hroki og hleypidómar. Sagan er eina skáldsaga Jane Austen sem hefur verið þýdd á íslensku.",
+   "image": "images/skaldverk/29.jpg"
+  },
+  {
+   "title": "Frankenstein",
+   "body": "Frankenstein er lang þekktasta saga Mary Shelley (1797-1851) sem var enskur rithöfundur. Hún var dóttir skáldsins William Goodwin og heimspekingsins og femínistans Mary Wollstonecroft.\n\nÁrið 1816 dvaldi hún ásamt eiginmanni sínum skáldinu Percy Shelley, Byron lávarði, John Polidori og fleirum við Genfar-vatn. Eftir eldgos í Tambora 1815 ringdi allt sumarið ári eftir og hópurinn skiptist á að semja sögur hvort öðru til afþreyingar. Þar varð til kveikjan af hennar lang frægustu sögu Frankenstein: eða, hinn nýi Prómóþeus (1818) eins og hún hét. Hún skrifaði fleiri bækur en þær hafa ekki orðið eins frægar og Frankenstein.\n\nSagan fjallar um lækninn Viktor Frankenstein sem býr til „skrímsli“ sem er oft ranglega kallaður Frankenstein.",
+   "image": "images/skaldverk/30.jpg"
+  },
+  {
+   "title": "Hringjarinn frá Notre Dame",
+   "body": "Hringjarinn frá Notre-Dame (fr. Notre-Dame de Paris) er skáldaga eftir franska höfundinn Victor Hugo. Hún kom út árið 1833 og var ætlað að vekja áhuga Parísarbúa á gotneskri byggingarhefð í París. Hún gerist á síðmiðöldum á tíma Loðvík IX. Sagan fjallar um Esmeröldu sem er gullfalleg sígaunastelpa og á sér marga vonbiðla, þeirra á meðal krypplinginn Quasimodo hringjara í Notre-Dame dómkirkjuna í París (Vor Frúarkirkjunni). Claude Frollo erkidjákni og yfirmaður Quasimodo elskar einnig Esmeröldu en hann er skúrkur sögunnar.\n\nSagan kom út á íslensku árið 1948 og þá undir titlinum Maríukirkjan í París.",
+   "image": "images/skaldverk/31.jpg"
+  },
+  {
+   "title": "Óliver Twist",
+   "body": "Óliver Twist er ein kunnasta saga enska rithöfundarins Charles Dickens. Hún kom út á árunum 1837-1839.\n\nSagan segir frá munaðarleysingjanum Oliver Twist sem helst upp á munaðarleysingjahæli. Þar ræður hr. Bumble (Bumba), sem Óliver biður um ábæti („Please sir, I want some more“). „Frekja“ hans veldur því að hann er seldur í burtu. Hann fer í vist til hr. Sowerberry, sem er útfararstjóri. Sowerberry kemur vel fram við Óliver, en kona hans líkar ekki við hann og að lokum neyðist hann til að flýja. Hann kynnist m.a. hrappinum Jack Dawkins, sem er kallaður Artful Dodger sem kynnir Óliver fyrir Fagin, vasaþjófi, og gengi hans. Eftir að hafa verið gómaður af lögreglunni er hann leiddur fyrir dómara, sýknaður eftir að vitni bar að hann hafi ekki átt þátt að þjófnaðinum. Þar fer hann til hr. Brownlow, sem er góðmennskan uppmáluð. Óliver er rænt af Fagin-klíkunni, en endar að lokum í öruggum höndum hr. Brownlow.\n\nDickens gæti hafa verið undir áhrifum sögu Robert Blincoe sem ólst upp við svipaðar aðstæður og bókin lýsir.\n\nSöngleikurinn Oliver! Er byggður á sögunni og var frumsýndur í Lundúnum árið 1960 og síðar (1968) var kvikmynd gerð sem byggði á söngleiknum.",
+   "image": "images/skaldverk/32.jpg"
+  },
+  {
+   "title": "Skytturnar þrjár",
+   "body": "Skytturnar þrjár (Les Trois Mousquetaires) er ein kunnasta bók franska höfundarins Alexandre Dumas eldri. Hún kom út árið 1844.\n\nSagan segir frá hinum unga d´Artagnan, sem á sér þann draum helstan að verða skytta í lífvarðarsveit Frakkakonungs. Skytturnar þrjár eru Aþos, hinn þéttvaxni Porþos og kvennabósinn Aramis. Kjörorð þeirra eru: „Einn fyrir alla og allir fyrir einn.“ Sagan gerist á 17. öld og fyrir koma Lúðvík XIII og hinn klóki, og vondi, Richeliu kardináli, báðir sögurlegar persónur.\n\nDumas gaf síðar út framhaldsbækurnar Tuttugu árum síðar og Vicomte de Bragelonne. Sögurnar hafa verið margoft kvikmyndaðar.",
+   "image": "images/skaldverk/33.jpg"
+  },
+  {
+   "title": "Jane Eyre",
+   "body": "Jane Eyre er lang þekktasta bók Charlotte Bronté (1816-1855). Charlotte var elst Bronté systra (ásamt Emily og Anne). Sagan kom út árið 1847 og Bronté notaði rithöfunda dulnefnið Currer Bell. Sagan er þroskasaga Jane Eyre, munaðarlausrar og umkomulausrar stúlku sem flýst inn á setrið, Thornfield, sem hinn auðugi hr. Rochester á og hvernig hún verður örlagavaldur í lífi hans. Þau ná að lokum saman í sögulok.",
+   "image": "images/skaldverk/34.jpg"
+  },
+  {
+   "title": "Fýkur yfir hæðir (Wuthering Heights)",
+   "body": "Fýkur yfir hæðir eða Wuthering Heights er frægasta skáldsaga Emily Bronté. Hún kom út árið 1847 undir pennanafninu Ellis Bell. Aðalsöguhetjurnar eru Heathcliffe og Cathy Earnshaw. Í byrjun sögunnar finnur fjölskyldufaðir Earnshaw fjölskyldunnar skítugan strákling á götum Liverpool. Hann fer með hann heim á Wuthering Heights setrið sitt og gefur honum nafnið Heatchliffe. Þar elst hann upp með dótturinni Cathy. En þegar hann vill eignast hana fyrir konu hefur hann, ættlaus og eignalaus, ekki neitt að bjóða dóttur óðalsbóndans. Hann hverfur brott og hún giftist glæsilega herragarðseigandanum neðar í dalnum. En Cathy gleymir ekki Heathcliff og þegar hann snýr aftur, vellauðugur maður, ná ástríðurnar og takmarkalaus hefnigirni hans smám saman yfirhöndinni.\n\nSagan kom fyrst á út á íslensku árið 1951. Titill bókarinnar var sóttur í ljóð eftir Jónas Hallgrímsson. Árið 2007 kom út ný þýðing Silju Aðalsteinsdóttur og hélt hún upprunalega enska titilinum.",
+   "image": "images/skaldverk/35.jpg"
+  },
+  {
+   "title": "Jólasaga Dickens",
+   "body": "Jólasaga (A Christmas Carol) eftir Charles Dickens kom út árið 1843 og var strax mjög vinsæl. Sagan fjallar um nirfilinn Ebenezer Scrooge (stundum íslenskað sem Skröggur). Gamli viðskiptafélagi hans, Jakob Marley, birtist honum á aðfangadagsnóttu sem draugar og boðar að í kvöld muni heimsækja hann þrír draugar og sýna honum jól fortíðar, nútíðar og framtíðar. Í kjölfar þess snýr hann við lífi sínu, verður gjafmildur og góðhjartaður. John Leech myndskreytti bókina.\n\nHún hefur verið margoft kvikmynduð síðan.",
+   "image": "images/skaldverk/36.jpg"
+  },
+  {
+   "title": "Hrafninn",
+   "body": "Hrafninn er ljóð eftir bandaríska skáldið Edgar Allan Poe. Það kom út árið 1845. Það segir frá talandi hrafni sem heimsækir mann sem hægt og bítandi missir vitið. Maðurinn harmar missir kærustu sinnar og segir hrafninum sögu sína en hrafninn getur aðeins sagt orðið „nevermore“.",
+   "image": "images/skaldverk/37.jpg"
+  },
+  {
+   "title": "Moby Dick",
+   "body": "Skáldsagan Moby Dick er lang þekktasta skáldsaga bandaríska rithöfundarins Herman Melville (1819-91). Hann hafði sem ungur maður farið til sjós, m.a. sem háseti á hvalveiðiskipi á Kyrrahafi, þar sem hann lenti í ýmsum ævintýrum s.s. að lenda á eyju byggða mannætum. Varð sú reynsla innblástur að fyrstu skáldsögum hans, sem í dag; líkt og þá; eru lítt þekktar. Moby Dick kom út árið 1851 og fór fram hjá gagnrýnendum samtíðamanna hans, og var ekki viðurkennt meistaraverk fyrr en að honum látnum. Sagan segir frá skipstjóranum Akab (í upprunalegu útgáfunni Ahab), á skipi hans Pequod, og baráttu hans við hvíta hvalinn Moby dick. Sögumaður er hásetinn Ishmael (sbr. Fræg upphafsorð, call me Ishmael). Auk þeirra er í áhöfn skipsins Queequeg, húðflúraður indjáni.\n\nSagan hefur verið kvikmynduð nokkrum sinnum og er kvikmynd frá 1956 líklegast þekkust en þar fór Gregory Peck með hlutverk Ahab skipstjóra. Tónlistarmaðurinn Moby (Richard Melville) sótti listamannsnafn sitt til bókarinnar, en Herman Melville var fjarskyldur ættingi. Lengsta trommur sóló rokksögunnar er að finna í laginu Moby Dick með Led Zeppelin.",
+   "image": "images/skaldverk/38.jpg"
+  },
+  {
+   "title": "Kofi Tómasar frænda",
+   "body": "Kofi Tómasar frænda er lang þekktasta skáldsaga bandaríska höfundarins Harriet Beecher Stowe (1811-1896). Hún var harður andstæðingur þrælahalds í Bandaríkjunum og kennari. Sagan kom út árið 1852 og varpaði ljósi á ömurlegt hlutskipti blökkumanna í Bandaríkjunum á þeim tíma er sagan var skrifuð og varð strax feikivinsæl. Auk þess ýtti hún undir umræðuna um afnám þrælahalds í Bandaríkjunum og Bretlandi. Sagt er að þegar Abraham Lincoln hafi hitt Stowe í miðju borgarastríðinu hafi hann sagt: „So you're the little lady who started this great war!“\n\nBókin fjallar um Tómas frænda, kristinn þræl, líf hans á ýmsum plantekrum og loks för hans til frelsingjaríkisins Líberíu í Afríku. Bókin er söluhæsta skáldsaga 19. aldar í Bandaríkjunum, og næst söluhæsta rit aldarinnar, á eftir Biblíunni\n\nVið Laugaveg í Reykjavík var veitingastaður sem hét Kofi Tómasar frænda.",
+   "image": "images/skaldverk/39.jpg"
+  },
+  {
+   "title": "Glæstar Vonir",
+   "body": "Glæstar vonir eða Great Expectations er 13. skáldsaga Charles Dickens (1812-1870) og fjallar um munaðarleysingjann Philipp Pirrip sem er betur þekktur sem Pip. Sagan kom upphaflega út í tímariti á árunum 1860-61. Pip á sér þann draum stærstan að verða að heiðursmanni (Gentleman). Einn daginn er hann heimsóttur af lögfræðingnum Mr. Jaggers, sem tjáir honum að ónefndur velgjörðarmaður hafi “glæstar vonir” fyrir Pip. Hann ætli að gera hann að heiðursmanni. Pip upplifir að það eitt að vera heiðursmaður getur ekki alltaf reynst auðvelt. Hann fer að spyrja sig hvort þau gildi sem hann hefur sem heiðursmaður séu þess virði. Í lok sögunnar nær hann saman við stúlkuna sem hann unni, Estelle Havisham.",
+   "image": "images/skaldverk/40.jpg"
+  },
+  {
+   "title": "Vesalingarnir",
+   "body": "Victor Hugo var einn þekktasti boðberi rómantíkunnar í bókmenntum í Evrópu á 19. öld. Ein hans þekktusta skáldsaga er Vesalingarnir (Les Misérables) (1862), þar sem lýst er mannlegri þjáningu af mikilli samúð. Sagan hefst árið 1816 og segir frá Jean Valjean sem er sleppt úr fangelsi eftir að hafa stolið brauði handa fjölskyldu sinni. Eftir að hafa stolið silfri frá biskupi, snýr Valjean af rangri braut og reynir eftir bestu getu að verða heiðvirður maður. Það reynist honum erfitt í fyrstu, þar sem fáir vilja með glæpamann gera. Árum seinna gerist hann bæjarstjóri, undir dulnefni og verður efnaður. En upp kemst um fortíð sína og Valjean þarf að hverfa á braut. Í lok sögunnar blandast hann inn í febrúarbyltinguna 1848 í París.\n\nHugo var mikill andstæðingur Napóleons III og var landflótta á Ermasundseyjunni Guernsey í tæp 20. ár. Árið 1870 sneri hann heim úr útlegðinni og var fagnað sem þjóðarhetju við heimkomuna.\n\nÁrið 1980 var frumsýndur söngleikur sem byggði á bókinni en hann hefur verið fluttur á Íslandi og gerður að kvikmynd árið 2012.\n\nÍ Simpsons þáttaröðinni var Sideshow Bob með fanganúmerið 24601 en það er sama númer og Valjean hafði í bókinni. Sömu tilvitnun er að finna í Twin Peaks, Arested Devolpment og South Park.",
+   "image": "images/skaldverk/41.jpg"
+  },
+  {
+   "title": "Leyndardómar Snæfellsjökuls",
+   "body": "Leyndardómar Snæfellsjökuls eða Voyage au centre de la Terre (einnig þýtt sem Ferðin til miðju jarðar) er ein þekktasta vísindaskáldsaga 19. aldar og kom út árið 1864. Höfundur hennar var Frakkinn Jules Verne. Sagan segir frá leiðangri þýska prófessorsins Otto Lidenbrock, frænda hans hins huglausa Axel og íslenskum leiðsögumanni, Hans Bjelke að nafni, inn um Snæfellsjökull á Íslandi og alla leið að miðju jarðar. Þar hitta þeir fyrir forsögulegar skepnur, náttúruváir og lenda í ýmsum ævintýrum áður en þeir komast aftur á yfirborð jarðar um Strombóli eldfjallið ítalska.\n\nLindenbrock komst að því að inngangurinn væri að finna á Íslandi með því að ráða í dulrúnir íslenska alkemistans Arne Saknussemm.\n\nBókin hefur verið margoft kvikmynduð, fyrst árið 1959. Þá fór Vestur-Íslendingurinn Peter Ronson eða Pétur Rögnvaldsson (1934-2007) með hlutverk Hans. Í annarri útgáfu frá 2008 leikur Anita Briem hina íslensku Hönnu Ásgeirsson sem kemur í stað persónunnar Hans Bjelke. Til hægri má sjá Peter Ronson (lengst til vinstri ljóshærður)",
+   "image": "images/skaldverk/42.jpg"
+  },
+  {
+   "title": "Stríð og friður",
+   "body": "Höfuðverk Leó Tolstoj er stórvirkið Stríð og friður (Voyna i Mir) (1865-69) sem gefur breiða og fjölskrúðuga lýsingu á Rússum flestra stétta á árum Napóleonsstríðanna. Fjallar mestmegnis um fimm aðalsfjölskyldur. Meðal höfuðpersóna bókarinnar er Natasha Rostova, sem er ein þekktasta kvennhetja rússneskra bókmennta.",
+   "image": "images/skaldverk/43.jpg"
+  },
+  {
+   "title": "Glæpur og refsing",
+   "body": "Glæpur og refsing er líklega þekktasta bók rússneska rithöfundarins Fjodor Dostojevskíj. Hún kom út árið 1866. Hún fjallar um hinn vonlausa háskólanema Raskolnikov sem býr í Sankti Pétursborg og sér að eina leiðin út úr fjárhagserfiðleikum sínum er að drepa aldraðan veðsala. Aðalpersónan réttlætir gerðir sínar með því, að hann sé að gera samfélaginu gott með að losa það sig við veðsalann. Refsing hans er svo samviskubitið yfir morðinum, sem brýtur hann niður sem manneskju.\n\nDostojevskíj var einn áhrifamesti rithöfundur á síðari hluta 19. aldar. Hann var dæmdur til dauða 1849 vegna tengsla við sósíalistahóp en var síðar náðaður og sendur til Síberíu. Hann hóf ritstörf sín að nýju 1859. Árið 1860 sneri Dostojevskíj til Sankti Pétursborgar en eftir andlát konu hans og bróður árið 1864 lagðist hann í mikið þunglyndi og spilafíkn kom honum í miklar skuldir. Dostojevskíj þjáðist lengi af flogaveiki og eyddi síðustu árum sínum á heilsuheimilum þar til hann lést 1881.\n\nIngibjörg Haraldsdóttir hefur þýtt bókina á íslensku.",
+   "image": "images/skaldverk/44.jpg"
+  },
+  {
+   "title": "Pétur Gautur",
+   "body": "Pétur Gautur (Peer Gynt) er leikrit í fimm þáttum eftir norska skáldið Henrik Ibsen. Það var skrifað á dönsku og gefið út á bókaformi árið 1867. Það byggir lauslega á norskri þjóðsögu um Pétur Gaut og segir frá ferðlagi hans úr norsku Dofrafjallgarðinum og suður til norður-Afríku. Þegar það var gefið út fékk það misjafna dóma meðal samferðamanna Ibsens. Björnstjerne Björnson var hrifinn en Danirnir H.C. Andersen og Georg Brandes* voru ekki hrifnir.\n\nÞað var loks frumflutt á sviði árið 1876 í Osló (þá Kristjaníu) og við frumsamda tónlist Edvard Grieg sem hefur orðið heimsfræg ein og sér.\n\nEinar Benediktsson þýddi það síðar á íslensku.\n\n* Áhrifamikill í útbreiðslu realismans í bókmenntum á Norðurlöndum.",
+   "image": "images/skaldverk/45.jpg"
+  },
+  {
+   "title": "Fávitinn",
+   "body": "Fávitinn er bók eftir Fjodor Dostojevskíj og kom út árið 1868 í Rússlandi. Aðalsögupersónan er Myskhin fursti sem er hjartahlýr og góðhjörtuð manneskja. Hann verður ástfanginn af Filippova, en hún giftist öðrum manni. Þeir deila um stúlkuna, sem er að lokum myrt af eiginmanni sínum, eftir að hafa farið frá honum og tekið saman við Myskhin fursta. Segja má að hugtakið „fáviti“ sé hér notað sem kaldhæðni.\n\nIngibjörg Haraldsdóttir hefur þýtt hana á íslensku.",
+   "image": ""
+  },
+  {
+   "title": "Umhverfis jörðina á 80 dögum",
+   "body": "Ævintýrasagan Umhverfis jörðina á 80 dögum (Le tour du monde en quatre-vingts jours) er skáldsaga eftir franska rithöfundinn Jules Verne. Sagan kom út árið 1873. Sagan segir frá veðmáli sem hinn enski Fileas Fogg gerir við félaga sína í Reform klúbbnum í Lundúnum um að honum takist að ferðast hringinn í kringum heiminn á innan við 80 dögum. Með í för er franski þjóninn Passepartout, sem hann hefur nýlega ráðið.\n\nFyrstu þrír staðirnir sem þeir félagar heimsækja (sbr. Mögulega þríþraut) eru Súes-skurðurinn, Bombay og Kalkútta á Indlandi. Þeir heimsækja einnig Hong Kong, Yokohama í Japan, San Fransisco og New York í Bandaríkjunum. Á hælum þeirra er lögreglumaðurinn Fix sem heldur að Fogg sé bankaræningi – ranglega þó.\n\nSagan hefur löngum verið mjög vinsæl og kvikmynduð nokkrum sinnum. Líklegast er útgáfan frá 1956 þekktust og hún skartar David Niven í hlutverki Fogg (sjá til hægri)",
+   "image": "images/skaldverk/47.jpg"
+  },
+  {
+   "title": "Anna Karenína",
+   "body": "Anna Keranína er skáldsaga eftir rússneska rithöfundin Leó Tolstoj. Hún kom út í Rússlandi árið 1877. Hún fjallar m.a. um harmleik ástarinnar í hræsnafullu samfélagi. Er þar einnig deilt á spillt líf í borgunum, en sveitarsælan hafinn upp. Aðalpersóna sögunnar er Anna Karenína sem lifir í ástlausu hjónabandi. Hún fellur fyrir æskuvini bróður síns, Vronskí greifa og er að stærstum hluta örlaga saga þeirra. Að lokum kastar Anna sér fyrir lest og lætur lífið.\n\nSagan hefst á orðunum: “Allar hamingjusamar fjölskyldur eru eins en hver einasta óhamingjusama fjölskylda er óhamingjusöm á sinn einstaka hátt.”",
+   "image": "images/skaldverk/48.jpg"
+  },
+  {
+   "title": "Brúðuheimilið",
+   "body": "Brúðuheimilið (Et djukkehjem) er leikrit eftir norska skáldið Henrik Ibsen. Það var frumflutt í Kaupmannahöfn árið 1879. Verkið var umdeilt strax frá upphafi og hvernig það „réðst“ gegn viðteknum venjum er varðaði hjónabönd á 19. öld. Aðalpersóna verksins er Nóra sem í lok þess yfirgefur eiginmann og börn því hún vill finna sjálfan sig.\n\nSíðar sagði Ibsen að tilgangur verksins hefði ekki verið að vekja áhuga á réttindabaráttu kvenna, heldur hefði persónan Nóra endurspeglað breiðari þörf mannsins til að finna sjálfan sig.",
+   "image": "images/skaldverk/49.jpg"
+  },
+  {
+   "title": "Karamazov bræður",
+   "body": "Karamazov bræður er skáldsaga eftir rússneska rithöfundinn Fjodor Dostojevskíj, og kom út í Rússlandi árið 1880. Þetta var síðasta skáldsaga hans.\n\nFyodor Karamazov eignast þrjá syni, og hugsanlega einn til viðbótar, með þrem konum. Karamazov bræður eru Dimitri, Ivan og Alexei. Elsti sonurinn Dimitri, myrðir föður sinn. Sagan segir einnig frá því hvernig Ivan verður geðveikur og yngsti sonurinn, Alexei, reynist að lokum hetjan.",
+   "image": ""
+  },
+  {
+   "title": "Gulleyjan",
+   "body": "Gulleyjan er ævintýrabók eftir skoska rithöfundinn Robert Louis Stevenson (1850-94). Dálæti hans á framandi löndum, ævintýralegum viðburðum og spennu birtast best í Gulleyjunni. Hún kom út á árunum 1881-1882.\n\nÞar segir frá ævintýrum messadrengsins Jim Hawkins sem slæst í för með sjóræningjum í leit að fjársjóði skipstjórans Flints. Jim vingast við kokkinn um borð Langa Jón silfur (Long John Silver) sem reynist þó ekki allur þar sem hann er séður og stýrir uppreisn sjóliða í von um að þeir finni fjársjóðinn fyrstir.\n\nLangi Jón hefur verið innblástur af mörgum sjóræningjum í bókum og kvikmyndum síðan.",
+   "image": "images/skaldverk/51.jpg"
+  },
+  {
+   "title": "Fjandmaður fólksins",
+   "body": "Fjandmaður fólksins (En folkeiende) er leikverk eftir norska skáldið Henrik Ibsen. Verkið var frumflutt árið 1882 og greinir frá Tómasi Stokkmann sem er læknir í smábæ í Noregi, en bærinn er einkum þekktur fyrir heilsuböð. Stokkmann kemst að því að heilsuspillandi verksmiðju úrgangur hefur mengað heilsuböðin, sem bæjarbúa binda miklar vonir við. Það sem flækir söguna er að bróðir hans er bæjarstjóri í bænum. Bæjarbúar snúast gegn Tómasi vegna þess fjárhagstjóns sem bærinn mun verða fyrir ef böðunum yrði lokað. Að lokum er hann yfirlýstur fjandmaður fólksins. Verkið er hlaðið siðferðilegum spurningunm og vangaveltum.\n\nBandaríska skáldið Arthur Miller gerði uppfærslu á verkinu, Enemy of the People, sem naut mikilla vinsælda og var kvikmynduð árið 1978. Miller staðfærði verkið og færði það til nútímans; og er stundum litið á það sem sjálfstætt verk.\n\nTil hægri uppfærsla Borgarleikhúsins á Fjandmanni fólksins, Ingvar Sigurðsson í hlutverki Tómasi Stokkmanni.",
+   "image": "images/skaldverk/52.jpg"
+  },
+  {
+   "title": "Dr. Jekyll og hr. Hyde",
+   "body": "Sagan um dr. Jekyll og hr. Hyde kom út árið 1886 og var eftir skoska rithöfundinn Robert Louis Stevensen. Hann byggði hana m.a. á ævi hins alræmda ræningja William Brodys (1741-1788) sem var virtur borgari í Edinborg á daginn en þjófur á kvöldin.\n\nSagan fjallar um lögfræðingin Gabriel John Utterson sem rannsakar tengsl milli gamals vinar síns læknisins dr. Henry Jekyll og hins illa Edward Hyde, en líkt og William Brody er það einn og sami maðurinn.\n\nTil hægri má sjá leikarann Richard Mansfield í gervi þeirra dr. Jekyll og hr. Hyde í leikhúsuppfærslu á bókinni.",
+   "image": "images/skaldverk/53.jpg"
+  },
+  {
+   "title": "A study in scarlet (Sherlock Holmes)",
+   "body": "Sir Arthur Conan Doyle var skoskur læknir og rithöfundur sem er þekktastur fyrir bækur um einkaspæjarann Sherlock Holmes. Fyrsta bókin um Holmes kom út árið 1887 og nefndist A Study in Scarlet. Conan Doyle byggði Sherlock á fyrrum kennara sínum í læknisfræði, Joseph Bell. Meira að segja Robert Louis Stevenson gat fundið út tenginguna á milli þeirra í bréfi sem hann ritaði Conan Doyle.\n\nSherlock Holmes er úrræðagóður við lausnir sakamála. Sögumaður flestra sagnanna er aðstoðarmaður Holmes, dr. Watson. Holmes býr í húsi við 221B Baker Street (sem er þó ekki til) í Lundúnum. Hann hefur unun af verkum Wagner og spilar sjálfur á fiðlu. Hann notar reglulega tóbak sem hann reykir í pípu og sprautar sig stundum með kókaíni – sem var þá ekki orðið ólöglegt eiturlyf. Erkióvinur hans er prófessor James Moriarty.\n\nAlls skrifaði Conan Doyle fjórar skáldsögur í fullri lengd og 56 smásögur. Kunnasta skáldsagan er líklega Baskerville hundurinn (The Hound of Baskeville). Þegar Doyle var búinn að fá leið á persónunni lét hann Holmes falla í Reichenbach fossa í Sviss. En hann lét undan þrýstingi um að skrifa fleiri sögur um Holmes síðar.",
+   "image": "images/skaldverk/54.jpg"
+  },
+  {
+   "title": "Fröken Júlía",
+   "body": "Fröken Júlía (eða Fröken Julie á sænsku) er leikverk eftir sænska leikskáldið August Strindberg. Verkið gerist á Jónsmessu og segir frá hefðarkonunni Júlíu, dóttur sænsk greifa, sem er laðast að veraldarvana þjóninum Jean; og gerist eingöngu í eldshúsi hefðarsetursins. Megin þema verksins er bæði stéttabarátta milli hefðarkonunnar Júlíu og lágstéttamannsins Jean, sem og baráttu kynjanna. Strindberg var undir sterkum áhrifum frá skrifum Darwins um þróunarkenninguna þegar hann samdi verkið. Aðeins koma fyrir þrjár persónur í öllu verkinu.\n\nAugust Strindberg samdi verkið árið 1888. Strindberg hafði frumflutt fyrsta verk sitt árið 1887, Faðirinn. Fröken Júlía var hans annað verk. Strindberg samdi einnig skáldsögur og saga hans Rauða herbergið er almennt talið fyrsta nútíma skáldsagan í sænskri bókmenntasögu.",
+   "image": "images/skaldverk/55.jpg"
+  },
+  {
+   "title": "Sultur",
+   "body": "Sultur er skáldsagan sem kom norska rithöfundinum Knut Hamsun (fæddur Knud Pedersen) á kortið þegar hún kom út árið 1890. Sagan er að miklu leyti sjálfsævisöguleg og fjallar um rithöfund (sem er aldrei nefndur á nafni) á götum Kristjaníu (nú Osló) sem verður nánast ruglaður af hungri og fátækt.",
+   "image": "images/skaldverk/56.jpg"
+  },
+  {
+   "title": "Hreinn umfram allt",
+   "body": "Leikverkið Hreinn umfram allt, eða The Importance of being Earnest var frumsýnt í London árið 1895. Höfundur þess var írska leikritaskáldið Oscar Wilde. Verkið fjallar um Jack Worthing sem á sér leyndarmál, en hann lifir tvöföldu lífi. Annarsvegar er hann virtur og hæglátur heiðursmaður en hinsvegar bregður hann sér stundum í gervi „bróður“ síns Ernest Worthing og er þá algjör glaumgosi. Það sem flækir þó málið er að besti vinur hans, Algernon, gengur einnig stundum undir dulnefninu Ernest sem verður til þess að búa til margskonar misskilning sem framkallar húmorinn í verkinu.\n\nSegja má að Wilde hafi verið á hátindi ferils síns um þetta leyti. Hann átti í ástarsambandi með Alfred Douglas, lávarð, son markgreifans af Queensbury. Markgreifinn hafði unnið sér það helst til frægðar að hafa samið Queensbury reglurnar í hnefaleikum sem enn eru í gildi. Markgreifinn reyndi að spilla fyrir frumsýningunni, en hann hafði andstyggð á sambandi þeirra Wilde og Douglas. Wilde kom þó í veg fyrir það en stuttu síðar þurfti hann að mæta í dómssal sakaður um sódómísku, en samkynhneigð var ólögleg lengi vel á Bretlandi.",
+   "image": "images/skaldverk/57.jpg"
+  },
+  {
+   "title": "Drakúla",
+   "body": "Drakúla er skáldsaga eftir írska rithöfundinn Bram Stoker og kom út árið 1897. Innblástur að sögunni er miðalda fursti, Vlad Tepes III Dracul sem var prins af Valakíu, sem er í dag hluti af Rúmeníu. Vlad var þekktur fyrir grimmd gagnvart óvinum sínum en var að öðru leyti ólíkur persónunni Drakúla. Sagan er sett saman úr blaðagreinum, dagbókarfærslum og öðrum „heimildum“. Sagan er að mestu sögð frá sjónarhorni Jonathan Harker. Drakúla er blóðþyrstur fursti í Transylvaníu og ferðast til Englands í von um meira blóð. Að lokum nær Abraham van Helsing að kveða niður hinn blóðþyrsta Drakúla.\n\nSagan hefur verið innblástur að fjölda kvikmynda. Sú fyrsta var gerð í Ungverjalandi árið 1921 en byggði þó ekki beint á bókinni. Hún er glötuð í dag. Frægari hefur þó orðið kvikmynd F.W. Murnau frá 1922 sem hét Nosferatu þar sem Murnau fékk ekki réttindi frá ekkju Stokers til að nota að titil bókarinnar. Árið 1931 var gerð kvikmynd með Bela Lugosi í hlutverki Drakúla. Að mörgum talinn ein besta útgáfan af sögunni. Christopher Lee hefur einnig orðið þekktur fyrir að túlka Drakúla.",
+   "image": "images/skaldverk/58.jpg"
+  },
+  {
+   "title": "Innrásinn frá Mars – The War of the Worlds",
+   "body": "Innrásinn frá Mars (eða War of the Worlds) kom út árið 1898. Höfundur sögunnar var enski rithöfundurinn H.G. Wells. Sagan var saminn þegar hugsanleg innrás frá meginlandinu var í algleymingi meðal almennings. Sagan fjallar um ónafngreinda aðalpersónu og bróður hans; en báðir búa þeir á suðurströnd Englands. Á Mars eru náttúrulegar auðlindir að klárast og því ákveða Marsbúar að ráðast á jörðina. Þeir lenda á suðurströnd Englands en eiga í fyrstu erfitt með að venjast aðstæður. Þeir ráðast svo gegn bæjum og borgum með þríleggja vélum og hitageisla byssum. Marsbúarnir ná að taka London og nálægt svæði; en óvænt byrja þeir að hrynja niður. Í ljós kemur að þeir hafa ekki sama ónæmi gegn sýklum og jarðarbúar ná því yfirhöndinni að nýju.\n\nSagan hafði gríðarleg áhrif á vísindaskáldsögubálkinn. Árið 1938 gerði Orson Welles frægt útvarpsleikrit sem hann byggði upp sem fréttatíma. Á þeim tíma greindu mörg bandarísk blöð frá hysteríu almennings; en það er talið orðum aukið nú á dögum. Jeff Wayne byggði söngleik á bókinni árið 1978.",
+   "image": "images/skaldverk/59.jpg"
+  },
+  {
+   "title": "Byrði hvíta mannsins",
+   "body": "Byrði hvíta mannsins er ljóð eftir enska ljóðskáldið Rudyard Kipling. Ljóðið var samið árið 1899 og fjallar um stríð Bandaríkjanna gegn yfiráðum Spánverja yfir Filipseyjum. Ljóðið var samið til að réttlæta nýlendu stefna hvítra gegn öðrum „lituðum“ þjóðum heimsins.\n\nTAKE up the White Man's burden - Send forth the best ye breed - Go bind your sons to exile To serve your captives' need; To wait in heavy harness On fluttered folk and wild - Your new-caught sullen peoples, Half devil and half child.",
+   "image": "images/skaldverk/60.jpg"
+  },
+  {
+   "title": "Kirsuberjagarðurinn",
+   "body": "Kirsuberjagarðurinn er leikrit eftir rússneska leikskáldið Anton Tjékhof og var frumflutt árið 1904. Verkið fjallar um rússneska aðalsfjölskyldu um aldamótin 1900. En fjölskyldan er á niðurleið í stigveldi rússnesks samfélags og á í hættu að tapa Kirsuberjagarðinum, ættaróðali fjölskyldunnar. Þegar verkið var frumflutt í Moskvu þá taldi leikstjóri verksins um tragedíu að ræða, en Tsjekhov hafði meint verkið sem tragí-kómískt verk.\n\nAnton Tsjekov var eitt helsta leikritaskáld um aldamótin 1900, ásamt Strindberg og Ibsen. Fyrsta verk hans var Mávurinn (1896) Í kjölfarið samdi hann vinsæl verk á borð við Vanja frændi og Þrjár systur.",
+   "image": "images/skaldverk/61.jpg"
+  },
+  {
+   "title": "Pygmalion",
+   "body": "Leikritið Pygmalion var samið af írska leikritaskáldinu George Bernard Shaw og var frumflutt árið 1913. Verkið byggir á grískri goðsögu um gríska guðinn Pygmalion sem varð ástfanginn af eigin líkneski. Bernard Shaw skrifaði leikritið með það í huga að Stella Campbell myndi leika hlutverk blómasölustúlkunnar Elizu Doolittle. Það tók hann hinsvegar 15 ár að skrifa verkið og Campbell lék aðalhlutverkið í uppfærslu leikritsins í Lundúnum þrátt fyrir að vera orðin full gömul fyrir hlutverkið. Verkið fjallar um prófessor Henry Higgins sem ætlar sér að gera blómasölustúlkuna Doolittle að hefðardömu.\n\nÁrið 1935 var kvikmynd byggð á verkinu. Árið 1956 var söngleikurinn My Fair Lady saminn og byggir á verkinu. Söngleikurinn var kvikmyndaður árið 1964 með Audrey Hepburn og Rex Harrison í aðalhlutverkum.",
+   "image": "images/skaldverk/62.jpg"
+  },
+  {
+   "title": "Dauðinn í Feneyjum",
+   "body": "Thomas Mann er eitt stærsta nafnið í bókmenntaheimi 20. aldar. Thomas Mann (1875-1955 ) var þýskur höfundur, fæddur í Lubeck. Ein hans áhrifamesta skáldsaga er Dauðinn í Feneyjum (Der Tod in Venedig) sem kom út árið 1912. Sagan fjallar um virðulegan og vinsælan rithöfund, Gustav von Aschenbach, sem er kominn á sextugsaldur og þjáist af ritstíflu. Hann ákveður því að fara til Feneyja og þar verður hann svo hugfanginn af fegurð og yndisþokka pólsks unglingsdrengs, Tadzio; án þess þó að tala við drenginn. Þessar hugsanir koma róti á annars mjög reglubundið líf hans.\n\nÍ bókinni eru margar óbeinar tilvitnanir í m.a. gríska goðafræði sem og verk þýska heimspekingsins Friedrich Nietsche. Innblástur að verkinu fékk Mann þegar hann var í fríi í Feneyjum ári áður, 1911, og varð hugfanginn – þó ekki af jafn miklum krafti og í bókinni – af 13 ára pólskum syni aðalsmanns.\n\nÁrið 1971 var gerð kvikmynd sem byggði á bókinni, þar sem Dirk Bogarde lék aðahlutverkið. Benjamin Britten, breskt tónskáld samdi óperu sem byggði á bókinni 1973.\n\nThomas Mann skrifaði einnig bækur á borð við Buddenbrooks (1901), Töfrafjallið (1913-1924) og Doktor Fástus (1947). Hann hlaut nóbelsverðlaun í bókmenntum árið 1929.",
+   "image": "images/skaldverk/63.jpg"
+  },
+  {
+   "title": "Hamskiptin",
+   "body": "Hamskiptin (einnig Umskiptin) eða Die Verwandlung er stutt skáldsaga eftir Franz Kafka (1883-1924). Hann var fæddur í Prag, sem þá var í Austurríki-Ungverjalandi en leit aldrei á sig sem Tékka og skrifaði á þýsku. Hamskiptin (1915) fjalla um farandsölumanninn Gregor Samsa sem einn daginn vaknar einn daginn og er orðinn að risastóru skordýri, veiðibjöllu í einni þýðingu. Kafka var brautryðjandi í að blanda saman raunsæi og hinu fáranlega, og stundum er hugtakið Kafkaesque notað um þannig stíl í dag.\n\nFranz Kafka skrifaði einnig skáldsöguna Réttarhöldin (Der Process) (1914-1915). Kafka lést, aðeins fertugur, árið 1924 úr berklum. Aðalsöguhetja þeirrar bókar er Jósef K.",
+   "image": "images/skaldverk/64.jpg"
+  },
+  {
+   "title": "Góði dátinn Svejk",
+   "body": "Góði dátinn Svejk er skáldsaga eftir tékknéska rithöfundinn Jaroslav Hasek. Sagan fjallar um hinn lata en klóka Svejk sem gerir allt til að forðast herþjónustu í her Franz Jósefs Austurríkis keisara í Fyrri heimsstyrjöldinni. Hann kýs frekar að hanga á uppáhalds knæpunni sinni Bikarnum.\n\nSagan hefst á orðunum. „Þá eru þeir nú búnir að drepa hann Ferdinand okkar sagði þjónustustúlka“, og er verið að vísa í morðið á Frans Ferdinand erkihertoga í Sarajevó 1914. Jaroslav Hasek hafði hugsað sér sex binda verk en féll óvænt frá eftir hjartaáfall í miðju fjórða bindi. Karel Vanek kláraði síðustu bindinn en algengt er að sleppa þeim og því er sagan nokkuð endasleppt í flestum þýðingum, sbr. lokaorðin: Dub liðsforingi skundaði út en sneri sér við í dyrunum og horfði á Svejk eins og rómanskur keisari sem ræður örlögum sigrað aflraunamanns, benti með þumalfingri og sagði - þumalfingur niður! –Tilkynnti, herra liðsforingi, sagði Svejk – þeir vísa báðir niður.!\n\nKarl Ísfeld þýddi söguna á íslensku. Til hægri má sjá myndskreytingu Josef Lada. Hljóðritun af Gísla Halldórssyni lesa söguna var mjög vinsæl á Íslandi á sínum tíma.",
+   "image": "images/skaldverk/65.jpg"
+  },
+  {
+   "title": "Gróður Jarðar",
+   "body": "Gróður Jarðar (Markens Gröde) kom út árið 1917 og er skáldsaga eftir norska rithöfundinn Knut Hamsun (sjá einnig Sult). Sagan sem fjallar um Ísak og aðdáun hans og fjölskyldu á nútímanum en um leið andófi þeirra gegn honum.\n\nGróður jarðar er skrifuð í norskum ný-raunsæisstíl, sem var mjög vinsæll þá; en jafnframt tekur Hamsun upp nýja frásagnar aðferðir s.s. hugarflæði sem þótti nýlunda þá.\n\nHamsun hlaut Nóbelsverðlaun í bókmenntum árið 1920 og vilja margir meina að þessi skáldsaga hafi átt stærstan þátt í því. Hamsun var hallur undir nasisma og hitti m.a. Hitler. Hann sakfelldur eftir seinna stríð fyrir að hafa starfað með hernámsliði nasista; en slapp undan refsingu sökum aldurs.",
+   "image": "images/skaldverk/66.jpg"
+  },
+  {
+   "title": "Ódysseifur (Ulyssus)",
+   "body": "Eitt þekktasta bókmenntaverk 20. aldar er skáldsaga James Joyce Ódysseifur eða Ulysses (1922) Sagan gerist öll á einum degi, 16 júní 1904; - sem var dagurinn sem Joyce varð fyrst ástfanginn - í Dyflinni og er uppbyggð á svipaðan hátt og Ódysseifskviða Hómers. Joyce leitast eftir við að lýsa órofnum hugsunum aðalpersónanna þriggja til að endurspegla innra líf þeirra í öllum blæbrigðum. Sagan segir frá lífi þriggja persóna: auglýsingasmalans af gyðingaætt Leopold Bloom, 38 ára, eiginkonu hans Molly Bloom, 34 ára og rithöfundarins Stephen Dedalus; 22 ára. Í 18 hlutum bókarinnar eru þau til skiptist aðalpersónurnar, en eru stundum aukapersónur í öðrum köflum en koma aldrei öll þrjú fyrir. Bókin þótti umdeild og kafli þar sem aðalpersónan (Molly) stundar sjálfsfróun varð til þess að tiltekinn kafli var bannaður í Bandaríkjunum um tíma.\n\nJames Joyce (1882-1941) var írskur og ein brautryðjenda í módernista hreyfingunni á 3. áratugnum. Hann er einnig þekktur fyrir smásagna safnið Dubliners (1914) og skáldsöguna Finnegans Wake (1939).\n\nÓdysseifur hafði gríðarlega áhrif á þróun skáldsagan ritunar á 20. öld. Halldór Laxness sagði að verkið „verkar á nútímamenn einsog Fjallið eina“. Hún kom fyrst út í íslenskri þýðingu á árunum 1992-1993 í þýðingu Sigurðar A. Magnússonar. Aðdáendur verksins fagna árlega 16. júní sem Bloomsday.",
+   "image": "images/skaldverk/67.jpg"
+  },
+  {
+   "title": "Eyðilandið",
+   "body": "Eyðilandið (The Waste Land) er ljóðabálkur eftir bandaríska skáldið T.S. Eliot. Það kom upprunalega út árið 1922. Eliot fer mjög frjálslega með bragarhætti í verkinu og hafði gríðarleg áhrif á nútíma ljóðlist á 20. öld. Verkið byggir lauslega á goðsögninni um leitina að hinum heilaga gral og Fiski kónginn lamaða -sem varðveitti hann-; og tilvísanna í dægurþras bresk samfélags samtímans. Ljóðið skiptist í fimm kafla og er alls 434 línur. Upphafs lína ljóðsins er: „Apríl er grimmastur mánaða“.\n\nThomas Stearn Eliot (1888-1965) var fæddur í Bandaríkjunum en bjó og starfaði lengst af á Englandi. Hann tileinkaði útgáfunni 1925 bandaríska ljóðskáldinu Ezra Pound.\n\nÞað komst fyrst út, í heild sinni, í íslenskri þýðingu 1990 í þýðingu Sverris Hómarssonar. Steinn Steinarr hafði áður skorað á Hannes Sigfússon að þýða Eyðilandið en Hannes gafst upp eftir þrjár vikur. Talið er þó að tilraun Hannesar hafi orðið innblástur að hans þekktustu ljóðabók Dymbilvöku.",
+   "image": "images/skaldverk/68.jpg"
+  },
+  {
+   "title": "Hinn mikli Gatsby",
+   "body": "Skáldsagan Hinn mikli Gatsby (The Great Gatsby) kom út árið 1925 og var eftir bandaríska rithöfundinn F. Scott Fitzgerald. Sagan gerist sumarið 1922 á Long Island í Bandaríkjunum, og fjallar einkum um ævintýri hins dularfulla milljónamærings Jay Gatsby og Daisy Buchanan sem hann er svo heltekinn af. Sagan gerist í árdaga hins ærslafulla 3. áratugs, eða djass tímabilsins. Sagan seldist illa þegar hún kom út 1925 og Scott Fitzgerald lést 1940 án þess að hafa hlotið mikla virðingu fyrir bókina. Á árum seinni heimsstyrjöldinni náði skáldsagan hinsvegar óvæntum vinsældum og er í dag talinn með merkustu bókmenntaverkum í bandarískri sögu.\n\nSagan hefur verið marg oft kvikmynduð, síðast 2013 í kvikmynd Baz Luhrmann þar sem Leonardo DiCaprio fer með hlutverk Gatsby.",
+   "image": "images/skaldverk/69.jpg"
+  },
+  {
+   "title": "Túskildingsóperan",
+   "body": "Túskildingsóperan (Die Dreigroschenoper*) er sennilega þekktasta verk þýska leikskáldsins Bertold Brecht (1898-1956). Verkið er byggt á þýðingu Elizabeth Hauptmann á 18. aldar óperunni The Beggar´s Opera eftir John Gay. Það var frumflutt í Berlín árið 1928.\n\nKurt Weil samdi tónlist við verkið, m.a. hið kunna lag Makki hnífur (Die Moritat von Mackie Messer). Eiginkona Weil, Lotte Lenya lék vændiskonuna Jenní í verkinu; en hún varð síðar heimsfræg leik- og söngkona.\n\nVerkið gerist í Lundúnum á Viktoríu tímabilinu og segir frá Makheath sem er jafnan kallaður Makki hnífur. Verkið er ádeila á kapítaliskt samfélag samtímans, enda Brecht kommúnisti. Verkið er hans þekktasta.\n\n* Uppraunlegi titill verksins vísar til þriggja aura.",
+   "image": "images/skaldverk/70.jpg"
+  },
+  {
+   "title": "Vopnin kvödd",
+   "body": "Vopnin kvödd (A Farewell to Arms) er skáldsaga eftir bandaríska rithöfundinn Ernest Hemingway (1899-1961). Hún kom út í Bandaríkjunum árið 1929. Sagan byggir á reynslu Hemingway þar sem hann keyrði sjúkrabíl á Ítalíu í fyrri heimsstyrjöldinni. Aðalpersónan er Frederic Henry, sem einnig keyrir sjúkrabíl, og er einkum ástarsaga milli hans og ensku hjúkkunnar Catherine Barkley.\n\nSagan er talinn með lykilverkum í bandarískri bókmenntasögu á 20. öld.\n\nHalldór Laxness þýddi bókina og kom hún út á Íslandi 1941. Laxness sagði síðar að þetta hafi verið eitt það erfiðasta sem hann hafði gert.",
+   "image": "images/skaldverk/71.jpg"
+  },
+  {
+   "title": "Veröld ný og góð",
+   "body": "Veröld ný og góð (Brave New World) kom út árið 1932 og lang þekktasta verk enska rithöfundarins Aldous Huxley (1894-1963). Sagan er dystópísk framtíðar saga sem gerist í Lundúnum árið 2540 eða 632 A.F – eftir Ford, þ.e. Henry Ford – sem er dýrkaður sem Guð. Titill bókarinnar er sóttur í Ofviðrið (The Tempest) eftir William Shakespeare. Huxley var undir áhrifum af bók H.G. Wells A Modern Utopia (1905) sem sá bara framfarir í framtíðinni. Huxley ákvað að snúa þeirri framtíðarsýn á hvolf og skapa þessa eina frægustu framtíðar dystópíu.\n\nSagan segir frá sálfræðingnum Bernard Marx er starfar við svefnrannsóknir og hvernig best sé að halda niðri borgurunum, m.a. með draumalyfinu Soma. Í hinu nýja samfélagi eru börn ræktuð á tilraunastofnum og samfélagið er mjög stéttskipt. Bernard á yfir höfuð sér útlegð til Íslands fyrir að vera of gagnrýnin á yfirmann sinn. Hann á í lausu sambandi með samstarfskonu sinni Leninu Crowne og meðan þau eru stödd í fríi í Nýju Mexíkó verða þau vitni að „villtu“ fólki þ.e.a.s þar sem náttúrulegum fæðingum er stundaðar og sjúkdómar og öldrun er raunveruleg. Þar hitta þau konu sem hafði orðið ólétt eftir yfirmann Marx og til að koma í veg fyrir útlegðina taka þau hana og son hennar – John – aftur til Lundúna, þar sem yfirmaðurinn neyðist til að segja af sér vegna þeirrar skammar sem þessu fylgir.\n\nNöfn aðalpersónanna eru sótt til Leníns og Karl Marx.",
+   "image": "images/skaldverk/72.jpg"
+  },
+  {
+   "title": "Jörð í Afríku",
+   "body": "Jörð í Afríku (Out of Africa) er endurminningabók eftir danska höfundinn Karen Blixen. Bókin kom út árið 1937 og fjallaði um 17 ára tímabil (1914-1931) þar sem Blixen bjó á kaffiplantekru í Kenýa í Afríku, ásamt eiginmanni sínum (og frænda) sænska baróninum Bror von Blixen-Finecke. Bókin kom upphaflega út á ensku, en Blixen þýddi hana síðar yfir á dönsku.\n\nBlixen hlaut alþjóðlega frægð með Syv fantastike fortællinger sem var gefin út í Bandaríkjunum árið 1934 undir dulnefninu Isak Dinesen. Sagan Jörð í Afríku var kvikmynduð árið 1985 þar sem Merryl Streep leikur Blixen og Robert Redford eiginmann hennar.",
+   "image": "images/skaldverk/73.jpg"
+  },
+  {
+   "title": "Mýs og menn",
+   "body": "Mýs og menn (Of Mice and men) er nóvella eftir bandaríska rithöfundinn John Steinbeck. Hún kom út árið 1937. Hún segir frá farandverkamönnunum George Milton og Lennie Small, sem ferðast milli staða í Kaliforníu í leit að vinnu á tímum Kreppunnar miklu í Bandaríkjunum. George er vel gefinn en Lennie er hinsvegar þroskaheftur. Lennie er mjög hrifinn af loðnum dýrum, en drepur þau gjarnan óvart sökum þess að hann gerir sér ekki alltaf grein fyrir styrkleika sínum. Steinbeck hafði sjálfur verið farandverkamaður á öðrum áratug 20. aldar.\n\nTitill bókarinnar er sóttur í ljóð eftir skoska skáldið Robert Burns, To a Mouse („The best laid schemes o´mice an men / Gang aft agley“) (lauslega þýð. Bestu fyriráætlanir geta farið úrskeiðis). Eitt af handritum bókarinnar var étið af hundi Steinbeck, Max.\n\nBókin hefur verið kvikmynduð nokkrum sinnum, fyrst 1939. Nýjasta myndin er frá 1992 og skartar Gary Sinise í hlutverki George og John Malkovich sem Lennie.",
+   "image": "images/skaldverk/74.jpg"
+  },
+  {
+   "title": "Þrúgur reiðinnar",
+   "body": "Þrúgur reiðinnar (Grapes of Wrath) telst til meistaraverka heimsbókmenntanna. Höfundur bókarinnar var bandaríkjamaðurinn John Steinbeck. Hún kom út 1939 og hlaut Steinbeck Pulitzer verðlaunin fyrir hana og þegar Steinbeck hlaut nóbelsverðlaunin 1962 var það þessi bók sem oftast var vitnað til. Líkt og Mýs og menn þá gerist þessi bók einnig á tímum Kreppunnar miklu. Bókin fjallar um bændafjölskylduna Joads, og einkum syninum Tom Joad sem er megin persónan, sem flosnar upp frá jörð sinni í Oklahoma vegna mikilla þurrka („Dust Bowl“) og leita til Kaliforníu, eftir hinum fræga þjóðvegi nr. 66 (Route 66*) í leit að betra lífi, en þar bíður þeirra aðeins örbirgð og arðrán.\n\nEins og í annarri bók Steinbeck, Austan Eden, þá eru margar tilvitnanir í Biblíuna. Titill bókarinnar er sóttur í sálminn The Battle hymn of the Republic sem aftur sækir innblástur í Biblíuna. John Ford gerði kvikmynd eftir bókinni 1940 sem skartaði Henry Fonda í aðalhlutverki.\n\n* Þjóðvegur 66 (Route 66) var vegur sem lagður var milli Chicago og Kaliforníu.",
+   "image": "images/skaldverk/75.jpg"
+  },
+  {
+   "title": "Hverjum klukkan glymur",
+   "body": "Hverjum klukkan glymur (For Whom the Bell Tolls) er skáldsaga eftir bandaríska höfundinn Ernest Hemingway sem kom út árið 1940. Sagan segir frá Robert Jodan, ungum ameríkana í Alþjóðasveitum Lýðveldissinna í Spænska borgarastríðinu. Robert Jordan er sprengjusérfræðingur sem hefur það hlutverk að sprengja brú yfir til borgarinnar Segovia, og slæst í för með sköruliðum, þar með Maríu sem hann fellur fyrir. Sagan byggir að hluta á reynslu Hemingways í Spænska borgarastríðinu.\n\nBókin var valinn í Book of the Month Club í Bandaríkjunum og seldist vel auk þess að vera tilnefnd til Pulitzer verðlauna.\n\nKvikmynd byggð á bókinni var gerð 1943 og skartaði Gary Cooper og Ingrid Bergman í aðalhlutverkum.\n\nBókin kom út í íslenskri þýðingu 1951",
+   "image": "images/skaldverk/76.jpg"
+  },
+  {
+   "title": "Veröld sem var",
+   "body": "Veröld sem var er sjálfsævisögulegt verk austuríska rithöfundarins Stefan Zweig. Ritið kom út árið 1942, að höfundinum látnum. Verk Zweig hefst 1934 í aðdraganda innlimunar Austurríkis (Anschluss) í Þriðja ríki nasista. Zweig sem var gyðingur flúði þá til Englands og þaðan til Brasilíu. Í frásögn Zweig fléttast lýsing á lífinu í Vínarborg á árunum um og eftir fyrri heimsstyrjöld. Hann lýsir þar m.a. kynnum sínum af mönnum á borð við Theordor Herzl, upphafsmanns Zíónistahreyfingarinnar, og fleiri.\n\nZweig óttaðist mjög að seinni heimsstyrjöldin færi á versta veg, með sigri nasista; og framdi sjálfsmorð 1942; en hafði áður sent handrit að bókinni til útgefanda síns. Verkið kom fyrst út í Stokkhólmi, og síðar á ensku 1943.",
+   "image": "images/skaldverk/77.jpg"
+  },
+  {
+   "title": "Dýrabær (Félagi Napóleon)",
+   "body": "Sagan segir frá húsdýrum á bóndabænu, Miklabæ á Englandi. Gamall göltur, Major, kennir dýrunum á Miklabæ byltingasöng stuttu áður en hann fellur frá. Tvö ung svín, Snækollur (Snowball) og Napóleon, taka forystu í byltingu dýranna gegn bóndaum, hr. Jones. Í kjölfar byltingarinnar koma þau á fót Dýrabæ og sjö boðorðum þar sem það fyrsta er:, „þar sem öll dýr eru sköpuð jöfn“. Með vaxandi vinsældum Snækollur hrekur Napóleon hann frá bóndabænum og tekur einn völdin. Hann hefur hreinsanir á þeim dýrum sem tengjast Snowball og stýrir Dýrabæ með harðri hendi. Fyrsta boðorð Dýrabæjar verður: „Öll dýr eru sköpuð jöfn; en sum jafnari en önnur“.\n\nOrwell byggir Napóleon á Stalín á meðan Snækollur á að vera Leon Trotskíj.\n\nBókin kom fyrst út í íslenskri þýðingu 1949 og þá undir heitinu Félagi Napóleon.\n\nDýrabær (eða Félagi Napóleon) eða á ensku Animal Farm kom út árið 1945. Sagan er allegórísk nóvella eftir breska rithöfundinn George Orwell (rétt nafn Arthur Blair). George Orwell var staddur á Spáni í spænska borgarastríðinu; og hafði orðið fullur efasemda um ágæti Jósefs Stalín, einræðisherra í Sovétríkjunum. Saga Orwell byggir á aðdraganda rússnesku stjórnarbyltingarinnar 1917 og valdatíma Stalíns í Rússlandi. Meðan Orwell skrifaði söguna voru Sovétmenn bandamenn Breta í seinni heimsstyrjaldarinnar; sem varð til þess að útgefndur vildu síður gefa hana út, en hún kom þó út að lokum 1945.",
+   "image": "images/skaldverk/78.jpg"
+  },
+  {
+   "title": "Götuvagninn Girnd",
+   "body": "Götuvagninn Girnd er leikrit eftir bandaríska skáldið Tennessee Williams. Það hóf göngu sína á Broadway 1947 og lauk henni 1949. Hinn kunni leikstjóri Elia Kazan leikstýrði Broadway uppsetningunni. Meðal leikara var Marlon Brando, þá lítt þekktur.\n\nVerkið segir frá Blanche DuBois sem flytur til systur sinnar, Stellu, eftir að hafa misst fjölskyldu heimilið. Inn á heimilinu er eiginmaður Stellu, Stanley Kowalski.\n\nÁrið 1951 var kvikmynd gerð eftir leikritinu, sem skartaði Marlon Brando í hlutverki Stanley, líkt og í leikritinu en Vivien Leigh lék Blanche; en hún hafði áður farið með sama hlutverk í uppfærslu i Lundúnum. Elia Kazan leikstýrði myndinni. Myndin hlaut þrenn óskarsverðlaun. Verkið kemur einnig óbeint fyrir í þekktri kvikmynd spænska leikstjórans Pedro Almodóvar Toto sobre mi madre (Allt um móður mína).",
+   "image": "images/skaldverk/79.jpg"
+  },
+  {
+   "title": "Nítjánhundruð áttatíu og fjögur",
+   "body": "Skáldsagan Nítján hundruð áttatíu og fjögur kom út árið 1949. Höfundur hennar var breski rithöfundurinn George Orwell. Sagan er framtíðar dystópía og gerist árið 1984, þegar alræðisstjórn hefur tekið yfir heiminn og hinn alsjáandi Stóri Bróðir ræður öllu. Hér er um ádeilu á Sovétríkin að ræða. Í sögunn er Stóra Bretland hluti af Oceaniu, sem er stjórnað af Flokknum. Flokkurinn beitir Hugsana lögreglunni til að kúga almenning og kæfa sjálfstæða hugsun. Aðal söguhetjan er Winston Smith, almennur meðlimur í Flokknum; sem starfar í Sannleiksráðuneytinu. Út á við styður hann Flokkinn; en dreymir um að koma af stað byltingu gegn Stóra Bróður og kerfinu. Við sögu koma einnig Júlía, ástkona Winstons, og O´Brien er gagnnjósnari á vegum Flokksins.\n\nVið sögu koma hugtök sem hafa notið vinsælda í dægurmála umræðu síðustu áratuga. Herbergi 101 er pyntingaklefi í Ástarráðuneytinu. Orwell nefndi það eftir herbergi í húsnæði breska útvarpsins, BBC þar sem hann hafði sitið marga leiðinlega fundi. Tungumálið Newspeak er fundið upp af Flokknum til að stýra betur almenningi. Einnig koma fyrir hugtök eins og 2+2=5 og Tveggja mínútna hatrið.\n\nHún kom út í íslenskri þýðingu árið 1951, og aftur 2015.\n\nBókin hefur tvívegis verið kvikmynduð 1956 og aftur 1984. Sú seinni er almennt þekktari; en hún skartar John Hurt í aðalhlutverkinu og Richard Burton sem O´Brien í sinni síðustu kvikmynd.",
+   "image": ""
+  },
+  {
+   "title": "Sölumaður deyr",
+   "body": "Sölumaður Deyr (Death of a Salesman) er leikrit eftir bandaríska leikrita skáldið Arthur Miller. Verkið var frumsýnt á Broadway árið 1949. Það er eitt þekktasta leikrit 20. aldar. Aðalsöguhetjan er Willy Loman, 63 ára sölumaður með lítið sjálfstraust. Við sögu koma synirnir Biff og Happy. Willy gerir sér ekki alltaf grein fyrir því hvort endurminningar hans hafi verið raunverulegar eða ekki; og notar það til að byggja sig upp.\n\nVerkið var fyrst sýnt í Þjóðleikhúsinu árið 1951, og hefur margoft verið sett á svið síðan.\n\nArthur Miller var mjög afkasta mikið leikritaskáld og samdi m.a. verkin Í deiglunni, Horft af brúnni, Eftir syndafallið, Allir synir mínir og Gjaldið. Hann var kvæntur Maryline Monroe frá 1956 til 1961.",
+   "image": "images/skaldverk/81.jpg"
+  },
+  {
+   "title": "Sköllótta söngkonan",
+   "body": "Sköllótta söngkonan (La Cantatricee Chauve) er leikrit eftir rúmversk fædda skáldið Eugéne Ionesco. Verkið var frumflutt 1950 og var fyrsta verk Ionesco. Síðan 1957 hefur verkið verið sett upp linnulaust í de la Huschette leikhúsinu. Ekkert leikverk hefur verið sýnt jafn lengi á sama stað og Sköllótta söngkonan (Músagildran eftir Agöthu Christie hefur verið sýnt stanslaust síðan 1952, en ekki á sama stað).\n\nHugmyndin að leikritinu kviknaði þegar Ionesco var að reyna að læra ensku af hljóðbandi. Honum fannst textinn svo einkennilegur að hann ákvað að skrifa leikrit eftir honum. Titill verksins kom til af því að einn leikara í upprunalegu uppfærslunni varð á mismæli. Verkið er samið í anda absúrdismann, sem Ionesco var einn brautryðjenda fyrir. Smith hjónin bjóða öðru pari, Martin, í heimsókn. Við sögu koma einnig Mary þerna Smithhjónanna og slökkviliðsstjórinn, kærasti hennar. Texti verksins er samhengislaus og um ekki neittt.\n\nEugene Ionesco starfaði í Frakklandi og skrifaði verk sín á frönsku. Meðal annarra þekktra verka má nefna Nashyrninganna (1959).",
+   "image": "images/skaldverk/82.jpg"
+  },
+  {
+   "title": "Bjargvætturinn í grasinu",
+   "body": "Bjargvætturinn í grasinu (The Catcher in the Rye) er skáldsaga eftir bandaríska rithöfundinn Jerome David Salinger (1919-2010). Bókin kom út árið 1951 og fjallar um Holden Caulfield og uppreisn hans gegn foreldrum sínum og kerfinu. Bókin var mjög umdeild og bönnuð víða í Bandaríkjunum.\n\nBókin hefur einnig orðið umdeild vegna tengsla hennar við nafntoga morðingja s.s. John Hinckley sem skaut Ronald Reagan og Mark David Chapman sem skaut John Lennon sem töldu báðir að bókin hefði verið stórir áhrifavaldar í lífi sínu. Bókin var eina bókin sem J.D. Salinger sendi frá sér.\n\nFlosi Ólafsson leikari þýddi bókina á íslensku.",
+   "image": "images/skaldverk/83.jpg"
+  },
+  {
+   "title": "Gamli maðurinn og hafið",
+   "body": "Gamli maðurinn og hafið (The Old man and the Sea) kom út árið 1952 og var eftir bandaríska rithöfundinn Ernest Hemingway. Sagan var skrifuð á Kúbu og fjallar um kúbverskan sjómann, Santiago sem hefur ekki veitt bein úr sjó í 84 daga; en finnur svo stærðarinnar merling (fiskitegund), og glímir við hann. Þetta var síðasta meiri háttar verk Hemingway. Hann hlaut bókmenntaverðlaun Nóbels árið 1954 og var þessi bók meðal þeirra sem nefnd var í rökstuðningi fyrir veitingunni. Hemingway gaf medalínuna sína til kúbverskrar kirkju. Hann fyrirfór sér 1961.\n\nMeðal Íslendinga eru margir á því að Hemingway hafi hlotið innblástur frá bók Gunnars Gunnarsson Aðventu, sem árið 1940 hafði verið valinn í ritröð Book of the Month Club. Aðrir telja að fyrirmynd Hemingway hafi verið Gregorio Fuentes, sem hafði flutt til Kúbu frá Kanaríeyjum.\n\nBókin hefur verið kvikmynduð þrívegis. Fyrsta myndin var gerð 1958 og skartaði Spencer Tracy í aðalhlutverkinu, Anthony Quinn lék í myndinni frá 1990 og loks var gerð teiknimynd byggð á bókinni 1999.",
+   "image": "images/skaldverk/84.jpg"
+  },
+  {
+   "title": "Austan Eden",
+   "body": "Austan Eden eða East of Eden er skáldsaga eftir bandaríska rithöfundinn John Steinbeck. Hún kom út árið 1952. Sagan segir frá samofnum örlögum tveggja fjölskylda í Salinas dalnum í Kaliforníu; Trask og Hamilton fjölskyldunum. Hamilton fjölskyldan mun hafa verið byggð á móður fjölskyldu Steinbeck (sem nefndust Hamilton) og ungur Steinbeck kemur meira að segja fyrir sem aukapersóna.\n\nBókin Austan Eden innihéldur margar tilvísanir í biblíuna. Einkum er það augljóst í sambandi við Cal og Aron Tusk en samband þeirra endurspeglar sögunar af Kain og Abel í Biblíunni. Titill bókarinnar er sóttur í Fyrstu Mósebók.\n\nBókin var kvikmynduð árið 1955 og leikstýrt af Elia Kazan. James Dean fór þar með hlutverk Cal Tusk.",
+   "image": "images/skaldverk/85.jpg"
+  },
+  {
+   "title": "Royale spilavítið",
+   "body": "Royale spilavítið (Casino Royale) er fyrsta skáldsaga Ian Fleming og jafnframt fyrsta sagan um breska njósnarann James Bond. Í sögunni fær Bond það hlutverk að gera Le Chiffre, sovéskan njósara, gjaldþrota í baccaret leik.\n\nFleming var á árum seinni heimsstyrjaldar hægri hönd yfirmanns leyniþjónustu breska flotans og kom að skipulagningu margra leiðangra njósnara hennar. Talið er að hann hafi byggt James Bond á þeim mönnum sem hann kynntist þar. Eftir stríð starfaði hann sem blaðamaður en árið 1953 gaf hann út fyrstu skáldsöguna um James Bond. Sögurnar slógu í gegn og fleiri fylgdu í kjölfarið. Árið 1960 tókst honum að selja kvikmyndaréttinn að bókunum en lifði þó aðeins þrjár fyrstu myndirnar en varð bráðkvaddur árið 1964.\n\nBókin var fyrst kvikmynduð fyrir bandaríska sjónvarpsstöð árið 1958 sem sjónvarpsleikrit. Næst 1967 í furðulegri gamanmynd; sem nýtti sér söguþráð bókarinnar að mjög litlu leyti; og loks frumraun Daniel Craig sem Bond árið 2006.",
+   "image": "images/skaldverk/86.jpg"
+  },
+  {
+   "title": "Beðið eftir Godot",
+   "body": "Beðið eftir Godot (eða á frönsku En attendant Godot) er leikrit eftir írska skáldið Samuel Beckett. Leikritið var frumsýnt í París, þar sem Beckett starfaði, árið 1953. Verkið segir frá tveimur mönnum, Vladimir og Estragon sem bíða komu Godot; sem þó birtist aldrei. Við sögu koma þrjár aðrar persónur – allt karlkyns; annars er verkið að mestu uppbyggt á heimspekilegum vangaveltum þeirra félaga. Verkið hefur verið túlkað á marga vegu; og oft talið eitt áhrifamesta leikrit 20. aldar, fyrir vikið.\n\nVerkið hefur margsinnis verið stælt síðan. Á Íslandi var sett á svið leikritið Jóðlíf, eftir Odd Björnsson; þar sem tvö fóstur tala saman á heimspekilegum nótum.\n\nKlassískt Gettu betur spurning er að spyrja hver lék Godot í síðustu uppfærslu þessa eða hins leikhússins. Svarið er auðvitað: Enginn. Til hægri má sjá Ian McKellan og Patrick Stewart í hlutverkum Estragon og Vladimir.",
+   "image": "images/skaldverk/87.jpg"
+  },
+  {
+   "title": "Höfuðpaurinn",
+   "body": "Höfuðpaurinn (Lord of the Flies) er þekktasta verk breska höfundarins Williams Golding. Sagan kom út árið 1954. Í grófum dráttum fjallar sagan um hóp breska drengja sem verða strandaglópar á eyðieyju í ótilgreindu stríði og lífsbaráttu þeirra og innri átökum; og hvernig „samfélag“ þeirra leysist upp í stjórnleysi.\n\nSagan var fyrsta skáldsaga Golding, og hlaut hóflegar móttökur þegar hún kom út; en varð síðar ein af þekktustu bókum seinni hluta 20. aldar. Hún hefur þrívegis verið kvikmynduð, fyrst 1963 og síðast 1990. Hún kom út í íslenskri þýðingu 1970.\n\nWilliam Golding hlaut bókmenntaverðlaun Nóbels árið 1983.",
+   "image": "images/skaldverk/88.jpg"
+  },
+  {
+   "title": "Hringadróttins saga",
+   "body": "Hringadróttins saga (Lord of the Rings) er þríleikur eftir breska rithöfundinn og fræðimanninn J.R.R. Tolkien. Tolkien hafði árið 1937 gefið út Hobbitan; og var Hringadróttins saga hugsuð sem framhald þeirrar bókar; en óx mjög og varð heilmikill bálkur. Ákveðið var að gefa hana út í þremur bindum á árunum 1954-1955, sem heita í íslenskri þýðingu Föruneyti hringsins (The Fellowship of the Ring), Tveggja turna tal (The Two Towers) og loks Hilmir snýr heim (The Return of the King).\n\nSagan fjallar um hinn máttuga baug (hring) sem veldur ógæfu þeim sem hann varðveita; en um leið mikil völd. Hringinn skóp Sauron í dómsdyngjunni. Fróði Baggi – sem hefur erft hringinn eftir frænda sinn Bilbó bagga - leiðir hinn níu manna hóp Föruneyti hringsins, sem ætlar sér að eyða honum í eitt skipti fyrir öll. Með í för er hinn göldrótti vitki Gandalfur hinn grái (hvíti eftir að hafa fallið fyrir drekanum Balrogginn), Aragorn (einnig kallaður Stigur), álfurinn Legolas (Sindarin álfur), Boromir, dvergurinn Gimli (Glóinsson), hobbitarnir Sómi Gamban, Kátur og sá yngsti í föruneytinu Pípinn. Við sögu kemur einnig hinn svikuli og lævísi Gollrir (upphaflegt nafn Smjagall).\n\nSögusvið sagnanna er heimurinn, Miðgarður, sem Tolkiens hafði áður skapað fyrir Hobbitann.\n\nÞorsteinn Thoraresen þýddi bækurnar yfir á íslensku. Á árununm 2001-2003 var þríleikurinn kvikmyndaður af Peter Jacksson.",
+   "image": ""
+  },
+  {
+   "title": "Köttur á heitu tinþaki",
+   "body": "Köttur á heitu tinþaki (Cat on a hot Tin roof) er leikrit eftir bandaríska leikrita skáldið Tenneessee Williams. Verkið var frumsýnt árið 1955 á Broadway og hlaut Pulitzer verðlaunin, auk þess að vera uppáhalds verk höfundar. Verkið gerist á plantekru við Mississippi fljótið, og fjallar um bómullar ræktandann Big Daddy Pollitt og fjölskyldu hans; einkum yngri sonarins Brick og eiginkonu hans Maggie. Eins og svo oft er leynast mörg leyndarmál „í skápnum“ sem koma út í afmælisveislu sem fjölskyldan heldur fjölskyldu föðurnum.\n\nÁrið 1958 var frumsýnd kvikmynd sem byggði á verkinu og skartaði Elizabeth Taylor og Paul Newman í aðalhlutverkum sem Maggie og Brick.",
+   "image": "images/skaldverk/90.jpg"
+  },
+  {
+   "title": "Dr. Sívagó",
+   "body": "Dr. Sívagó er skáldsaga eftir rússneska rithöfundinn Boris Pasternak, og kom út árið 1957. Verkið var gefið út fyrst á Ítalíu; en á rússnesku; eftir að hafa verið smyglað frá Sovétríkjunum. Sagan segir frá lækninum Júríj Sívagó og gerist á tímum rússnesku stjórnarbyltinganna og fram að seinni heimsstyrjöld. Útgáfu bókarinnar var hafnað í Sovétríkjunum þar hún hún var gagnrýninn á stalínisma, samyrkjubúskap, hreinsanir Stalíns og gúlag fangabúðirnar.\n\nPasternak hlaut bókmenntaverðlaun Nóbels árið 1958 en neyddist til að hafna þeim vegna þrýstings frá sovéskum stjórnvöldum. Pasternak er annar af tveimur höfundum sem hafa hafnað bókmenntaverðlaunum Nóbels, hinn var Jean-Paul Satre árið 1964.\n\nBókin var kvikmynduð 1965, af hinum kunna breska leikstjóra David Lean. Omar Sharif fór með hlutverk læknisins.",
+   "image": "images/skaldverk/91.jpg"
+  },
+  {
+   "title": "Blikktromman",
+   "body": "Blikktromman (þýsku Die Blechtrommel) er skáldsaga eftir þýska rithöfundinn Gunther Grass. Hún kom út árið 1959. Hún er fyrsta bókin í Danzig þríleiknum. Sagan er sögð frá sjónarhorni Oskar Matzerath – og lesandinn er aldrei viss um hvort hann sé geðveikur eða hve áreiðanlegur sögumaður hann sé.-; sem ákveður sem ungur drengur að hætta að vaxa; og er í drengslíki alla bókina. Hans kærasta eign er blikktromma sem hann fékk í afmælisgjöf þriggja ára. Sagan fylgir Oskari frá fæðingu, 1924, í Danzig fram yfir seinni heimsstyrjöld og yfir í Kalda stríðið.\n\nBókin var kvikmynduð árið 1979, og hlaut myndin bæði Gullpálmann í Cannes auk þess að vera valinn besta erlenda kvikmyndin á óskarsverðlaunahátíðinni 1980.\n\nGunther Grass hlaut nóbelsverðlaun í bókmenntum árið 1999. Önnur bók í Danzig þríleiknum er Köttur og mús sem hlaut einnig athygli.",
+   "image": "images/skaldverk/92.jpg"
+  },
+  {
+   "title": "To kill a mockinbird",
+   "body": "To kill a Mockinbird er skáldsaga eftir bandaríska rithöfundinn Harper Lee. Hún kom út árið 1960. Sagan byggir á minningum Harper Lee frá því hún var að alast upp í Monroeville í Alabama. Sögumaður er hin sex ára Jean Louise Finch; en aðalhetja sögunnar er faðir hennar Atticus Finch, lögfræðing sem er falið að verja blökkumann sem er ranglega sakaður um nauðgun.\n\nPersónan Dill er byggð á æskuvini Lee, Truman Capote sem sjálfur var áhrifamikill rithöfundur á 20. öld. Árið 2014 kom út sjálfstætt framhald sögunnar, Go set a Watchman; en umdeilt er hve mikið af þeirri bók sé í raun eftir Harpe Lee; sem sjálf var orðinn mjög öldruð þegar sagan kom út.\n\nÁrið 1962 var sagan kvikmynduð og lét Gregory Peck Atticus Finch.\n\nSagan hefur aldrei verið íslenskuð. Fuglinn Mockinbird myndi vera hvíthöfðaslúðra á islensku.",
+   "image": "images/skaldverk/93.jpg"
+  },
+  {
+   "title": "Meistarinn og Margaríta",
+   "body": "Meistarinn og Margaríta (Мастер и Маргарита) er skálsaga eftir rússneska höfundinn Mikhail Búlgakof. Sagan var skrifuð á árunum 1928-1940, eða á valdatíma Stalíns. Ritskoðuð útgáfa sögunnar var loks birt í tímariti í Rússlandi 1966-67, að Búlgakof látnum. Sagan kom fyrst út á Vesturlöndum, í París, 1967.\n\nSagan segir frá heimsókn djöfulsins (í gervi Woland prófessors) til hinna guðlausu Sovétríkja. Með Woland (eða djöflinum) eru í för þjóninn Koroviev, byssuglaði kötturinn Behemoth, leigumorðinginn Azazello og vampíran Hella. Inn í frásögnina blandast frá saga Meistarans, rithöfundar sem er lokaður inn á geðveikrahæli. Ástkona hans heitir Margaríta og frábitin af söknuði. Woland bíðst til að sameina þau að nýju gegn því að fá sál hennar í staðinn.\n\nSagan kom út á íslensku árið 1982 í þýðingu Ingibjargar Haralsdóttur.",
+   "image": "images/skaldverk/94.jpg"
+  },
+  {
+   "title": "Hundrað ára einsemd",
+   "body": "Hundrað ára einsemd (Cien anos de soledad) (1967) er skáldsaga eftir kolumbíska rithöfundinn Gabriel Garcia Marquez. Sagan segir frá mörgum ættliðum Búendia fjölskyldunnar og afdrifum þeirra í Kólumbíu.\n\nSagan er skrifuð í anda töfraraunsæis. Gabriel Garcia Marquez er einn þekktasti rithöfundur S-Ameríku og hefur skrifað bækur á borð Frásögn um margboðað morð og Ástir á tímum Kólerunnar. Hann hlaut bókmenntaverðlaun Nóbels árið 1982.\n\nGuðbergur Bergsson þýddi bókina yfir á íslensku.",
+   "image": "images/skaldverk/95.jpg"
+  },
+  {
+   "title": "2001: A Space Odyssey",
+   "body": "2001: A Space Odyssey er vísindaskáldsaga eftir Arthur C. Clarke, sem kom út sem skáldsaga og kvikmynd árið 1968. Kvikmyndin var leikstýrð af Stanley Kubrick. Handrit kvikmyndarinnar var byggt á smásögum eftir Clarke, og var skrifað af Clarke og Kubrick í sameiningu. Arthur C. Clarke skrifaði svo skáldsöguna í kjölfarið.\n\nSagan segir frá ferðlagi geimfara til eins af tungla Satúrnusar (Júpiters í kvikmyndinni). Geimfararnir fara að gruna að tölvan, sem stýrir geimfarinu, HAL-9000 (kölluð Hal), sé að taka yfir skipið. Við sögu koma einnig steindrangar sem óþekktar geimverur höfðu reist víða um sólkerfið í fyrndinni.\n\nArthur C. Clarke var afkastamikill höfundur vísindaskáldsagna. Hann var jafnframt vinsæll sjónsvarpsmaður og áhuga fornleifafræðingur.",
+   "image": "images/skaldverk/96.jpg"
+  },
+  {
+   "title": "Sláturhús fimm",
+   "body": "Sláturhús fimm (Slaughterhouse-Five) (1969) er skáldsaga eftir bandaríska rithöfundinn Kurt Vonnegut. Bókin byggir á reynslu höfundar í seinni heimsstyrjöldinni. Hún segir frá Billy Pilgrim, sem er aðstoðaprestur í bandaríska hernum; en hefur engann áhuga á að berjast. Hann er handtekinn og fluttur til þýsku borgarinnar Dresden þar sem hann dvelur í fangabúðum – yfirgefnu sláturhúsi nr. 5 -; og felur sig í frystiklefa þegar loftárásir Bandamanna kjöreyddu borginni.\n\nEitt af einkennum bóka Vonnegut var að hann lét persónur koma fyrir í mörgum verka sinna. Kvikmynd sem byggir á bókinni var gerð 1972.\n\nSagan var gefinn út á íslensku árið 1982, í þýðingu Sveinbjörns I Baldvinssonar.",
+   "image": "images/skaldverk/97.jpg"
+  },
+  {
+   "title": "Nafn rósarinnar",
+   "body": "Nafn rósarinnar (Il nome della rosa) er skáldsaga eftir ítalska höfundinn Umberto Eco. Sagan var hans fyrsta. Bókin er morðsaga sem hefst í ítölsku musteri árið 1327 og er sneisafull af ýmiskonar sögulegum tilvísunum, í svipuðum anda og verk Dan Brown.\n\nAðalsöguhetjurnar eru Vilhjálmur af Baskerville og fylgdarsveinn hans Adso frá Melk (sem er sögumaðurinn) Vilhjálmur er fransisku munkur. Vilhjálmur og Adso eru staddir í klausti sem gestir þegar óvænt dauðsfall á sér stað; og er Vilhjálmur beðinn um að rannsaka málið. Dauðsföllinn verða fleiri og fleiri og að lokum kemur í ljós að blindur munkur í klaustrinu hafði komið fyrir eitruðu bleki í bók sem fjallaði um hláturinn, eitthvað sem munkinum var mjög að skapi.\n\nHún hefur verið kvikmynduð, með Sean Connery í aðalhlutverki sem Vilhjálmur af Baskerville.\n\nThor Vilhjálmsson þýddi hana yfir á íslensku 1984.",
+   "image": "images/skaldverk/98.jpg"
+  },
+  {
+   "title": "Gúlageyjarnar",
+   "body": "Gúlageyjarnar er skáldsaga sem byggir á reynslu höfundar, Aleksandr Solsénitsyn, í fangabúðum Stalíns í Sibeíu sem nefndist Gúlagið. Sagan kom loks út árið 1973, í París. Í kjölfarið var hann sendur í útlegð frá Sovétríkjunum árið 1974. Hann snéri aftur til Rússlands 1994.\n\nSolsénitsyn hafði hlotið nóbelsverðlaun í bókmenntum 1970; en verið meinað að taka við þeim, en hann gerði það loks 1974.\n\nSolsénitsyn er einkum þekktur fyrir skáldsöguna Dagur í lífi Ivan Denisovich sem kom út árið 1962.",
+   "image": "images/skaldverk/99.jpg"
+  },
+  {
+   "title": "The Hitchikers guide to the Galaxy",
+   "body": "The Hitchhikers guide to the Galaxy er bókaröð eftir breska höfundinn Douglas Adams. Verkið var upphaflega samið sem útvarpsleikrit fyrirr BBC árið 1978. Adams skrifaði í kjölfarið fimm skáldsögur í því sem hann kallaði „þríleikur í fimm hlutum“. Bækurnar fimm eru: The Hitchikers guide to the Galaxy (1979), The Restaurant and the End of the Universe (1980), Life, the Universe and Everything (1982), So long, and thanks for all the Fish (1984), og loks Mostly Harmless (1992).\n\nSagan segir frá ferðalagi Arthur Dent, sem er eini maðurinn til að lifa af tortýmingu jarðarinnar, sem kemur til af því að leggja þarf geimhraðbraut þar um. Geimveran Ford Prefect bjargar Dent, en hann er höfundur fyrir leiðsögubók um alheiminn. Saman ferðast þeir um víðáttur alheimsins og lenda í ýmsum ævintýrum. Við sögu koma persónur á borð við Zaphod Beeblebrox, sem hefur tvö höfuð og þunglynda vélmennið Marvin.\n\nÍ sögunum kemur fyrir ofurtölvan Deep Thought, sem er falið að reikna út svar við endanlegu spurningunnu um tilgang lífsins, heimsins og alls. Svarið reynist vera 42.\n\nGerðar hafa verið sjónvarpsþættir og bíómyndir á bókunum.",
+   "image": "images/skaldverk/100.jpg"
+  },
+  {
+   "title": "Hús andanna",
+   "body": "Hús andanna (La casa de los espítitus) er fyrsta skáldsaga Isabel Allenede frá Síle. Sagan kom út árið 1982. Sagan hefst með því að Clara del Valle, sem er skyggn, sér fyrir dauða eldri systur sinnar. Það reynist rétt eftir að hún tekur óvart inn eitur sem var ætlað föður þeirra. Unnusti hennar, Esteban Trueba er aðalsögupersón sögunnar. Hann tekur saman við Clöru og fjallar sagan um ástir og örlög þeirra hjóna og afkomenda þeirra.\n\nSagan hefst og endar á sömu orðunum: „Barrabas barst af hafi til fjölskyldunnar.“\n\nBókin var kvikmynduð 1993 af danska kvikmyndaleikstjóranum Bille August. Thor Vilhjálmsson þýddi bókina yfir á íslensku árið 1987.",
+   "image": "images/skaldverk/101.jpg"
+  },
+  {
+   "title": "Óbærilegur léttleiki tilverunnar",
+   "body": "Óbærilegeur léttleiki tilverunnar (Nesnesitelná lehkost bytí) er skáldsaga frá 1984 eftir tékkóslóvaska rithöfundinn Milan Kundera. Sagan gerist á tímum Vorsins í Prag* 1968 og fjallar einkum um lausláta lækninn Tomas, konu hans Teresu, ástkonur Tómasar Sabinu, svissneska háskóla prófessorinn Franz, sem jafnframt er ástmaður Sabinu og Símon, son Tómasar af fyrra sambandi sem hann hefur lítið samband við.\n\nSagan kom fyrst út á frönsku en var að lokum gefinn út 1985 í Tékkóslóvakíu. Árið 1988 var bandarísk kvikmynd gerð eftir sögunni, sem skartaði m.a. Daniel Day Lewis í aðalhlutverki.\n\nFriðrik Rafnsson þýddi bókina yfir á íslensku.\n\n* Vorið í Prag var tilraun tékkóslóvenska kommúnistaflokksins til að taka upp aukið lýðræði. Sovétríkjunum og bandamönnum mislikaði þessi tilraun og gerði innrás í landið og setti leiðtoga vorsins af.",
+   "image": "images/skaldverk/102.jpg"
+  },
+  {
+   "title": "Söngvar Satans",
+   "body": "Ein umdeildasta bók síðari tíma er bókin Söngvar Satans (The Satanic Verses) eftir breska rithöfundinn Salman Rushdie. Sagan kom út árið 1988 og vakti mikla reiði meðal múslima hvernig fjallað var um Múhameð spámann í bókinni. Klerkastjórninn í Íran dæmdi Rushdie til dauða (fatva) fyrir bókina. Rushdie hefur síðan haft lögreglufylgd vegna ítrekaðra tilrauna við líf hans.",
+   "image": "images/skaldverk/103.jpg"
+  }
+ ],
+ "hinrik": [
+  {
+   "title": "Fyrstu sex keisarar Rómar",
+   "body": "Gettu Betur 2016",
+   "image": ""
+  },
+  {
+   "title": "Saga Rómarveldis – í hnotskurn",
+   "body": "Róm mun hafa verið stofnuð árið 753 f. Kr. af Rómulusi en hann hafði betur í valdabaráttunni við bróður sinn Remus. Rómarveldi var konungsdæmi til 510 f. Kr. þegar sjötta konungnum var bolað frá og rómverska lýðveldið var stofnað.\n\nRómverska lýðveldið var við lýði frá 510 f. Kr. til 44. f. Kr þegar Júlíus Sesar gerðist alræðismaður. (sumir miða við 27. f. Kr. þegar Oktavíus fékk nafnbótina Ágústus). Valdamesta stofnun lýðveldisins var Öldungaráðið (Senatum) sem var skipað virtustu ættum Rómar, patríseia. Almúgafólk nefndist plebeiar. Valdamestu embættin voru embætti tveggja konsúla sem voru kosnir til eins árs í senn.\n\nRómverska keisaradæmið var tímabilið frá valdatöku Júlíusar Sesar 44 f.Kr. Og fram á 4. öld e. Kr. Þegar Rómarveldi skiptist upp í tvö ríki, Vestrómverska ríkið og Austrómverska ríkið.",
+   "image": ""
+  },
+  {
+   "title": "Júlíus Sesar",
+   "body": "Gaius Júlíus Sesar (100-44 f. Kr.) var rómverskur hershöfðingi og stjórnmálamaður. Hann var þó ekki fyrsti keisari Rómarveldis en lagði grunninn að því. Sem hershöfðingi leiddi hann heri Rómar til sigurs gegn Göllum árið 51 f. Kr. (og ritaði Gallastríðið eða Bellum Gallicum) og jók þannig mikið við veldi Rómar. Hann var fyrstur rómversku keisaranna til að halda yfir Rínarfljót auk þess að gera innrás á Bretlandseyjar. Í langan tíma hafði Róm verið lýðveldi en valdabarátta fárra manna varð til þess að Júlíus Sesar komst til valda sem einræðisherra í Róm árið 49 f. Kr. Árið 60 f. Kr. myndaði hann ásamt Krassus og Pompejus mikla hina svo nefndu Þrímenningastjórn í Róm. Eftir dauða Krassusar ákvað Pompejus að ganga til liðs við Öldungaráðið (Senatus) sem vildi stöðva framsókn Sesars. Árið 49 f. Kr. hélt Sesar yfir Rúbíkon fljótið og á að hafa sagt Teningunum er kastað (alea iacta esta). Ekki var aftur snúið og borgarastyrjöld braust út sem Sesar sigraði. Sem leiðtogi Rómar gerði hann ýmsar endurbætur m.a. á tímatalinu með innleiðingu júlíanska tímatalsins. Þann 15. mars 44 f. Kr. ákváðu hópur öldunga, undir forystu Markúsar Brútusar, að ráða Sesar af dögum. Ættleiddur erfingi hans Oktavíus (síðar Ágústus) hélt borgarastríðinu áfram og komst að lokum til valda sem fyrsti keisari Rómar.",
+   "image": "images/keisarar/5.jpg"
+  },
+  {
+   "title": "Ágústus",
+   "body": "Gaius Oktavíus (63 f. Kr.- 14 e. Kr.) var fyrsti keisari Rómar undir nafninu heiðursnafnbótinni Ágústus. Ömmubróðir hans var Júlíus Sesar sem ættleiddi hann. Ágústus myndaði seinni þrímenningastjórnina ásamt Markús Antóníusi og Markúsi Lepidus til að hefna dauða Sesar, sem þeim tókst við sjóorustuna við Filippí. Þrímenningastjórnin ríkti sem herforingjastjórn í nokkur ár en liðaðist að lokum í sundur. Markús Lepídus fór í útlegð og Markús Antoníus framdi sjálfsmorð eftir að hafa beðið ósigur fyrir herjum Ágústusar við Aktíum árið 31 f. Kr. Ágústus varð einræðisherra en endurreisti þó helstu stofnanir gamla lýðveldisins. Hann kallaði sig Princeps Vicitatis eða fyrsta borgara ríkisins. Á valdatíma hans stækkaði Rómarveldi mikið en átti þó ekki í neinu meiri háttar stríðið við nágranna sína, tímabil sem hefur verið kallaður Rómverski friðurinn eða Pax Romana. Hann endurbætti innviði Rómarveldis umtalsvert með byggingu vega og sendiboða. Hann dó árið 14 og við tók stjúpsonur hans og ættleiddur arftaki Tíberíus.",
+   "image": "images/keisarar/6.jpg"
+  },
+  {
+   "title": "Tíberíus",
+   "body": "Tíberíus (42 f. Kr. – 37 e. Kr.) var keisari Rómar frá 14-37 e. Kr. Hann var fæddur Tíberíus Kládíus Neró af Kládíusarættinni. Móðir hans, Livía Drusilla, giftist Ágústusi sem tók Tíberíus að sér sem fósturson og arftaka. Tíberíus var einn af helstu herforingjum Rómverja sem stækkaði Rómarveldi umtalsvert. Hann þótti góður stjórnandi framan af en eftir dauða sonar síns árið 23 dró hann sig í hlé og settist að á eyjunni Kaprí og eftirlét stjórn ríkisins í höndum spilltra embættismanna í Lífvarðasveit keisarans. Hann dó árið 37 og við tók Kaligúla sem hann hafði arfleitt.",
+   "image": "images/keisarar/7.jpg"
+  },
+  {
+   "title": "Kalígúla",
+   "body": "Gaisu Júlíus Sesar Ágústus Germanicus (12-41) var betur þekktur undir gælunafninu Kalígúla og var keisari Rómar 37 til 41 e. Kr. Hann var ættleiddur af Tíberíusi keisara. Hann fékk ungur gælunafnið Caligula sem þýðir litla stígvél. Hann dvaldi hjá Tíberíusi frænda sínum síðustu árin á Kaprí og tók við af honum þegar hann lést árið 37. Fáar traustar heimildir eru um valdatíð hans en sumar heimildir greina frá því að Kalígúla hafi verið geðveikur og stjórnarfar hans einkenndst af sadisma, grimmd og kynlífsfíkn. Hann var t.a.m. Sagður hafa ætlað að gera hest sinn, Inkitatus að konsúll. Árið 41 var Kalígúla ráðinn af dögum af eigin lífvarðasveit sem ásamt Öldungaþinginu stóð að samsæri gegn honum í von um að endurrreisa Lýðveldið. Það mistókst þegar Lífvarðasveitin tók til keisara frænda Kalígúla, Kládíus, sem næsta keisara.",
+   "image": "images/keisarar/8.jpg"
+  },
+  {
+   "title": "Kládíus",
+   "body": "Kládíus (10-54 e. Kr.) var keisari Rómar frá 41 til 54 e. Kr. Kládíus var fæddur í Gallíu og var fyrstur keisara Rómar til að vera fæddur utan Ítalíu. Framan af ævinni var Kládíusi haldið utan við stjórnmál þar sem hann var veiklulegur og hálf heyrnalaus. Árið 37 var hann skipaður konsúll ásamt frænda sínum Kalígúla sem varð keisari. Hann er talinn hafa lifað af hreinsanir Tíberíusar og Kalígúla sökum þess að fáir sáu mikla ógn í honum. Árið 41 réðu Lífvarðasveit Kalígúla af dögum og völdu Kládíus til keisara. Kládíus reyndist afar farsæll keisari og stóð fyrir byggingu vega, vatnsbrauta og skurða um allt heimsveldið. Talið er að kona hans, Agrippa yngri, hafi eitrað fyrir honum til að koma ungum frænda hans, Neró, til valda.",
+   "image": "images/keisarar/9.jpg"
+  },
+  {
+   "title": "Neró",
+   "body": "Neró (37-68 e. Kr.) var keisari Rómar frá 54 til 68 e. Kr. Neró var síðastur af Júlíusar-Kládíusar ættinni. Neró var ættleiddur af frænda sínum Kládíusi og varð keisari við dauða hans árið 54 e. Kr. Neró hafði mikinn áhuga á listum og menningu og stóð fyrir byggingu marga leikhúsa og annarra menningabygginga í heimsveldinu. Samkvæmt rómverska sagnaritaranum Tacitus þá var Neró talinn spilltur og vondur stjórnandi. Árið 64 e. Kr. brann Rómar borg og töldu sumir sagnaritarar að Neró hafi vísvitandi kveikt í borginni til að rýma fyrir nýjum byggingum; þó það hefur verið staðfest. Árið 68 framdi hann sjálfsmorð eftir að hafa fengið falska frétt um að til stæði að taka hann af lífi.\n\nTil eru ýmsar þjóðsögur sem eru taldar ótraustar um einræðistilburði hans og grimmd. Hann er t.a.m. sagður hafa látið fangesla kristna menn, dýft þeim í olíu og notað þá sem kyndla í hallargarðinum. Í kristnum ritum er Neró talinn hafa ofsótt Kristna og fyrirskipað krossfestingu þeirra s.s. Páls postúla og Péturs. Þó er ljóst að hann lét taka móður sína, Agrippu yngri, af lífi.",
+   "image": "images/keisarar/10.jpg"
+  },
+  {
+   "title": "Merkileg ártöl í mannkynssögunni I",
+   "body": "Gettu Betur 2014",
+   "image": ""
+  },
+  {
+   "title": "Inngangur",
+   "body": "Í þessum glósum er fjallað um helstu ártöl í mannkynssögunni. Til stuðnings má svo benda á Merkilega ártöl í Mannkynssögunni II, þar sem finna má fleiri ártöl sem gott er að þekkja. Saga mannsins nær aftur um 300.000 ár. Fyrir daga ritaðs máls er talað um forsögu, en eðli málsins samkvæmt er hún ekki hér til umfjöllunar enda erfitt viðfangsefni í spurningaleikjum.\n\nGott er þó að þekkja þá þrjá grófu þætti sem mannkynssögunni er oft skipt upp í:\n\nSteinöld: Það tímabil þar sem maðurinn lærði að gera sér verkefni úr steini.\n\nBronsöld: Það tímabil þar sem maðurinn lærði að gera verkefni úr málmi, en brons er blanda frumefnisins kopars og tins.\n\nJárnöld: Það tímabil þar sem maðurinn lærði að gera verkfæri úr járni.\n\nTaka skal fram að þessi tímabil miða aðallega við Evrópu og Asíu, víða í Afríku og Ameríku var þróun mannsins með öðrum hætti.",
+   "image": ""
+  },
+  {
+   "title": "FORNÖLD",
+   "body": "490 f. kr. Orustan um Maraþon. Grikkir vinna mikilvægan sigur á Persum. Sendiboðinn Feiddipídes hleypur fyrsta maraþonhlaupið til að tilkynna sigurinn en deyr að því loknu.\n\n480 f. kr. Orustan við Laugaskarð. Xerxes Persakóngur freistar þess að leggja Grikka, sem nú hafa myndað bandalag með óvininum Spartverjum. Grískur her mætir persneskum við Laugaskarð en eru sviknir af Efíaltes sem segir Persum frá skarði þar sem þeir geta umkringt Grikkina, 300 Spartverjar undir forystu konungs Spörtu, Leónídas, verja flótta Grikkja en bíða mikinn ósigur fyrir Persum.\n\n480 f. kr. Orustan við Salamis. Eftir ósigurinn við Laugaskarð unnu Persar sigra eftir sigra, m.a. sjóorustu við Artisium. En við Salamis eyju tókst grísku borgríkjunum að snúa taflinu við. Í þröngu sundi við eyjuna átti persneski flotinn erfitt uppdráttar og Grikkir unnu mikilvægan sigur.\n\n323 f. kr. Alexander mikli deyr. Hinn mikli herkonungur sem byrjaði sem konungur Makedóníumanna en endaði sem konungur Asíu og ríkti í einu víðfemasta ríki allra tíma. Hann dó aðeins 32 ára gamall.",
+   "image": "images/artol/3.jpg",
+   "images": [
+    "images/artol/3.jpg",
+    "images/artol/3-2.jpg"
+   ]
+  },
+  {
+   "title": "RÓMARVELDI",
+   "body": "202 f. kr. Hannibal bíður ósigur við Zama. Rómarveldi hafði öfundað verslunarveldi Karþagómanna lengi. Róm hafði farið í stríð við Karþagó áður (Fyrsta púnverska stríðið – Rómverjar kölluðu Karþagómenn Púnverja). Í seinna púnverska stríðinu hafði leiðtogi Karþagó Hannibal Barca snúið á Rómverja og haldið yfir alpanna og komið aftan að þeim. Að lokum tókst Róm að snúa við taflinu og árið 202 f. Kr. sigruðu þeir Karþagómenn við Zama á norðurströnd Afríku. Fyrir sigurinn hlaut rómverski konsúllinn Skipíó virðinga titilinn Afríkanus.\n\n49 f. kr. Júlíus Sesar heldur yfir Rúbíkonfljót. Júlíus Sesar hafði verið skipaður konsúll árið 59 f. Kr. Á næsta áratug styrkti hann stöðu sína gegn vilja Öldungaráðsins í Róm. Árið 49. f.kr. hélt hann með her yfir Rúbíkonfljótið og réðst þar með inn í Rómarveldi sjálft. Hann á að hafa sagt við það tilefni Alea iacta est eða teningnum er kastað. Þar með hófst borgarastríð sem Júlíus Sesar sigraði og varð einræðisherra.\n\n46 f. kr. Júlíanska tímatalið. Júlíus Sesar lét endurbæta rómverska tímatalið og júlíanska tímatalið varð algengasta tímatal í Evrópu í margar aldir eða fram á 16. öld þegar það var endurbætt og gregoríska tímatalið tók við og er enn við lýði.\n\n44 f. kr. Júlíus Sesar myrtur. Júlíus Sesar var orðinn einræðisherra og óttuðust margir að hann myndi leggja niður Öldungaráðið. Í samsæri leiddu af Gaius Longinus og Markús Brútusar var Júlíus Sesar myrtur.",
+   "image": "images/artol/4.jpg",
+   "images": [
+    "images/artol/4.jpg",
+    "images/artol/4-2.jpg"
+   ]
+  },
+  {
+   "title": "HINAR MYRKU MIÐALDIR",
+   "body": "395 e. kr. Rómarveldi klofnar. Þeódósíus var síðasti keisari sameinaðs Rómarveldis en eftir lát hans 395 skipti hann ríkinu upp á milli sona sinna. Til varð Vestur-rómverska veldið og Austir-rómverska veldið sem stóð lengur og nefndist síðar Býsansveldið.\n\n7-2 f-e. kr. Jesús Kristur fæðist. Mjög er á reiki hvenær Jesú fæddist en kristnir miða upphaf tímatals síns við fæðingu hans.\n\n476 e. kr. Vestur-Rómarveldi lýður undir lok. Þó umdeilt sé að vestur-rómverska veldið hafi fallið 476 þá hefur það fengið samþykki síðan breski sagnfræðingurinn Edward Gibbons setti það fram á 18. öld.\n\n451 e. kr. Atli Húnakonungur bíður ósigur við Katalónsvelli. Atli eða Attila var konungur Húna sem komu úr austri og lögðu undir sig stóran hluta Evrópu eða frá Úral fljóti til Rínar og frá Dóná til Eystrasalts. Árið 451 reyndi hann að leggja undir sig Gallíu (nú Frakkland) en beið ósigur við Katalónsvelli og markaði það niðursveiflu hans en hann dó í brúðkaupi sínu tveimur árum síðar af völdum óstöðvandi blóðnasa.\n\n610 e. kr. Gabríel erkiengill birtist Múhameð spámanni. Í kjölfarið hefst Múhameð að boða ný trúarbrögð, Íslam eða múhameðstrú. Gabríel er jafnframt engill í kristinni trú.\n\n622 e. kr. Flótti Múhameðs frá Mekku til Medínu. Múslimar miða upphaf tímatals við þann atburð þegar Múhameð flúði frá fæðingaborg sinni Mekku til Medínu undan ofsóknum heimamanna.",
+   "image": "images/artol/5.jpg"
+  },
+  {
+   "title": "VÍKINGAÖLD",
+   "body": "793 e. kr. Árás víkinga á Lindisfarne klaustrið. Úr norðri kemur fram á sjónarsviðuð ný vá fyrir Evrópumenn, víkingar eða norrænir menn frá Skandinavíu. Víkinganir eru afbrags sjómenn og skipasmiðir og það gefur þeim forskot. Þeir leggja undir sig landsvæði við norðanvert Atlantshafið m.a. skosku eyjurnar, Færeyjar, Ísland, Grænland auk þess að reyna landnám í Norður-Ameríku fyrstir Evrópumanna.\n\n800 e. kr. Karlamagnús er krýndur keisari. Á jóladag árið 800 krýndi Leo III páfi Karl hinn mikla eða Karlamagnús keisara, þann fyrsta í Evrópu frá falli Rómar. Karlamagnús ríkti yfir víðfemu ríki Franka sem teygði sig yfir stóran hluta vestur Evrópu. Hann dó 814 og hvílir í þýsku borginni Achen.\n\n1054 e. kr. Kristinn kirkja klofnar. Frá því að kristinn kirkja varð til mynduðust margar kirkjudeildir sem deildu um ýmis smáatriði hvað varðaði kirkjusiði. Stærstar þeirra voru hin latneska kristna kirkja í Róm og gríska kirkjudeildin í Konstantínópel. Árið 1054 klofnuðu þær í tvær fylkingar annars vegar hin kaþólska kirkjan í Róm og gríska rétttrúnaðarkirkjan í Konstantínópel þegar páfinn í róm bannfærði patríarkan í Konstantínópel sem bannfærði páfann á móti.\n\n1066 e. kr. Vilhjálmur bastarður sigrar orustuna við Hastings. Vilhjálmi bastarði (eða sigursæla) hertoga af Normandí hafði verið lofað krúna Englands eftir fráfall Játvarðs góða árið 1066 en frændi hans Haraldur Góðvinason tók krúnuna. Haraldur þurfti að berjast á tveimur vígstöðvum því fyrst gerðu víkingar innrás en töpuðu við Stamfurðubryggju (Stamford Bridge). Vilhjálmur sigraði hinsvegar Harald við Hastings og gerðist konungur Englands. Þar með lýkur víkingaöld.",
+   "image": "images/artol/6.jpg"
+  },
+  {
+   "title": "KROSSFERÐIR",
+   "body": "1095 e. kr. Páfi boðar Krossferð til landsins helga. Úrban II páfi boðaði að riddarar og konungur ætti að sameinast um að hrekja heiðingja, múslima, frá landinu helga þar sem Jesús kristur hafði verið fæddur og endurheimta Jerúsalem. Alls voru farnar níu krossferðir en engum tókst áætlunarverkið.\n\n1215 e. kr. Magna Carta. Árið 1215 komu barónar saman við Runnymead skammt frá Windsor og neyddu Jóhann landlausa Englandskonung til að undirrita Skjalið mikla eða Magna Carta. Um var að ræða eitt fyrsta skjal í heiminum þar sem kveðið er á um mannréttindi.\n\n1309 e. kr. Páfastólinn færður til Frakklands. Filippus IV konungur Frakklands og Bónafasíus VIII páfi átti í deilum en árið 1305 var franskur páfi kosinn, Klemens V. Hann kaus að flytja kúríuna, páfa hirðina, til frönsku borgarinnar Avignon og þar sátu páfar til 1377. Allir voru páfanir á þessum tíma franskir og bundnir í klafa af Frakkakonungum.\n\n1337 e. kr. Hundrað ára stríðið. Hundrað ára stríðið er samheiti yfir átök Englendinga og Frakka sem stóðu yfir á árunum 1337 til 1453 með hléum. Englendingum tókst að ná frönsku krúnunni en Frökkum tókst að endurheimta lönd að mestu.\n\n1415 e. kr. Jóhann Húss brenndur á báli. Húss var prestur í Bæheimi (nú Tékklandi) sem var með fyrstu mönnum til að efast um kirkjusiði kaþólsku kirkjunnar. Kenningar hans náðu útbreiðslu víða og árið 1415 var hann lokkaður tik kirkjuþingsins í Konstans þar sem hann var svikinn og brenndur á báli fyrir villukenningar.",
+   "image": "images/artol/7.jpg"
+  },
+  {
+   "title": "SÍÐMIÐALDIR",
+   "body": "1431 e. kr. Jóhanna af Örk brennd á báli. Frakkar stóðu mjög höllum fæti í hundrað ára stríðinu í kringum 1430 þegar ung sveitastúlka kom fram á sjónasviði, Jóhanna af Örk. Henni tókst að létta umsátrinu um Orleans borg árið 1429 á níu dögum og fékk viðurnefnið Mærinn frá Orleans. Bandamenn Englendinga, Búrgundar, handsömuðu hana ári seinna og árið 1431 var hún dæmd fyrir villutrú og brennd á báli í frönsku borginni Rouen eða Rúðuborg.\n\n1453 e. kr. Konstantínópel fellur í hendur múslima. Um miðja 15. öld var farið að halla undan fæti hins forna austrómverska ríkis eða Býsans. Árið 1453 féll höfuðborg ríkisins í hendur múslíma og ríki Ottómana stóð á hátindi.\n\n1455 e. kr. Gutenberg prentar biblíuna. Johann Gutenberg var þýskur eld- og gullsmiður sem fullkomnaði nútíma prenttækni með því að innleiða lausa prentstafi (sem þó höfðu verið þekktir í Kína í fornöld). Um var að ræða mikla byltingu í upplýsingamálum því nú var hægt að prenta bækur og bæklinga í stærra upplagi en hafði áður þekkst. Árið 1455 prentaði hann 42 línu biblíuna, eða Gutenberg biblíuna.\n\n1492 e. kr. Spánverjar reka Mára frá Íberíuskaganum. Á fyrri hluta miðalda skiptist Íberíuskagi á milli ríkjanna sem síðar mynduðu Spán og Portúlag og múslima sem nefndust Márar. Á 15. öld tókst Spánverjum hægt og bítandi að reka Máranna frá Spáni og árið 1492 tókst þeim að sigra þá endanlega við orustuna við Granada.",
+   "image": "images/artol/8.jpg"
+  },
+  {
+   "title": "TIL NÝJA HEIMSINS",
+   "body": "1492 e. kr. Kristófer Kólumbus uppgötvar Nýja heiminn (Ameríku). Kólumbus reyndi að finna nýja siglingaleið til Indlands. Alls fór Kólumbus í fjórar ferðir en í þeirri fyrstu kom hann að landi á Bahama eyjum. Þetta var upphafið að nýlenduvæðingu Spánverja í nýja heiminum. Kólumbus taldi sig hafa fundið Austur-Indíur og kallaði heimamenn því indjána (Indios).\n\n1517 e. Kr. Marteinn Lúther mótmælir aflátsbréfasölu. Munkurinn Marteinn Lúther hengir upp 95 greinum til að mótmæla aflátsbréfasölu á hurð dómkirkjunnar í Wittenberg. Eftir að hann neitaði að taka til baka skrif sín var hann bannfærður af Leo X páfa árið 1520. Í kjölfarið hófst siðabreyting í Evrópu. Marteinn Lúther þýddi biblíuna á þýsku og giftist nunnunni Katrínu von Bora.\n\n1571 e. kr. Orustan við Lepanto. Sameinaðir flotar kaþólsku ríkjanna við Miðjarðarhaf sigra flota Tyrkja (Ottómana) og stöðva frekari útþennslu Tyrkjaveldis við Miðjarðarhaf. Meðal þeirra sem tóku þátt í orustunni var spænski rithöfundurinn Miguel Cervantes en hann missti mátt í annarri hendinni í orustunni.\n\n1582 e. kr. Gregoríska tímatalið tekið upp. Kaþólska kirkjan gerði sér grein fyrir því að villa var í júlíanska tímatalinu. Til að leiðrétta villuna var ákveðið að gera breytingar á tímatalinu, m.a. með að fella niður hlaupár á fjögra alda fresti. Tímatalið er kennt við Gregoríus XIII páfa.",
+   "image": "images/artol/9.jpg"
+  },
+  {
+   "title": "Á ÞRÖSKULDI NÚTÍMANS",
+   "body": "1618 e. kr. Þrjátíu ára stríðið. Ein mesta styrjöld sem hefur farið fram í Evrópu. Upphaflega var það trúarbragðastríð milli mótmælenda og kaþólika en þróaðist í allsherjar Evrópu stríð. Stríðinu lýkur með Vestfalska friðinum 1648.\n\n1620 e. kr. Mayflower kemur til N-Ameríku. Rúmlega 100 pílagrímar flýja England og hefja landnám Evrópumanna í N-Ameríku.\n\n1649 e. kr. Karl I Englandskonungur er tekinn af lífi. Í kjölfar þess að Karl I sendi enska þingið heim árið 1642 braust út borgarastyrjöld. Leiðtogi þingsins er Oliver Cromwell. Árið 1649 handsama hersveitir þingmanna konunginn og láta hálshöggva hann. Í kjölfarið er konungsveldið lagt niður og Oliver Cromwell ríkir sem einræðisherra. Konungsdæmi er svo endurreist árið 1660.\n\n1688 e. kr. Dýrðlega byltingin. Árið 1685 verður hinn kaþólski Jakob II konungur Englands og Skotlands. Háttsettir borgarar á Englandi bjóða tengdasyni Jakobs að steypa tengdaföður sínum af stóli. Vilhjálmur prins af Óraníu lendir með her á Írlandi en Jakob II flýr. Vilhjálmur og kona hans María verður konungur og drottning.",
+   "image": "images/artol/10.jpg"
+  },
+  {
+   "title": "VERÖLD NÝ OG GÓÐ",
+   "body": "1756 e. kr. Sjö ára stríðið. Sannkölluð heimsstyrjöld en átök breiddust út um Evrópu, N-Ameríku, Afríku og Austur Indíur. Átök hófust sem nýlendustríð Breta og Frakka í N-Ameríku 1754. Fleiri Evrópuríki drógust inn í stríðið, s.s. Austurríki, þýsku smáríkin, Rússland og Svíþjóð. Bretar styrktu stöðu sína í stríðinu en Frakkland missti stóran hluta af nýlendum sínum í N-Ameríku.\n\n1776 e. kr. Sjálfstæðisyfirlýsing Bandaríkja N-Ameríku. Þann 4. júlí ákvað meginlandsþing nýlendna Breta í N-Ameríku að lýsa yfir sjálfstæði frá Bretlandi. Thomas Jefferson var aðalhöfundur yfirlýsingarinnar. Í kjölfarið braust út frelsisstríð nýlendnanna.\n\n1783 e. kr. Stofnun Bandaríkja N-Ameríku. Með Parísar samningnum viðurkenndu Bretar sjálfstæði nýlendna N-Ameríku. George Washington varð fyrsti forseti Bandaríkjanna sex árum seinna, 1789.",
+   "image": "images/artol/11.jpg"
+  },
+  {
+   "title": "FRANSKA BYLTINGIN",
+   "body": "1789 e. kr. Franska byltingin hefst. Bylting hefst með árás Parísar múgsins á virkið Bastilluna 14. júlí 1789. Í ágúst samþykkir konungurinn, Loðvík XVI, mannréttindayfirlýsingu og í kjölfarið er komið á þingbundinni konungsstjórn.\n\n1792 e. kr. Lýðveldi stofnað í Frakklandi. Eftir að Loðvík XVI reynir að flýja til Austurríkis er hann settur af. Fylkingar Jakóbína og Gíródína berjast um völdin, Jakóbínar eru róttækir en Gíródínar vilja halda í konungsdæmið. Í kjölfar sigurs Jakóbína 1793 hefst ógnarstjórn undir forystu Maxmillian Robbespierre þeirra með mikilli blóðsúthellingu. Loðvík XVI og drottning hans María Antoinette eru hálfshöggvin í fallöxi 1793.\n\n1795 e. kr. Fimm þjóðstjórar. Árið 1795 er Robbespierre og öðrum Jakóbínum komið frá, og flestir líflátnir, og við stjórn taka fimm þjóðstjórar.\n\n1799 e. kr. Napóleon kemst til valda. Napóleon Bónaparte var vinsæll hershöfðingi sem naut mikillar lýðhylli í Frakklandi. Árið 1799 leiddi hann valdarán og varð fljótt einræðisherra í Frakklandi. Hann setti lagabók (Code Napóelon) og endurbætti embættismanna- og menntakerfið. Árið 1804 krýnir hann sig sem keisara.",
+   "image": "images/artol/12.jpg",
+   "images": [
+    "images/artol/12.jpg",
+    "images/artol/12-2.jpg"
+   ]
+  },
+  {
+   "title": "NAPÓLEONSSTYRJALDIR",
+   "body": "1805 e. kr. Orustan við Trafalgar. Árið 1803 hófust styrjaldir í Evrópu sem hafa verið kenndar við Napóleon. Árið 1805 reyndu Frakkar, og bandamenn þeirra Spánverjar, að sigra flota Breta í von um að gera innrás á Bretlandseyjar. Floti Breta, undir forystu Horatio Nelson, sigrar flota Napóleons undan Trafalgarhöfða undan ströndum Portúgals.\n\n1815 e. kr. Orustan við Waterloo. Eftir misheppnaðan hernaðarleiðangur inn í Rússland 1812 hrökklast Napóelon Bónaparte í útlegð á eyjuna Elbu árið 1814. Hann snýr aftur til Frakklands og ríkti í 100 daga. Andstæðingar hans náðu að sigra Napóleon endanlega við bæinn Waterloo í Belgíu. Herir bandamanna voru undir forystu Hertogans af Wellington.\n\n1830 e. kr. Júlíbyltingin. Í kjölfar vaxandi óánægju með Karl X konungs Frakklands var gerð byltingin og til valda kom frændi hans Loðvík-Filippus af Orléans.\n\n1848 e. kr. Febrúarbyltingin. Í kjölfar vaxandi óánægju með júlíkonungsdæmi Loðvík-Filippus er gerð bylting og Annað lýðveldið stofnað í Frakklandi. Frændi Napóelons Bónaparte, Lúðvík Napóleon, er kosinn forseti en gerist keisari sem Napóleon III þremur árum seinna. Byltingaraldan gengur um alla Evrópu í kjölfar febrúarbyltingarinnar.",
+   "image": "images/artol/13.jpg",
+   "images": [
+    "images/artol/13.jpg",
+    "images/artol/13-2.jpg"
+   ]
+  },
+  {
+   "title": "AÐDRAGANDI NÚTÍMANS",
+   "body": "1861 e. kr. Bandaríska borgarastríðið. Árið 1861 sögðu sjö ríki sig úr Bandaríkjum N-Ameríku og stofnuðu Suðurríkjasambandið (Confederacy). Einkum var það afstaða nýs forseta Bandaríkjanna, Abraham Lincoln, til þrælahalds sem veldur deilum. Stríðinu lauk 1865 með sigri Norðurríkjanna en sex dögum seinna var Abraham Lincoln skotinn til bana af John Wilkes Booth.\n\n1871 e. kr. Parísar kommúnan. Í kjölfar ósigurs Frakka gegn Þjóðverjum stofna hópur róttækra stjórnmálamanna Sósíalískt lýðveldi í París. Herir Frakka börðu niður lýðveldið.\n\n1871 e. kr. Þýska keisaradæmið stofnað. Á meðan þýskar hersveitir sátu um París var keisaradæmið formlega stofnað í Speglasal Versalahallar skammt fyrir utan París. Vilhjálmur konungur Prússlands varð fyrsti keisari sameinaðs Þýskalands. Maðurinn á bak við sameininguna var kanslari Prússlands Otto von Bismarck, stundum kallaður járnkanslarinn.",
+   "image": "images/artol/14.jpg"
+  },
+  {
+   "title": "BELLE ÉPOQUE",
+   "body": "1903 e. kr. Wright bræður fljúga flugvél. Bræðurnir Orville og Wilbur Wright voru áhugamenn sem fyrstir flugu vélknúinni flugvél, Wright flyer I, skammt frá borginni Kitty Hawk í Norður-Carolinu ríki í Bandaríkjunum.\n\n1911 e. kr. Amundsen kemst á Suðurpólinn. Norski landkönnuðurinn Roald Amundsen hafði ætlar sér að komast á Norðurpólinn en þegar hann frétti að Frederick Cook og Robert Peary höfðu komist þangað (sem er umdeilt) þá ákvað hann að snúa sér að Suðurpólnum. Hann fékk skipið Fram lánað hjá norska landkönnuðinum Friðþjófi Nansen. Honum tókst að komast á Suðurpólinn rétt á undan breskum leiðangri undir stjórn Robert Falcon Scott. Leiðangur Falcon-Scott endaði með ósköpum því allir leiðangursmennir dóu á baka leiðinni.\n\n1912 e. kr. Skemmtiferðarskipið Titanic ferst. Titanic var stærsta skip heims þegar það lagði upp í jómfrúarferð sína undir stjórn hins reynda skipherra E.J. Smith. Skipið sigldi á ísjaka undan ströndu Nýfundnalands og sökk í kjölfarið.",
+   "image": "images/artol/15.jpg"
+  },
+  {
+   "title": "NORÐURÁLFU ÓFRIÐURINN MIKLI",
+   "body": "1914 e. kr. Frans Ferdinand myrtur. Arftaki Austurríkis-Ungverjalands Frans Ferdinand erkihertogi var myrtur ásamt konu sinni í borginni Sarajevó. Morðinginn Gavrilo Princip hafði tengsl við serbnesku þjóðernishreyfingu Svörtu höndina. Í kjölfarið brýst út stríð milli Austurríkis-Ungverjalands og Serbíu og svo stríð víðar um Evrópu.\n\n1916 e. kr. Orustan við Somme. Mannskæðasta orusta fyrri heimsstyrjaldar. Háð í Frakklandi.\n\n1916 e. kr. Orustan við Jótlandssíðu. Mesta sjóorusta fyrr og síðar milli flota Breta og Þjóðverja.\n\n1915 e. kr. Lúsitaníu sökkt. Þýskur kafbátur sökkti breska skemmtiferðaskipinu Lúsitaníu. Fjöldi bandarískra ríkissborgara fórst og tveimur árum síðar hófu Bandaríkin þátttöku í stríðinu.\n\n1919 e. kr. Versalasamningarnir. Samið var um vopnahlé í fyrri heimsstyrjöldinni þann 11. nóvember árið 1918. Ári seinna komu sigurvegarar stríðsins og sömdu samninga sem ríkisstjórn Þýskalands var neydd til að skrifa undir. Þýskaland var sett í skuldaklafa sem stuðlaði að mörgu leyti að valdatöku nasista síðar og leiddu til seinni heimsstyrjaldarinnar.",
+   "image": "images/artol/16.jpg"
+  },
+  {
+   "title": "ÖLD ÖFGANNA",
+   "body": "1917 e. kr. Byltingar í Rússlandi. Í febrúar 1917 er gerð bylting í Rússlandi og keisaranum Nikuláusi II er steypt af stóli. Borgaraleg ríkisstjórn kemst til valda en í október 1917 leiða bolsévikar, undir forystu Vladimir Lenín, aðra byltingu og að þessu sinni komast þeir til valda og keisarafjölskyldan er tekinn af lífi.\n\n1922 e. kr. Sovétríkin stofnuð. Í kjölfar byltingarinnar 1917 braust út borgarastríð en að því loknu stofna bolsévikar, nú kallaðir kommúnistar, Sovétríkin. Vladimir Lenín er leiðtogi þeirra, en hann deyr 1924. Í valdabaráttu sem fylgir tekst Jósef Stalín að komast til valda og bolar Leon Trotskíj í útlegð og lætur myrða hann að lokum í Mexíkó árið 1940 með ísnál.\n\n1923 e. kr. Bjórkjallarauppreisnin. Adolf Hitler, ungur leiðtogi þýsks smáflokks nasistaflokksins, reynir valdarán í Munchen höfuðborg Bæjaralands í Þýskalandi. Valdaránið misheppnast og Hitler er dæmdur í fangelsi þar sem hann ritar Mein Kampf, eða Baráttan mín.\n\n1929 e. kr. Kreppan mikla. Í kjölfar hruns á verðbréfamörkuðum á Wall Street í New York, svarta þriðjudaginn 1929. Kreppan hafði mikil áhrif um allan heim, sérsaklega í Þýskalandi.",
+   "image": "images/artol/17.jpg"
+  },
+  {
+   "title": "SEINNI HEIMSSTYRJÖLD",
+   "body": "1933. e. kr. Hitler kemst til valda í Þýskalandi. Þýski Nasistaflokkurinn naut lítils fylgis þar til kreppan mikla fór að bíta í Þýskalandi. Í kosningunum 1932 minnkaði þó fylgi flokksins en fylgi kommúnista óx. Íhaldsflokkarnir ákváðu að gera Hitler að kanslara 1933 í samsteypustjórn. Hitler sneri á þá tók alræðisvald 1933 og útnefndi sjálfan sig sem leiðtoga Þýskalands, Fuhrer, eftir að forseti Weimar lýðveldisins dó, Paul von Hindenburg árið 1934.\n\n1938 e. kr. Munchen fundurinn. Í kjölfar hernáms Þjóðverja á Súdeta héröðunum í Tékkóslóvakíu reyndi breski forsætisráðherran Neville Chamberlain að afstýra styrjöld með því að ganga að kröfum Hitlers í von um að Hitler láti af frekari útþennslu. Hitler sveik samkomulagið stuttu síðar.\n\n1939 e. kr. Seinni heimsstyrjöldin hefst. Þann 1. september hófu Þjóðverjar sókn inn í Pólland og um miðjan mánuðinn ráðast Sovétríkin inn í Pólland – í kjölfar óvænts griðarsáttmála 1. ágúst 1939 -.\n\n1941 e. kr. Árás Japana á Perluhöfn. Í desember 1941 gerðu Japanir óvænta árás á flotastöð Bandaríkjanna á Perluhöfn á Hawaii. Þar með hófst þátttaka Bandaríkjanna í seinni heimsstyrjöldinni.\n\n1945 e. kr. Kjarnorkusprengjum varpað á Hiroshima og Nagasaki. Sprengjunni Litla snáða (Little boy) varpað á Hiroshima úr flugvélinni Enola Gay og Bockscar varpaði ístrubelgnum (Fat man) á Nagasaki. Japan gafst upp í kjölfarið.",
+   "image": "images/artol/18.jpg"
+  },
+  {
+   "title": "FRELSISBARÁTTA",
+   "body": "1945 e. kr. Sameinuðu þjóðirnar stofnaðar. Samkvæmt Versalasamningnum var Þjóðarbandalagið stofnað (League of Nations) en það reyndist ekki vel, þannig að 51 ríki stofnuðu Sameinuðu þjóðirnar í San Fransisco 25. apríl. Sigurvegarar seinni heimsstyrjaldar hafa neitunarvald auk þess að eiga fastasæti í öryggisnefnd Sameinuðu þjóðanna, það eru Kína, Sovétríkin, Bretland, Bandaríkin og Frakkland.\n\n1947 e. kr. Indland verður sjálfstætt. Indverjar höfðu lengi barist fyrir sjálfstæði, en leiðtogi frelsishreyfingar þeirra var Mohatmas Gandhi. Árið 1947 var ákveðið að stofna tvö ríki Indland sem yrði hindúaríki og Pakistan sem yrði múslimaríki. Skiptingin var ekki án blóðsúthellinga. Forsætisráðherra Indlands var Jawaharlal Nehru en leiðtogi Pakistana var Muhammad Ali Jinnah.\n\n1948 e. kr. Ísrael verður sjálfstætt. Á fyrri hluta 20. aldar fluttu fjölmargir gyðingar til Palestínu og vildu stofna þar ríkið Ísrael. Í kjölfar seinni heimsstyrjaldarinnar tók baráttan kipp og árið 1948 lýsti Ísrael yfir sjálfstæði og David Ben-Gurion varð fyrsti leiðtogi ríkisins. Í kjölfarið braust út stríð en arabaríkin í nágrenni Ísrael vildu koma í veg fyrir sjálfstæði Ísrael. Ísrael sigraði.\n\n1949 e. kr. Alþýðulýðveldið Kína er stofnað. Borgarastríð hafði ríkt í Kína frá 1927 fyrir utan tímabilið þar sem Japanir réðust inn í Kína. Kommúnistar undir forystu Maó Zedong unnu sigur á Kuomintang hreyfingunni; sem stofnuðu ríki á Tawain. Maó varð leiðtogi Kína og ríkti þar til dauðadags 1973.",
+   "image": "images/artol/19.jpg"
+  },
+  {
+   "title": "KALDA STRÍÐIÐ",
+   "body": "1950 e. kr. Kóreustríðið. Eftir sigur Bandaríkjana og Sovétmanna gegn Japönum var Kóreuskaganum skipt í tvennt. Í suðurhluta var stofnað ríki hliðhollt Bandaríkjunum en í norðurhlutuna stofnaði Kim Il-sung leppríki Sovétríkjanna. Árið 1950 réðst Norður-Kórea inn í Suður-Kóreu en með hjálp Sameinuðu þjóðanna og sérstaklega Bandaríkjanna tókst að reka Norður-Kóreumenn til baka en eftir að Kínverjar blönduðust í stríðið var samið vopnahlé árið 1953, sem enn stendur.\n\n1953 e. kr. Stalín deyr. Enn alræmdasti einræðisherra á 20. öld var Jósef Stalín. Ógnarstjórn hans lauk 1953 þegar hann lést. Í kjölfarið komst Nikita Krútsjof til valda og árið 1956 fordæmdi hann stjórnartíð Stalíns með hinni svo nefndu leyniræðu.\n\n1956 e. kr. Sputnik I fyrsta gervitunglið. Fyrsta gervitunglinu var skotið á loft 1956 af Sovétríkjunum. Sovétríkin tóku þar með forskot í geimkapphlaupinu.\n\n1949 e. kr. Atlantshafsbandalagið NATO stofnað. Tólf ríki stofnuðu varnarbandalagið í Washington, þ.á.m. Ísland. Sovétríkin stofnuðu hernaðarbandalag árið 1955 sem var kallað Varsjárbandalagið.",
+   "image": "images/artol/20.jpg",
+   "images": [
+    "images/artol/20.jpg",
+    "images/artol/20-2.jpg"
+   ]
+  },
+  {
+   "title": "KALDA STRÍÐIÐ (FRH.)",
+   "body": "1961 e. kr. Berlínarmúrinn reistur. Táknmynd Kalda stríðsins var múr sem reistur var til að halda aftur af flótta fólks frá Austur-Þýskalandi til Vestur-Berlínar. Fall múrsins 1989 varð táknmynd hruns Sovétríkjanna og austurblokkarinnar.\n\n1957 e. kr. Rómar sáttmálinn. Forveri Evrópusambandsins var Kola- og stálbandalagið sem sex ríki Evrópu gerðu með sér 1953. Með Rómarsáttmálanum var skrefið tekið lengra og má líta á upphaf ESB þar. Löndn sem skrifuðu undir voru: Belgía, Frakkland, Ítalía, Lúxemborg, Holland og Vestur-Þýskaland.\n\n1961 e. kr. Fyrsti maðurinn út í geim. Júrí Gagarín, sovéskur geimfari, varð fyrstur manna til að stýra mönnuðu geimfari, Vostok I, út í geim.\n\n1962 e. kr. Kúbudeilan. Árið 1959 komst Fidel Castro til valda á Kúbu og tók upp samband við Sovétríkin. Árið 1962 fluttu Sovétmenn eldflaugar á Kúbu og í 13 daga var heimurinn á barmi kjarnorkustyrjaldar. Að lokum náðist samkomulag um að fjarlægja flaugarnar gegn því að Bandaríkin myndu ekki ráðast gegn Kúbu og einnig að bandarískar eldflaugar í Tyrklandi yrðu fjarlægðar.\n\n1963 e. kr. John F. Kennedy myrtur. John F. Kennedy Bandaríkjaforseti heimsótti Dallas Texas í nóvember 1963. Á leið um borgina var hann skotinn tveimur skotum. Lee Harvey Oswald var grunaður um verknaðinn en var skotinn tveimur dögum seinna af næturklúbba eigandanum Jack Ruby. Nefnd sem Lyndon B. Johnson skipaði til að rannsaka morðið – Warren nefndin – komst að þeirri niðurstöðu að Lee Harvey Oswald hefði verið einn að verki. Um það hefur verið deilt síðan.",
+   "image": "images/artol/21.jpg"
+  },
+  {
+   "title": "TIL NÝRRA HEIMA",
+   "body": "1969 e. kr. Maður stígur fæti á tunglið. Sovétmenn höfðu leitt geimkapphlaupið til að byrja með en John F. Kennedy setti Bandaríkjunum það markmið að senda mannað geimfar til tunglsins. Þann 20. júlí lenti geimfarið Örnin (Eagle) á tunglinu sem hluti af Apollo 11 leiðangrinum. Fyrstur til að stíga fæti á tunglið var fararstjórinn Neil Armstrong, næstur kom Buzz Aldrin en Michael Collins var um kyrrt í móðurflauginni.\n\n1974 e. kr. Watergate hneykslið. Árið 1972 brutust menn inn í höfuðstöðvar bandaríska demókrataflokksins í Watergate byggingunni í Washington. Blaðamenn á blaðinu Washington Post – Carl Bernstein og Bob Woodward – með hjálp uppljóstrar innan FBI komust á snoðir um að málið tengdist Richard Nixon forseta Bandaríkjanna sem sagði af sér – fyrsti og eini forseti Bandaríkjanna – árið 1974.\n\n1986 e. kr. Tjérnóbyl slysið. Árið 1979 hafði orðið kjarnorkuslys í Bandaríkjunum – Three Mile Island en árið 1986 var sprenging í Tjérnóbyl kjarnorkuverinu – nú í Úkraínu – þá í Sovétríkjunum. Sovétmenn létu ekki uppi strax alvarleika slysins en geilsamengun mældist víða í Evrópu áður en Sovétmenn upplýstu um að slys hefði orðið.\n\n1989 e. kr. Berlínarmúrinn fellur. Árið 1989 féll Berlínar múrinn. Kommúnistastjórnir ríkjanna í Austur-Evrópu féllu hver af öðrum, einkum þegar kom í ljós að Sovétríkin ætluðu ekki að beita hervaldi til að halda austurblokkinni saman. Sovétríkin voru lögð niður í desember 1991.",
+   "image": "images/artol/22.jpg",
+   "images": [
+    "images/artol/22.jpg",
+    "images/artol/22-2.jpg"
+   ]
+  },
+  {
+   "title": "UM ALDAMÓT",
+   "body": "1994 e. kr. Nelson Mandela forseti S-Afríku. Nelson Mandel var leiðtogi Afríska þjóðarráðsins, stærsta stjórnmálaafl svarta meirihlutans í S-Afríku. Síðan 1948 var í gildi aðskilnaðarstefna í S-Afríku. Nelson Mandela var fangelsaður í 27 ár á Robben eyju. Árið 1994 fengu svartir í fyrsta sinn að kjósa og var Nelson Mandela kjörinn fyrsti svarti forseti Suður-Afríku.\n\n2001 e. kr. Hryðjuverkaárásin 11. september. Þann 11. september 2001 flugu tvær flugvélinar, undir stjórn flugræningja, á sitt hvorn Tvíburaturnana í New York (World Trade Center). Þriðja flugvél lenti á Pentagon en fjóðra brotlenti í Pennsylvaníu. Í kjölfarið lýstu Bandaríkin yfir stríði gegn hryðjuverkum og reyndu að myrða leiðtoga al-Qaeda samtakanna, Osama bin Laden. Bin Laden var að lokum myrtur í Pakistan árið 2011.",
+   "image": ""
+  }
+ ]
+}

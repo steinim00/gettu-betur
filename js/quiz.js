@@ -3400,17 +3400,22 @@ function opnaVerkefni(verkefniId, verkefni) {
       h.textContent = glaera.title;
       kafli.appendChild(h);
 
-      if (glaera.image) {
+      // Ein mynd (image) eða fleiri (images) - fleiri myndir birtast hlið við hlið.
+      const myndir = glaera.images?.length ? glaera.images : glaera.image ? [glaera.image] : [];
+      const myndaHolf = myndir.length > 1 ? document.createElement("div") : kafli;
+      if (myndir.length > 1) myndaHolf.className = "glaera-myndir";
+      myndir.forEach((slod) => {
         const mynd = document.createElement("img");
-        mynd.src = glaera.image;
+        mynd.src = slod;
         mynd.alt = glaera.title;
         mynd.loading = "lazy";
         // Standandi myndir (t.d. kvikmyndaplaköt) eru sýndar í heild í stað þess að vera skornar.
         mynd.addEventListener("load", () => {
           if (mynd.naturalHeight > mynd.naturalWidth) mynd.classList.add("glaera-standandi");
         });
-        kafli.appendChild(mynd);
-      }
+        myndaHolf.appendChild(mynd);
+      });
+      if (myndaHolf !== kafli) kafli.appendChild(myndaHolf);
 
       const p = document.createElement("p");
       p.textContent = glaera.body;
