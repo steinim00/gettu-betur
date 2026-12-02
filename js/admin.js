@@ -793,6 +793,7 @@ const aefingaSvar = new Map(); // spurningaID -> svar til að sýna upplesara
 let notadarAefingaSpurningar = new Set(); // hafa komið á fyrri æfingu
 let nadustEkkiAdur = []; // [{ questionId, texti }] sem náðust ekki á fyrri æfingum (nýjasta fyrst)
 let nadustEkkiSidustuTvaer = []; // náðust ekki á síðustu tveimur æfingum (og ekki náð seinna) - fara með í næstu
+let aefingarIPasu = new Set(); // náðust ekki tvær æfingar í röð - í pásu á næstu æfingu
 
 function synilegtSvar(svor) {
   const s = (svor || [])[0] || "";
@@ -824,16 +825,18 @@ function stokka(fylki) {
 }
 
 // Draga hraðapakka: ~25 spurningar í pakka (sjá UMFERD_STAERD). Spurningar sem náðust ekki á síðustu tveimur
-// æfingum fara alltaf með (nema þær hafi náðst seinna skiptið) og dreifast um fremri hluta listans svo þær
-// komi örugglega upp; ólesnar spurningar sem eru þegar á listanum ganga svo fyrir, síðan nýjar, síðan notaðar.
+// æfingum fara alltaf með (nema þær hafi náðst seinna skiptið) og dreifast af handahófi frá 6. spurningu (fyrstu 5
+// eru aðrar spurningar) um fremri hluta listans svo þær komi örugglega upp. Spurningar í pásu (náðust ekki tvær
+// æfingar í röð) koma ekki. Ólesnar spurningar sem eru þegar á listanum ganga svo fyrir, síðan nýjar, síðan notaðar.
 const AEFING_PAKKI = 25;
+const AEFING_FYRSTU_ANNARS = 5;
 document.getElementById("aefingDragaBtn").addEventListener("click", async () => {
   await finnaGraenadeildarVerkefni();
   const pakkar = Math.max(1, Math.min(20, parseInt(aefingFjoldi.value, 10) || 10));
   const mark = pakkar * AEFING_PAKKI;
   const merktar = valdarAefingSpurningar.filter((s) => s.rett !== null);
   const olesnar = valdarAefingSpurningar.filter((s) => s.rett === null);
-  const iNotkun = new Set(merktar.map((s) => s.questionId));
+  const iNotkun = new Set([...merktar.map((s) => s.questionId), ...aefingarIPasu]);
   const missir = nadustEkkiSidustuTvaer
     .filter((s) => !iNotkun.has(s.questionId))
     .map((s) => ({ questionId: s.questionId, texti: s.texti, grNr: s.grNr || null, rett: null }));
@@ -845,14 +848,18 @@ document.getElementById("aefingDragaBtn").addEventListener("click", async () => 
   const nyjar = stokka(lausar.filter((s) => !notadarAefingaSpurningar.has(s.id))).map(sem);
   const notadar = stokka(lausar.filter((s) => notadarAefingaSpurningar.has(s.id))).map(sem);
   const adrar = [...adurOlesnar, ...nyjar, ...notadar];
-  const fremst = stokka([...missir, ...adrar.slice(0, missir.length)]);
-  const listi = [...fremst, ...adrar.slice(missir.length)].slice(0, Math.max(mark, missir.length));
+  const fyrstu = missir.length ? adrar.slice(0, AEFING_FYRSTU_ANNARS) : [];
+  const restin = adrar.slice(fyrstu.length);
+  const blanda = stokka([...missir, ...restin.slice(0, missir.length)]);
+  const listi = [...fyrstu, ...blanda, ...restin.slice(missir.length)].slice(0, Math.max(mark, fyrstu.length + blanda.length));
   valdarAefingSpurningar = [...merktar, ...listi];
   const fjNyjar = listi.filter((s) => !notadarAefingaSpurningar.has(s.questionId)).length;
+  const fjPasa = [...aefingarIPasu].filter((id) => graenadeildarSpurningar.some((s) => s.id === id)).length;
   aefingDragaStada.textContent =
     `${listi.length} spurningar í ${pakkar} hraðapökkum: ${missir.length} sem náðust ekki á síðustu tveimur æfingum` +
-    ` + ${listi.length - missir.length} aðrar (${fjNyjar} hafa aldrei komið á æfingu). ` +
-    `${graenadeildarSpurningar.filter((s) => !notadarAefingaSpurningar.has(s.id) && !valdarAefingSpurningar.some((v) => v.questionId === s.id)).length} ónotaðar eftir af ${graenadeildarSpurningar.length}.`;
+    ` (af handahófi frá ${AEFING_FYRSTU_ANNARS + 1}. spurningu) + ${listi.length - missir.length} aðrar (${fjNyjar} hafa aldrei komið á æfingu).` +
+    (fjPasa ? ` ${fjPasa} í pásu (náðust ekki tvær æfingar í röð).` : "") +
+    ` ${graenadeildarSpurningar.filter((s) => !notadarAefingaSpurningar.has(s.id) && !valdarAefingSpurningar.some((v) => v.questionId === s.id)).length} ónotaðar eftir af ${graenadeildarSpurningar.length}.`;
   renderValdarAefingSpurningar();
   merkjaAefingBreytta();
   saekjaAefingaSvor();
@@ -1335,9 +1342,19 @@ async function hladaAefingasogu() {
   }));
   nadustEkkiAdur = [...sidastaStada.values()].filter((sp) => sp.rett === false).reverse();
   // Síðustu tvær æfingar: nýjasta niðurstaða hverrar spurningar ræður (náðist hún seinna skiptið er henni sleppt).
-  const tvaer = new Map();
-  aefingar.slice(-2).forEach((a) => (a.spurningar || []).forEach((sp) => tvaer.set(sp.questionId, sp)));
-  nadustEkkiSidustuTvaer = [...tvaer.values()].filter((sp) => sp.rett === false);
+  // Spurning sem náðist ekki á BÁÐUM síðustu æfingum fer í pásu (kemur ekki á næstu æfingu); eftir pásuna
+  // telst hún aftur "náðist ekki" á síðustu tveimur og kemur þá sjálfkrafa aftur.
+  const [eldri, nyrri] = aefingar.length >= 2 ? aefingar.slice(-2) : [null, aefingar[aefingar.length - 1]];
+  const iEldri = new Map((eldri?.spurningar || []).map((sp) => [sp.questionId, sp]));
+  const iNyrri = new Map((nyrri?.spurningar || []).map((sp) => [sp.questionId, sp]));
+  nadustEkkiSidustuTvaer = [];
+  aefingarIPasu = new Set();
+  new Set([...iEldri.keys(), ...iNyrri.keys()]).forEach((id) => {
+    const a = iEldri.get(id);
+    const b = iNyrri.get(id);
+    if (a?.rett === false && b?.rett === false) aefingarIPasu.add(id);
+    else if (b ? b.rett === false : a?.rett === false) nadustEkkiSidustuTvaer.push(b || a);
+  });
   const haestaNr = Math.max(0, ...[...sidastaStada.values()].map((sp) => sp.grNr || 0));
   if (haestaNr) {
     aefingFraNr.value = haestaNr + 1;

@@ -5338,3 +5338,69 @@ body.upplestur-opinn {
 .upplestur-vista:disabled {
   opacity: 0.7;
 }
+
+/* Prófborði á Heim - opið próf, áberandi efst */
+#profBordiSvaedi[hidden] {
+  display: none;
+}
+
+.prof-bordi {
+  margin-bottom: 18px;
+  padding: 24px 26px;
+  background: var(--litur-lime);
+  color: #161616;
+  border: 3px solid var(--litur-svart);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.prof-bordi.skilad {
+  background: var(--litur-korti);
+  box-shadow: none;
+}
+
+.prof-bordi-merki {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+#profBordiSvaedi .prof-bordi h3 {
+  margin: 6px 0 4px;
+  font-size: 1.6rem;
+  color: #161616;
+}
+
+#profBordiSvaedi .prof-bordi p {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  color: #2b2b2b;
+}
+
+.prof-bordi.skilad p {
+  margin-bottom: 0;
+}
+
+.prof-bordi-takki {
+  width: 100%;
+  padding: 16px 22px;
+  border: none;
+  border-radius: 999px !important;
+  background: var(--litur-svart);
+  color: var(--litur-lime);
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.prof-bordi-takki:hover {
+  transform: translateY(-1px);
+}
+
+.prof-bordi-takki:focus-visible {
+  outline: 3px solid var(--litur-svart);
+  outline-offset: 3px;
+}

@@ -16,7 +16,8 @@ import {
   deleteField,
   increment,
   serverTimestamp,
-  Timestamp
+  Timestamp,
+  onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const notandaNafn = document.getElementById("notandaNafn");
@@ -598,6 +599,7 @@ vaktaInnskraningu({ requireAuth: true }, (user, gogn) => {
     // stöðu um leið og þau koma inn, frekar en að þurfa að smella á hnapp.
     synaSvaedi("minstada");
     hladaMinaStodu();
+    byrjaProfVakt();
     // Nýja útlitið: farið á síðuna sem slóðin (#...) vísar á.
     if (betaVirkt) {
       if (betaUpphafsLeid !== "heim") betaFaraI(betaUpphafsLeid);
@@ -2776,6 +2778,8 @@ async function hladaMinaStodu() {
 
   birtaVikuAherslu(verkefnaSnap);
   birtaServerkefni(verkefnaSnap, notandaGogn);
+  profBordiGogn.skilad = notandaGogn.profSkilad || {};
+  birtaProfBorda();
   if (betaVirkt) birtaMittEfni(notandaGogn.ahugavertTek || {});
 
   // Núverandi óvistaður skjátími (síðan á síðustu skrifum) talinn með svo talan sé lifandi.
@@ -3036,6 +3040,67 @@ function opnaSpurningarBeint(verkefniId, verkefni, hoppaIOsvaradar = true) {
 // núna "Hraðaspurningar". Finnur verkefnið með titilleit, svo ekkert
 // harðkóðað skjal-ID þarf að uppfæra ef verkefnið er endurskapað.
 const VIKU_AHERSLA_LEIT = "hraðaspurningar";
+// --- Prófborði á Heim: opið próf nemandans birtist áberandi efst um leið og þjálfarinn opnar það ---
+// Fylgst er með verkefnum nemandans í rauntíma (onSnapshot) svo borðinn birtist án þess að endurhlaða síðuna.
+const profBordiSvaedi = document.getElementById("profBordiSvaedi");
+const profBordiGogn = { prof: [], skilad: {} };
+let profVakt = null;
+function byrjaProfVakt() {
+  if (profVakt || !notandi || erAdminNotandi) return;
+  profVakt = onSnapshot(
+    query(collection(db, "verkefni"), where("leyfdirNotendur", "array-contains", notandi.uid)),
+    (snap) => {
+      profBordiGogn.prof = snap.docs.filter((d) => d.data().tegund === "prof").map((d) => ({ id: d.id, v: d.data() }));
+      birtaProfBorda();
+    },
+    (villa) => console.warn("Prófvakt", villa)
+  );
+}
+function birtaProfBorda() {
+  profBordiSvaedi.innerHTML = "";
+  profBordiGogn.prof
+    .filter(({ v }) => v.active && v.profHopur)
+    .forEach(({ id, v }) => {
+      const skilad = !!profBordiGogn.skilad[id];
+      const yfirfarid = skilad && erProfYfirfarid(v);
+      const bordi = document.createElement("div");
+      bordi.className = "prof-bordi" + (skilad ? " skilad" : "");
+      const merki = document.createElement("span");
+      merki.className = "prof-bordi-merki";
+      merki.textContent = skilad ? "📝 Prófinu skilað ✓" : "📝 Prófið er opið";
+      const titill = document.createElement("h3");
+      titill.textContent = v.title;
+      const lysing = document.createElement("p");
+      lysing.textContent = yfirfarid
+        ? "Þjálfarinn hefur farið yfir prófið."
+        : skilad
+          ? "Þjálfarinn fer yfir prófið - niðurstaðan birtist þegar yfirferð er lokið."
+          : `${v.fjoldiSpurninga || 10} spurningar · svaraðu öllum og ýttu svo á Skila`;
+      bordi.append(merki, titill, lysing);
+      if (!skilad || yfirfarid) {
+        const takki = document.createElement("button");
+        takki.type = "button";
+        takki.className = "prof-bordi-takki";
+        takki.textContent = yfirfarid ? "Sjá niðurstöðuna →" : "Byrja prófið →";
+        takki.addEventListener("click", () => window.open(`leikur.html?prof=${encodeURIComponent(id)}`, "gettu-betur-prof"));
+        bordi.appendChild(takki);
+      }
+      profBordiSvaedi.appendChild(bordi);
+    });
+  profBordiSvaedi.hidden = !profBordiSvaedi.children.length;
+}
+// Þegar nemandinn kemur aftur í flipann (t.d. eftir að hafa skilað í prófflipanum) er skilastaðan uppfærð.
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState !== "visible" || !notandi || erAdminNotandi || profBordiSvaedi.hidden) return;
+  try {
+    const snap = await getDoc(doc(db, "users", notandi.uid));
+    profBordiGogn.skilad = snap.data()?.profSkilad || {};
+    birtaProfBorda();
+  } catch (villa) {
+    console.warn(villa);
+  }
+});
+
 // Sérverkefni: glærur og 10 spurningar sem þjálfarinn hefur valið sérstaklega fyrir nemandann
 // (verkefni með serverkefni: true, takmörkuð við hann - sjá scripts/serverkefni.js). Birtist á Heim undir
 // könnuninni og helst þar þar til þjálfarinn tekur það út (active: false eða serverkefni tekið af).
