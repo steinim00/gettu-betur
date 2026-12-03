@@ -1008,6 +1008,8 @@ async function sotaAhugavertGogn() {
   ahugavertGogn = snap.docs
     .map((d) => ({ id: d.id, ...d.data() }))
     .filter((g) => /^https?:\/\//i.test(g.slod || ""))
+    // birtistFra: tímasettur hlekkur (t.d. næsta keppni) sést nemendum ekki fyrr en á þeim tíma.
+    .filter((g) => erAdminNotandi || !g.birtistFra?.toMillis || g.birtistFra.toMillis() <= Date.now())
     .sort((a, b) => (a.createdAt?.toMillis?.() ?? 0) - (b.createdAt?.toMillis?.() ?? 0));
   ahugavertHladid = true;
 }

@@ -4867,6 +4867,11 @@ async function hladaAhugavert() {
     const tr = document.createElement("tr");
     const titillTd = document.createElement("td");
     titillTd.textContent = `${gogn.takn ? gogn.takn + " " : ""}${gogn.titill}`;
+    const birtist = gogn.birtistFra?.toMillis?.();
+    if (birtist && birtist > Date.now()) {
+      const t = new Date(birtist);
+      titillTd.textContent += ` (birtist ${t.getDate()}.${t.getMonth() + 1}. kl. ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")})`;
+    }
     const flokkurTd = document.createElement("td");
     flokkurTd.textContent = gogn.flokkur || "Annað";
     const slodTd = document.createElement("td");
