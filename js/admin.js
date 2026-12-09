@@ -3137,7 +3137,14 @@ function birtaProfHopa(verkefnaSnap, notendurSnap) {
       skilabod.textContent = opna ? "Opna…" : "Loka…";
       try {
         await stillaProfHop(hopur.prof, opna);
-        skilabod.textContent = opna ? "Opið ✓ - nemendur sjá prófið þegar þeir opna/endurhlaða síðuna." : "Lokað ✓";
+        if (opna) skilabod.textContent = "Opið ✓ - prófið birtist strax á forsíðunni hjá nemendunum.";
+        else {
+          skilabod.textContent = "Lokað ✓ - gef einkunnir…";
+          const { einkunnir, iAefingu } = await gefaEinkunnOgBaetaIAefingu(hopur.prof, nofn);
+          skilabod.textContent =
+            `Lokað ✓ Einkunnir: ${einkunnir.join(" · ")}. ` +
+            (iAefingu ? `${iAefingu} röngum svörum bætt í æfingu dagsins (frá 6. spurningu).` : "Engin röng svör til að bæta í æfinguna.");
+        }
         hladaAllt();
       } catch (villa) {
         console.error(villa);
@@ -3297,6 +3304,81 @@ async function hladaProfYfirferd(prof, nofn, svaedi) {
   });
 }
 
+// Við lokun prófs: allar ómerktar spurningar fá sjálfvirkt mat (sama svarathugun og í appinu; autt/ósvarað = rangt)
+// svo hver nemandi fær einkunn strax, og röngu svörin fara í æfingu dagsins (upplesturslistann á Æfing-flipanum).
+// Það sem þjálfarinn hefur þegar merkt handvirkt stendur óbreytt.
+async function gefaEinkunnOgBaetaIAefingu(prof, nofn) {
+  const inn = (safn, ids) => getDocs(query(collection(db, ...safn), where(documentId(), "in", ids)));
+  const einkunnir = [];
+  const villur = [];
+  for (const p of prof) {
+    const uid = (p.leyfdirNotendur || [])[0];
+    const qSnap = await getDocs(query(collection(db, "questions"), where("verkefniId", "==", p.id)));
+    const ids = qSnap.docs.map((d) => d.id).sort();
+    if (!ids.length) continue;
+    const [vSnap, aSnap, tSnap, uSnap] = await Promise.all([
+      getDoc(doc(db, "verkefni", p.id)),
+      inn(["answers"], ids),
+      uid ? inn(["users", uid, "attempts"], ids) : Promise.resolve({ docs: [] }),
+      uid ? getDoc(doc(db, "users", uid)) : Promise.resolve(null)
+    ]);
+    const yfirferd = { ...(vSnap.data()?.yfirferd || {}) };
+    const fjoldiSvarad = uSnap?.data()?.fjoldiSvarad || 0;
+    const breytingar = {};
+    const endurtaka = {};
+    ids.forEach((id) => {
+      if (yfirferd[id] === undefined) {
+        const svar = tSnap.docs.find((d) => d.id === id)?.data().svar;
+        const rett = aSnap.docs.find((d) => d.id === id)?.data().correctAnswers || [];
+        yfirferd[id] = svar !== undefined && svar !== SLEPPT_MERKI && erSvarRett(svar, rett);
+        breytingar[`yfirferd.${id}`] = yfirferd[id];
+        if (!yfirferd[id]) endurtaka[`endurtaka.${id}`] = fjoldiSvarad + 5;
+      }
+      if (yfirferd[id] === false) villur.push({ questionId: id, texti: qSnap.docs.find((d) => d.id === id).data().text });
+    });
+    await Promise.all([
+      Object.keys(breytingar).length ? updateDoc(doc(db, "verkefni", p.id), breytingar) : null,
+      uid && Object.keys(endurtaka).length ? updateDoc(doc(db, "users", uid), endurtaka) : null
+    ]);
+    einkunnir.push(`${nofn.get(uid) || "?"} ${ids.filter((id) => yfirferd[id]).length}/${ids.length}`);
+  }
+  const iAefingu = await baetaIAefingu(villur);
+  return { einkunnir, iAefingu };
+}
+
+// Bætir spurningum í upplesturslista æfingarinnar (drögin): af handahófi frá 6. ólesnu spurningu, eins og
+// spurningar sem náðust ekki á síðustu æfingum. Spurningar sem eru þegar á listanum bætast ekki við aftur.
+async function baetaIAefingu(nyjarSp) {
+  if (!nyjarSp.length) return 0;
+  const raða = (listi) => {
+    const til = new Set(listi.map((s) => s.questionId));
+    const nyjar = nyjarSp
+      .filter((v) => !til.has(v.questionId) && til.add(v.questionId))
+      .map((v) => ({ questionId: v.questionId, texti: v.texti, grNr: null, rett: null }));
+    const merktar = listi.filter((s) => s.rett !== null);
+    const olesnar = listi.filter((s) => s.rett === null);
+    const fyrstu = olesnar.slice(0, AEFING_FYRSTU_ANNARS);
+    const restin = olesnar.slice(fyrstu.length);
+    const blanda = stokka([...nyjar, ...restin.slice(0, nyjar.length)]);
+    return { listi: [...merktar, ...fyrstu, ...blanda, ...restin.slice(nyjar.length)], fjoldi: nyjar.length };
+  };
+  if (aefingDrogVirk) {
+    // Æfing-flipinn er þegar hlaðinn í þessum flipa - breyta listanum í minni svo hann yfirskrifist ekki.
+    const r = raða(valdarAefingSpurningar);
+    valdarAefingSpurningar = r.listi;
+    renderValdarAefingSpurningar();
+    saekjaAefingaSvor();
+    await vistaAefingarDrogIGrunn();
+    return r.fjoldi;
+  }
+  const ref = doc(db, "graenadeildinAefingar", AEFING_DROG_ID);
+  const snap = await getDoc(ref);
+  const d = snap.exists() ? snap.data() : { dagsetning: "", maettir: [] };
+  const r = raða(d.spurningar || []);
+  await setDoc(ref, { ...d, t: Date.now(), spurningar: r.listi });
+  return r.fjoldi;
+}
+
 async function stillaProfHop(prof, opna) {
   const ids = prof.map((p) => p.id);
   const spurningar = [];
@@ -3305,7 +3387,8 @@ async function stillaProfHop(prof, opna) {
     snap.forEach((d) => spurningar.push(d));
   }
   const batch = writeBatch(db);
-  prof.forEach((p) => batch.update(doc(db, "verkefni", p.id), { active: opna }));
+  // lokadKl: hvenær prófinu var lokað - einkunnin birtist nemandanum á Heim í viku eftir lokun.
+  prof.forEach((p) => batch.update(doc(db, "verkefni", p.id), { active: opna, lokadKl: opna ? deleteField() : serverTimestamp() }));
   const yfirlit = {};
   spurningar.forEach((d) => {
     batch.update(d.ref, { active: opna });

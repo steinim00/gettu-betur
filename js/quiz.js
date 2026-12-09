@@ -3058,8 +3058,14 @@ function byrjaProfVakt() {
     (villa) => console.warn("Prófvakt", villa)
   );
 }
+const VIKA_MS = 7 * 24 * 3600 * 1000;
 function birtaProfBorda() {
   profBordiSvaedi.innerHTML = "";
+  // Lokað og yfirfarið próf: einkunnin birtist í viku eftir að þjálfarinn lokaði því.
+  profBordiGogn.prof
+    .filter(({ id, v }) => !v.active && v.profHopur && erProfYfirfarid(v) && profBordiGogn.skilad[id] !== undefined &&
+      Date.now() - (v.lokadKl?.toMillis?.() || 0) < VIKA_MS)
+    .forEach(({ id, v }) => profBordiSvaedi.appendChild(byggjaEinkunnaBorda(id, v)));
   profBordiGogn.prof
     .filter(({ v }) => v.active && v.profHopur)
     .forEach(({ id, v }) => {
@@ -3091,6 +3097,67 @@ function birtaProfBorda() {
     });
   profBordiSvaedi.hidden = !profBordiSvaedi.children.length;
 }
+function byggjaEinkunnaBorda(id, v) {
+  const domar = Object.values(v.yfirferd || {});
+  const rett = domar.filter((x) => x === true).length;
+  const alls = v.fjoldiSpurninga || domar.length;
+  const bordi = document.createElement("div");
+  bordi.className = "prof-bordi einkunn";
+  const merki = document.createElement("span");
+  merki.className = "prof-bordi-merki";
+  merki.textContent = "📝 Einkunn";
+  const titill = document.createElement("h3");
+  titill.textContent = v.title;
+  const tala = document.createElement("p");
+  tala.className = "prof-einkunn";
+  tala.textContent = `${rett} af ${alls} rétt`;
+  const takki = document.createElement("button");
+  takki.type = "button";
+  takki.className = "prof-bordi-takki";
+  takki.textContent = rett === alls ? "Sjá spurningarnar ↓" : "Sjá röngu svörin og rétt svör ↓";
+  const listi = document.createElement("ol");
+  listi.className = "prof-einkunn-listi";
+  listi.hidden = true;
+  takki.addEventListener("click", async () => {
+    listi.hidden = !listi.hidden;
+    if (listi.hidden || listi.childElementCount) return;
+    listi.innerHTML = "<li>Sæki…</li>";
+    try {
+      const qSnap = await getDocs(query(collection(db, "questions"), where("verkefniId", "==", id)));
+      const skjol = qSnap.docs.sort((a, b) => (a.id < b.id ? -1 : 1));
+      const svor = await Promise.all(
+        skjol.map(async (d) => {
+          const [a, t] = await Promise.all([
+            getDoc(doc(db, "answers", d.id)).catch(() => null),
+            getDoc(doc(db, "users", notandi.uid, "attempts", d.id)).catch(() => null)
+          ]);
+          return { rett: a?.data()?.correctAnswers?.[0] || "?", svar: t?.data()?.svar };
+        })
+      );
+      listi.innerHTML = "";
+      skjol.forEach((d, i) => {
+        const domur = v.yfirferd?.[d.id] === true;
+        const li = document.createElement("li");
+        li.className = domur ? "rett" : "rangt";
+        const sp = document.createElement("div");
+        sp.className = "prof-einkunn-spurning";
+        sp.textContent = `${domur ? "✓" : "✗"} ${d.data().text}`;
+        const sv = document.createElement("div");
+        sv.className = "prof-einkunn-svar";
+        const thitt = svor[i].svar && svor[i].svar !== SLEPPT_MERKI ? svor[i].svar : "(autt)";
+        sv.textContent = domur ? `Þitt svar: ${thitt}` : `Þitt svar: ${thitt} · Rétt svar: ${storUpphafsstafur(svor[i].rett)}`;
+        li.append(sp, sv);
+        listi.appendChild(li);
+      });
+    } catch (villa) {
+      console.warn(villa);
+      listi.innerHTML = "<li>Tókst ekki að sækja svörin.</li>";
+    }
+  });
+  bordi.append(merki, titill, tala, takki, listi);
+  return bordi;
+}
+
 // Þegar nemandinn kemur aftur í flipann (t.d. eftir að hafa skilað í prófflipanum) er skilastaðan uppfærð.
 document.addEventListener("visibilitychange", async () => {
   if (document.visibilityState !== "visible" || !notandi || erAdminNotandi || profBordiSvaedi.hidden) return;
