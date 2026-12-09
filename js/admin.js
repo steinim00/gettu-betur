@@ -373,8 +373,8 @@ async function vistaAefingarDrogIGrunn() {
   if (!aefingDrogVirk) return;
   const g = aefingDrogGogn();
   const ref = doc(db, "graenadeildinAefingar", AEFING_DROG_ID);
-  if (g.spurningar.length) await setDoc(ref, g);
-  else await deleteDoc(ref).catch(() => {});
+  // Tóm drög: tímamerki í stað þess að eyða skjalinu - þá vinnur það gömul afrit í vafra annars tækis.
+  await setDoc(ref, g.spurningar.length ? g : { t: g.t, spurningar: [] });
 }
 async function hreinsaAefingarDrog() {
   clearTimeout(aefingDrogTimi);
@@ -383,7 +383,7 @@ async function hreinsaAefingarDrog() {
   } catch (villa) {
     console.warn(villa);
   }
-  await deleteDoc(doc(db, "graenadeildinAefingar", AEFING_DROG_ID)).catch(() => {});
+  await setDoc(doc(db, "graenadeildinAefingar", AEFING_DROG_ID), { t: Date.now(), spurningar: [] }).catch(() => {});
 }
 async function endurheimtaAefingarDrog() {
   if (aefingDrogVirk) return;
@@ -400,10 +400,20 @@ async function endurheimtaAefingarDrog() {
   } catch (villa) {
     console.warn(villa);
   }
-  const drog = [stadbundid, ur].filter((x) => x && Array.isArray(x.spurningar) && x.spurningar.length).sort((a, b) => b.t - a.t)[0];
+  // Nýjustu drögin ráða (líka tóm drög í gagnagrunninum = æfingin var vistuð/hreinsuð í öðru tæki).
+  const nyjust = [stadbundid, ur].filter((x) => x && Array.isArray(x.spurningar)).sort((a, b) => (b.t || 0) - (a.t || 0))[0];
+  const drog = nyjust && nyjust.spurningar.length ? nyjust : null;
+  if (!drog && stadbundid) {
+    try {
+      localStorage.removeItem(AEFING_DROG_LYKILL);
+    } catch (villa) {
+      console.warn(villa);
+    }
+  }
   if (drog && valdarAefingSpurningar.length === 0) {
     valdarAefingSpurningar = drog.spurningar.map((x) => ({ ...x }));
-    if (drog.dagsetning) aefingDagsetning.value = drog.dagsetning;
+    // Dagsetningin fylgir aðeins drögum sem eru byrjuð (merktar spurningar) - annars er æfingin í dag.
+    if (drog.dagsetning && drog.spurningar.some((x) => x.rett !== null)) aefingDagsetning.value = drog.dagsetning;
     const maettir = new Set(drog.maettir || []);
     maettirGatlisti.querySelectorAll("input").forEach((i) => (i.checked = maettir.has(i.value)));
     const merktar = valdarAefingSpurningar.filter((x) => x.rett !== null).length;
@@ -598,7 +608,7 @@ async function finnaGraenadeildarVerkefni() {
   const spurningarSnap = await lesaSafn("questions");
   graenadeildarSpurningar = spurningarSnap.docs
     .filter((d) => d.data().verkefniId === graenadeildarVerkefniId && d.data().active !== false)
-    .map((d) => ({ id: d.id, text: d.data().text, grNr: d.data().grNr || null }));
+    .map((d) => ({ id: d.id, text: d.data().text, grNr: d.data().grNr || null, forgangur: !!d.data().aefingForgangur }));
 }
 
 async function hladaLidsmenn() {
@@ -830,6 +840,7 @@ function stokka(fylki) {
 // æfingar í röð) koma ekki. Ólesnar spurningar sem eru þegar á listanum ganga svo fyrir, síðan nýjar, síðan notaðar.
 const AEFING_PAKKI = 25;
 const AEFING_FYRSTU_ANNARS = 5;
+const AEFING_FORGANGS_SVID = 50; // forgangsspurningar lenda af handahófi í fyrstu 50
 document.getElementById("aefingDragaBtn").addEventListener("click", async () => {
   await finnaGraenadeildarVerkefni();
   const pakkar = Math.max(1, Math.min(20, parseInt(aefingFjoldi.value, 10) || 10));
@@ -852,6 +863,21 @@ document.getElementById("aefingDragaBtn").addEventListener("click", async () => 
   const restin = adrar.slice(fyrstu.length);
   const blanda = stokka([...missir, ...restin.slice(0, missir.length)]);
   const listi = [...fyrstu, ...blanda, ...restin.slice(missir.length)].slice(0, Math.max(mark, fyrstu.length + blanda.length));
+  // Forgangsspurningar (aefingForgangur, t.d. "Fyrsti hraði") sem hafa ekki komið á æfingu: af handahófi í fyrstu 50.
+  const forgangsIds = new Set(
+    graenadeildarSpurningar.filter((s) => s.forgangur && !notadarAefingaSpurningar.has(s.id) && !aefingarIPasu.has(s.id)).map((s) => s.id)
+  );
+  if (forgangsIds.size) {
+    const forgangs = [...forgangsIds].map((id) => listi.find((s) => s.questionId === id) || sem(graenadeildarSpurningar.find((s) => s.id === id)));
+    const adrir = listi.filter((s) => !forgangsIds.has(s.questionId));
+    const pottur = stokka([...forgangs, ...adrir.slice(0, Math.max(0, AEFING_FORGANGS_SVID - forgangs.length))]);
+    // Fyrstu 5 eru áfram ekki spurningar sem náðust ekki (þær koma frá 6. spurningu).
+    const missirIds = new Set(missir.map((s) => s.questionId));
+    const upphaf = pottur.filter((s) => !missirIds.has(s.questionId)).slice(0, AEFING_FYRSTU_ANNARS);
+    const fremstar = [...upphaf, ...pottur.filter((s) => !upphaf.includes(s))];
+    listi.splice(0, listi.length, ...fremstar, ...adrir.slice(Math.max(0, AEFING_FORGANGS_SVID - forgangs.length)));
+    listi.length = Math.min(listi.length, Math.max(mark, fremstar.length));
+  }
   valdarAefingSpurningar = [...merktar, ...listi];
   const fjNyjar = listi.filter((s) => !notadarAefingaSpurningar.has(s.questionId)).length;
   const fjPasa = [...aefingarIPasu].filter((id) => graenadeildarSpurningar.some((s) => s.id === id)).length;
@@ -1136,8 +1162,22 @@ function birtaMerkingu() {
 
 // Merktar spurningar frá fyrri degi sem voru aldrei vistaðar sem æfing (t.d. gleymdist að ýta á "Vista æfingu"):
 // vistaðar sem æfing þess dags; ólesnu spurningarnar haldast í listanum fyrir nýju æfinguna.
+// Er nákvæmlega þessi æfing (sömu spurningar og niðurstöður) þegar vistuð? Kemur í veg fyrir tvítekningar.
+async function erAefingThegarVistud(spurningar) {
+  const lykill = (l) => JSON.stringify(l.map((x) => [x.questionId, x.rett]));
+  const snap = await getDocs(collection(db, "graenadeildinAefingar"));
+  return snap.docs.some((d) => !d.id.startsWith("_") && lykill(d.data().spurningar || []) === lykill(spurningar));
+}
+
 async function vistaGamlaAefingu() {
   const merktar = valdarAefingSpurningar.filter((x) => x.rett !== null);
+  if (await erAefingThegarVistud(merktar)) {
+    valdarAefingSpurningar = valdarAefingSpurningar.filter((x) => x.rett === null);
+    aefingDagsetning.value = dagsIso(new Date());
+    renderValdarAefingSpurningar();
+    merkjaAefingBreytta();
+    return;
+  }
   await saekjaAefingaSvor();
   await addDoc(collection(db, "graenadeildinAefingar"), {
     dagsetning: aefingDagsetning.value,
@@ -1271,6 +1311,13 @@ vistaAefinguBtn.addEventListener("click", async () => {
   aefingStada.textContent = "Vista…";
 
   try {
+    if (await erAefingThegarVistud(valdarAefingSpurningar)) {
+      aefingStada.textContent = "Þessi æfing var þegar vistuð - ekki vistuð aftur.";
+      valdarAefingSpurningar = [];
+      hreinsaAefingarDrog();
+      renderValdarAefingSpurningar();
+      return;
+    }
     await addDoc(collection(db, "graenadeildinAefingar"), {
       dagsetning,
       maettir,
