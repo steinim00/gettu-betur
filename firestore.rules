@@ -156,6 +156,12 @@ service cloud.firestore {
       allow read, write: if erAdmin();
     }
 
+    // Minnisblöð: spurningalistar sem aðeins admin sér á stjórnborðinu (t.d. fyrir viðtöl).
+    // { titill, spurningar: [{ texti, glosur }], createdAt, uppfaert }
+    match /minnisblod/{id} {
+      allow read, write: if erAdmin();
+    }
+
     // Áhugavert efni: hlekkir sem admin skráir og allir innskráðir sjá.
     // { titill, slod, lysing, createdAt }
     match /ahugavert/{id} {

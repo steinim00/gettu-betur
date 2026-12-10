@@ -5066,6 +5066,175 @@ function athugaAhugavertOpnun() {
 document.getElementById("stjornNav").addEventListener("click", () => setTimeout(athugaAhugavertOpnun, 0));
 vaktaInnskraningu({ requireAuth: true, requireAdmin: true }, () => athugaAhugavertOpnun());
 
+// --- Spurningalistar: listar sem aðeins admin sér, t.d. fyrir viðtöl (minnisblod/{id}: { titill, spurningar: [{ texti, glosur }] }) ---
+// Hver breyting vistast sjálfkrafa (þegar farið er úr reit, eða strax við að bæta við / eyða / færa).
+const spListiListi = document.getElementById("spListiListi");
+const spListiStada = document.getElementById("spListiStada");
+let spListiHladid = false;
+
+async function hladaSpurningalistum() {
+  spListiHladid = true;
+  const snap = await getDocs(collection(db, "minnisblod"));
+  const blod = snap.docs.sort((a, b) => (b.data().createdAt?.toMillis?.() || 0) - (a.data().createdAt?.toMillis?.() || 0));
+  spListiListi.innerHTML = "";
+  if (!blod.length) {
+    spListiListi.innerHTML = `<p class="undirtitill-vinstri">Engir spurningalistar ennþá.</p>`;
+    return;
+  }
+  blod.forEach((d) => spListiListi.appendChild(byggjaSpurningalista(d.id, d.data())));
+}
+
+function byggjaSpurningalista(id, gogn) {
+  const ref = doc(db, "minnisblod", id);
+  const spurningar = (gogn.spurningar || []).map((s) => ({ texti: s.texti || "", glosur: s.glosur || "" }));
+  const kort = document.createElement("section");
+  kort.className = "splisti";
+
+  async function vista(breyting) {
+    try {
+      await updateDoc(ref, { ...breyting, uppfaert: serverTimestamp() });
+      spListiStada.textContent = `Vistað kl. ${new Date().toLocaleTimeString("is-IS", { hour: "2-digit", minute: "2-digit" })}`;
+    } catch (villa) {
+      console.error(villa);
+      spListiStada.textContent = "Tókst ekki að vista: " + villa.message;
+    }
+  }
+  const vistaSpurningar = () => vista({ spurningar: spurningar.map((s) => ({ texti: s.texti, glosur: s.glosur })) });
+
+  const haus = document.createElement("div");
+  haus.className = "splisti-haus";
+  const titill = document.createElement("input");
+  titill.type = "text";
+  titill.className = "splisti-titill";
+  titill.value = gogn.titill || "";
+  titill.addEventListener("change", () => vista({ titill: titill.value.trim() || "Án titils" }));
+  const eydaBlad = document.createElement("button");
+  eydaBlad.type = "button";
+  eydaBlad.className = "smabtn";
+  eydaBlad.textContent = "Eyða lista";
+  eydaBlad.addEventListener("click", async () => {
+    if (!confirm(`Eyða listanu „${titill.value}“ og öllum spurningunum á honum?`)) return;
+    try {
+      await deleteDoc(ref);
+      kort.remove();
+      spListiStada.textContent = "Lista eytt.";
+    } catch (villa) {
+      spListiStada.textContent = "Tókst ekki að eyða: " + villa.message;
+    }
+  });
+  haus.append(titill, eydaBlad);
+
+  const listi = document.createElement("ol");
+  listi.className = "splisti-listi";
+
+  const reitur = (gildi, flokkur, merki, vidSkrif) => {
+    const t = document.createElement("textarea");
+    t.className = flokkur;
+    t.rows = 1;
+    t.value = gildi;
+    t.placeholder = merki;
+    const haed = () => {
+      t.style.height = "auto";
+      t.style.height = t.scrollHeight + 2 + "px";
+    };
+    t.addEventListener("input", () => {
+      vidSkrif(t.value);
+      haed();
+    });
+    t.addEventListener("change", vistaSpurningar);
+    requestAnimationFrame(haed);
+    return t;
+  };
+  const takki = (texti, titillTexti, aSmell) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "smabtn";
+    b.textContent = texti;
+    b.title = titillTexti;
+    b.setAttribute("aria-label", titillTexti);
+    b.addEventListener("click", aSmell);
+    return b;
+  };
+
+  function teikna() {
+    listi.innerHTML = "";
+    spurningar.forEach((s, i) => {
+      const li = document.createElement("li");
+      li.className = "splisti-spurning";
+      const efni = document.createElement("div");
+      efni.className = "splisti-efni";
+      efni.append(
+        reitur(s.texti, "splisti-texti", "Spurning", (v) => (s.texti = v)),
+        reitur(s.glosur, "splisti-glosur", "Glósur (svarið hennar, eftir á)", (v) => (s.glosur = v))
+      );
+      const adgerdir = document.createElement("div");
+      adgerdir.className = "splisti-adgerdir";
+      const faera = (skref) => {
+        const j = i + skref;
+        if (j < 0 || j >= spurningar.length) return;
+        [spurningar[i], spurningar[j]] = [spurningar[j], spurningar[i]];
+        teikna();
+        vistaSpurningar();
+      };
+      adgerdir.append(
+        takki("↑", "Færa upp", () => faera(-1)),
+        takki("↓", "Færa niður", () => faera(1)),
+        takki("✕", "Eyða spurningu", () => {
+          if (s.texti.trim() && !confirm(`Eyða spurningunni „${s.texti.slice(0, 60)}“?`)) return;
+          spurningar.splice(i, 1);
+          teikna();
+          vistaSpurningar();
+        })
+      );
+      const nr = document.createElement("span");
+      nr.className = "splisti-nr";
+      nr.textContent = `${i + 1}.`;
+      li.append(nr, efni, adgerdir);
+      listi.appendChild(li);
+    });
+  }
+  teikna();
+
+  const baeta = document.createElement("button");
+  baeta.type = "button";
+  baeta.className = "aðal-hnappur splisti-baeta";
+  baeta.textContent = "+ Bæta við spurningu";
+  baeta.addEventListener("click", () => {
+    spurningar.push({ texti: "", glosur: "" });
+    teikna();
+    vistaSpurningar();
+    listi.lastElementChild?.querySelector("textarea")?.focus();
+  });
+
+  kort.append(haus, listi, baeta);
+  return kort;
+}
+
+document.getElementById("spListiForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const reitur = document.getElementById("spListiTitill");
+  try {
+    await addDoc(collection(db, "minnisblod"), {
+      titill: reitur.value.trim(),
+      spurningar: [],
+      createdAt: serverTimestamp(),
+      uppfaert: serverTimestamp()
+    });
+    reitur.value = "";
+    spListiStada.textContent = "Nýr listi búinn til.";
+    hladaSpurningalistum();
+  } catch (villa) {
+    console.error(villa);
+    spListiStada.textContent = "Tókst ekki að búa til: " + villa.message;
+  }
+});
+
+function athugaSpurningalistaOpnun() {
+  if (!spListiHladid && document.getElementById("sida-spurningalistar").classList.contains("virk")) hladaSpurningalistum();
+}
+document.getElementById("stjornNav").addEventListener("click", () => setTimeout(athugaSpurningalistaOpnun, 0));
+vaktaInnskraningu({ requireAuth: true, requireAdmin: true }, () => athugaSpurningalistaOpnun());
+
 // --- Könnun: svör nemenda (konnun/<KONNUN_ID>/svor/<uid>, sjá js/quiz.js) ---
 const KONNUN_ID = "nov2026";
 const KONNUN_SKALAR = [
