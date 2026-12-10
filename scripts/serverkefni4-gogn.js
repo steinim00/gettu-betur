@@ -1,4 +1,4 @@
-// Sérverkefni 4 (fyrir prófið eftir 9. des. 2026): 35 spurningar á nemanda - sjá scripts/serverkefni4.js.
+// Sérverkefni 4 (fyrir prófið eftir 9. des. 2026): 50 spurningar á nemanda - sjá scripts/serverkefni4.js.
 // Glærurnar eru í data/serverkefni4-glaerur.json (úr "TRÚARBRÖGÐ Almennt yfirlit" og "ALÞINGISMANNATAL" á Drive).
 // Röðin ræður spurninga-ID (serverkefni4-{nemandi}-01 ...): nýjum spurningum er bætt AFTAST.
 const SPURNINGAR = {
@@ -37,7 +37,22 @@ const SPURNINGAR = {
     ["Á hvaða eyju er Borobodur, stærsta búddahof í heimi?", ["jövu", "java", "jóva", "jóvu"]],
     ["Í hvaða borg er Gullna hofið, helgasti staður síka?", ["amritsar"]],
     ["Hvaða forseti Kína heimsótti Ísland árið 2002 þegar Falun Gong mótmælti með gulum borðum?", ["jiang zemin", "zemin"]],
-    ["Hver er sólgyðjan í sintótrú?", ["amaterasu"]]
+    ["Hver er sólgyðjan í sintótrú?", ["amaterasu"]],
+    ["Hvaða himinguð gat frumgyðjan Nammu af sér í súmerskri goðafræði?", ["an"]],
+    ["Hvaða egypski frumguð og skapari var mest dýrkaður í Memfis og varð síðar verndari handverksmanna?", ["ptah", "ptaḥ"]],
+    ["Hvaða egypska gyðja var sýnd sem kýr eða kona með horn?", ["hator", "haþor", "hathor"]],
+    ["Hvað hétu bræður Óðins sem drápu Ými með honum? (nefndu annan)", ["vili", "vé", "ve"]],
+    ["Hver var æðstur guða Asteka, stríðs- og sólarguð?", ["huitzilopochtli"]],
+    ["Hvað nefnist ungdómsvígsla drengja í gyðingdómi?", ["bar mitzva", "bar mitzvah", "bar mitsva"]],
+    ["Hvað nefnist tungumál Ashkenazi-gyðinga, blanda af germönskum málum og hebresku?", ["jiddíska", "yiddish"]],
+    ["Hvaða ár varð kristni ríkistrú í Rómaveldi?", ["381"]],
+    ["Hvað nefnist fjölmennari meginfylking múslima, um 90% þeirra?", ["súnnítar", "súnnítar", "súnníar", "súnní"]],
+    ["Hvað nefnast lög ríkja sem byggja á íslam?", ["sharía", "sharía-lög", "sharíalög", "sharia"]],
+    ["Hvað nefnist það stig í hindúasið að losna úr hringrás endurfæðinga?", ["moksha", "moksa"]],
+    ["Hvaða guð hindúa er guð tortímingarinnar og oft sýndur með þrjú augu?", ["shiva", "síva", "siva"]],
+    ["Hvað nefnist leiðin til lækningar þjáningarinnar í búddhatrú?", ["áttfaldi vegurinn", "hinn áttfaldi vegur", "áttfaldi vegur"]],
+    ["Hver stofnaði persnesku trúarbrögðin sem kennd eru við hann og byggja á tvíhyggju góðs og ills?", ["saraþústra", "zaraþústra", "zóróaster", "zarathustra", "zoroaster"]],
+    ["Í hvaða borg í Ísrael eru höfuðstöðvar bahaítrúar?", ["haifa"]]
   ],
   hinrik: [
     ["Hvar fæddist Jón Sigurðsson forseti?", ["hrafnseyri", "hrafnseyri við arnarfjörð", "á hrafnseyri"]],
@@ -74,7 +89,22 @@ const SPURNINGAR = {
     ["Hver var fyrsti íslenski atvinnumaðurinn í knattspyrnu og stofnaði Borgaraflokkinn 1987?", ["albert guðmundsson"]],
     ["Hvað nefnist útivistarsvæðið við mynni Elliðaáa sem kennt er við Geir Hallgrímsson?", ["geirsnef"]],
     ["Hver stofnaði Bandalag jafnaðarmanna árið 1983?", ["vilmundur gylfason"]],
-    ["Hver er fyrsti og eini ráðherrann sem kallaður hefur verið fyrir Landsdóm?", ["geir h. haarde", "geir h haarde", "geir haarde", "geir hilmar haarde"]]
+    ["Hver er fyrsti og eini ráðherrann sem kallaður hefur verið fyrir Landsdóm?", ["geir h. haarde", "geir h haarde", "geir haarde", "geir hilmar haarde"]],
+    ["Hver var kona Jóns Sigurðssonar forseta?", ["ingibjörg einarsdóttir"]],
+    ["Hver varð Ráðherra Íslands 1909 og stofnaði blaðið Ísafold?", ["björn jónsson"]],
+    ["Hver var skipaður fyrstur Ráðherra Íslands árið 1904?", ["hannes hafstein"]],
+    ["Hver var eini þingmaður neðri deildar sem kaus gegn Sambandslagafrumvarpinu 1918?", ["benedikt sveinsson"]],
+    ["Hvað var ríkisstjórnin 1959-1963 kölluð?", ["viðreisnarstjórnin", "viðreisn", "viðreisnarstjórn"]],
+    ["Hvaða framsóknarmaður var óvænt skipaður forsætisráðherra 1950 sem málamiðlun?", ["steingrímur steinþórsson"]],
+    ["Hver var forseti Sameinaðs Alþingis á Alþingishátíðinni 1930 og síðar annar forseti Íslands?", ["ásgeir ásgeirsson"]],
+    ["Hver var handtekinn af breska setuliðinu árið 1941 vegna Dreifibréfsmálsins?", ["einar olgeirsson"]],
+    ["Hver var sjávarútvegsráðherra þegar landhelgin var færð út í 12 mílur 1958 og 50 mílur 1971?", ["lúðvík jósepsson"]],
+    ["Hvaða varaformaður Sjálfstæðisflokksins myndaði óvænt ríkisstjórn með Framsókn og Alþýðubandalagi árið 1980?", ["gunnar thoroddsen"]],
+    ["Hver var forsætisráðherra í minnihlutastjórn Alþýðuflokksins 1979-1980, sem engin ríkisstjórn hefur setið jafn stutt?", ["benedikt gröndal"]],
+    ["Hver var borgarstjóri í Reykjavík 1959-1972 og forsætisráðherra 1974-1978?", ["geir hallgrímsson"]],
+    ["Hvaða formaður Dagsbrúnar var kallaður Jakinn?", ["guðmundur j. guðmundsson", "guðmundur j guðmundsson", "guðmundur jaki", "guðmundur jóhann guðmundsson", "guðmundur guðmundsson"]],
+    ["Hver var forseti Íslands 1996-2016 og áður formaður Alþýðubandalagsins?", ["ólafur ragnar grímsson", "ólafur ragnar"]],
+    ["Hvaða utanríkisráðherra átti stóran þátt í EES-samningnum og viðurkenningu Eystrasaltsríkjanna?", ["jón baldvin hannibalsson", "jón baldvin"]]
   ]
 };
 module.exports = { SPURNINGAR };

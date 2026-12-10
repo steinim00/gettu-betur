@@ -1,4 +1,4 @@
-// Sérverkefni 3 (fyrir prófið í vikunni eftir 2. des. 2026): 35 spurningar á nemanda - sjá scripts/serverkefni3.js.
+// Sérverkefni 3 (fyrir prófið í vikunni eftir 2. des. 2026): 35 (Hekla 50) spurningar á nemanda - sjá scripts/serverkefni3.js.
 // Glærurnar eru í data/serverkefni3-glaerur.json (úr "101 ÁHRIFAMESTU SKÁLDSÖGUR SÖGUNNAR", "KEISARAR RÓMAR",
 // "MERKILEG ÁRTÖL Í MANNKYNSSÖGUNNI I" á Drive og 3.-4. hluta Vísindasögu-verkefnisins).
 // Röðin ræður spurninga-ID (serverkefni3-{nemandi}-01 ...): nýjum spurningum er bætt AFTAST.
@@ -75,7 +75,22 @@ const SPURNINGAR = {
     ["Hvaða dag gerist Ódysseifur (Ulysses) eftir James Joyce?", ["16. júní 1904", "16. júní", "16 júní 1904", "16 júní"]],
     ["Í hvaða skáldsögu George Orwell ræður hinn alsjáandi Stóri bróðir öllu?", ["1984", "nítján hundruð áttatíu og fjögur", "nítjánhundruð áttatíu og fjögur"]],
     ["Hver skrifaði Hringadróttinssögu?", ["j.r.r. tolkien", "tolkien", "jrr tolkien"]],
-    ["Hvaða rithöfundur var dæmdur til dauða af klerkastjórninni í Íran fyrir Söngva Satans?", ["salman rushdie", "rushdie"]]
+    ["Hvaða rithöfundur var dæmdur til dauða af klerkastjórninni í Íran fyrir Söngva Satans?", ["salman rushdie", "rushdie"]],
+    ["Hvaða gríski heimspekingur skrifaði Ríkið?", ["platon", "plató", "plato"]],
+    ["Hvaða rómverska skáld orti Ummyndanir (Metamorphoses)?", ["óvídíus", "ovid", "ovidius"]],
+    ["Hver skrifaði Lof heimskunnar?", ["erasmus frá rotterdam", "erasmus"]],
+    ["Hver skrifaði Útópíu?", ["thomas more", "more"]],
+    ["Hvaða skoski sjómaður er talinn fyrirmynd Róbinsons Krúsó?", ["alexander selkirk", "selkirk"]],
+    ["Hvaða þýska skáld skrifaði leikritið Vilhjálm Tell?", ["friedrich von schiller", "friedrich schiller", "schiller"]],
+    ["Hver skrifaði Hringjarann frá Notre Dame?", ["victor hugo", "hugo"]],
+    ["Hvað heitir ungi maðurinn í Skyttunum þremur sem dreymir um að verða skytta?", ["d'artagnan", "dartagnan", "d´artagnan"]],
+    ["Undir hvaða dulnefni gaf Charlotte Brontë út Jane Eyre?", ["currer bell"]],
+    ["Hvað heitir nirfillinn í Jólasögu Dickens?", ["ebenezer scrooge", "scrooge", "skröggur"]],
+    ["Hvaða skoski höfundur skrifaði Gulleyjuna og Dr. Jekyll og hr. Hyde?", ["robert louis stevenson", "stevenson"]],
+    ["Hvað heitir fyrsta bókin um Sherlock Holmes?", ["a study in scarlet", "study in scarlet"]],
+    ["Hvaða sænska leikskáld skrifaði Fröken Júlíu?", ["august strindberg", "strindberg"]],
+    ["Hvaða írska leikskáld skrifaði Hreinn umfram allt (The Importance of Being Earnest)?", ["oscar wilde", "wilde"]],
+    ["Hver skrifaði leikritið Beðið eftir Godot?", ["samuel beckett", "beckett"]]
   ],
   hinrik: [
     ["Hver stofnaði Róm árið 753 f. Kr. samkvæmt goðsögninni?", ["rómúlus", "romulus"]],
