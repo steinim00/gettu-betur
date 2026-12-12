@@ -1,6 +1,6 @@
 // Sérverkefni 4 (fyrir prófið eftir 9. des. 2026): ný glærusöfn + 35 spurningar - Júlía: Trúarbrögð, almennt
-// yfirlit; Hinrik: Alþingismannatal. Hekla heldur sérverkefni 3 (101 áhrifamestu skáldverk sögunnar).
-// Sérverkefni 3 Júlíu og Hinriks eru falin (active: false) en gögnin haldast - til að sýna þau aftur: setja
+// yfirlit; Hinrik: Alþingismannatal; Hekla (bætt við 12. des.): Íslensk dægurtónlist II, 1980-2010.
+// Sérverkefni 3 eru falin (active: false) en gögnin haldast - til að sýna þau aftur: setja
 // active: true á verkefni/serverkefni3-{nemandi}. Keyra má aftur (sama skjal-ID = uppfærsla).
 // Notkun: NODE_PATH=... node serverkefni4.js [nemandi]  (keyrðu svo samstilla-spurningayfirlit.js)
 const path = require("path");
@@ -18,7 +18,8 @@ const NEMENDUR = {
 const ADEINS = process.argv[2]; // t.d. "hekla" - keyra bara fyrir einn nemanda
 const VERKEFNI = [
   { id: "serverkefni4-julia", nemandi: "julia", gamla: "serverkefni3-julia", title: "Trúarbrögð – almennt yfirlit" },
-  { id: "serverkefni4-hinrik", nemandi: "hinrik", gamla: "serverkefni3-hinrik", title: "Alþingismannatal" }
+  { id: "serverkefni4-hinrik", nemandi: "hinrik", gamla: "serverkefni3-hinrik", title: "Alþingismannatal" },
+  { id: "serverkefni4-hekla", nemandi: "hekla", gamla: "serverkefni3-hekla", title: "Íslensk dægurtónlist II (1980–2010)" }
 ];
 
 (async () => {

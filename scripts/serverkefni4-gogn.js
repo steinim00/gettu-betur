@@ -1,5 +1,6 @@
 // Sérverkefni 4 (fyrir prófið eftir 9. des. 2026): 50 spurningar á nemanda - sjá scripts/serverkefni4.js.
-// Glærurnar eru í data/serverkefni4-glaerur.json (úr "TRÚARBRÖGÐ Almennt yfirlit" og "ALÞINGISMANNATAL" á Drive).
+// Glærurnar eru í data/serverkefni4-glaerur.json (úr "TRÚARBRÖGÐ Almennt yfirlit", "ALÞINGISMANNATAL" og
+// "ÍSLENSK DÆGURTÓNLIST II" (1980-2010) á Drive).
 // Röðin ræður spurninga-ID (serverkefni4-{nemandi}-01 ...): nýjum spurningum er bætt AFTAST.
 const SPURNINGAR = {
   julia: [
@@ -105,6 +106,58 @@ const SPURNINGAR = {
     ["Hvaða formaður Dagsbrúnar var kallaður Jakinn?", ["guðmundur j. guðmundsson", "guðmundur j guðmundsson", "guðmundur jaki", "guðmundur jóhann guðmundsson", "guðmundur guðmundsson"]],
     ["Hver var forseti Íslands 1996-2016 og áður formaður Alþýðubandalagsins?", ["ólafur ragnar grímsson", "ólafur ragnar"]],
     ["Hvaða utanríkisráðherra átti stóran þátt í EES-samningnum og viðurkenningu Eystrasaltsríkjanna?", ["jón baldvin hannibalsson", "jón baldvin"]]
+  ],
+  hekla: [
+    ["Hvaða heimildamynd Friðriks Þórs Friðrikssonar frá 1984 festi íslensku pönksenuna á filmu?", ["rokk í reykjavík"]],
+    ["Hver var forsprakki og söngvari pönksveitarinnar Fræbbblanna?", ["valgarður guðjónsson"]],
+    ["Hvað var Elínborg Halldórsdóttir, söngkona Q4U, kölluð?", ["ellý", "ellý í q4u"]],
+    ["Með hvaða plötu braust Bubbi Morthens fram á sjónarsviðið árið 1980?", ["ísbjarnarblús"]],
+    ["Hvaða hljómsveit stofnaði Bubbi árið 1981 eftir að hann yfirgaf Utangarðsmenn?", ["egó"]],
+    ["Hvað hét fyrri breiðskífa Utangarðsmanna, frá 1980?", ["geislavirkir"]],
+    ["Hver leikstýrði Með allt á hreinu?", ["ágúst guðmundsson"]],
+    ["Hvaða hljómsveit lék Gærurnar í Með allt á hreinu?", ["grýlurnar"]],
+    ["Hvað heitir rótarinn seinheppni sem Eggert Þorleifsson lék í Með allt á hreinu?", ["dúddi"]],
+    ["Hvað hét smáskífa Mezzoforte sem komst ofarlega á vinsældalista víða um heim árið 1983?", ["garden party", "sprett úr spori"]],
+    ["Í hvaða hljómsveit var Ragnhildur Gísladóttir áður en Grýlurnar voru stofnaðar?", ["brimkló"]],
+    ["Hvaða pönk- og nýbylgjusveit stofnuðu meðal annars Eyþór Arnalds og Björk árið 1981?", ["tappi tíkarrass"]],
+    ["Hvaða nýbylgjusveit þótti umdeild fyrir notkun nasistatákna og gaf út plötuna Mjötviður mær?", ["þeyr", "þeysarar"]],
+    ["Hvaða ár var Músíktilraunum komið á fót?", ["1982"]],
+    ["Hvaða sveit vann fyrstu Músíktilraunirnar?", ["dron", "danshljómsveit reykjavíkur og nágrennis"]],
+    ["Hvaða ár tóku Íslendingar fyrst þátt í Júróvisjón?", ["1986"]],
+    ["Hvað hét fyrsta framlag Íslands í Júróvisjón?", ["gleðibankinn"]],
+    ["Hvað hét tríóið sem flutti Gleðibankann í Júróvisjón 1986?", ["icy"]],
+    ["Með hvaða lagi lenti Stjórnin í 4. sæti í Júróvisjón 1990?", ["eitt lag enn", "eitt lag einn"]],
+    ["Hvaða söngkona lenti í öðru sæti í Júróvisjón 1999 með laginu All Out of Luck?", ["selma", "selma björnsdóttir"]],
+    ["Hver varð í öðru sæti í Júróvisjón 2009 með laginu Is It True?", ["jóhanna guðrún", "yohanna", "jóhanna guðrún jónsdóttir"]],
+    ["Frá hvaða bæ var kvennahljómsveitin Dúkkulísurnar?", ["egilsstöðum", "egilsstaðir"]],
+    ["Frá hvaða bæ komu Greifarnir?", ["húsavík", "húsavíkur"]],
+    ["Með hvaða lagi gerðu Skriðjöklarnir garðinn frægan?", ["hesturinn"]],
+    ["Hvað hét fyrsta stóra plata Sykurmolanna, sem fyrst íslenskra platna seldist í meira en milljón eintökum?", ["life's too good", "lifes too good", "life´s too good"]],
+    ["Hvað hét fyrsta smáskífa Sykurmolanna?", ["ammæli"]],
+    ["Hvað hét hljómsveitin Sykurmolarnir upphaflega?", ["þukl"]],
+    ["Fyrir hvaða lag var Björk tilnefnd til Óskarsverðlauna árið 2000?", ["i've seen it all", "ive seen it all", "i´ve seen it all"]],
+    ["Í hvaða kvikmynd Lars von Trier lék Björk aðalhlutverkið?", ["dancer in the dark", "myrkradansarinn"]],
+    ["Með hvaða hljómsveit, stofnaðri á Ísafirði 1981, söng Helgi Björnsson frá 1983?", ["grafík"]],
+    ["Hvaða hljómsveit stofnaði Helgi Björnsson árið 1987?", ["síðan skein sól", "ss sól"]],
+    ["Hverjir voru söngvarar Stjórnarinnar? (nefndu annan)", ["grétar örvarsson", "sigga beinteins", "sigríður beinteinsdóttir"]],
+    ["Undir hvaða nafni gekk Sálin hans Jóns míns erlendis?", ["beaten bishops"]],
+    ["Með hvaða plötu vakti Bjartmar Guðlaugsson fyrst athygli árið 1987?", ["í fylgd með fullorðnum"]],
+    ["Hvað heitir sennilega þekktasta lag HAM?", ["partýbær"]],
+    ["Hvaða meðlimur HAM varð síðar heilbrigðisráðherra?", ["óttarr proppé", "óttar proppé"]],
+    ["Hver var söngvari Jet Black Joe?", ["páll rósinkranz"]],
+    ["Hvað hét fyrsta plata Ensími?", ["kafbátamúsík"]],
+    ["Með hvaða lagi vakti Páll Óskar athygli í Júróvisjón 1997?", ["minn hinsti dans"]],
+    ["Undir hvaða nafni tróð Kolrassa krókríðandi upp erlendis?", ["bellatrix"]],
+    ["Undir hvaða nafni gekk Botnleðja erlendis?", ["silt"]],
+    ["Frá hvaða bæ kom Skítamórall?", ["selfossi", "selfoss"]],
+    ["Hver var söngkona Írafárs?", ["birgitta haukdal"]],
+    ["Eftir hverjum er hljómsveitin Sigur Rós nefnd?", ["systur jónsa", "sigurrós elín birgisdóttir", "sigurrós elín", "systir jónsa"]],
+    ["Hvað heitir plata Sigur Rósar frá 1999 sem lagið Flugufrelsarinn er á?", ["ágætis byrjun"]],
+    ["Hvaða lag samdi Emilíana Torrini fyrir aðra Hringadróttinssögu-kvikmyndina?", ["gollum's song", "gollums song", "gollum´s song"]],
+    ["Úr hvaða bók Halldórs Laxness er nafn 200.000 naglbíta sótt?", ["atómstöðin", "atómstöðinni"]],
+    ["Hvaða tónlistarhátíð á Ísafirði stofnaði Mugison árið 2004 ásamt föður sínum?", ["aldrei fór ég suður"]],
+    ["Hvaða hljómsveit náði 6. sæti bandaríska Billboard-listans með plötunni My Head Is an Animal?", ["of monsters and men"]],
+    ["Hvaða þungarokksveit notar hefðbundna bragfræði og norræna goðafræði í textum sínum?", ["skálmöld"]]
   ]
 };
 module.exports = { SPURNINGAR };
