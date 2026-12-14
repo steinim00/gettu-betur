@@ -836,7 +836,7 @@ let aefingarIPasu = new Set(); // náðust ekki tvær æfingar í röð - í pá
 let sidastaAefingaStada = new Map(); // spurningaID -> síðasta niðurstaða á vistaðri æfingu
 
 // Röng svör úr prófum hjá liðsmönnum sem er hakað við (Mættir): liðsmaður -> nemandi eftir fornafni.
-// Spurning sem hefur síðan náðst á æfingu telst lærð og kemur ekki aftur.
+// Spurning sem hefur síðan náðst á æfingu telst lærð og kemur ekki aftur; spurning í pásu kemur ekki heldur.
 const fornafnLykill = (n) => (n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().split(/\s+/)[0];
 async function profVillurLidsmanna(lidsmadurIds) {
   const ut = new Map();
@@ -857,7 +857,7 @@ async function profVillurLidsmanna(lidsmadurIds) {
       const x = p.data();
       if (x.active !== false || !uids.has((x.leyfdirNotendur || [])[0])) return;
       Object.entries(x.yfirferd || {}).forEach(([qid, rett]) => {
-        if (rett === false && textar.has(qid) && sidastaAefingaStada.get(qid)?.rett !== true) listi.push({ questionId: qid, texti: textar.get(qid), profNemi: lid });
+        if (rett === false && textar.has(qid) && sidastaAefingaStada.get(qid)?.rett !== true && !aefingarIPasu.has(qid)) listi.push({ questionId: qid, texti: textar.get(qid), profNemi: lid });
       });
     });
     ut.set(lid, listi);
