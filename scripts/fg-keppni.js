@@ -51,7 +51,7 @@ const ADRAR = [
   [3, "Um aldamótin 1900 starfaði ungur Ítali sem burðarmaður á Savoy-hótelinu í Lundúnum. Þar heillaðist hann af glæsilegum ferðatöskum og leðurvörum efnaðra hótelgesta. Hann sneri heim til Flórens og stofnaði þar lítið leðurvörur verkstæði árið 1921. Eftir seinni heimsstyrjöldina var skortur á hráefni, svo fyrirtækið hóf að nota bambus í handföng á töskum, og varð taskan eitt helsta tákn þess. Í byrjun tíunda áratugarins stóð fyrirtækið illa, meðal annars vegna harðvítugra deilna innan fjölskyldunnar. Árið 1994 var ungur bandarískur hönnuður, Tom Ford, gerður að listrænum stjórnanda, og á tíu árum gerði hann merkið aftur að einu því eftirsóttasta í heimi. Hann hætti árið 2004 til að stofna eigið tískumerki undir eigin nafni. Tískuhúsið er í dag í eigu Kerring samsteypuraninnar og er eitt af stóru krúnudjásnum þess. Hvert er tískuhúsið?", "Gucci", true],
   [4, "Spurt er um orð: Inni í hverju píanói eru tugir slíkra, sem slá á strengina þegar nóta er slegin. Orðið sem við leitum að hefur margvíslega merkingu. Það er líka haft um brött klettabelti í landslagi, og í miðeyra hvers manns er bein sem ber þetta heiti. Það er eitt þriggja smæstu beina líkamans, ásamt steðja og ístaði. Uppboðshaldarar og fundarstjórar nota slíkt áhald til að slá í borðið. Íþróttafélagið í Hveragerði ber þetta nafn. Frægast slíkra áhalda er þó án efa Mjölnir, sem þrumuguðinn Þór átti. Hvert er orðið?", "Hamar", true],
   [4, "Þegar evrópskir sjómenn sáu svarthvíta sjófugla á suðurhveli jarðar á 16. öld gáfu þeir þeim nafn fugls sem þeir þekktu af norðurslóðum, og það nafn festist við þá. Í ádeilusögu franska Nóbelsskáldsins Anatole France frá 1908 skírir nærsýnn trúboði heila byggð af fuglinum sem spurt er um í misgripum fyrir menn. Í barnabókinni The Water-Babies eftir Charles Kingsley hittir aðalpersónan einn slíkan á skeri í Norður-Atlantshafi. Hér á landi kenndi hljómsveit sig við fuglinn í fleirtölu, og sker út af Reykjanesi bar nafn hans. Árið 1971 söfnuðu Íslendingar fé og keyptu uppstoppað eintak af fuglinum á uppboði í Lundúnum. Hver er fuglinn?", "Geirfugl", true],
-  [4, "Þarna heyrðum við eitt vinsælasfa lagið í dag með henni Jade. Hún var áður í ækonískri gellu hljómsveit frá síðasta áratug sem hún sló í gegn. Hvaða hljómsveit var það?", "Little Mix", true]
+  [4, "Þarna heyrðum við eitt vinsælasfa lagið í dag með henni Jade. Hún var áður í ækonískri gellu hljómsveit frá síðasta áratug sem hún sló í gegn. Hvaða hljómsveit var það?", "Little Mix", true, { hljod: { youtube: "UEc-oy93lf8", titill: "JADE – Angel Of My Dreams (opinbert myndband, JADEVEVO)", byrja: 0 } }]
 ];
 
 const TILLOGUR_STADFESTAR = true;
@@ -76,7 +76,10 @@ const stokka = (f) => {
       svar: adur && adur.svarBreytt ? adur.svar : svar,
       ...(adur && adur.svarBreytt ? { svarBreytt: true } : {}),
       tillaga: !TILLOGUR_STADFESTAR && !!tillaga && !(adur && adur.svarBreytt),
-      merkt: (adur && adur.merkt) || {}
+      merkt: (adur && adur.merkt) || {},
+      ...(adur && adur.bjalla ? { bjalla: adur.bjalla } : {}),
+      // Hljóðdæmi: upphafstíminn sem þjálfarinn stillti heldst.
+      ...(auka.hljod ? { hljod: { ...auka.hljod, ...(adur && adur.hljod ? { byrja: adur.hljod.byrja } : {}) } } : {})
     };
   };
   // Slembiröð einu sinni; síðan heldst röðin (nýjar spurningar fara á handahófsstað).
@@ -88,7 +91,7 @@ const stokka = (f) => {
     hradi.filter((x) => !rod.has(x.texti)).forEach((x) => thekktar.splice(Math.floor(Math.random() * (thekktar.length + 1)), 0, x));
     hradi = thekktar;
   }
-  const adrar = ADRAR.map(([hopur, texti, svar, tillaga]) => sp(texti, svar, tillaga, { hopur }));
+  const adrar = ADRAR.map(([hopur, texti, svar, tillaga, auka]) => sp(texti, svar, tillaga, { hopur, ...(auka || {}) }));
   await ref.set({
     titill: "FG keppni",
     lid: [{ nafn: "MS" }, { nafn: "FG" }],

@@ -5336,6 +5336,207 @@ const lidStada = (j, lykill) => {
   return { rett, rangt, omerkt: fjoldi - rett - rangt, fjoldi };
 };
 
+// Bjölluspurningar: ▶ ræsir klukku þegar lestur hefst; 🔔 (eða lykill 1/2 á meðan klukkan gengur) skráir hvenær
+// lið hringdi. Smellt á orð í textanum skráir hvar í lestrinum það var. adrar[i].bjalla = [{ lid, sek, ord }].
+let keppniBjalla = null; // { i, t0 }
+let keppniBjolluKlukka = null;
+const sekTexti = (sek) => (sek == null ? "" : `${sek.toFixed(1).replace(".", ",")} s`);
+function raesaBjollu(i) {
+  clearInterval(keppniBjolluKlukka);
+  if (keppniBjalla?.i === i) {
+    keppniBjalla = null;
+  } else {
+    keppniBjalla = { i, t0: performance.now() };
+    keppniBjolluKlukka = setInterval(() => {
+      const el = document.getElementById(`keppniKlukka${keppniBjalla?.i}`);
+      if (el && keppniBjalla) el.textContent = sekTexti((performance.now() - keppniBjalla.t0) / 1000);
+    }, 100);
+  }
+  teiknaKeppni();
+}
+function hringja(i, lid) {
+  const s = virkKeppni?.adrar?.[i];
+  if (!s) return;
+  const sek = keppniBjalla?.i === i ? Math.round((performance.now() - keppniBjalla.t0) / 100) / 10 : null;
+  s.bjalla = [...(s.bjalla || []), { lid, sek }];
+  teiknaKeppni();
+  vistaKeppni();
+}
+function teiknaBjolluSpurningu(s, i) {
+  const k = virkKeppni;
+  s.merkt = s.merkt || {};
+  const bjalla = s.bjalla || [];
+  const rad = document.createElement("div");
+  rad.className = "keppni-bjalla" + (keppniBjalla?.i === i ? " lesin" : "");
+
+  if (s.hljod?.youtube) {
+    const hl = document.createElement("div");
+    hl.className = "keppni-hljod";
+    const ifr = document.createElement("iframe");
+    ifr.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.hljod.youtube)}?start=${Math.max(0, Math.round(s.hljod.byrja || 0))}&rel=0`;
+    ifr.title = s.hljod.titill || "Hljóðdæmi";
+    ifr.allow = "autoplay; encrypted-media; picture-in-picture";
+    ifr.allowFullscreen = true;
+    ifr.loading = "lazy";
+    const lysing = document.createElement("div");
+    lysing.className = "keppni-hljod-lysing";
+    lysing.textContent = `🎵 ${s.hljod.titill || "Hljóðdæmi"} · byrjar á ${Math.floor((s.hljod.byrja || 0) / 60)}:${String(Math.round(s.hljod.byrja || 0) % 60).padStart(2, "0")} `;
+    const breytaT = document.createElement("button");
+    breytaT.type = "button";
+    breytaT.className = "keppni-breyta";
+    breytaT.textContent = "✎";
+    breytaT.title = "Hvar á lagið að byrja (t.d. 1:05)";
+    breytaT.addEventListener("click", () => {
+      const svar = prompt("Hvar á lagið að byrja? (mín:sek, t.d. 1:05)", `${Math.floor((s.hljod.byrja || 0) / 60)}:${String(Math.round(s.hljod.byrja || 0) % 60).padStart(2, "0")}`);
+      if (svar === null) return;
+      const m = /^(\d+)(?::(\d{1,2}))?$/.exec(svar.trim());
+      if (!m) return;
+      s.hljod.byrja = m[2] !== undefined ? Number(m[1]) * 60 + Number(m[2]) : Number(m[1]);
+      teiknaKeppni();
+      vistaKeppni();
+    });
+    lysing.appendChild(breytaT);
+    hl.append(ifr, lysing);
+    rad.appendChild(hl);
+  }
+
+  // Textinn: orðin eru smellanleg - smellur skráir hvar í lestrinum síðasta hringing var
+  const texti = document.createElement("div");
+  texti.className = "keppni-bjalla-texti";
+  const nr = document.createElement("strong");
+  nr.textContent = `${i + 1}. `;
+  texti.appendChild(nr);
+  const biður = bjalla.length && bjalla[bjalla.length - 1].ord === undefined;
+  let ordNr = 0;
+  s.texti.split(/(\s+)/).forEach((bútur) => {
+    if (!bútur) return;
+    if (/^\s+$/.test(bútur)) {
+      texti.appendChild(document.createTextNode(bútur));
+      return;
+    }
+    const n = ordNr++;
+    bjalla.forEach((b) => {
+      if (b.ord !== n) return;
+      const mk = document.createElement("span");
+      mk.className = `keppni-bjollumerki lid${b.lid}`;
+      mk.textContent = `🔔${k.lid[b.lid]?.nafn || "?"}`;
+      texti.appendChild(mk);
+    });
+    const ord = document.createElement("span");
+    ord.className = "keppni-ord";
+    ord.textContent = bútur;
+    ord.addEventListener("click", () => {
+      const sidasta = bjalla.filter((b) => b.ord === undefined).pop() || bjalla[bjalla.length - 1];
+      if (!sidasta) return;
+      sidasta.ord = n;
+      s.bjalla = bjalla;
+      teiknaKeppni();
+      vistaKeppni();
+    });
+    texti.appendChild(ord);
+  });
+  rad.appendChild(texti);
+
+  const svar = document.createElement("div");
+  svar.className = "keppni-svar";
+  svar.textContent = s.svar || "Svar vantar";
+  if (!s.svar) svar.classList.add("vantar");
+  const breyta = document.createElement("button");
+  breyta.type = "button";
+  breyta.className = "keppni-breyta";
+  breyta.textContent = "✎";
+  breyta.title = "Breyta svari";
+  breyta.addEventListener("click", () => {
+    const nytt = prompt("Svar:", s.svar || "");
+    if (nytt === null) return;
+    s.svar = nytt.trim();
+    s.tillaga = false;
+    s.svarBreytt = true;
+    teiknaKeppni();
+    vistaKeppni();
+  });
+  svar.appendChild(breyta);
+  rad.appendChild(svar);
+
+  // Stjórnröð: klukka, bjöllur, hringingar og Rétt/Náðist ekki
+  const rod = document.createElement("div");
+  rod.className = "keppni-bjalla-rod";
+  const byrja = document.createElement("button");
+  byrja.type = "button";
+  byrja.className = "smabtn keppni-byrja";
+  byrja.textContent = keppniBjalla?.i === i ? "■ Stöðva" : "▶ Byrja";
+  byrja.title = "Ræstu klukkuna þegar þú byrjar að lesa";
+  byrja.addEventListener("click", () => raesaBjollu(i));
+  const klukka = document.createElement("span");
+  klukka.className = "keppni-klukka";
+  klukka.id = `keppniKlukka${i}`;
+  klukka.textContent = keppniBjalla?.i === i ? sekTexti((performance.now() - keppniBjalla.t0) / 1000) : "";
+  rod.append(byrja, klukka);
+  k.lid.forEach((l, j) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `smabtn keppni-bjollutakki lid${j}`;
+    b.textContent = `🔔 ${l.nafn}`;
+    b.title = keppniBjalla?.i === i ? `${l.nafn} hringdi (lykill ${j + 1})` : `${l.nafn} hringdi`;
+    b.addEventListener("click", () => hringja(i, j));
+    rod.appendChild(b);
+  });
+  const merki = document.createElement("div");
+  merki.className = "keppni-merki";
+  k.lid.forEach((l, j) => {
+    const hopur = document.createElement("div");
+    hopur.className = "rett-rangt-togglar keppni-lidmerki";
+    const nafn = document.createElement("span");
+    nafn.className = "keppni-lidnafn";
+    nafn.textContent = l.nafn;
+    hopur.appendChild(nafn);
+    [["✓", "rett", true, "Náði"], ["✗", "rangt", false, "Náðist ekki"]].forEach(([tákn, flokkur, gildi, lysing]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = tákn;
+      b.title = `${l.nafn}: ${lysing}`;
+      b.setAttribute("aria-label", `${l.nafn}: ${lysing}`);
+      b.className = flokkur + (s.merkt[j] === gildi ? " virkur" : "");
+      b.addEventListener("click", () => {
+        if (s.merkt[j] === gildi) delete s.merkt[j];
+        else s.merkt[j] = gildi;
+        teiknaKeppni();
+        vistaKeppni();
+      });
+      hopur.appendChild(b);
+    });
+    merki.appendChild(hopur);
+  });
+  rod.appendChild(merki);
+  rad.appendChild(rod);
+
+  if (bjalla.length) {
+    const listi = document.createElement("div");
+    listi.className = "keppni-hringingar";
+    bjalla.forEach((b, n) => {
+      const c = document.createElement("span");
+      c.className = `keppni-hringing lid${b.lid}`;
+      c.textContent = `${n + 1}. 🔔 ${k.lid[b.lid]?.nafn || "?"}${b.sek != null ? " · " + sekTexti(b.sek) : ""}${b.ord !== undefined ? "" : " · smelltu á orðið"}`;
+      listi.appendChild(c);
+    });
+    const hreinsa = document.createElement("button");
+    hreinsa.type = "button";
+    hreinsa.className = "keppni-breyta";
+    hreinsa.textContent = "↺";
+    hreinsa.title = "Hreinsa hringingar";
+    hreinsa.addEventListener("click", () => {
+      s.bjalla = [];
+      teiknaKeppni();
+      vistaKeppni();
+    });
+    listi.appendChild(hreinsa);
+    rad.appendChild(listi);
+  } else if (biður) {
+    /* ekkert */
+  }
+  return rad;
+}
+
 // Flýtilyklar í hraðaspurningunum: virk spurning (merkt með ramma) og merkingar sem færa sig á næstu.
 let keppniNuverandi = 0;
 function merkjaHrada(adgerd) {
@@ -5369,6 +5570,11 @@ document.addEventListener("keydown", (e) => {
   if (e.target.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
   const n = virkKeppni.lid.length;
   const tala = /^Digit([1-9])$/.exec(e.code);
+  if (keppniBjalla && tala && !e.shiftKey && Number(tala[1]) <= n) {
+    e.preventDefault();
+    hringja(keppniBjalla.i, Number(tala[1]) - 1);
+    return;
+  }
   let adgerd = null;
   if (tala && Number(tala[1]) <= n) adgerd = (e.shiftKey ? "sidasta" : "bara") + (Number(tala[1]) - 1);
   else if (e.key === "b" || e.key === "B") adgerd = "baedi";
@@ -5478,6 +5684,9 @@ function teiknaKeppni() {
   hTitill.className = "keppni-hluti-titill";
   hTitill.textContent = hluti.titill;
   keppniSpurningar.appendChild(hTitill);
+  const hlutiDiv = document.createElement("div");
+  hlutiDiv.className = "keppni-hluti-" + hluti.lykill;
+  keppniSpurningar.appendChild(hlutiDiv);
   if (hluti.lykill === "hradi") {
     keppniNuverandi = Math.min(keppniNuverandi, Math.max(0, k.hradi.length - 1));
     const stika = document.createElement("div");
@@ -5508,13 +5717,17 @@ function teiknaKeppni() {
     hjalp.className = "keppni-stika-hjalp";
     hjalp.textContent = "↑/↓ velja spurningu · Backspace hreinsar · merking færir á næstu";
     stika.appendChild(hjalp);
-    keppniSpurningar.appendChild(stika);
+    hlutiDiv.appendChild(stika);
   }
   k[hluti.lykill].forEach((s, i) => {
     if (i > 0 && s.hopur && s.hopur !== k[hluti.lykill][i - 1].hopur) {
       const skil = document.createElement("div");
       skil.className = "keppni-hopskil";
-      keppniSpurningar.appendChild(skil);
+      hlutiDiv.appendChild(skil);
+    }
+    if (hluti.lykill === "adrar") {
+      hlutiDiv.appendChild(teiknaBjolluSpurningu(s, i));
+      return;
     }
     s.merkt = s.merkt || {};
     const rad = document.createElement("div");
@@ -5597,7 +5810,7 @@ function teiknaKeppni() {
       });
     }
     rad.appendChild(merki);
-    keppniSpurningar.appendChild(rad);
+    hlutiDiv.appendChild(rad);
   });
   });
 
@@ -5623,7 +5836,8 @@ function teiknaKeppni() {
         valdar.forEach(([s, i]) => {
           const li = document.createElement("li");
           const stutt = s.texti.length > 90 ? "…" + s.texti.slice(-80).replace(/^\S*\s/, " ") : s.texti;
-          li.textContent = `${i + 1}. ${s.svar ? s.svar + " — " : ""}${stutt}`;
+          const hr = (s.bjalla || []).filter((b) => b.lid === j && b.sek != null).map((b) => sekTexti(b.sek));
+          li.textContent = `${i + 1}. ${s.svar ? s.svar + " — " : ""}${stutt}${hr.length ? ` (🔔 ${hr.join(", ")})` : ""}`;
           ul.appendChild(li);
         });
         hlutiEl.append(h5, ul);

@@ -5531,3 +5531,23 @@ body.upplestur-opinn {
 .keppni-sidasta { margin-top: 4px; font-size: 0.82rem; font-weight: 700; color: #8a5a00; }
 .keppni-utan { opacity: 0.3; }
 @media (max-width: 600px) { .keppni-stika kbd { display: none; } .keppni-stika-hjalp { display: none; } }
+
+/* Bjöllu- og vísbendingaspurningar: læsileg lesbreidd og stjórnröð undir textanum */
+.keppni-bjalla { background: #fff; border: 1px solid #e2e2dc; border-radius: 10px; padding: 16px 18px; margin-bottom: 10px; }
+.keppni-bjalla.lesin { border-color: #1b1b1b; box-shadow: 0 0 0 2px #1b1b1b inset; }
+.keppni-bjalla-texti { max-width: 68ch; font-size: 1.08rem; line-height: 1.65; white-space: pre-line; }
+.keppni-ord { cursor: pointer; border-radius: 3px; }
+.keppni-ord:hover { background: #f3f3ee; }
+.keppni-bjollumerki { display: inline-block; font-size: 0.75rem; font-weight: 700; border-radius: 6px; padding: 0 5px; margin-right: 3px; line-height: 1.4; vertical-align: middle; }
+.keppni-bjollumerki.lid0, .keppni-hringing.lid0, .keppni-bjollutakki.lid0 { background: #e7f1fb; color: #1d4f86; }
+.keppni-bjollumerki.lid1, .keppni-hringing.lid1, .keppni-bjollutakki.lid1 { background: #f9ece7; color: #8a3a16; }
+.keppni-bjollumerki.lid2, .keppni-hringing.lid2, .keppni-bjollutakki.lid2 { background: #e5f4e4; color: #2c6b28; }
+.keppni-bjalla-rod { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.keppni-bjalla-rod .keppni-merki { margin-left: auto; }
+.keppni-klukka { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 4.2em; }
+.keppni-hringingar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.keppni-hringing { font-size: 0.82rem; font-weight: 600; border-radius: 6px; padding: 2px 8px; }
+.keppni-hljod { max-width: 480px; margin-bottom: 10px; }
+.keppni-hljod iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
+.keppni-hljod-lysing { font-size: 0.85rem; color: #555; margin-top: 4px; }
+@media (max-width: 600px) { .keppni-bjalla { padding: 12px; } .keppni-bjalla-rod .keppni-merki { margin-left: 0; } }
