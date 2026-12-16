@@ -50,6 +50,7 @@ const betaUndirtitill = document.getElementById("betaUndirtitill");
 const betaNotandaNafn = document.getElementById("betaNotandaNafn");
 const betaUtskraBtn = document.getElementById("betaUtskraBtn");
 const ahugavertSvaedi = document.getElementById("ahugavertSvaedi");
+const glaerusafnSvaedi = document.getElementById("glaerusafnSvaedi");
 const biolistiSvaedi = document.getElementById("biolistiSvaedi");
 const biolistiFlipar = document.getElementById("biolistiFlipar");
 const biolistiRodaHnappur = document.getElementById("biolistiRodaHnappur");
@@ -670,6 +671,7 @@ const BETA_FYRIRSAGNIR = {
   verkefni: ["Verkefni", ""],
   glosur: ["Glósur", ""],
   ahugavert: ["Áhugavert efni", ""],
+  glaerusafn: ["Glærur", "Öll glærusöfn Gettu betur MS, flokkuð eftir efni."],
   biolisti: ["Bíólisti", ""],
   hverer: ["Hver er", ""],
   konnun: ["Könnun", ""]
@@ -678,6 +680,7 @@ const BETA_LEIDIR = {
   minstada: "heim",
   verkefni: "verkefni",
   glaerur: "verkefni",
+  glaerusafn: "glaerusafn",
   spurningar: "verkefni",
   hverEr: "hverer",
   glosur: "glosur",
@@ -686,7 +689,7 @@ const BETA_LEIDIR = {
   konnun: "konnun"
 };
 
-const BETA_SIDUR = ["heim", "verkefni", "glosur", "ahugavert", "biolisti", "hverer", "konnun"];
+const BETA_SIDUR = ["heim", "verkefni", "glaerusafn", "glosur", "ahugavert", "biolisti", "hverer", "konnun"];
 let betaUpphafsLeid = "heim";
 let betaFyrstaHledsla = true;
 
@@ -734,6 +737,10 @@ function betaFaraI(leid) {
   if (leid === "heim") minStadaBtn.click();
   else if (leid === "verkefni") synaSvaedi("verkefni");
   else if (leid === "glosur") glosurBtn.click();
+  else if (leid === "glaerusafn") {
+    synaSvaedi("glaerusafn");
+    hladaGlaerusafni();
+  }
   else if (leid === "ahugavert") {
     synaSvaedi("ahugavert");
     hladaAhugavertFyrirNemendur();
@@ -1469,6 +1476,7 @@ function synaSvaedi(svaedi) {
   minStadaSvaedi.hidden = svaedi !== "minstada";
   glosurSvaedi.hidden = svaedi !== "glosur";
   ahugavertSvaedi.hidden = svaedi !== "ahugavert";
+  glaerusafnSvaedi.hidden = svaedi !== "glaerusafn";
   biolistiSvaedi.hidden = svaedi !== "biolisti";
   konnunSvaedi.hidden = svaedi !== "konnun";
   if (betaVirkt) uppfaeraBetaNav(svaedi);
@@ -1488,7 +1496,12 @@ function synaSvaedi(svaedi) {
   }
 }
 
-tilbakaFraGlaerum.addEventListener("click", () => synaSvaedi("verkefni"));
+tilbakaFraGlaerum.addEventListener("click", () => {
+  if (glaerusafnOpid) {
+    synaSvaedi("glaerusafn");
+    hladaGlaerusafni();
+  } else synaSvaedi("verkefni");
+});
 tilbakaFraSpurningum.addEventListener("click", () => {
   if (valdHverErFlokkur) {
     synaSvaedi("hverEr");
@@ -3425,6 +3438,10 @@ async function hladaVerkefnaListi() {
 let pptxIframe = null;
 
 function opnaVerkefni(verkefniId, verkefni) {
+  glaerusafnOpid = null;
+  tilbakaFraGlaerum.textContent = "← Öll verkefni";
+  faraBeintISpurningarBtn.hidden = false;
+  afromISpurningar.hidden = false;
   stillaFormTengil(verkefni);
   valdVerkefniId = verkefniId;
   valdHeimsalfa = lesaHeimsalfu(verkefniId);
@@ -3496,6 +3513,111 @@ function opnaVerkefni(verkefniId, verkefni) {
   synaSvaedi("glaerur");
   byrjaGlaeruSkraningu(verkefniId, pptxIframe ? 0 : (verkefni.slides || []).length);
 }
+
+
+// --- Glærur: öll glærusöfn Gettu betur MS (data/glaerusafn/index.json + <slug>.json, myndir í glaerusafn/<slug>/) ---
+// Flokkað eftir möppunum á Drive; leit í titlum (og texta glæranna þegar safnið hefur verið opnað).
+let glaerusafnYfirlit = null;
+let glaerusafnOpid = null; // slug þess safns sem er opið í glæruskoðaranum
+let glaerusafnFlokkur = "";
+const glaerusafnStadla = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+async function hladaGlaerusafni() {
+  if (!glaerusafnYfirlit) {
+    try {
+      const svar = await fetch("data/glaerusafn/index.json", { cache: "no-cache" });
+      glaerusafnYfirlit = await svar.json();
+    } catch (villa) {
+      document.getElementById("glaerusafnListi").innerHTML = "<p>Tókst ekki að sækja glærusöfnin.</p>";
+      return;
+    }
+    teiknaGlaerusafnFlokka();
+  }
+  teiknaGlaerusafn();
+}
+function teiknaGlaerusafnFlokka() {
+  const flokkar = [...new Set(glaerusafnYfirlit.stokkar.map((s) => s.flokkur.split("/")[0]))];
+  const holf = document.getElementById("glaerusafnFlokkar");
+  holf.innerHTML = "";
+  [["", "Allt"], ...flokkar.map((f) => [f, f])].forEach(([gildi, texti]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "glaerusafn-flokkur" + (gildi === glaerusafnFlokkur ? " virkur" : "");
+    b.textContent = texti;
+    b.addEventListener("click", () => {
+      glaerusafnFlokkur = gildi;
+      holf.querySelectorAll("button").forEach((x) => x.classList.toggle("virkur", x === b));
+      teiknaGlaerusafn();
+    });
+    holf.appendChild(b);
+  });
+}
+function teiknaGlaerusafn() {
+  const listi = document.getElementById("glaerusafnListi");
+  const leit = glaerusafnStadla(document.getElementById("glaerusafnLeit").value.trim());
+  const valin = glaerusafnYfirlit.stokkar.filter(
+    (s) => (!glaerusafnFlokkur || s.flokkur.split("/")[0] === glaerusafnFlokkur) && (!leit || glaerusafnStadla(s.titill + " " + s.flokkur).includes(leit))
+  );
+  listi.innerHTML = "";
+  if (!valin.length) {
+    listi.innerHTML = "<p class='undirtitill-vinstri'>Ekkert glærusafn fannst.</p>";
+    return;
+  }
+  const hopar = new Map();
+  valin.forEach((s) => {
+    if (!hopar.has(s.flokkur)) hopar.set(s.flokkur, []);
+    hopar.get(s.flokkur).push(s);
+  });
+  hopar.forEach((stokkar, flokkur) => {
+    const h = document.createElement("h3");
+    h.className = "glaerusafn-hopur";
+    h.textContent = flokkur.replace("/", " · ");
+    const net = document.createElement("div");
+    net.className = "glaerusafn-net";
+    stokkar.forEach((s) => {
+      const kort = document.createElement("button");
+      kort.type = "button";
+      kort.className = "glaerusafn-kort";
+      if (s.mynd) {
+        const m = document.createElement("img");
+        m.src = s.mynd;
+        m.alt = "";
+        m.loading = "lazy";
+        kort.appendChild(m);
+      } else {
+        const t = document.createElement("span");
+        t.className = "glaerusafn-tom";
+        t.textContent = "🗂️";
+        kort.appendChild(t);
+      }
+      const texti = document.createElement("span");
+      texti.className = "glaerusafn-texti";
+      const titill = document.createElement("strong");
+      titill.textContent = s.titill;
+      const fj = document.createElement("small");
+      fj.textContent = `${s.fjoldi} glærur`;
+      texti.append(titill, fj);
+      kort.appendChild(texti);
+      kort.addEventListener("click", () => opnaGlaerusafn(s));
+      net.appendChild(kort);
+    });
+    listi.append(h, net);
+  });
+}
+async function opnaGlaerusafn(s) {
+  let gogn;
+  try {
+    gogn = await (await fetch(`data/glaerusafn/${s.slug}.json`)).json();
+  } catch (villa) {
+    alert("Tókst ekki að opna glærusafnið.");
+    return;
+  }
+  opnaVerkefni(`glaerusafn-${s.slug}`, { title: gogn.titill, slides: gogn.slides });
+  glaerusafnOpid = s.slug;
+  tilbakaFraGlaerum.textContent = "← Öll glærusöfn";
+  faraBeintISpurningarBtn.hidden = true;
+  afromISpurningar.hidden = true;
+}
+document.getElementById("glaerusafnLeit").addEventListener("input", () => glaerusafnYfirlit && teiknaGlaerusafn());
 
 // --- Skráning á glæruáhorfi: users/{uid}.glaerurOpnad.{verkefniId} = { fjoldi, sidast, af, lengst } ---
 // fjoldi/sidast: 1 skrif við hverja opnun. lengst: lengsta glæra sem sást (meira en hálf á skjánum, eða á
