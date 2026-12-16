@@ -5557,3 +5557,4 @@ body.upplestur-opinn {
 .keppni-ord.ahersla { background: #fff1a6; box-shadow: 0 0 0 2px #fff1a6; font-weight: 600; }
 .keppni-ord.ahersla.valid { background: #1b1b1b; box-shadow: none; }
 .keppni-aherslutakki { border: none; cursor: pointer; font-size: 0.85rem; padding: 3px 8px; border-radius: 6px; background: #fff1a6; color: #5a4a00; font-weight: 700; }
+.keppni-tafla td.keppni-stig { font-size: 1.35rem; font-weight: 800; }

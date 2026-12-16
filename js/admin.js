@@ -5310,8 +5310,8 @@ function vistaKeppni() {
 }
 
 const KEPPNI_HLUTAR = [
-  { lykill: "hradi", titill: "Hraðaspurningar", stutt: "Hraði" },
-  { lykill: "adrar", titill: "Bjöllu- og vísbendingaspurningar", stutt: "Bjöllu/vísb." }
+  { lykill: "hradi", titill: "Hraðaspurningar", stutt: "Hraði", stig: 1 },
+  { lykill: "adrar", titill: "Bjölluspurningar", stutt: "Bjalla", stig: 2 }
 ];
 const keppniHlutar = () => KEPPNI_HLUTAR.filter((h) => Array.isArray(virkKeppni?.[h.lykill]) && virkKeppni[h.lykill].length);
 // Hraðaspurningar: síðasta spurning sem hvert lið komst að (hradiSidasta[liðsnr] = vísir) - spurningar þar á eftir
@@ -5748,7 +5748,8 @@ function teiknaKeppni() {
   const tafla = document.createElement("table");
   tafla.className = "keppni-tafla";
   const hr = document.createElement("tr");
-  ["Lið", ...hlutar.map((h) => h.stutt), "Samtals náði", "Náðist ekki", "Ómerkt"].forEach((t) => {
+  const lidStig = (j) => hlutar.reduce((n, h) => n + lidStada(j, h.lykill).rett * h.stig, 0);
+  ["Lið", "Stig", ...hlutar.map((h) => `${h.stutt} (${h.stig} stig)`), "Náði alls", "Náðist ekki", "Ómerkt"].forEach((t) => {
     const th = document.createElement("th");
     th.textContent = t;
     hr.appendChild(th);
@@ -5760,9 +5761,10 @@ function teiknaKeppni() {
   k.lid.forEach((l, j) => {
     const st = lidStada(j);
     const tr = document.createElement("tr");
-    [l.nafn, ...hlutar.map((h) => { const x = lidStada(j, h.lykill); return `${x.rett} / ${x.fjoldi}`; }), `${st.rett} / ${st.fjoldi}`, st.rangt, st.omerkt].forEach((g) => {
+    [l.nafn, lidStig(j), ...hlutar.map((h) => { const x = lidStada(j, h.lykill); return `${x.rett} / ${x.fjoldi}`; }), `${st.rett} / ${st.fjoldi}`, st.rangt, st.omerkt].forEach((g, n) => {
       const td = document.createElement("td");
       td.textContent = g;
+      if (n === 1) td.className = "keppni-stig";
       tr.appendChild(td);
     });
     tbody.appendChild(tr);
@@ -5911,12 +5913,12 @@ function teiknaKeppni() {
     const hlutiEl = document.createElement("section");
     hlutiEl.className = "keppni-lid";
     const h = document.createElement("h3");
-    h.textContent = `Yfirferð: ${l.nafn} — ${lidStada(j).rett}/${lidStada(j).fjoldi}`;
+    h.textContent = `Yfirferð: ${l.nafn} — ${lidStig(j)} stig`;
     hlutiEl.appendChild(h);
     hlutar.forEach((hluti) => {
       const h4h = document.createElement("h4");
       h4h.className = "keppni-yfir-hluti";
-      h4h.textContent = `${hluti.titill}: ${lidStada(j, hluti.lykill).rett}/${lidStada(j, hluti.lykill).fjoldi}` +
+      h4h.textContent = `${hluti.titill}: ${lidStada(j, hluti.lykill).rett}/${lidStada(j, hluti.lykill).fjoldi} (${lidStada(j, hluti.lykill).rett * hluti.stig} stig)` +
         (hluti.lykill === "hradi" && hradiSidasta(j) !== null ? ` (komst að nr. ${hradiSidasta(j) + 1})` : "");
       hlutiEl.appendChild(h4h);
       [["✓ Náði", true], ["✗ Náðist ekki", false], ["Ómerkt", undefined]].forEach(([fyrirsogn, gildi]) => {
