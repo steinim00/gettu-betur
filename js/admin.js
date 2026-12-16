@@ -5301,7 +5301,7 @@ function vistaKeppni() {
   clearTimeout(keppniVistunTimi);
   keppniVistunTimi = setTimeout(async () => {
     try {
-      await updateDoc(doc(db, "keppnir", k.id), { lid: k.lid, hradi: k.hradi, ...(k.adrar ? { adrar: k.adrar } : {}), uppfaert: serverTimestamp() });
+      await updateDoc(doc(db, "keppnir", k.id), { lid: k.lid, hradi: k.hradi, ...(k.adrar ? { adrar: k.adrar } : {}), hradiSidasta: k.hradiSidasta || {}, uppfaert: serverTimestamp() });
     } catch (villa) {
       console.error(villa);
       keppniStada.textContent = "Tókst ekki að vista: " + villa.message;
@@ -5314,12 +5314,78 @@ const KEPPNI_HLUTAR = [
   { lykill: "adrar", titill: "Bjöllu- og vísbendingaspurningar", stutt: "Bjöllu/vísb." }
 ];
 const keppniHlutar = () => KEPPNI_HLUTAR.filter((h) => Array.isArray(virkKeppni?.[h.lykill]) && virkKeppni[h.lykill].length);
-const lidStada = (j, lykill) => {
-  const m = (lykill ? virkKeppni[lykill] : keppniHlutar().flatMap((h) => virkKeppni[h.lykill])).map((s) => (s.merkt || {})[j]);
-  const rett = m.filter((x) => x === true).length;
-  const rangt = m.filter((x) => x === false).length;
-  return { rett, rangt, omerkt: m.length - rett - rangt };
+// Hraðaspurningar: síðasta spurning sem hvert lið komst að (hradiSidasta[liðsnr] = vísir) - spurningar þar á eftir
+// teljast ekki með hjá því liði.
+const hradiSidasta = (j) => {
+  const v = (virkKeppni?.hradiSidasta || {})[j];
+  return Number.isInteger(v) ? v : null;
 };
+const iSvidi = (lykill, j, i) => !(lykill === "hradi" && hradiSidasta(j) !== null && i > hradiSidasta(j));
+const lidStada = (j, lykill) => {
+  const hl = lykill ? KEPPNI_HLUTAR.filter((h) => h.lykill === lykill) : keppniHlutar();
+  let rett = 0;
+  let rangt = 0;
+  let fjoldi = 0;
+  hl.forEach((h) => (virkKeppni[h.lykill] || []).forEach((s, i) => {
+    if (!iSvidi(h.lykill, j, i)) return;
+    fjoldi++;
+    const m = (s.merkt || {})[j];
+    if (m === true) rett++;
+    else if (m === false) rangt++;
+  }));
+  return { rett, rangt, omerkt: fjoldi - rett - rangt, fjoldi };
+};
+
+// Flýtilyklar í hraðaspurningunum: virk spurning (merkt með ramma) og merkingar sem færa sig á næstu.
+let keppniNuverandi = 0;
+function merkjaHrada(adgerd) {
+  const k = virkKeppni;
+  const s = k?.hradi?.[keppniNuverandi];
+  if (!s) return;
+  s.merkt = s.merkt || {};
+  const n = k.lid.length;
+  if (adgerd === "baedi") for (let j = 0; j < n; j++) s.merkt[j] = true;
+  else if (adgerd === "hvorugt") for (let j = 0; j < n; j++) s.merkt[j] = false;
+  else if (adgerd === "hreinsa") s.merkt = {};
+  else if (adgerd.startsWith("bara")) {
+    const lid = Number(adgerd.slice(4));
+    for (let j = 0; j < n; j++) s.merkt[j] = j === lid;
+  } else if (adgerd.startsWith("sidasta")) {
+    const lid = Number(adgerd.slice(7));
+    k.hradiSidasta = k.hradiSidasta || {};
+    if (k.hradiSidasta[lid] === keppniNuverandi) delete k.hradiSidasta[lid];
+    else k.hradiSidasta[lid] = keppniNuverandi;
+    teiknaKeppni();
+    vistaKeppni();
+    return;
+  }
+  if (adgerd !== "hreinsa" && keppniNuverandi < k.hradi.length - 1) keppniNuverandi++;
+  teiknaKeppni();
+  vistaKeppni();
+  keppniSpurningar.querySelector(".keppni-spurning.nuverandi")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+document.addEventListener("keydown", (e) => {
+  if (!virkKeppni || !document.getElementById("sida-keppni").classList.contains("virk")) return;
+  if (e.target.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const n = virkKeppni.lid.length;
+  const tala = /^Digit([1-9])$/.exec(e.code);
+  let adgerd = null;
+  if (tala && Number(tala[1]) <= n) adgerd = (e.shiftKey ? "sidasta" : "bara") + (Number(tala[1]) - 1);
+  else if (e.key === "b" || e.key === "B") adgerd = "baedi";
+  else if (e.key === "x" || e.key === "X" || e.key === "0") adgerd = "hvorugt";
+  else if (e.key === "Backspace" || e.key === "Delete") adgerd = "hreinsa";
+  else if (e.key === "ArrowDown" || e.key === "j") {
+    keppniNuverandi = Math.min(virkKeppni.hradi.length - 1, keppniNuverandi + 1);
+    teiknaKeppni();
+    keppniSpurningar.querySelector(".keppni-spurning.nuverandi")?.scrollIntoView({ block: "nearest" });
+  } else if (e.key === "ArrowUp" || e.key === "k") {
+    keppniNuverandi = Math.max(0, keppniNuverandi - 1);
+    teiknaKeppni();
+    keppniSpurningar.querySelector(".keppni-spurning.nuverandi")?.scrollIntoView({ block: "nearest" });
+  } else return;
+  e.preventDefault();
+  if (adgerd) merkjaHrada(adgerd);
+});
 
 function teiknaKeppni() {
   [keppniLidNofn, keppniYfirlit, keppniSpurningar, keppniYfirferd].forEach((el) => (el.innerHTML = ""));
@@ -5396,7 +5462,7 @@ function teiknaKeppni() {
   k.lid.forEach((l, j) => {
     const st = lidStada(j);
     const tr = document.createElement("tr");
-    [l.nafn, ...hlutar.map((h) => `${lidStada(j, h.lykill).rett} / ${k[h.lykill].length}`), `${st.rett} / ${alls}`, st.rangt, st.omerkt].forEach((g) => {
+    [l.nafn, ...hlutar.map((h) => { const x = lidStada(j, h.lykill); return `${x.rett} / ${x.fjoldi}`; }), `${st.rett} / ${st.fjoldi}`, st.rangt, st.omerkt].forEach((g) => {
       const td = document.createElement("td");
       td.textContent = g;
       tr.appendChild(td);
@@ -5412,6 +5478,38 @@ function teiknaKeppni() {
   hTitill.className = "keppni-hluti-titill";
   hTitill.textContent = hluti.titill;
   keppniSpurningar.appendChild(hTitill);
+  if (hluti.lykill === "hradi") {
+    keppniNuverandi = Math.min(keppniNuverandi, Math.max(0, k.hradi.length - 1));
+    const stika = document.createElement("div");
+    stika.className = "keppni-stika";
+    const nr = document.createElement("span");
+    nr.className = "keppni-stika-nr";
+    nr.textContent = `Spurning ${keppniNuverandi + 1}:`;
+    stika.appendChild(nr);
+    const takkar = [
+      ["baedi", "Bæði náðu", "B"],
+      ...k.lid.map((l, j) => [`bara${j}`, `Bara ${l.nafn}`, String(j + 1)]),
+      ["hvorugt", "Hvorugt", "X"],
+      ...k.lid.map((l, j) => [`sidasta${j}`, `⏱ Síðasta ${l.nafn}`, `Shift+${j + 1}`])
+    ];
+    takkar.forEach(([adgerd, texti, lykill]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "smabtn";
+      b.innerHTML = "";
+      b.append(texti + " ");
+      const kbd = document.createElement("kbd");
+      kbd.textContent = lykill;
+      b.appendChild(kbd);
+      b.addEventListener("click", () => merkjaHrada(adgerd));
+      stika.appendChild(b);
+    });
+    const hjalp = document.createElement("span");
+    hjalp.className = "keppni-stika-hjalp";
+    hjalp.textContent = "↑/↓ velja spurningu · Backspace hreinsar · merking færir á næstu";
+    stika.appendChild(hjalp);
+    keppniSpurningar.appendChild(stika);
+  }
   k[hluti.lykill].forEach((s, i) => {
     if (i > 0 && s.hopur && s.hopur !== k[hluti.lykill][i - 1].hopur) {
       const skil = document.createElement("div");
@@ -5421,6 +5519,14 @@ function teiknaKeppni() {
     s.merkt = s.merkt || {};
     const rad = document.createElement("div");
     rad.className = "keppni-spurning";
+    if (hluti.lykill === "hradi") {
+      if (i === keppniNuverandi) rad.classList.add("nuverandi");
+      rad.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        keppniNuverandi = i;
+        teiknaKeppni();
+      });
+    }
     const texti = document.createElement("div");
     texti.className = "keppni-texti";
     texti.textContent = `${i + 1}. ${s.texti}`;
@@ -5479,6 +5585,17 @@ function teiknaKeppni() {
       });
       merki.appendChild(hopur);
     });
+    if (hluti.lykill === "hradi") {
+      k.lid.forEach((l, j) => {
+        if (hradiSidasta(j) === i) {
+          const m = document.createElement("div");
+          m.className = "keppni-sidasta";
+          m.textContent = `⏱ Síðasta spurning hjá ${l.nafn}`;
+          texti.appendChild(m);
+        }
+        if (!iSvidi("hradi", j, i)) merki.children[j]?.classList.add("keppni-utan");
+      });
+    }
     rad.appendChild(merki);
     keppniSpurningar.appendChild(rad);
   });
@@ -5489,15 +5606,16 @@ function teiknaKeppni() {
     const hlutiEl = document.createElement("section");
     hlutiEl.className = "keppni-lid";
     const h = document.createElement("h3");
-    h.textContent = `Yfirferð: ${l.nafn} — ${lidStada(j).rett}/${alls}`;
+    h.textContent = `Yfirferð: ${l.nafn} — ${lidStada(j).rett}/${lidStada(j).fjoldi}`;
     hlutiEl.appendChild(h);
     hlutar.forEach((hluti) => {
       const h4h = document.createElement("h4");
       h4h.className = "keppni-yfir-hluti";
-      h4h.textContent = `${hluti.titill}: ${lidStada(j, hluti.lykill).rett}/${k[hluti.lykill].length}`;
+      h4h.textContent = `${hluti.titill}: ${lidStada(j, hluti.lykill).rett}/${lidStada(j, hluti.lykill).fjoldi}` +
+        (hluti.lykill === "hradi" && hradiSidasta(j) !== null ? ` (komst að nr. ${hradiSidasta(j) + 1})` : "");
       hlutiEl.appendChild(h4h);
       [["✓ Náði", true], ["✗ Náðist ekki", false], ["Ómerkt", undefined]].forEach(([fyrirsogn, gildi]) => {
-        const valdar = k[hluti.lykill].map((s, i) => [s, i]).filter(([s]) => (s.merkt || {})[j] === gildi);
+        const valdar = k[hluti.lykill].map((s, i) => [s, i]).filter(([s, i]) => iSvidi(hluti.lykill, j, i) && (s.merkt || {})[j] === gildi);
         if (!valdar.length) return;
         const h5 = document.createElement("h5");
         h5.textContent = `${fyrirsogn} (${valdar.length})`;

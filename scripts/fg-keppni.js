@@ -1,6 +1,7 @@
 // FG keppni (hraðaspurningar + bjöllu- og vísbendingaspurningar) úr Google-skjalinu "FG keppni" - sett í keppnir/fg-keppni (Keppni-flipinn á stjórnborðinu).
 // Keyra má aftur þegar skjalið breytist: merkingar haldast á spurningum með sama texta.
-// "tillaga": svar sem vantaði í skjalið og var bætt við - þjálfarinn staðfestir eða breytir á stjórnborðinu.
+// "tillaga": svar sem vantaði í skjalið og var bætt við. Þjálfarinn staðfesti allar tillögurnar 16. des. (TILLOGUR_STADFESTAR).
+// Shakespeare-spurningunni var eytt að ósk þjálfarans. Hraðaspurningarnar eru í slembiröð sem helst við endurkeyrslu.
 // Notkun: NODE_PATH=... node fg-keppni.js
 const path = require("path");
 const admin = require("firebase-admin");
@@ -32,8 +33,7 @@ const HRADI = [
   ["Hvað hefur kolkrabbi mörg hjörtu?", "Þrjú", true],
   ["Hvaða land á þjóðarlénið .be?", "Belgía", true],
   ["Hvort eru fleiri innan íslam, súnnítar eða sjítar?", "Súnnítar", true],
-  ["Hver er guð hafsins í grískri goðafræði?", "Póseidon", true],
-  ["Hvað hét eiginkona William Shakespeare?", "Anne Hathaway", true]
+  ["Hver er guð hafsins í grískri goðafræði?", "Póseidon", true]
 ];
 
 // Bjöllu- og vísbendingaspurningar í röð skjalsins; hopur = hópur í skjalinu (númering byrjar þar upp á nýtt).
@@ -54,6 +54,15 @@ const ADRAR = [
   [4, "Þarna heyrðum við eitt vinsælasfa lagið í dag með henni Jade. Hún var áður í ækonískri gellu hljómsveit frá síðasta áratug sem hún sló í gegn. Hvaða hljómsveit var það?", "Little Mix", true]
 ];
 
+const TILLOGUR_STADFESTAR = true;
+const stokka = (f) => {
+  for (let i = f.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [f[i], f[j]] = [f[j], f[i]];
+  }
+  return f;
+};
+
 (async () => {
   const ref = db.doc("keppnir/fg-keppni");
   const til = (await ref.get()).data() || {};
@@ -66,15 +75,25 @@ const ADRAR = [
       ...auka,
       svar: adur && adur.svarBreytt ? adur.svar : svar,
       ...(adur && adur.svarBreytt ? { svarBreytt: true } : {}),
-      tillaga: !!tillaga && !(adur && adur.svarBreytt),
+      tillaga: !TILLOGUR_STADFESTAR && !!tillaga && !(adur && adur.svarBreytt),
       merkt: (adur && adur.merkt) || {}
     };
   };
-  const hradi = HRADI.map(([texti, svar, tillaga]) => sp(texti, svar, tillaga));
+  // Slembiröð einu sinni; síðan heldst röðin (nýjar spurningar fara á handahófsstað).
+  let hradi = HRADI.map(([texti, svar, tillaga]) => sp(texti, svar, tillaga));
+  if (!til.hradiStokkad) stokka(hradi);
+  else {
+    const rod = new Map((til.hradi || []).map((x, i) => [x.texti, i]));
+    const thekktar = hradi.filter((x) => rod.has(x.texti)).sort((a, b) => rod.get(a.texti) - rod.get(b.texti));
+    hradi.filter((x) => !rod.has(x.texti)).forEach((x) => thekktar.splice(Math.floor(Math.random() * (thekktar.length + 1)), 0, x));
+    hradi = thekktar;
+  }
   const adrar = ADRAR.map(([hopur, texti, svar, tillaga]) => sp(texti, svar, tillaga, { hopur }));
   await ref.set({
     titill: "FG keppni",
-    lid: til.lid || [{ nafn: "Lið 1" }, { nafn: "Lið 2" }],
+    lid: [{ nafn: "MS" }, { nafn: "FG" }],
+    hradiStokkad: true,
+    hradiSidasta: til.hradiSidasta || {},
     hradi,
     adrar,
     createdAt: til.createdAt || admin.firestore.FieldValue.serverTimestamp(),
