@@ -5551,3 +5551,6 @@ body.upplestur-opinn {
 .keppni-hljod iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
 .keppni-hljod-lysing { font-size: 0.85rem; color: #555; margin-top: 4px; }
 @media (max-width: 600px) { .keppni-bjalla { padding: 12px; } .keppni-bjalla-rod .keppni-merki { margin-left: 0; } }
+.keppni-ord.valid { background: #1b1b1b; color: #fff; }
+.keppni-ordval { display: inline-flex; gap: 4px; align-items: center; margin: 0 4px; vertical-align: middle; background: #fff; border: 1px solid #d6d6cf; border-radius: 8px; padding: 2px 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+.keppni-ordval .keppni-bjollumerki { border: none; cursor: pointer; font-size: 0.85rem; padding: 3px 8px; margin: 0; }
