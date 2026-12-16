@@ -157,7 +157,22 @@ const SPURNINGAR = {
     ["Úr hvaða bók Halldórs Laxness er nafn 200.000 naglbíta sótt?", ["atómstöðin", "atómstöðinni"]],
     ["Hvaða tónlistarhátíð á Ísafirði stofnaði Mugison árið 2004 ásamt föður sínum?", ["aldrei fór ég suður"]],
     ["Hvaða hljómsveit náði 6. sæti bandaríska Billboard-listans með plötunni My Head Is an Animal?", ["of monsters and men"]],
-    ["Hvaða þungarokksveit notar hefðbundna bragfræði og norræna goðafræði í textum sínum?", ["skálmöld"]]
+    ["Hvaða þungarokksveit notar hefðbundna bragfræði og norræna goðafræði í textum sínum?", ["skálmöld"]],
+    ["Hvaða kvikmynd Stuðmanna og Grýlanna frá 1982 er almennt talin „költ“-mynd?", ["með allt á hreinu"]],
+    ["Hvað hét slagari Dúkkulísanna sem fjallaði um persónu í sápuóperunni Dallas?", ["pamela"]],
+    ["Hver samdi Gleðibankann?", ["magnús eiríksson"]],
+    ["Í hvaða borg fór Júróvisjón fram árið 1990 þegar Stjórnin lenti í 4. sæti?", ["zagreb"]],
+    ["Hvaða hljómsveit stofnuðu hinir meðlimir Utangarðsmanna eftir að Bubbi fór?", ["bodies"]],
+    ["Hvert var þekktasta lag Íkarusar, sem Megas samdi?", ["krókódílamaðurinn"]],
+    ["Hvaða hljómsveit fór í fræga tónleikaferð til Sovétríkjanna árið 1989?", ["sniglabandið"]],
+    ["Með hvaða lagi náði Geiri Sæm miklum vinsældum árið 1988?", ["froðan"]],
+    ["Hver tók við af Helga Björnssyni sem söngvari Grafíkur árið 1987?", ["andrea gylfadóttir"]],
+    ["Hvaða meðlimur HAM samdi tónlistina við kvikmyndina Sódóma Reykjavík?", ["sigurjón kjartansson"]],
+    ["Hvaða heimsfrægi upptökustjóri tók upp hluta plötunnar BMX með Ensími?", ["steve albini", "albini"]],
+    ["Fyrir hvaða bresku hljómsveit hitaði Botnleðja upp árið 1997?", ["blur"]],
+    ["Hver var umboðsmaður Skítamórals og stofnaði síðar stúlknasveitina Nylon?", ["einar bárðarson", "einar bárða"]],
+    ["Í hvaða sjónvarpskeppni sló Magni Ásgeirsson úr Á móti sól í gegn?", ["rock star supernova", "rockstar supernova", "rock star"]],
+    ["Með hvaða lagi vakti Emilíana Torrini heimsathygli árið 2009?", ["jungle drum"]]
   ]
 };
 module.exports = { SPURNINGAR };
