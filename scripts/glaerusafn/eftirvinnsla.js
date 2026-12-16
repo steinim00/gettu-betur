@@ -29,4 +29,11 @@ for (const [slug, por] of Object.entries(LAGFAERINGAR)) {
   }
   vista(slug, d);
 }
+// Titlar lagaðir (hástafir í sérnöfnum, skráarendingar o.þ.h.). { slug: titill }
+const TITLAR = require("./titlar.json");
+for (const [slug, titill] of Object.entries(TITLAR)) {
+  if (!fs.existsSync(`${R}/data/glaerusafn/${slug}.json`)) continue;
+  const d = les(slug);
+  if (d.titill !== titill) { d.titill = titill; vista(slug, d); }
+}
 console.log(`Eftirvinnsla: ${n} lagfæringar`);
