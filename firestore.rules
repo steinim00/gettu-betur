@@ -162,6 +162,11 @@ service cloud.firestore {
       allow read, write: if erAdmin();
     }
 
+    // Keppnir: hraðaspurningar hvers liðs og merkingar (aðeins admin, stjórnborðið).
+    match /keppnir/{id} {
+      allow read, write: if erAdmin();
+    }
+
     // Áhugavert efni: hlekkir sem admin skráir og allir innskráðir sjá.
     // { titill, slod, lysing, createdAt }
     match /ahugavert/{id} {

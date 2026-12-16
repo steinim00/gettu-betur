@@ -5256,10 +5256,231 @@ function byggjaSpurningalista(id, gogn) {
 }
 
 function athugaSpurningalistaOpnun() {
-  if (!spListiHladid && document.getElementById("sida-spurningalistar").classList.contains("virk")) hladaSpurningalistum();
+  if (!spListiHladid && document.getElementById("sida-keppni").classList.contains("virk")) hladaSpurningalistum();
 }
 document.getElementById("stjornNav").addEventListener("click", () => setTimeout(athugaSpurningalistaOpnun, 0));
 vaktaInnskraningu({ requireAuth: true, requireAdmin: true }, () => athugaSpurningalistaOpnun());
+
+// --- Keppni: hraðaspurningar fyrir hvert lið, merkt Rétt/Náðist ekki, og yfirferð (keppnir/{id}) ---
+// { titill, dagsetning, createdAt, lid: [{ nafn, spurningar: [{ questionId, texti, svar, rett }] }] }
+const keppniVal = document.getElementById("keppniVal");
+const keppniStada = document.getElementById("keppniStada");
+const keppniYfirlit = document.getElementById("keppniYfirlit");
+const keppniLidin = document.getElementById("keppniLidin");
+let keppnir = []; // [{ id, ...gogn }] nýjasta fyrst
+let virkKeppni = null;
+let keppniHladid = false;
+let keppniVistunTimi = null;
+
+async function hladaKeppnum(veljaId) {
+  keppniHladid = true;
+  const snap = await getDocs(collection(db, "keppnir"));
+  keppnir = snap.docs
+    .map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+  keppniVal.innerHTML = "";
+  if (!keppnir.length) {
+    keppniVal.innerHTML = `<option value="">Engin keppni ennþá</option>`;
+    virkKeppni = null;
+    teiknaKeppni();
+    return;
+  }
+  keppnir.forEach((k) => {
+    const o = document.createElement("option");
+    o.value = k.id;
+    o.textContent = `${k.titill} (${(k.lid || []).map((l) => l.nafn).join(" – ")})`;
+    keppniVal.appendChild(o);
+  });
+  virkKeppni = keppnir.find((k) => k.id === veljaId) || keppnir[0];
+  keppniVal.value = virkKeppni.id;
+  teiknaKeppni();
+}
+
+function vistaKeppni() {
+  if (!virkKeppni) return;
+  const k = virkKeppni;
+  clearTimeout(keppniVistunTimi);
+  keppniVistunTimi = setTimeout(async () => {
+    try {
+      await updateDoc(doc(db, "keppnir", k.id), { lid: k.lid, uppfaert: serverTimestamp() });
+    } catch (villa) {
+      console.error(villa);
+      keppniStada.textContent = "Tókst ekki að vista: " + villa.message;
+    }
+  }, 600);
+}
+
+function teiknaKeppni() {
+  keppniYfirlit.innerHTML = "";
+  keppniLidin.innerHTML = "";
+  document.getElementById("keppniEydaBtn").hidden = !virkKeppni;
+  if (!virkKeppni) return;
+  const lid = virkKeppni.lid || [];
+
+  // Yfirferð: staðan hjá hverju liði
+  const tafla = document.createElement("table");
+  tafla.className = "keppni-tafla";
+  tafla.innerHTML = "<thead><tr><th>Lið</th><th>Rétt</th><th>Náðist ekki</th><th>Ómerkt</th><th>Hlutfall</th></tr></thead>";
+  const tbody = document.createElement("tbody");
+  lid.forEach((l) => {
+    const rett = l.spurningar.filter((s) => s.rett === true).length;
+    const rangt = l.spurningar.filter((s) => s.rett === false).length;
+    const merkt = rett + rangt;
+    const tr = document.createElement("tr");
+    [l.nafn, rett, rangt, l.spurningar.length - merkt, merkt ? `${Math.round((100 * rett) / merkt)}%` : "—"].forEach((g) => {
+      const td = document.createElement("td");
+      td.textContent = g;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  tafla.appendChild(tbody);
+  keppniYfirlit.appendChild(tafla);
+
+  lid.forEach((l) => {
+    const hluti = document.createElement("section");
+    hluti.className = "keppni-lid";
+    const haus = document.createElement("h3");
+    const rett = l.spurningar.filter((s) => s.rett === true).length;
+    haus.textContent = `${l.nafn} — ${rett}/${l.spurningar.length}`;
+    hluti.appendChild(haus);
+
+    // Yfirferð liðsins: hvað náðist og hvað ekki (lokað þar til smellt er)
+    const yfir = document.createElement("details");
+    yfir.className = "keppni-yfirferd";
+    const sum = document.createElement("summary");
+    sum.textContent = "Yfirferð: hvað náðist";
+    yfir.appendChild(sum);
+    [["✓ Náðist", true], ["✗ Náðist ekki", false], ["Ómerkt", null]].forEach(([fyrirsogn, gildi]) => {
+      const valdar = l.spurningar.filter((s) => s.rett === gildi);
+      if (!valdar.length) return;
+      const h = document.createElement("h4");
+      h.textContent = `${fyrirsogn} (${valdar.length})`;
+      const ul = document.createElement("ul");
+      valdar.forEach((s) => {
+        const li = document.createElement("li");
+        li.textContent = `${s.texti}${s.svar ? " — " + s.svar : ""}`;
+        ul.appendChild(li);
+      });
+      yfir.append(h, ul);
+    });
+    hluti.appendChild(yfir);
+
+    l.spurningar.forEach((s, i) => {
+      const rad = document.createElement("div");
+      rad.className = "aefing-spurning-rad";
+      const texti = document.createElement("span");
+      texti.className = "texti";
+      texti.textContent = `${i + 1}. ${s.texti}`;
+      if (s.svar) {
+        const svarEl = document.createElement("span");
+        svarEl.className = "aefing-svar";
+        svarEl.textContent = s.svar;
+        texti.appendChild(svarEl);
+      }
+      const togglar = document.createElement("div");
+      togglar.className = "rett-rangt-togglar";
+      [["Rétt", "rett", true], ["Náðist ekki", "rangt", false]].forEach(([merki, flokkur, gildi]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = merki;
+        b.className = flokkur + (s.rett === gildi ? " virkur" : "");
+        b.addEventListener("click", () => {
+          s.rett = s.rett === gildi ? null : gildi;
+          teiknaKeppni();
+          vistaKeppni();
+        });
+        togglar.appendChild(b);
+      });
+      const fjarlaegja = document.createElement("button");
+      fjarlaegja.type = "button";
+      fjarlaegja.className = "fjarlaegja-btn";
+      fjarlaegja.title = "Fjarlægja";
+      fjarlaegja.textContent = "✕";
+      fjarlaegja.addEventListener("click", () => {
+        l.spurningar.splice(i, 1);
+        teiknaKeppni();
+        vistaKeppni();
+      });
+      rad.append(texti, togglar, fjarlaegja);
+      hluti.appendChild(rad);
+    });
+    keppniLidin.appendChild(hluti);
+  });
+}
+
+async function saekjaSvorFyrir(ids) {
+  const svor = new Map();
+  for (let i = 0; i < ids.length; i += 30) {
+    const snap = await getDocs(query(collection(db, "answers"), where(documentId(), "in", ids.slice(i, i + 30))));
+    snap.forEach((d) => svor.set(d.id, synilegtSvar(d.data().correctAnswers)));
+  }
+  return svor;
+}
+
+document.getElementById("keppniForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const nofn = document.getElementById("keppniLid").value.split("\n").map((x) => x.trim()).filter(Boolean);
+  const fjoldi = Math.max(5, Math.min(60, parseInt(document.getElementById("keppniFjoldi").value, 10) || 20));
+  if (!nofn.length) {
+    keppniStada.textContent = "Skráðu að minnsta kosti eitt lið.";
+    return;
+  }
+  keppniStada.textContent = "Dreg spurningar…";
+  try {
+    await finnaGraenadeildarVerkefni();
+    if (!keppniHladid) await hladaKeppnum();
+    const iFyrri = new Set(keppnir.flatMap((k) => (k.lid || []).flatMap((l) => l.spurningar.map((s) => s.questionId))));
+    const pottur = stokka(graenadeildarSpurningar.filter((s) => !iFyrri.has(s.id)));
+    if (pottur.length < fjoldi * nofn.length) {
+      keppniStada.textContent = `Aðeins ${pottur.length} ónotaðar hraðaspurningar eftir - fækkaðu spurningum.`;
+      return;
+    }
+    const valdar = pottur.slice(0, fjoldi * nofn.length);
+    const svor = await saekjaSvorFyrir(valdar.map((s) => s.id));
+    const lid = nofn.map((nafn, j) => ({
+      nafn,
+      spurningar: valdar.slice(j * fjoldi, (j + 1) * fjoldi).map((s) => ({ questionId: s.id, texti: s.text, svar: svor.get(s.id) || "", rett: null }))
+    }));
+    const idag = new Date();
+    const titill = document.getElementById("keppniTitill").value.trim() || `Keppni ${idag.getDate()}.${idag.getMonth() + 1}.`;
+    const ref = await addDoc(collection(db, "keppnir"), {
+      titill,
+      dagsetning: idag.toISOString().slice(0, 10),
+      lid,
+      createdAt: serverTimestamp(),
+      uppfaert: serverTimestamp()
+    });
+    document.getElementById("keppniTitill").value = "";
+    keppniStada.textContent = `${nofn.length} lið × ${fjoldi} hraðaspurningar dregnar.`;
+    await hladaKeppnum(ref.id);
+  } catch (villa) {
+    console.error(villa);
+    keppniStada.textContent = "Tókst ekki að draga: " + villa.message;
+  }
+});
+
+keppniVal.addEventListener("change", () => {
+  virkKeppni = keppnir.find((k) => k.id === keppniVal.value) || null;
+  teiknaKeppni();
+});
+
+document.getElementById("keppniEydaBtn").addEventListener("click", async () => {
+  if (!virkKeppni || !confirm(`Eyða keppninni „${virkKeppni.titill}“ og öllum merkingum hennar?`)) return;
+  try {
+    await deleteDoc(doc(db, "keppnir", virkKeppni.id));
+    keppniStada.textContent = "Keppni eytt.";
+    await hladaKeppnum();
+  } catch (villa) {
+    keppniStada.textContent = "Tókst ekki að eyða: " + villa.message;
+  }
+});
+
+function athugaKeppniOpnun() {
+  if (!keppniHladid && document.getElementById("sida-keppni").classList.contains("virk")) hladaKeppnum();
+}
+document.getElementById("stjornNav").addEventListener("click", () => setTimeout(athugaKeppniOpnun, 0));
+vaktaInnskraningu({ requireAuth: true, requireAdmin: true }, () => athugaKeppniOpnun());
 
 // --- Könnun: svör nemenda (konnun/<KONNUN_ID>/svor/<uid>, sjá js/quiz.js) ---
 const KONNUN_ID = "nov2026";

@@ -5491,3 +5491,20 @@ body.upplestur-opinn {
   .splisti-spurning { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 6px 8px; }
   .splisti-adgerdir { grid-column: 2; justify-self: end; }
 }
+
+/* --- Keppni á stjórnborðinu --- */
+.keppni-form { max-width: 560px; }
+.keppni-val { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 18px 0 10px; }
+.keppni-val label { margin: 0; font-weight: 700; }
+.keppni-val select { flex: 1 1 240px; width: auto; min-width: 0; }
+.keppni-tafla { margin-bottom: 16px; }
+.keppni-lidin { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+.keppni-lid { background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 14px; min-width: 0; }
+.keppni-lid h3 { margin: 0 0 8px; }
+.keppni-yfirferd { margin: 0 0 10px; font-size: 0.92rem; }
+.keppni-yfirferd summary { cursor: pointer; font-weight: 600; color: #555; }
+.keppni-yfirferd h4 { margin: 10px 0 4px; }
+.keppni-yfirferd ul { margin: 0; padding-left: 1.2em; }
+.keppni-thorgerdur { margin-top: 34px; border-top: 1px solid #e2e2dc; padding-top: 12px; }
+.keppni-thorgerdur summary { cursor: pointer; font-weight: 700; font-size: 0.95rem; color: #555; }
+@media (max-width: 600px) { .keppni-lidin { grid-template-columns: 1fr; } }
