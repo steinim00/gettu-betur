@@ -447,27 +447,16 @@
     </div>
 
     <div class="stjorn-sida" id="sida-keppni">
-      <form id="keppniForm" class="ny-spurning-form keppni-form">
-        <h3 style="margin:0;">Ný keppni</h3>
-        <label for="keppniTitill">Titill (valfrjálst)</label>
-        <input type="text" id="keppniTitill" placeholder="T.d. Æfingakeppni við MR">
-        <label for="keppniLid">Lið (eitt í hverri línu)</label>
-        <textarea id="keppniLid" rows="2">Lið 1
-Lið 2</textarea>
-        <label for="keppniFjoldi">Hraðaspurningar á hvert lið</label>
-        <input type="number" id="keppniFjoldi" min="5" max="60" value="20">
-        <button type="submit" class="aðal-hnappur">🎲 Draga hraðaspurningar</button>
-        <p class="undirtitill-vinstri" style="margin:0;font-size:0.85rem;">Dregnar af handahófi úr hraðaspurningunum. Spurningar úr fyrri keppnum koma ekki aftur og ekkert lið fær sömu spurningu.</p>
-      </form>
       <p id="keppniStada" class="undirtitill-vinstri"></p>
-
-      <div class="keppni-val">
+      <div class="keppni-val" id="keppniValRod" hidden>
         <label for="keppniVal">Keppni</label>
         <select id="keppniVal"></select>
-        <button type="button" class="smabtn" id="keppniEydaBtn">Eyða keppni</button>
       </div>
+      <div id="keppniLidNofn" class="keppni-lidnofn"></div>
       <div id="keppniYfirlit"></div>
-      <div id="keppniLidin" class="keppni-lidin"></div>
+      <h3 class="keppni-hluti-titill">Hraðaspurningar</h3>
+      <div id="keppniSpurningar"></div>
+      <div id="keppniYfirferd" class="keppni-lidin"></div>
 
       <details class="keppni-thorgerdur">
         <summary>🎤 Þorgerður Katrín</summary>
