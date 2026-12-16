@@ -5301,7 +5301,7 @@ function vistaKeppni() {
   clearTimeout(keppniVistunTimi);
   keppniVistunTimi = setTimeout(async () => {
     try {
-      await updateDoc(doc(db, "keppnir", k.id), { lid: k.lid, hradi: k.hradi, uppfaert: serverTimestamp() });
+      await updateDoc(doc(db, "keppnir", k.id), { lid: k.lid, hradi: k.hradi, ...(k.adrar ? { adrar: k.adrar } : {}), uppfaert: serverTimestamp() });
     } catch (villa) {
       console.error(villa);
       keppniStada.textContent = "Tókst ekki að vista: " + villa.message;
@@ -5309,8 +5309,13 @@ function vistaKeppni() {
   }, 500);
 }
 
-const lidStada = (j) => {
-  const m = virkKeppni.hradi.map((s) => (s.merkt || {})[j]);
+const KEPPNI_HLUTAR = [
+  { lykill: "hradi", titill: "Hraðaspurningar", stutt: "Hraði" },
+  { lykill: "adrar", titill: "Bjöllu- og vísbendingaspurningar", stutt: "Bjöllu/vísb." }
+];
+const keppniHlutar = () => KEPPNI_HLUTAR.filter((h) => Array.isArray(virkKeppni?.[h.lykill]) && virkKeppni[h.lykill].length);
+const lidStada = (j, lykill) => {
+  const m = (lykill ? virkKeppni[lykill] : keppniHlutar().flatMap((h) => virkKeppni[h.lykill])).map((s) => (s.merkt || {})[j]);
   const rett = m.filter((x) => x === true).length;
   const rangt = m.filter((x) => x === false).length;
   return { rett, rangt, omerkt: m.length - rett - rangt };
@@ -5347,7 +5352,7 @@ function teiknaKeppni() {
         if (!confirm(`Fjarlægja ${l.nafn} og merkingar þess?`)) return;
         k.lid.splice(j, 1);
         // Liðsnúmer færast til: merkingar endurraðast.
-        k.hradi.forEach((s) => {
+        keppniHlutar().flatMap((h) => k[h.lykill]).forEach((s) => {
           const m = s.merkt || {};
           s.merkt = {};
           Object.keys(m).forEach((key) => {
@@ -5373,15 +5378,25 @@ function teiknaKeppni() {
   });
   keppniLidNofn.appendChild(baeta);
 
-  // Staðan
+  // Staðan: náði í hverjum hluta og samtals
+  const hlutar = keppniHlutar();
+  const alls = hlutar.reduce((n, h) => n + k[h.lykill].length, 0);
   const tafla = document.createElement("table");
   tafla.className = "keppni-tafla";
-  tafla.innerHTML = "<thead><tr><th>Lið</th><th>Náði</th><th>Náðist ekki</th><th>Ómerkt</th></tr></thead>";
+  const hr = document.createElement("tr");
+  ["Lið", ...hlutar.map((h) => h.stutt), "Samtals náði", "Náðist ekki", "Ómerkt"].forEach((t) => {
+    const th = document.createElement("th");
+    th.textContent = t;
+    hr.appendChild(th);
+  });
+  const thead = document.createElement("thead");
+  thead.appendChild(hr);
+  tafla.appendChild(thead);
   const tbody = document.createElement("tbody");
   k.lid.forEach((l, j) => {
     const st = lidStada(j);
     const tr = document.createElement("tr");
-    [l.nafn, `${st.rett} / ${k.hradi.length}`, st.rangt, st.omerkt].forEach((g) => {
+    [l.nafn, ...hlutar.map((h) => `${lidStada(j, h.lykill).rett} / ${k[h.lykill].length}`), `${st.rett} / ${alls}`, st.rangt, st.omerkt].forEach((g) => {
       const td = document.createElement("td");
       td.textContent = g;
       tr.appendChild(td);
@@ -5391,8 +5406,18 @@ function teiknaKeppni() {
   tafla.appendChild(tbody);
   keppniYfirlit.appendChild(tafla);
 
-  // Spurningarnar: texti, svar og Rétt/Náðist ekki fyrir hvert lið
-  k.hradi.forEach((s, i) => {
+  // Spurningarnar: texti, svar og Rétt/Náðist ekki fyrir hvert lið - hluti fyrir hluta
+  hlutar.forEach((hluti) => {
+  const hTitill = document.createElement("h3");
+  hTitill.className = "keppni-hluti-titill";
+  hTitill.textContent = hluti.titill;
+  keppniSpurningar.appendChild(hTitill);
+  k[hluti.lykill].forEach((s, i) => {
+    if (i > 0 && s.hopur && s.hopur !== k[hluti.lykill][i - 1].hopur) {
+      const skil = document.createElement("div");
+      skil.className = "keppni-hopskil";
+      keppniSpurningar.appendChild(skil);
+    }
     s.merkt = s.merkt || {};
     const rad = document.createElement("div");
     rad.className = "keppni-spurning";
@@ -5457,29 +5482,36 @@ function teiknaKeppni() {
     rad.appendChild(merki);
     keppniSpurningar.appendChild(rad);
   });
+  });
 
-  // Yfirferð: hvað hvert lið náði
+  // Yfirferð: hvað hvert lið náði, hluti fyrir hluta
   k.lid.forEach((l, j) => {
-    const hluti = document.createElement("section");
-    hluti.className = "keppni-lid";
-    const st = lidStada(j);
+    const hlutiEl = document.createElement("section");
+    hlutiEl.className = "keppni-lid";
     const h = document.createElement("h3");
-    h.textContent = `Yfirferð: ${l.nafn} — ${st.rett}/${k.hradi.length}`;
-    hluti.appendChild(h);
-    [["✓ Náði", true], ["✗ Náðist ekki", false], ["Ómerkt", undefined]].forEach(([fyrirsogn, gildi]) => {
-      const valdar = k.hradi.map((s, i) => [s, i]).filter(([s]) => (s.merkt || {})[j] === gildi);
-      if (!valdar.length) return;
-      const h4 = document.createElement("h4");
-      h4.textContent = `${fyrirsogn} (${valdar.length})`;
-      const ul = document.createElement("ul");
-      valdar.forEach(([s, i]) => {
-        const li = document.createElement("li");
-        li.textContent = `${i + 1}. ${s.texti}${s.svar ? " — " + s.svar : ""}`;
-        ul.appendChild(li);
+    h.textContent = `Yfirferð: ${l.nafn} — ${lidStada(j).rett}/${alls}`;
+    hlutiEl.appendChild(h);
+    hlutar.forEach((hluti) => {
+      const h4h = document.createElement("h4");
+      h4h.className = "keppni-yfir-hluti";
+      h4h.textContent = `${hluti.titill}: ${lidStada(j, hluti.lykill).rett}/${k[hluti.lykill].length}`;
+      hlutiEl.appendChild(h4h);
+      [["✓ Náði", true], ["✗ Náðist ekki", false], ["Ómerkt", undefined]].forEach(([fyrirsogn, gildi]) => {
+        const valdar = k[hluti.lykill].map((s, i) => [s, i]).filter(([s]) => (s.merkt || {})[j] === gildi);
+        if (!valdar.length) return;
+        const h5 = document.createElement("h5");
+        h5.textContent = `${fyrirsogn} (${valdar.length})`;
+        const ul = document.createElement("ul");
+        valdar.forEach(([s, i]) => {
+          const li = document.createElement("li");
+          const stutt = s.texti.length > 90 ? "…" + s.texti.slice(-80).replace(/^\S*\s/, " ") : s.texti;
+          li.textContent = `${i + 1}. ${s.svar ? s.svar + " — " : ""}${stutt}`;
+          ul.appendChild(li);
+        });
+        hlutiEl.append(h5, ul);
       });
-      hluti.append(h4, ul);
     });
-    keppniYfirferd.appendChild(hluti);
+    keppniYfirferd.appendChild(hlutiEl);
   });
 }
 
