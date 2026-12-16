@@ -5355,6 +5355,19 @@ function raesaBjollu(i) {
   teiknaKeppni();
 }
 let keppniOrdVal = null; // { i, ord } - orð sem smellt var á; næst er valið hvort liðið hringdi
+let keppniDregid = false; // músin dregin yfir texta (áherslur) - þá opnast ekki valið við smell
+// Áherslur (lykilatriði) í bjöllu-/vísbendingaspurningum: adrar[i].aherslur = [orðanúmer]
+function skiptaAherslum(i, ordin) {
+  const s = virkKeppni?.adrar?.[i];
+  if (!s || !ordin.length) return;
+  const til = new Set(s.aherslur || []);
+  const allarMerktar = ordin.every((n) => til.has(n));
+  ordin.forEach((n) => (allarMerktar ? til.delete(n) : til.add(n)));
+  s.aherslur = [...til].sort((a, b) => a - b);
+  keppniOrdVal = null;
+  teiknaKeppni();
+  vistaKeppni();
+}
 function hringja(i, lid, ord) {
   const s = virkKeppni?.adrar?.[i];
   if (!s) return;
@@ -5405,6 +5418,17 @@ function teiknaBjolluSpurningu(s, i) {
   // Textinn: orðin eru smellanleg - smellur skráir hvar í lestrinum síðasta hringing var
   const texti = document.createElement("div");
   texti.className = "keppni-bjalla-texti";
+  const aherslur = new Set(s.aherslur || []);
+  texti.addEventListener("mouseup", () => {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    const ordin = [...texti.querySelectorAll(".keppni-ord")].filter((el) => sel.containsNode(el, true)).map((el) => Number(el.dataset.n));
+    sel.removeAllRanges();
+    if (!ordin.length) return;
+    keppniDregid = true;
+    setTimeout(() => (keppniDregid = false), 0);
+    skiptaAherslum(i, ordin);
+  });
   const nr = document.createElement("strong");
   nr.textContent = `${i + 1}. `;
   texti.appendChild(nr);
@@ -5425,9 +5449,11 @@ function teiknaBjolluSpurningu(s, i) {
       texti.appendChild(mk);
     });
     const ord = document.createElement("span");
-    ord.className = "keppni-ord";
+    ord.className = "keppni-ord" + (aherslur.has(n) ? " ahersla" : "");
+    ord.dataset.n = n;
     ord.textContent = bútur;
     ord.addEventListener("click", () => {
+      if (keppniDregid) return;
       // Smellt á orð: svo er valið hvort liðið hringdi (takki við orðið, eða 1/2, Esc hættir við)
       keppniOrdVal = keppniOrdVal?.i === i && keppniOrdVal.ord === n ? null : { i, ord: n };
       teiknaKeppni();
@@ -5449,6 +5475,16 @@ function teiknaBjolluSpurningu(s, i) {
         });
         val.appendChild(b);
       });
+      const merkja = document.createElement("button");
+      merkja.type = "button";
+      merkja.className = "keppni-aherslutakki";
+      merkja.textContent = aherslur.has(n) ? "🖍 Taka áherslu" : "🖍 Áhersla";
+      merkja.title = "Lita orðið sem lykilatriði (lykill H) - dragðu yfir fleiri orð til að lita þau öll";
+      merkja.addEventListener("click", (e) => {
+        e.stopPropagation();
+        skiptaAherslum(i, [n]);
+      });
+      val.appendChild(merkja);
       const haetta = document.createElement("button");
       haetta.type = "button";
       haetta.className = "keppni-breyta";
@@ -5500,6 +5536,19 @@ function teiknaBjolluSpurningu(s, i) {
   klukka.id = `keppniKlukka${i}`;
   klukka.textContent = keppniBjalla?.i === i ? sekTexti((performance.now() - keppniBjalla.t0) / 1000) : "";
   rod.append(byrja, klukka);
+  if (aherslur.size) {
+    const hreinsaA = document.createElement("button");
+    hreinsaA.type = "button";
+    hreinsaA.className = "smabtn";
+    hreinsaA.textContent = "🖍 Hreinsa áherslur";
+    hreinsaA.addEventListener("click", () => {
+      if (!confirm("Taka allar áherslur af þessari spurningu?")) return;
+      s.aherslur = [];
+      teiknaKeppni();
+      vistaKeppni();
+    });
+    rod.appendChild(hreinsaA);
+  }
   k.lid.forEach((l, j) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -5601,6 +5650,11 @@ document.addEventListener("keydown", (e) => {
   if (keppniOrdVal && e.key === "Escape") {
     keppniOrdVal = null;
     teiknaKeppni();
+    return;
+  }
+  if (keppniOrdVal && (e.key === "h" || e.key === "H")) {
+    e.preventDefault();
+    skiptaAherslum(keppniOrdVal.i, [keppniOrdVal.ord]);
     return;
   }
   if (keppniOrdVal && tala && !e.shiftKey && Number(tala[1]) <= n) {
