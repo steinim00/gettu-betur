@@ -15,7 +15,8 @@ const fallegt=t=>{t=t.replace(/\.pptx$/i,"").replace(/\s*_\s*/g," – ").replace
 const lag=s=>s.replace(/[ \t\u00a0]+/g," ").replace(/ ([,.;:!?])/g,"$1").trim();
 async function samhlida(listi,n,f){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<listi.length){const k=i++;await f(listi[k],k)}}))}
 (async()=>{
- const stokkar=[...eftirTitli.values()].filter(x=>new RegExp(SIA).test(x.mappa)).slice(0,+HAM);
+ let stokkar=[...eftirTitli.values()].filter(x=>new RegExp(SIA).test(x.mappa)).slice(0,+HAM);
+ if(process.env.AFTURABAK)stokkar=stokkar.reverse(); // annar vinnsluhluti getur unnið sama lista aftan frá
  fs.mkdirSync(R+"/data/glaerusafn",{recursive:true});
  for(const s of stokkar){
   const slug=slugur(s.titill),utJson=`${R}/data/glaerusafn/${slug}.json`;
