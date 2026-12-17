@@ -24,7 +24,7 @@ for (const [slug, por] of Object.entries(LAGFAERINGAR)) {
   const d = les(slug);
   for (const [gamalt, nytt] of por) {
     d.slides.forEach((s) => {
-      for (const k of ["title", "body"]) if (s[k].includes(gamalt)) { s[k] = s[k].split(gamalt).join(nytt); n++; }
+      for (const k of ["title", "body"]) if (s[k].includes(gamalt) && !s[k].includes(nytt)) { s[k] = s[k].split(gamalt).join(nytt); n++; }
     });
   }
   vista(slug, d);
