@@ -1,4 +1,4 @@
-// Sérverkefni 5 (des. 2026, að ósk Júlíu): myndlist, stjórnmál og vísindi - sjá scripts/serverkefni5.js.
+// Sérverkefni 5 (des. 2026, að ósk Júlíu): myndlist, stjórnmál, vísindi, Girls just wanna have fun og Súrt & sykurlaust - sjá scripts/serverkefni5.js.
 // Glærurnar eru teknar beint úr glærusafninu (data/glaerusafn/<slug>.json) og spurningarnar byggja á þeim.
 // Röðin ræður spurninga-ID (serverkefni5-julia-<efni>-01 ...): nýjum spurningum er bætt AFTAST.
 const VERKEFNI = [
@@ -88,6 +88,28 @@ const VERKEFNI = [
       ["Hver varð fyrst kvenna forsætisráðherra á Norðurlöndunum, í Noregi árið 1981?", ["gro harlem brundtland", "gro brundtland", "brundtland"]],
       ["Hver varð fyrst kvenna utanríkisráðherra Bandaríkjanna, árið 1997, og var fædd í Tékkóslóvakíu?", ["madeleine albright", "albright"]],
       ["Hver varð fyrst kvenna þjóðarleiðtogi í Afríkuríki, sem forseti Líberíu?", ["ellen johnson sirleaf", "ellen johnson-sirleaf", "sirleaf"]]
+    ]
+  },
+  {
+    efni: "surt",
+    title: "Súrt & sykurlaust",
+    glaerusofn: ["surt-sykurlaust"],
+    spurningar: [
+      ["Hvaða rómverska sagnapersóna, strokuþræll, dró þyrni úr fæti ljóns sem hlífði honum síðar í hringleikahúsinu?", ["andrókles", "androkles", "androcles", "andróklesar"]],
+      ["Hvaða kennari var ákærður í „Aparéttarhöldunum“ í Tennessee árið 1925 fyrir að kenna þróunarkenningu Darwins?", ["john t. scopes", "john t scopes", "john scopes", "scopes"]],
+      ["Hvaða dóttir Byrons lávarðar aðstoðaði Charles Babbage og hefur verið kölluð fyrsti forritarinn?", ["ada lovelace", "lovelace", "ada"]],
+      ["Hvaða þrír bræður í íslenskum þjóðsögum, Gísli, Eiríkur og Helgi, eru orðlagðir fyrir heimsku?", ["bakkabræður", "bakkabræðurnir"]],
+      ["Hvaða fjöldamorð á húgenottum í París árið 1572 er einnig kallað Blóðbrúðkaupið í París?", ["bartólómeusarvígin", "bartólómeusarnóttin", "bartólómeusarmessuvígin", "bartólómeusarvíg"]],
+      ["Big Ben er í raun bjallan en ekki turninn. Við hvern er bjallan talin kennd?", ["benjamin hall", "sir benjamin hall", "hall"]],
+      ["Hver var skipstjóri á Bounty þegar uppreisnin var gerð um borð árið 1789?", ["william bligh", "bligh"]],
+      ["Hvaða þýska tónskáld samdi samnefnda kantötu við miðaldakvæðin Carmina Burana?", ["carl orff", "orff"]],
+      ["Hvaða bandaríska tónskáld samdi 4'33'', verk þar sem ríkir þögn í fjórar mínútur og 33 sekúndur?", ["john cage", "cage"]],
+      ["Á hverju hékk sverðið sem hékk yfir Damóklesi í veislu Díónýsíosar?", ["hrosshári", "einu hrosshári", "hrosshár", "hári"]],
+      ["Á hvaða eyju var Alfred Dreyfus í fangelsi eftir að hann var ranglega dæmdur fyrir njósnir?", ["djöflaey", "djöflaeyju", "djöflaeyja", "devil's island", "île du diable"]],
+      ["Hver bjó til tilbúna tungumálið esperanto árið 1887?", ["zamenhof", "l. l. zamenhof", "ludwik zamenhof", "ludwik lejzer zamenhof"]],
+      ["Hvaða konungur stofnaði hina íslensku fálkaorðu árið 1921?", ["kristján x", "kristján 10", "kristján tíundi", "kristján 10."]],
+      ["Hvaða ljóð orti Einar Benediktsson í tilefni Fánatökunnar í Reykjavíkurhöfn árið 1913?", ["rís þú unga íslands merki", "rís þú, unga íslands merki"]],
+      ["Hver hjó á Gordíonshnútinn?", ["alexander mikli", "alexander", "alexander the great"]]
     ]
   }
 ];
