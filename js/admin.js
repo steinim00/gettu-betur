@@ -2237,14 +2237,64 @@ async function hladaNotendayfirlit() {
       ahugavertSmellir: notandi.ahugavertSmellir || {},
       glaerurOpnad: notandi.glaerurOpnad || {},
       flipar: notandi.flipar || {},
-      verkefniOpnud: notandi.verkefniOpnud || {}
+      verkefniOpnud: notandi.verkefniOpnud || {},
+      spurningaOskir: notandi.spurningaOskir || {}
     });
   }
 
   notendaRadir = rows;
   birtaNotendaRadir();
+  birtaSpurningaOskir();
   samstillaTimasettar();
   if (typeof konnunHladin !== "undefined" && konnunHladin) hladaKonnun(); // uppfæra "opnuðu"/"eiga eftir" listana
+}
+
+// Óskir nemenda um spurningar úr glærusöfnum (users/{uid}.spurningaOskir.{slug}, skráð með
+// "Óska eftir spurningum" í Glærur-flipanum í js/quiz.js). Óafgreiddar óskir sjást efst á Notendur-flipanum.
+function birtaSpurningaOskir() {
+  const kassi = document.getElementById("spurningaOskirKassi");
+  if (!kassi) return;
+  const oskir = [];
+  notendaRadir.forEach((r) =>
+    Object.entries(r.spurningaOskir || {}).forEach(([slug, o]) => {
+      if (!o?.afgreitt) oskir.push({ r, slug, titill: o?.titill || slug, timi: o?.timi?.toMillis?.() ?? 0 });
+    })
+  );
+  kassi.hidden = !oskir.length;
+  kassi.innerHTML = "";
+  if (!oskir.length) return;
+  const h = document.createElement("h3");
+  h.textContent = `🙋 Óskir um spurningar (${oskir.length})`;
+  kassi.appendChild(h);
+  oskir.sort((a, b) => b.timi - a.timi).forEach((o) => {
+    const lina = document.createElement("div");
+    lina.className = "spurningaoskir-lina";
+    const texti = document.createElement("span");
+    const tengill = document.createElement("a");
+    tengill.href = `glaerur.html#${o.slug}`;
+    tengill.target = "_blank";
+    tengill.rel = "noopener";
+    tengill.textContent = o.titill;
+    texti.append(`${o.r.nafn} vill spurningar úr `, tengill, ` · ${o.timi ? formatDagsStutt(o.timi) : ""}`);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "smabtn";
+    btn.textContent = "✓ Afgreitt";
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, "users", o.r.uid), { [`spurningaOskir.${o.slug}.afgreitt`]: true });
+        o.r.spurningaOskir[o.slug] = { ...o.r.spurningaOskir[o.slug], afgreitt: true };
+        birtaSpurningaOskir();
+      } catch (villa) {
+        console.error(villa);
+        btn.disabled = false;
+        alert("Tókst ekki að merkja afgreitt.");
+      }
+    });
+    lina.append(texti, btn);
+    kassi.appendChild(lina);
+  });
 }
 
 // "Nýjustu svör": 15 nýjustu spurningarnar sem nemandi hefur svarað, sóttar í bútum

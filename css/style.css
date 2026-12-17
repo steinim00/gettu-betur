@@ -5575,3 +5575,9 @@ body.upplestur-opinn {
 .glaerusafn-texti small { color: var(--litur-daufur); font-size: 0.8rem; }
 @media (max-width: 600px) { .glaerusafn-net { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .glaerusafn-texti strong { font-size: 0.85rem; } }
 .glaerusafn-tengill { margin: 0 0 6px; font-size: 0.9rem; color: var(--litur-daufur); }
+.oska-spurninga-kassi { margin: 22px 0 8px; padding: 16px; border: 1px dashed var(--litur-jadar); border-radius: 12px; background: var(--litur-korti); text-align: center; }
+.oska-spurninga-kassi p { margin: 0 0 10px; }
+.oska-spurninga:disabled { opacity: 0.75; cursor: default; }
+.spurningaoskir { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--litur-jadar); border-radius: 12px; background: var(--litur-korti); }
+.spurningaoskir h3 { margin: 0 0 8px; font-size: 1rem; }
+.spurningaoskir-lina { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--litur-jadar); flex-wrap: wrap; }

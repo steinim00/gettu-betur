@@ -579,6 +579,7 @@ vaktaInnskraningu({ requireAuth: true }, (user, gogn) => {
   erAdminNotandi = gogn?.role === "admin";
   biolistiSed = gogn?.biolistiSed || {};
   Object.entries(gogn?.glaerurOpnad || {}).forEach(([vid, g]) => (glaeruLengstSkrad[vid] = g?.lengst || 0));
+  spurningaOskir = { ...(gogn?.spurningaOskir || {}) };
   notandaKyn = gogn?.kyn || kynNemandaUrNafni(gogn?.nafn);
   kveikjaBeta(gogn, user);
   konnunUpphaf(gogn, user);
@@ -3439,6 +3440,7 @@ let pptxIframe = null;
 
 function opnaVerkefni(verkefniId, verkefni) {
   glaerusafnOpid = null;
+  synaOskaHnappa(null);
   tilbakaFraGlaerum.textContent = "← Öll verkefni";
   faraBeintISpurningarBtn.hidden = false;
   afromISpurningar.hidden = false;
@@ -3621,9 +3623,45 @@ async function opnaGlaerusafn(s) {
   }
   glaerusafnOpid = s.slug;
   tilbakaFraGlaerum.textContent = "← Öll glærusöfn";
+  synaOskaHnappa(s);
   faraBeintISpurningarBtn.hidden = true;
   afromISpurningar.hidden = true;
 }
+// "Óska eftir spurningum" á hverju glærusafni: users/{uid}.spurningaOskir.{slug} = { titill, timi, afgreitt }.
+// Þjálfarinn sér óskirnar efst á Notendur-flipanum í stjórnborðinu og merkir þær afgreiddar.
+let spurningaOskir = {};
+let oskaStokkur = null; // { slug, titill } glærusafnsins sem er opið
+const oskaHnappar = [...document.querySelectorAll(".oska-spurninga")];
+const oskaKassi = document.getElementById("oskaSpurningaKassi");
+function synaOskaHnappa(s) {
+  oskaStokkur = s && notandi && !erAdminNotandi ? { slug: s.slug, titill: s.titill } : null;
+  oskaHnappar.forEach((b) => (b.hidden = !oskaStokkur));
+  oskaKassi.hidden = !oskaStokkur;
+  if (!oskaStokkur) return;
+  const komin = spurningaOskir[oskaStokkur.slug] && !spurningaOskir[oskaStokkur.slug].afgreitt;
+  oskaHnappar.forEach((b) => {
+    b.disabled = !!komin;
+    b.textContent = komin ? "✓ Ósk um spurningar send" : "🙋 Óska eftir spurningum";
+  });
+}
+oskaHnappar.forEach((b) =>
+  b.addEventListener("click", async () => {
+    if (!oskaStokkur || !notandi) return;
+    const { slug, titill } = oskaStokkur;
+    oskaHnappar.forEach((x) => (x.disabled = true));
+    try {
+      await updateDoc(doc(db, "users", notandi.uid), {
+        [`spurningaOskir.${slug}`]: { titill, timi: serverTimestamp(), afgreitt: false }
+      });
+      spurningaOskir[slug] = { titill, afgreitt: false };
+      synaOskaHnappa({ slug, titill });
+    } catch (villa) {
+      console.error(villa);
+      oskaHnappar.forEach((x) => (x.disabled = false));
+      alert("Tókst ekki að senda óskina. Prófaðu aftur.");
+    }
+  })
+);
 document.getElementById("glaerusafnLeit").addEventListener("input", () => glaerusafnYfirlit && teiknaGlaerusafn());
 
 // --- Skráning á glæruáhorfi: users/{uid}.glaerurOpnad.{verkefniId} = { fjoldi, sidast, af, lengst } ---
