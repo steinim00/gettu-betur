@@ -5574,3 +5574,4 @@ body.upplestur-opinn {
 .glaerusafn-texti strong { font-size: 0.95rem; line-height: 1.25; }
 .glaerusafn-texti small { color: var(--litur-daufur); font-size: 0.8rem; }
 @media (max-width: 600px) { .glaerusafn-net { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .glaerusafn-texti strong { font-size: 0.85rem; } }
+.glaerusafn-tengill { margin: 0 0 6px; font-size: 0.9rem; color: var(--litur-daufur); }

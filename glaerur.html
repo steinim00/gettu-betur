@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gettu Betur — Glærur</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261217">
+<style>
+  .glaerur-sida { max-width: 1100px; margin: 0 auto; padding: 18px 16px 60px; }
+  .glaerur-sida h1 { margin: 6px 0 4px; }
+  .glaerur-sida .undir { color: var(--litur-daufur); margin: 0 0 16px; }
+  .glaerur-stokkur { max-width: 760px; margin: 0 auto; }
+  .glaerur-stika { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .glaerur-stika a, .glaerur-stika button { text-decoration: none; }
+</style>
+</head>
+<body>
+<!-- Öll glærusöfn Gettu betur MS, án innskráningar (sömu gögn og Glærur-flipinn í leikur.html).
+     #<slug> opnar ákveðið glærusafn, svo hægt er að deila hlekk beint á það. Venjulegt script (ekki module)
+     svo síðan virki líka í eldri vöfrum. -->
+<header class="sida-haus">
+  <a class="merki" href="leikur.html"><img class="merki-icon" src="favicon.svg" alt=""><span>Gettu</span> Betur</a>
+</header>
+<main class="glaerur-sida">
+  <div id="safn">
+    <h1>Glærur</h1>
+    <p class="undir">Öll glærusöfn Gettu betur MS, flokkuð eftir efni.</p>
+    <div class="glaerusafn-stjorn">
+      <input type="search" id="leit" placeholder="Leita í glærusöfnum, t.d. eldfjöll eða Bubbi" aria-label="Leita í glærusöfnum" autocomplete="off">
+      <div id="flokkar" class="glaerusafn-flokkar"></div>
+    </div>
+    <div id="listi" class="glaerusafn-listi"><p>Hleð glærusöfnum…</p></div>
+  </div>
+  <div id="stokkur" class="glaerur-stokkur" hidden>
+    <div class="glaerur-stika">
+      <a class="smabtn" href="#">← Öll glærusöfn</a>
+      <button type="button" class="smabtn" id="deila">🔗 Afrita hlekk</button>
+    </div>
+    <h1 id="stokkTitill"></h1>
+    <div id="glaerur"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var yfirlit = null, flokkur = "";
+  var $ = function (id) { return document.getElementById(id); };
+  var stadla = function (t) { return (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+  function el(tag, cls, texti) { var e = document.createElement(tag); if (cls) e.className = cls; if (texti != null) e.textContent = texti; return e; }
+  function villa(holf, texti) { holf.innerHTML = ""; holf.appendChild(el("p", null, texti)); }
+
+  function saekja(slod) {
+    return fetch(slod, { cache: "no-cache" }).then(function (s) { if (!s.ok) throw new Error(s.status); return s.json(); });
+  }
+  function teiknaFlokka() {
+    var holf = $("flokkar"), sed = {}, listi = [["", "Allt"]];
+    yfirlit.stokkar.forEach(function (s) { var f = s.flokkur.split("/")[0]; if (!sed[f]) { sed[f] = 1; listi.push([f, f]); } });
+    holf.innerHTML = "";
+    listi.forEach(function (x) {
+      var b = el("button", "glaerusafn-flokkur" + (x[0] === flokkur ? " virkur" : ""), x[1]);
+      b.type = "button";
+      b.onclick = function () { flokkur = x[0]; teiknaFlokka(); teiknaLista(); };
+      holf.appendChild(b);
+    });
+  }
+  function teiknaLista() {
+    var listi = $("listi"), leit = stadla($("leit").value.trim());
+    var valin = yfirlit.stokkar.filter(function (s) {
+      return (!flokkur || s.flokkur.split("/")[0] === flokkur) && (!leit || stadla(s.titill + " " + s.flokkur).indexOf(leit) >= 0);
+    });
+    listi.innerHTML = "";
+    if (!valin.length) return villa(listi, "Ekkert glærusafn fannst.");
+    var hopar = {}, rod = [];
+    valin.forEach(function (s) { if (!hopar[s.flokkur]) { hopar[s.flokkur] = []; rod.push(s.flokkur); } hopar[s.flokkur].push(s); });
+    rod.forEach(function (f) {
+      var net = el("div", "glaerusafn-net");
+      hopar[f].forEach(function (s) {
+        var a = el("a", "glaerusafn-kort");
+        a.href = "#" + s.slug;
+        a.style.textDecoration = "none";
+        if (s.mynd) { var m = el("img"); m.src = s.mynd; m.alt = ""; m.loading = "lazy"; a.appendChild(m); }
+        else a.appendChild(el("span", "glaerusafn-tom", "🗂️"));
+        var t = el("span", "glaerusafn-texti");
+        t.appendChild(el("strong", null, s.titill));
+        t.appendChild(el("small", null, s.fjoldi + " glærur"));
+        a.appendChild(t);
+        net.appendChild(a);
+      });
+      listi.appendChild(el("h3", "glaerusafn-hopur", f.replace("/", " · ")));
+      listi.appendChild(net);
+    });
+  }
+  function opnaStokk(slug) {
+    $("safn").hidden = true;
+    $("stokkur").hidden = false;
+    $("stokkTitill").textContent = "";
+    var holf = $("glaerur");
+    villa(holf, "Hleð glærum…");
+    window.scrollTo(0, 0);
+    saekja("data/glaerusafn/" + encodeURIComponent(slug) + ".json").then(function (g) {
+      $("stokkTitill").textContent = g.titill;
+      document.title = g.titill + " — Glærur";
+      holf.innerHTML = "";
+      g.slides.forEach(function (gl) {
+        var k = el("article", "glaera-kort");
+        k.appendChild(el("h3", null, gl.title));
+        var myndir = gl.images && gl.images.length ? gl.images : gl.image ? [gl.image] : [];
+        var mh = myndir.length > 1 ? el("div", "glaera-myndir") : k;
+        myndir.forEach(function (slod) {
+          var m = el("img"); m.src = slod; m.alt = gl.title; m.loading = "lazy";
+          m.onload = function () { if (m.naturalHeight > m.naturalWidth) m.classList.add("glaera-standandi"); };
+          mh.appendChild(m);
+        });
+        if (mh !== k) k.appendChild(mh);
+        k.appendChild(el("p", null, gl.body));
+        holf.appendChild(k);
+      });
+    }).catch(function () { villa(holf, "Tókst ekki að opna glærusafnið. Prófaðu að endurhlaða síðuna."); });
+  }
+  function syna() {
+    var slug = decodeURIComponent(location.hash.slice(1));
+    if (slug) return opnaStokk(slug);
+    document.title = "Gettu Betur — Glærur";
+    $("stokkur").hidden = true;
+    $("safn").hidden = false;
+    if (!yfirlit) {
+      saekja("data/glaerusafn/index.json").then(function (d) { yfirlit = d; teiknaFlokka(); teiknaLista(); })
+        .catch(function () { villa($("listi"), "Tókst ekki að sækja glærusöfnin. Prófaðu að endurhlaða síðuna."); });
+    }
+  }
+  $("leit").addEventListener("input", function () { if (yfirlit) teiknaLista(); });
+  $("deila").onclick = function () {
+    var b = this, slod = location.href;
+    var buid = function () { b.textContent = "✓ Afritað"; setTimeout(function () { b.textContent = "🔗 Afrita hlekk"; }, 1500); };
+    if (navigator.share) navigator.share({ title: document.title, url: slod }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(slod).then(buid);
+    else prompt("Afritaðu hlekkinn:", slod);
+  };
+  window.addEventListener("hashchange", syna);
+  syna();
+})();
+</script>
+</body>
+</html>

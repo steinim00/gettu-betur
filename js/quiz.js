@@ -3611,7 +3611,14 @@ async function opnaGlaerusafn(s) {
     alert("Tókst ekki að opna glærusafnið.");
     return;
   }
-  opnaVerkefni(`glaerusafn-${s.slug}`, { title: gogn.titill, slides: gogn.slides });
+  try {
+    opnaVerkefni(`glaerusafn-${s.slug}`, { title: gogn.titill, slides: gogn.slides });
+  } catch (villa) {
+    // Varaleið ef eitthvað bregst í glæruskoðaranum: sama glærusafn á sjálfstæðu síðunni.
+    console.error(villa);
+    window.location.href = `glaerur.html#${s.slug}`;
+    return;
+  }
   glaerusafnOpid = s.slug;
   tilbakaFraGlaerum.textContent = "← Öll glærusöfn";
   faraBeintISpurningarBtn.hidden = true;
