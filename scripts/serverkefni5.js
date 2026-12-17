@@ -1,4 +1,4 @@
-// Sérverkefni 5 (des. 2026, að ósk Júlíu): þrjú verkefni - myndlist, stjórnmál og vísindi - hvert með glærum úr
+// Sérverkefni 5 (des. 2026, að ósk Júlíu): fjögur verkefni - myndlist, stjórnmál, vísindi og Girls just wanna have fun - hvert með glærum úr
 // glærusafninu og 15 spurningum (gögn í serverkefni5-gogn.js). Sérverkefni 4 er látið halda sér.
 // Keyra má aftur (sama skjal-ID = uppfærsla; óbreyttar spurningar haldast).
 // Notkun: NODE_PATH=... node serverkefni5.js   (keyrðu svo samstilla-spurningayfirlit.js)

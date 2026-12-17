@@ -67,6 +67,28 @@ const VERKEFNI = [
       ["Hver útskýrði tilvist blóðflokkanna árið 1900?", ["karl landsteiner", "landsteiner"]],
       ["Hvað hét fyrsta klónaða spendýrið, kind sem fæddist í Skotlandi 1996?", ["dolly", "kindin dolly"]]
     ]
+  },
+  {
+    efni: "konur",
+    title: "Girls just wanna have fun",
+    glaerusofn: ["girls-just-wanna-have-fun"],
+    spurningar: [
+      ["Hvaða enska kona lifði sem karlmaður undir nafninu James Barry og varð fyrst kvenna til að ljúka læknisprófi frá Edinborgarháskóla?", ["margaret ann bulkley", "margaret bulkley", "bulkley"]],
+      ["Hver bauð sig fyrst kvenna fram til forseta Bandaríkjanna, árið 1872?", ["victoria woodhull", "woodhull"]],
+      ["Hvaða land varð fyrst til að veita konum almennan kosningarétt til löggjafarþings, árið 1893?", ["nýja-sjáland", "nýja sjáland", "new zealand"]],
+      ["Hvaða Evrópuland reið fyrst á vaðið með kosningarétt kvenna, með kosningum árið 1907?", ["finnland"]],
+      ["Hver hlaut fyrst kvenna friðarverðlaun Nóbels, árið 1905?", ["bertha von suttner", "von suttner", "suttner"]],
+      ["Hvaða sænski rithöfundur, höfundur Nilla Hólmgeirssonar, hlaut fyrst kvenna bókmenntaverðlaun Nóbels?", ["selma lagerlöf", "lagerlöf", "selma lagerlof"]],
+      ["Hver varð fyrst kvenna til að synda yfir Ermarsund, árið 1926?", ["gertrude ederle", "ederle"]],
+      ["Hver varð fyrst kvenna í heiminum forsætisráðherra, á Ceylon (nú Srí Lanka) árið 1960?", ["sirimavo bandaranaike", "bandaranaike", "sirimavo"]],
+      ["Hvaða leikkona, eiginkona Pauls Newman, var meðal þeirra fyrstu til að fá stjörnu á Hollywood Walk of Fame?", ["joanne woodward", "woodward"]],
+      ["Hver fór fyrst kvenna út í geim, árið 1963 um borð í Vostok 6?", ["valentína tereshkova", "valentina tereshkova", "tereshkova", "tereskova", "valentína tereskova"]],
+      ["Hver varð fyrst kvenna í heiminum forseti, í Argentínu árið 1974, eftir að eiginmaður hennar lést?", ["isabel perón", "isabel peron", "isabel martínez de perón"]],
+      ["Hvaða Bandaríkjaforseti skipaði Söndru Day O'Connor fyrst kvenna í hæstarétt Bandaríkjanna árið 1981?", ["ronald reagan", "reagan"]],
+      ["Hver varð fyrst kvenna forsætisráðherra á Norðurlöndunum, í Noregi árið 1981?", ["gro harlem brundtland", "gro brundtland", "brundtland"]],
+      ["Hver varð fyrst kvenna utanríkisráðherra Bandaríkjanna, árið 1997, og var fædd í Tékkóslóvakíu?", ["madeleine albright", "albright"]],
+      ["Hver varð fyrst kvenna þjóðarleiðtogi í Afríkuríki, sem forseti Líberíu?", ["ellen johnson sirleaf", "ellen johnson-sirleaf", "sirleaf"]]
+    ]
   }
 ];
 module.exports = { VERKEFNI };
