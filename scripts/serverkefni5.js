@@ -21,7 +21,7 @@ const glaerurUr = (slugs) =>
     const id = `serverkefni5-julia-${v.efni}`;
     const ref = db.doc(`verkefni/${id}`);
     const tilV = await ref.get();
-    const slides = glaerurUr(v.glaerusofn);
+    const slides = v.glaerur ? v.glaerur(glaerurUr(v.glaerusofn)) : glaerurUr(v.glaerusofn);
     await ref.set({
       title: v.title,
       slides,

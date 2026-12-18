@@ -117,6 +117,34 @@
     [
       "Hekla gaus þann 17. júní 1991",
       "Hekla gaus þann 17. janúar 1991"
+    ],
+    [
+      "bronsverðlaun í hástökki kvenna",
+      "bronsverðlaun í stangarstökki kvenna"
+    ],
+    [
+      "J.R. Rowling",
+      "J.K. Rowling"
+    ],
+    [
+      "Björk hlaut gullpálmann fyrir besta leik í aðalhlutverki á kvikmyndahátíðinni í Canne,",
+      "Björk var valin besta leikkonan á kvikmyndahátíðinni í Cannes (myndin sjálf hlaut Gullpálmann),"
+    ],
+    [
+      "vann sér rétt til að leika á Heimsmeistaramótinu í knattspyrnu í Frakklandi 2010. Þetta var í fyrsta sinn sem íslenskt A-landslið komst í úrslitakeppni Heimsmeistaramóts í knattspyrnu.",
+      "lék á Evrópumótinu í knattspyrnu í Finnlandi 2009. Þetta var í fyrsta sinn sem íslenskt A-landslið komst í úrslitakeppni stórmóts í knattspyrnu."
+    ],
+    [
+      "lánabók hins fallna banka Arion",
+      "lánabók hins fallna banka Kaupþings"
+    ],
+    [
+      "Árið 2018 mun ný ferja taka við, en hún mun heita sem fyrr Herjólfur.",
+      "Árið 2019 tók ný ferja við, sem heitir sem fyrr Herjólfur."
+    ],
+    [
+      "Að lokum felldi ESA, eftirlitsstofnun Evrópusambandsins þann dóm",
+      "Að lokum felldi EFTA-dómstóllinn árið 2013 þann dóm"
     ]
   ],
   "dagblod-timarit": [
@@ -459,6 +487,10 @@
     [
       "Hæsti tindur Bandaríkjanna, Denali í Alaska, var kennt við hann lengi.",
       "Hæsti tindur Bandaríkjanna, Denali í Alaska, var lengi kenndur við hann (Mount McKinley) og alríkisstjórnin tók það nafn aftur upp árið 2025."
+    ],
+    [
+      "McKinlay hafði sem ráðherra í ríkisstjórn Harrison",
+      "McKinley hafði sem þingmaður í forsetatíð Harrisons"
     ]
   ],
   "fraegir-ithrottaleikvangar": [
@@ -1055,6 +1087,14 @@
     [
       "björtustu stjörnu sólkerfisins Síríus",
       "björtustu stjörnu næturhiminsins, Síríus"
+    ],
+    [
+      "sem á 17. öld (1705) fann út",
+      "sem árið 1705 fann út"
+    ],
+    [
+      "NEAR Shoemaker varð fyrsta geimfarið til að lenda á smástjörnu, árið 2000.",
+      "NEAR Shoemaker varð fyrsta geimfarið til að lenda á smástirni, Eros, árið 2001."
     ]
   ],
   "leidtogar-heimsins-si": [
@@ -1093,6 +1133,10 @@
     [
       "Hún er eini forseti Íslands sem aldrei giftist.",
       "Hún var fráskilin og einstæð móðir þegar hún var kjörin."
+    ],
+    [
+      "en alls voru níu í framboði, sem er met.",
+      "en alls voru níu í framboði, sem var met þá; árið 2024 voru tólf í framboði."
     ]
   ],
   "fraeg-skip": [
@@ -1549,6 +1593,18 @@
     [
       "Talið er að upptök hennar hafi verið í Kína, síðla árs 1917.",
       "Upptök hennar eru óljós; oft er bent á Kansas í Bandaríkjunum snemma árs 1918 en einnig Kína eða Frakkland."
+    ],
+    [
+      "sem var greindur 1941",
+      "sem var greindur 1939 og lést 1941"
+    ],
+    [
+      "Fyrst greind í Bandaríkjunum 1978-79",
+      "Fyrst greind í Bandaríkjunum 1981"
+    ],
+    [
+      "smitaði ungan dreng að vægri bólusótt",
+      "smitaði ungan dreng af kúabólu"
     ]
   ],
   "ymis-dyr": [
@@ -1577,6 +1633,16 @@
     [
       "Jean Agassiz",
       "Louis Agassiz"
+    ]
+  ],
+  "ordbragd": [
+    [
+      "frá illmenninu __ sem",
+      "frá illmenninu Víga-Styr sem"
+    ],
+    [
+      "Þegar Gestur drepur __",
+      "Þegar Gestur drepur Styr"
     ]
   ]
 }

@@ -580,6 +580,7 @@ vaktaInnskraningu({ requireAuth: true }, (user, gogn) => {
   biolistiSed = gogn?.biolistiSed || {};
   Object.entries(gogn?.glaerurOpnad || {}).forEach(([vid, g]) => (glaeruLengstSkrad[vid] = g?.lengst || 0));
   spurningaOskir = { ...(gogn?.spurningaOskir || {}) };
+  oskaNafn = gogn?.nafn || user?.displayName || "";
   notandaKyn = gogn?.kyn || kynNemandaUrNafni(gogn?.nafn);
   kveikjaBeta(gogn, user);
   konnunUpphaf(gogn, user);
@@ -3630,6 +3631,7 @@ async function opnaGlaerusafn(s) {
 // "Óska eftir spurningum" á hverju glærusafni: users/{uid}.spurningaOskir.{slug} = { titill, timi, afgreitt }.
 // Þjálfarinn sér óskirnar efst á Notendur-flipanum í stjórnborðinu og merkir þær afgreiddar.
 let spurningaOskir = {};
+let oskaNafn = "";
 let oskaStokkur = null; // { slug, titill } glærusafnsins sem er opið
 const oskaHnappar = [...document.querySelectorAll(".oska-spurninga")];
 const oskaKassi = document.getElementById("oskaSpurningaKassi");
@@ -3644,6 +3646,22 @@ function synaOskaHnappa(s) {
     b.textContent = komin ? "✓ Ósk um spurningar send" : "🙋 Óska eftir spurningum";
   });
 }
+// Tölvupóstur til þjálfarans: Apps Script-slóðin (án lykilorðs) er í meta/oskaPostur, sem stjórnborðið skrifar
+// þegar póststillingarnar eru vistaðar. Aðgerðin "oskSpurninga" í Apps Script sendir AÐEINS á netfang eigandans.
+// Bregðist sendingin er óskin samt skráð og sést á stjórnborðinu.
+async function tilkynnaOsk(slug, titill) {
+  try {
+    const url = (await getDoc(doc(db, "meta", "oskaPostur"))).data()?.url;
+    if (!url) return;
+    await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ adgerd: "oskSpurninga", nemandi: oskaNafn, titill, slug })
+    });
+  } catch (villa) {
+    console.warn("Póstur um ósk um spurningar sendist ekki", villa);
+  }
+}
 oskaHnappar.forEach((b) =>
   b.addEventListener("click", async () => {
     if (!oskaStokkur || !notandi) return;
@@ -3655,6 +3673,7 @@ oskaHnappar.forEach((b) =>
       });
       spurningaOskir[slug] = { titill, afgreitt: false };
       synaOskaHnappa({ slug, titill });
+      tilkynnaOsk(slug, titill);
     } catch (villa) {
       console.error(villa);
       oskaHnappar.forEach((x) => (x.disabled = false));

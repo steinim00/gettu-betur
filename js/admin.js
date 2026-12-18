@@ -2065,6 +2065,8 @@ vistaSkriptuBtn.addEventListener("click", () => {
     updateDoc(doc(db, "users", adminUid), {
       postStillingar: { url: skriptaUrl.value.trim(), lykilord: skriptaLykilord.value.trim() }
     }).catch((villa) => console.error(villa));
+    // Slóðin (án lykilorðs) svo síða nemenda geti látið vita af "Óska eftir spurningum" (sjá tilkynnaOsk í js/quiz.js).
+    setDoc(doc(db, "meta", "oskaPostur"), { url: skriptaUrl.value.trim() }).catch((villa) => console.error(villa));
   }
   postStada.textContent = postStillt() ? "Vistað - póstsending er stillt í þessum vafra." : "Vistað, en bæði URL og lykilorð þurfa að vera til staðar.";
 });

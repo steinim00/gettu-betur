@@ -135,7 +135,7 @@ export function postStillt() {
 
 // Kóðinn sem kennarinn límir í Google Apps Script (sjá Stillingar → Áminningar).
 // Útgáfa 2: bætir við tímasettum sendingum ("Senda síðar" í Ýta við). Notið EKKI ${...} eða bakstrik hér.
-export const APPS_SCRIPT_KODI = `// Gettu Betur - sendir áminningarpósta úr þínum Gmail (útgáfa 2: tímasettar sendingar).
+export const APPS_SCRIPT_KODI = `// Gettu Betur - sendir áminningarpósta úr þínum Gmail (útgáfa 3: tímasettar sendingar + póstur þegar nemandi óskar eftir spurningum).
 const LYKILORD = 'BREYTTU-MER'; // sama lykilorð og í Stillingar á stjórnborðinu
 const VERKEFNI = 'ms-gettu-betur'; // Firebase-verkefnið (ekki breyta)
 const ONLINE_MIN = 6; // nemandi sem var virkur síðustu 6 mín telst online - þá er hætt við sendinguna
@@ -144,10 +144,11 @@ const MAX_SEINKUN_KLST = 12; // tímasett sending sem er meira en 12 klst of sei
 function doPost(e) {
   try {
     const gogn = JSON.parse(e.postData.contents);
+    if (gogn.adgerd === 'oskSpurninga') return svar(oskSpurninga(gogn));
     if (gogn.lykilord !== LYKILORD) return svar({ ok: false, villa: 'Rangt lykilorð' });
     if (gogn.adgerd === 'timasetja') return svar(timasetja(gogn));
     if (gogn.adgerd === 'afturkalla') return svar(afturkalla(gogn.id));
-    if (gogn.adgerd === 'stada') return svar({ ok: true, version: 2, listi: stadaListi() });
+    if (gogn.adgerd === 'stada') return svar({ ok: true, version: 3, listi: stadaListi() });
     if (gogn.adgerd === 'hreinsa') return svar(hreinsa(gogn.ids || []));
     sendaPostinn(gogn);
     return svar({ ok: true });
@@ -164,6 +165,24 @@ function sendaPostinn(p) {
     html = html.split(p.mynd).join('cid:aminning');
   }
   GmailApp.sendEmail(p.til, p.efni, p.texti, { htmlBody: html, inlineImages: myndir, name: 'Gettu Betur' });
+}
+
+// Nemandi ýtti á "Óska eftir spurningum" í glærusafni. Þarf ekki lykilorð (síða nemenda þekkir það ekki), en
+// sendir AÐEINS á netfang eiganda skriptunnar og í mesta lagi 30 pósta á klukkustund.
+function oskSpurninga(g) {
+  const geymsla = CacheService.getScriptCache();
+  const fjoldi = Number(geymsla.get('oskir') || 0);
+  if (fjoldi >= 30) return { ok: false, villa: 'Of margar óskir' };
+  geymsla.put('oskir', String(fjoldi + 1), 3600);
+  const hreint = function (s, max) { return String(s || '').replace(/[<>]/g, '').slice(0, max); };
+  const nemandi = hreint(g.nemandi, 80) || 'Nemandi';
+  const titill = hreint(g.titill, 150);
+  const slug = String(g.slug || '').replace(/[^a-z0-9-]/g, '').slice(0, 100);
+  const sida = 'https://steinim00.github.io/gettu-betur/';
+  const texti = nemandi + ' óskaði eftir spurningum úr glærusafninu „' + titill + '“.\\n\\n' +
+    'Glærurnar: ' + sida + 'glaerur.html#' + slug + '\\nStjórnborðið (Notendur): ' + sida + 'stjornbord.html';
+  GmailApp.sendEmail(Session.getEffectiveUser().getEmail(), '🙋 ' + nemandi + ' óskar eftir spurningum: ' + titill, texti, { name: 'Gettu Betur' });
+  return { ok: true };
 }
 
 function svar(o) {
