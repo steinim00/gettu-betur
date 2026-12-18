@@ -3244,9 +3244,13 @@ async function opnaNotendaValPanell(verkefniId, verkefni) {
 // --- Próf: persónubundin próf í sama hópi (verkefni.profHopur) eru opnuð/lokuð öll í einu ---
 // (sjá t.d. scripts/prof-26-nov.js). Opnun: verkefnin + spurningar þeirra verða virk og fara í
 // meta/virkarSpurningar (yfirlit nemenda). Lokun: öfugt. Svör nemenda haldast óbreytt.
+// Próf sem hefur verið opnað og svo lokað (lokadKl eða yfirferð til) fer af Yfirlitinu yfir á Verkefni-síðuna.
 let profVoktun = null;
+const profHopurLokid = (hopur) =>
+  hopur.prof.every((p) => !p.active) && hopur.prof.some((p) => p.lokadKl || Object.keys(p.yfirferd || {}).length);
 function birtaProfHopa(verkefnaSnap, notendurSnap) {
   const svaedi = document.getElementById("profHopar");
+  const lokudSvaedi = document.getElementById("profHoparLokud");
   if (!svaedi) return;
   const nofn = new Map(notendurSnap.docs.map((d) => [d.id, (d.data().nafn || "").split(" ")[0]]));
   const notendaGogn = new Map(notendurSnap.docs.map((d) => [d.id, d.data()]));
@@ -3257,17 +3261,23 @@ function birtaProfHopa(verkefnaSnap, notendurSnap) {
     if (!hopar.has(v.profHopur)) hopar.set(v.profHopur, { heiti: v.profHopurHeiti || v.profHopur, prof: [] });
     hopar.get(v.profHopur).prof.push({ id: d.id, ...v });
   });
+  profHoparFyrirUndirbuning = hopar;
+  puStilla(verkefnaSnap, notendurSnap);
+  uppfaeraPuHopa();
   svaedi.innerHTML = "";
+  if (lokudSvaedi) lokudSvaedi.innerHTML = "";
   // Á meðan próf er opið: uppfæra svarfjöldann á 30 sek fresti (les aðeins notendur, ~10 lestrar).
   clearInterval(profVoktun);
   if ([...hopar.values()].some((h) => h.prof.some((p) => p.active))) {
     profVoktun = setInterval(async () => {
-      if (document.visibilityState !== "visible" || svaedi.querySelector(".prof-yfirferd:not([hidden])")) return;
+      if (document.visibilityState !== "visible" || document.querySelector(".prof-hopar .prof-yfirferd:not([hidden])")) return;
       const [v, u] = await Promise.all([getDocs(query(collection(db, "verkefni"), where("profHopur", "!=", ""))), getDocs(collection(db, "users"))]);
       birtaProfHopa(v, u);
     }, 30000);
   }
-  hopar.forEach((hopur, hopurId) => {
+  // Nýjast lokuðu prófin efst á Verkefni-síðunni.
+  const lokadMs = (h) => Math.max(0, ...h.prof.map((p) => p.lokadKl?.toMillis?.() || 0));
+  [...hopar.entries()].sort((a, b) => lokadMs(b[1]) - lokadMs(a[1])).forEach(([hopurId, hopur]) => {
     const oll = hopur.prof.every((p) => p.active);
     const ekkert = hopur.prof.every((p) => !p.active);
     const kort = document.createElement("div");
@@ -3340,9 +3350,268 @@ function birtaProfHopa(verkefnaSnap, notendurSnap) {
     hnappar.className = "prof-hnappar";
     hnappar.append(takki, yfirBtn, skilabod);
     kort.append(h, listi, hnappar, yfirSvaedi);
-    svaedi.appendChild(kort);
+    (profHopurLokid(hopur) && lokudSvaedi ? lokudSvaedi : svaedi).appendChild(kort);
+  });
+  const lokudHluti = document.getElementById("lokudProfSvaedi");
+  if (lokudHluti) lokudHluti.hidden = !lokudSvaedi?.children.length;
+}
+
+// --- Undirbúa próf: blað með 10 spurningum við hlið lesefnis nemandans ---
+// Lesefni = verkefni með glærum sem nemandinn hefur aðgang að (t.d. sérverkefni) eða hvaða glærusafn sem er.
+// Drögin vistast á notandaskjali admin (users/{adminUid}.profUndirbuningur.{nemandi}) - nemendur geta ekki lesið það.
+// "Búa til prófið" stofnar persónubundið próf (tegund "prof", lokað) sem birtist svo í prófhópunum hér fyrir ofan.
+let profHoparFyrirUndirbuning = new Map();
+let puVerkefni = [];
+let puNotendur = [];
+let puDrog = null; // { [nemandaUid]: { lesefni, heiti, hopur, spurningar: [{ t, s }] } }
+let puGlaerusafn = null;
+let puVistunTimi = null;
+const PU_FJOLDI = 10;
+const puEl = (id) => document.getElementById(id);
+
+function puStilla(verkefnaSnap, notendurSnap) {
+  puVerkefni = verkefnaSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  puNotendur = notendurSnap.docs
+    .map((d) => ({ id: d.id, ...d.data() }))
+    .filter((u) => u.role !== "admin" && !u.sameinadVid)
+    .sort((a, b) => (a.nafn || a.email || "").localeCompare(b.nafn || b.email || "", "is"));
+  const val = puEl("puNemandi");
+  if (!val) return;
+  const fyrra = val.value;
+  val.innerHTML = '<option value="">Veldu nemanda…</option>';
+  puNotendur.forEach((u) => val.add(new Option(u.nafn || u.email || u.id, u.id)));
+  val.value = fyrra;
+}
+
+function uppfaeraPuHopa() {
+  const val = puEl("puHopur");
+  if (!val) return;
+  const fyrra = val.value;
+  val.innerHTML = "";
+  val.add(new Option("Nýr prófhópur", ""));
+  profHoparFyrirUndirbuning.forEach((h, id) => {
+    if (h.prof.every((p) => !p.active) && !profHopurLokid(h)) val.add(new Option(`Bæta í: ${h.heiti}`, id));
+  });
+  if ([...val.options].some((o) => o.value === fyrra)) val.value = fyrra;
+}
+
+async function puSaekjaDrog() {
+  if (puDrog) return puDrog;
+  const snap = await getDoc(doc(db, "users", adminUid));
+  puDrog = { ...(snap.data()?.profUndirbuningur || {}) };
+  return puDrog;
+}
+
+function puVista() {
+  const uid = puEl("puNemandi").value;
+  if (!uid || !puDrog) return;
+  const spurningar = [...puEl("puSpurningar").children].map((li) => ({
+    t: li.querySelector("textarea").value,
+    s: li.querySelector("input").value
+  }));
+  puDrog[uid] = { lesefni: puEl("puLesefni").value, heiti: puEl("puHeiti").value, hopur: puEl("puHopur").value, spurningar };
+  puEl("puVistad").textContent = "Vista…";
+  clearTimeout(puVistunTimi);
+  puVistunTimi = setTimeout(async () => {
+    try {
+      await updateDoc(doc(db, "users", adminUid), { [`profUndirbuningur.${uid}`]: puDrog[uid] });
+      puEl("puVistad").textContent = "Drög vistuð ✓";
+    } catch (villa) {
+      console.error(villa);
+      puEl("puVistad").textContent = "Tókst ekki að vista drögin";
+    }
+  }, 800);
+}
+
+function puTeiknaBlad(spurningar) {
+  const ol = puEl("puSpurningar");
+  ol.innerHTML = "";
+  const listi = [...(spurningar || [])];
+  while (listi.length < PU_FJOLDI) listi.push({ t: "", s: "" });
+  listi.forEach((sp) => {
+    const li = document.createElement("li");
+    const t = document.createElement("textarea");
+    t.rows = 2;
+    t.placeholder = "Spurning";
+    t.value = sp.t || "";
+    const svar = document.createElement("input");
+    svar.type = "text";
+    svar.placeholder = "Svar (t.d. Vigdís Finnbogadóttir / Vigdís)";
+    svar.value = sp.s || "";
+    li.append(t, svar);
+    ol.appendChild(li);
   });
 }
+
+async function puLesefniGlaerur(gildi) {
+  if (gildi.startsWith("v:")) {
+    const v = puVerkefni.find((x) => x.id === gildi.slice(2));
+    return { titill: v?.title || "", slides: v?.slides || [] };
+  }
+  if (gildi.startsWith("g:")) {
+    const slug = gildi.slice(2);
+    const svar = await fetch(`data/glaerusafn/${slug}.json`, { cache: "no-cache" });
+    const g = await svar.json();
+    return { titill: puGlaerusafn?.find((x) => x.slug === slug)?.titill || g.titill || slug, slides: g.slides || [] };
+  }
+  return { titill: "", slides: [] };
+}
+
+async function puTeiknaLesefni() {
+  const svaedi = puEl("puLesefniSvaedi");
+  const gildi = puEl("puLesefni").value;
+  if (!gildi) {
+    svaedi.innerHTML = "<p class='undirtitill-vinstri'>Veldu lesefni til að sjá glærurnar hér.</p>";
+    return;
+  }
+  svaedi.innerHTML = "<p class='undirtitill-vinstri'>Sæki lesefni…</p>";
+  try {
+    const { titill, slides } = await puLesefniGlaerur(gildi);
+    if (puEl("puLesefni").value !== gildi) return;
+    svaedi.innerHTML = "";
+    const h = document.createElement("h4");
+    h.textContent = `${titill} (${slides.length} glærur)`;
+    svaedi.appendChild(h);
+    slides.forEach((sl, i) => {
+      const grein = document.createElement("article");
+      grein.className = "pu-glaera";
+      const st = document.createElement("h5");
+      st.textContent = `${i + 1}. ${sl.title || ""}`;
+      grein.appendChild(st);
+      [...new Set([sl.image, ...(Array.isArray(sl.images) ? sl.images : [])])].filter((m) => typeof m === "string" && m).forEach((m) => {
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.alt = "";
+        img.src = m;
+        grein.appendChild(img);
+      });
+      if (sl.body) {
+        const p = document.createElement("p");
+        p.textContent = sl.body;
+        grein.appendChild(p);
+      }
+      svaedi.appendChild(grein);
+    });
+  } catch (villa) {
+    console.error(villa);
+    svaedi.innerHTML = "<p class='undirtitill-vinstri'>Tókst ekki að sækja lesefnið.</p>";
+  }
+}
+
+async function puVeljaNemanda() {
+  const uid = puEl("puNemandi").value;
+  const lesVal = puEl("puLesefni");
+  puEl("puNet").hidden = !uid;
+  puEl("puSkilabod").textContent = "";
+  if (!uid) {
+    lesVal.disabled = true;
+    lesVal.innerHTML = '<option value="">Veldu fyrst nemanda</option>';
+    return;
+  }
+  if (!puGlaerusafn) {
+    try {
+      puGlaerusafn = (await (await fetch("data/glaerusafn/index.json", { cache: "no-cache" })).json()).stokkar || [];
+    } catch {
+      puGlaerusafn = [];
+    }
+  }
+  const drog = (await puSaekjaDrog())[uid] || {};
+  lesVal.disabled = false;
+  lesVal.innerHTML = '<option value="">Veldu lesefni…</option>';
+  const hans = puVerkefni
+    .filter((v) => v.tegund !== "prof" && (v.slides || []).length && (v.leyfdirNotendur || []).includes(uid))
+    .sort((a, b) => (a.title || "").localeCompare(b.title || "", "is"));
+  if (hans.length) {
+    const hopur = document.createElement("optgroup");
+    hopur.label = "Verkefni nemandans";
+    hans.forEach((v) => hopur.appendChild(new Option(`${v.title} (${v.slides.length} glærur)`, `v:${v.id}`)));
+    lesVal.appendChild(hopur);
+  }
+  const safn = document.createElement("optgroup");
+  safn.label = "Öll glærusöfn";
+  [...puGlaerusafn].sort((a, b) => a.titill.localeCompare(b.titill, "is")).forEach((g) => safn.appendChild(new Option(g.titill, `g:${g.slug}`)));
+  lesVal.appendChild(safn);
+  lesVal.value = [...lesVal.querySelectorAll("option")].some((o) => o.value === drog.lesefni) ? drog.lesefni : "";
+  puEl("puHeiti").value = drog.heiti || "";
+  uppfaeraPuHopa();
+  if ([...puEl("puHopur").options].some((o) => o.value === drog.hopur)) puEl("puHopur").value = drog.hopur;
+  puTeiknaBlad(drog.spurningar);
+  puEl("puVistad").textContent = drog.spurningar?.some((s) => s.t.trim()) ? "Drög sótt ✓" : "";
+  puTeiknaLesefni();
+}
+
+async function puBuaTilProf() {
+  const uid = puEl("puNemandi").value;
+  const skilabod = puEl("puSkilabod");
+  const nemandi = puNotendur.find((u) => u.id === uid);
+  if (!nemandi) return;
+  const radir = [...puEl("puSpurningar").children].map((li) => ({
+    t: li.querySelector("textarea").value.trim(),
+    s: li.querySelector("input").value.trim()
+  }));
+  const spurningar = radir.filter((r) => r.t);
+  if (!spurningar.length) {
+    skilabod.textContent = "Skrifaðu að minnsta kosti eina spurningu.";
+    return;
+  }
+  const anSvars = spurningar.findIndex((r) => !r.s.split("/").map(samraema).some(Boolean));
+  if (anSvars !== -1) {
+    skilabod.textContent = `Spurning ${radir.indexOf(spurningar[anSvars]) + 1} vantar svar.`;
+    return;
+  }
+  const lesVal = puEl("puLesefni");
+  const efni = lesVal.value ? lesVal.selectedOptions[0].textContent.replace(/ \(\d+ glærur\)$/, "") : "Próf";
+  const fornafn = (nemandi.nafn || nemandi.email || "").split(" ")[0];
+  const hopurId = puEl("puHopur").value;
+  const til = hopurId ? profHoparFyrirUndirbuning.get(hopurId) : null;
+  const id = `prof-${fornafnLykill(fornafn).replace(/[^a-z0-9]/g, "") || "nemandi"}-${Date.now().toString(36)}`;
+  const heiti = til ? til.heiti : puEl("puHeiti").value.trim() || `Próf ${fornafn}: ${efni}`;
+  if (!confirm(`Búa til "${heiti}" fyrir ${fornafn} með ${spurningar.length} spurningum? Prófið verður lokað þar til þú opnar það.`)) return;
+  const takki = puEl("puBuaTil");
+  takki.disabled = true;
+  skilabod.textContent = "Bý til prófið…";
+  try {
+    const batch = writeBatch(db);
+    batch.set(doc(db, "verkefni", id), {
+      title: `Próf – ${efni}`,
+      tegund: "prof",
+      active: false,
+      leyfdirNotendur: [uid],
+      slides: [],
+      profHopur: hopurId || id,
+      profHopurHeiti: heiti,
+      fjoldiSpurninga: spurningar.length,
+      createdAt: serverTimestamp()
+    });
+    spurningar.forEach((r, i) => {
+      const qid = `${id}-${String(i + 1).padStart(2, "0")}`;
+      batch.set(doc(db, "questions", qid), { text: r.t, verkefniId: id, active: false, handvirk: true, createdAt: serverTimestamp() });
+      batch.set(doc(db, "answers", qid), { correctAnswers: [...new Set(r.s.split("/").map(samraema).filter(Boolean))] });
+    });
+    batch.update(doc(db, "users", adminUid), { [`profUndirbuningur.${uid}`]: deleteField() });
+    await batch.commit();
+    delete puDrog[uid];
+    puTeiknaBlad([]);
+    puEl("puHeiti").value = "";
+    puEl("puVistad").textContent = "";
+    skilabod.textContent = `Prófið "${heiti}" er tilbúið (lokað) ✓ – það birtist í prófhópunum hér fyrir ofan.`;
+    hladaAllt();
+  } catch (villa) {
+    console.error(villa);
+    skilabod.textContent = `Villa: ${villa.code || villa.message}`;
+  }
+  takki.disabled = false;
+}
+
+puEl("puNemandi")?.addEventListener("change", puVeljaNemanda);
+puEl("puLesefni")?.addEventListener("change", () => {
+  puTeiknaLesefni();
+  puVista();
+});
+puEl("puHopur")?.addEventListener("change", puVista);
+puEl("puHeiti")?.addEventListener("input", puVista);
+puEl("puSpurningar")?.addEventListener("input", puVista);
+puEl("puBuaTil")?.addEventListener("click", puBuaTilProf);
 
 // Handvirk yfirferð: svör nemanda við hlið réttra svara; þjálfarinn merkir ✓/✗ (vistað á verkefni.yfirferd.{spurningaID}).
 // "Sjálfvirkt mat" er aðeins tillaga (sama svarathugun og í appinu).

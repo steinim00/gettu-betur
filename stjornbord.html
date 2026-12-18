@@ -53,6 +53,29 @@
 
     <div class="stjorn-sida virk" id="sida-yfirlit">
       <div id="profHopar" class="prof-hopar"></div>
+      <!-- Undirbúa próf: 10 spurningar skrifaðar við hlið lesefnis nemandans; drögin vistast á notandaskjali admin -->
+      <section class="prof-undirbuningur" id="profUndirbuningur">
+        <h3>✏️ Undirbúa próf</h3>
+        <div class="pu-val">
+          <label>Nemandi <select id="puNemandi"><option value="">Veldu nemanda…</option></select></label>
+          <label>Lesefni <select id="puLesefni" disabled><option value="">Veldu fyrst nemanda</option></select></label>
+          <span class="pu-vistad" id="puVistad"></span>
+        </div>
+        <div class="pu-net" id="puNet" hidden>
+          <div class="pu-blad">
+            <h4>Spurningar</h4>
+            <p class="undirtitill-vinstri">Svar í reitinn fyrir neðan – fleiri rétt svör aðskilin með skástriki (/).</p>
+            <ol id="puSpurningar" class="pu-spurningar"></ol>
+            <div class="pu-adgerdir">
+              <label>Prófhópur <select id="puHopur"></select></label>
+              <input type="text" id="puHeiti" placeholder="Heiti prófsins (t.d. Próf Júlíu: forsetar)">
+              <button type="button" class="aðal-hnappur" id="puBuaTil">Búa til prófið (lokað)</button>
+              <span class="prof-skilabod" id="puSkilabod"></span>
+            </div>
+          </div>
+          <div class="pu-lesefni" id="puLesefniSvaedi"></div>
+        </div>
+      </section>
       <div class="tolu-kort-net" id="yfirlitKortNet">
         <button type="button" class="tolu-kort tolu-kort-aefing" data-malsvaedi="graenadeildin">
           <div class="tolu-kort-haus"><span class="tolu-kort-takn">🏃</span> Æfing</div>
@@ -244,6 +267,11 @@
     </div>
 
     <div class="stjorn-sida" id="sida-verkefni">
+      <!-- Próf sem búið er að loka færast hingað af Yfirlitinu (sjá birtaProfHopa í js/admin.js) -->
+      <section id="lokudProfSvaedi" hidden>
+        <div class="hluti-titill"><h2>Lokuð próf</h2></div>
+        <div id="profHoparLokud" class="prof-hopar"></div>
+      </section>
       <table id="verkefnaTafla">
         <thead>
           <tr><th>Titill</th><th>Tegund</th><th>Glærur</th><th>Spurningar</th><th>Staða</th><th>Sýnileiki</th><th>Aðgerð</th></tr>
