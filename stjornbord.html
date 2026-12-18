@@ -54,6 +54,10 @@
 
     <div class="stjorn-sida virk" id="sida-yfirlit">
       <div id="profHopar" class="prof-hopar"></div>
+      <button type="button" class="pu-opna-takki" data-malsvaedi="undirbuningur">
+        <span class="takn">✏️</span>
+        <span><strong>Undirbúa próf</strong><small>10 spurningar við hlið lesefnisins frá síðustu viku</small></span>
+      </button>
       <div class="tolu-kort-net" id="yfirlitKortNet">
         <button type="button" class="tolu-kort tolu-kort-aefing" data-malsvaedi="graenadeildin">
           <div class="tolu-kort-haus"><span class="tolu-kort-takn">🏃</span> Æfing</div>
@@ -636,7 +640,7 @@
     var vistudSida = location.hash.replace("#", "");
     if (SIDUR.indexOf(vistudSida) !== -1) synaSidu(vistudSida, true);
 
-    var kortNet = document.getElementById("yfirlitKortNet");
+    var kortNet = document.getElementById("sida-yfirlit");
     if (kortNet) {
       kortNet.addEventListener("click", function (e) {
         var kort = e.target.closest("button[data-malsvaedi]");

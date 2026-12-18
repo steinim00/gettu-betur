@@ -3367,6 +3367,8 @@ let puDrog = null; // { [nemandaUid]: { lesefni, heiti, hopur, spurningar: [{ t,
 let puGlaerusafn = null;
 let puVistunTimi = null;
 const PU_FJOLDI = 10;
+let puMerktar = new Set(); // glærur (númer) sem eru merktar „með spurningu“ í lesefninu
+let puAdeinsMerktar = false;
 const puEl = (id) => document.getElementById(id);
 
 function puStilla(verkefnaSnap, notendurSnap) {
@@ -3410,7 +3412,7 @@ function puVista() {
     t: li.querySelector("textarea").value,
     s: li.querySelector("input").value
   }));
-  puDrog[uid] = { lesefni: puEl("puLesefni").value, heiti: puEl("puHeiti").value, hopur: puEl("puHopur").value, spurningar };
+  puDrog[uid] = { lesefni: puEl("puLesefni").value, heiti: puEl("puHeiti").value, hopur: puEl("puHopur").value, spurningar, merktar: [...puMerktar].sort((a, b) => a - b) };
   puEl("puVistad").textContent = "Vista…";
   clearTimeout(puVistunTimi);
   puVistunTimi = setTimeout(async () => {
@@ -3470,14 +3472,51 @@ async function puTeiknaLesefni() {
     const { titill, slides } = await puLesefniGlaerur(gildi);
     if (puEl("puLesefni").value !== gildi) return;
     svaedi.innerHTML = "";
+    const haus = document.createElement("div");
+    haus.className = "pu-lesefni-haus";
     const h = document.createElement("h4");
     h.textContent = `${titill} (${slides.length} glærur)`;
-    svaedi.appendChild(h);
+    const sia = document.createElement("label");
+    sia.className = "pu-sia";
+    const siaHak = document.createElement("input");
+    siaHak.type = "checkbox";
+    siaHak.checked = puAdeinsMerktar;
+    const siaTexti = document.createElement("span");
+    sia.append(siaHak, siaTexti);
+    haus.append(h, sia);
+    svaedi.appendChild(haus);
+    const greinar = [];
+    const uppfaeraSiu = () => {
+      siaTexti.textContent = `Aðeins glærur með spurningu (${puMerktar.size})`;
+      greinar.forEach(([grein, i]) => {
+        grein.classList.toggle("pu-merkt", puMerktar.has(i));
+        grein.hidden = puAdeinsMerktar && !puMerktar.has(i);
+      });
+    };
+    siaHak.addEventListener("change", () => {
+      puAdeinsMerktar = siaHak.checked;
+      uppfaeraSiu();
+    });
     slides.forEach((sl, i) => {
       const grein = document.createElement("article");
       grein.className = "pu-glaera";
-      const st = document.createElement("h5");
-      st.textContent = `${i + 1}. ${sl.title || ""}`;
+      const st = document.createElement("div");
+      st.className = "pu-glaera-haus";
+      const h5 = document.createElement("h5");
+      h5.textContent = `${i + 1}. ${sl.title || ""}`;
+      const merki = document.createElement("label");
+      merki.className = "pu-merki";
+      const hak = document.createElement("input");
+      hak.type = "checkbox";
+      hak.checked = puMerktar.has(i);
+      hak.addEventListener("change", () => {
+        if (hak.checked) puMerktar.add(i);
+        else puMerktar.delete(i);
+        uppfaeraSiu();
+        puVista();
+      });
+      merki.append(hak, " Með spurningu");
+      st.append(h5, merki);
       grein.appendChild(st);
       [...new Set([sl.image, ...(Array.isArray(sl.images) ? sl.images : [])])].filter((m) => typeof m === "string" && m).forEach((m) => {
         const img = document.createElement("img");
@@ -3491,8 +3530,10 @@ async function puTeiknaLesefni() {
         p.textContent = sl.body;
         grein.appendChild(p);
       }
+      greinar.push([grein, i]);
       svaedi.appendChild(grein);
     });
+    uppfaeraSiu();
   } catch (villa) {
     console.error(villa);
     svaedi.innerHTML = "<p class='undirtitill-vinstri'>Tókst ekki að sækja lesefnið.</p>";
@@ -3542,6 +3583,7 @@ async function puVeljaNemanda() {
   uppfaeraPuHopa();
   if ([...puEl("puHopur").options].some((o) => o.value === drog.hopur)) puEl("puHopur").value = drog.hopur;
   puTeiknaBlad(drog.spurningar);
+  puMerktar = new Set(drog.lesefni && drog.lesefni === lesVal.value ? drog.merktar || [] : []);
   puEl("puVistad").textContent = drog.spurningar?.some((s) => s.t.trim()) ? "Drög sótt ✓" : "";
   puTeiknaLesefni();
 }
@@ -3620,6 +3662,7 @@ document.addEventListener("fullscreenchange", () => {
 });
 puEl("puNemandi")?.addEventListener("change", puVeljaNemanda);
 puEl("puLesefni")?.addEventListener("change", () => {
+  puMerktar = new Set(); // merkingar eiga við tiltekið lesefni
   puTeiknaLesefni();
   puVista();
 });

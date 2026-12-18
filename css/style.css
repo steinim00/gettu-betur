@@ -5744,3 +5744,79 @@ body.upplestur-opinn {
 .stjorn-efni:has(#sida-undirbuningur.virk) {
   max-width: none;
 }
+/* Undirbúa próf: merkja glærur „með spurningu“ og sía á þær */
+.pu-lesefni-haus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+  position: sticky;
+  top: -12px;
+  background: var(--litur-baksvid);
+  padding: 6px 0;
+  z-index: 1;
+}
+.pu-lesefni-haus h4 {
+  margin: 0;
+}
+.pu-sia,
+.pu-merki {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pu-glaera-haus {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.pu-merki {
+  color: var(--litur-daufur);
+}
+.pu-glaera.pu-merkt {
+  box-shadow: inset 4px 0 0 var(--litur-rett);
+}
+.pu-glaera.pu-merkt .pu-merki {
+  color: var(--litur-rett);
+}
+.pu-glaera[hidden] {
+  display: none;
+}
+/* Yfirlit: takki sem opnar Undirbúa próf */
+.pu-opna-takki {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  background: var(--litur-korti);
+  border: 0;
+  border-left: 6px solid var(--litur-lime);
+  border-radius: 20px;
+  box-shadow: var(--skuggi);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+.pu-opna-takki .takn {
+  font-size: 1.6rem;
+}
+.pu-opna-takki strong {
+  display: block;
+  font-size: 1.1rem;
+}
+.pu-opna-takki small {
+  color: var(--litur-daufur);
+}
+.pu-opna-takki:hover {
+  transform: translateY(-1px);
+}
