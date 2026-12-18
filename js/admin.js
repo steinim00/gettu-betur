@@ -3373,7 +3373,8 @@ function puStilla(verkefnaSnap, notendurSnap) {
   puVerkefni = verkefnaSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
   puNotendur = notendurSnap.docs
     .map((d) => ({ id: d.id, ...d.data() }))
-    .filter((u) => u.role !== "admin" && !u.sameinadVid)
+    // Aðeins nemendur sem fá sérverkefni (og þar með próf): Hekla, Hinrik og Júlía
+    .filter((u) => u.role !== "admin" && !u.sameinadVid && puVerkefni.some((v) => v.tegund !== "prof" && (v.leyfdirNotendur || []).includes(u.id)))
     .sort((a, b) => (a.nafn || a.email || "").localeCompare(b.nafn || b.email || "", "is"));
   const val = puEl("puNemandi");
   if (!val) return;
@@ -3508,30 +3509,35 @@ async function puVeljaNemanda() {
     lesVal.innerHTML = '<option value="">Veldu fyrst nemanda</option>';
     return;
   }
-  if (!puGlaerusafn) {
-    try {
-      puGlaerusafn = (await (await fetch("data/glaerusafn/index.json", { cache: "no-cache" })).json()).stokkar || [];
-    } catch {
-      puGlaerusafn = [];
-    }
-  }
   const drog = (await puSaekjaDrog())[uid] || {};
   lesVal.disabled = false;
-  lesVal.innerHTML = '<option value="">Veldu lesefni…</option>';
+  lesVal.innerHTML = "";
+  // Prófað er úr lesefninu sem nemandinn fékk vikuna áður: nýjasta verkefnið sem er a.m.k. 4 daga gamalt
+  const timi = (v) => v.createdAt?.toMillis?.() ?? 0;
   const hans = puVerkefni
     .filter((v) => v.tegund !== "prof" && (v.slides || []).length && (v.leyfdirNotendur || []).includes(uid))
-    .sort((a, b) => (a.title || "").localeCompare(b.title || "", "is"));
-  if (hans.length) {
+    .sort((a, b) => timi(b) - timi(a));
+  const DAGUR = 24 * 60 * 60 * 1000;
+  const sidastaVika = hans.find((v) => timi(v) <= Date.now() - 4 * DAGUR) || hans[hans.length - 1];
+  const lota = sidastaVika ? hans.filter((v) => Math.abs(timi(v) - timi(sidastaVika)) < 2 * DAGUR) : [];
+  const dags = (v) => (timi(v) ? new Date(timi(v)).toLocaleDateString("is-IS", { day: "numeric", month: "short" }) : "");
+  const valkostur = (v) => new Option(`${v.title} (${v.slides.length} glærur) – fékk ${dags(v)}`, `v:${v.id}`);
+  if (lota.length) {
     const hopur = document.createElement("optgroup");
-    hopur.label = "Verkefni nemandans";
-    hans.forEach((v) => hopur.appendChild(new Option(`${v.title} (${v.slides.length} glærur)`, `v:${v.id}`)));
+    hopur.label = "Lesefni frá síðustu viku";
+    lota.forEach((v) => hopur.appendChild(valkostur(v)));
     lesVal.appendChild(hopur);
   }
-  const safn = document.createElement("optgroup");
-  safn.label = "Öll glærusöfn";
-  [...puGlaerusafn].sort((a, b) => a.titill.localeCompare(b.titill, "is")).forEach((g) => safn.appendChild(new Option(g.titill, `g:${g.slug}`)));
-  lesVal.appendChild(safn);
-  lesVal.value = [...lesVal.querySelectorAll("option")].some((o) => o.value === drog.lesefni) ? drog.lesefni : "";
+  const annad = hans.filter((v) => !lota.includes(v));
+  if (annad.length) {
+    const hopur = document.createElement("optgroup");
+    hopur.label = "Annað lesefni nemandans";
+    annad.forEach((v) => hopur.appendChild(valkostur(v)));
+    lesVal.appendChild(hopur);
+  }
+  if (!hans.length) lesVal.add(new Option("Nemandinn hefur ekkert lesefni", ""));
+  const gildi = [...lesVal.options].map((o) => o.value);
+  lesVal.value = gildi.includes(drog.lesefni) ? drog.lesefni : sidastaVika ? `v:${sidastaVika.id}` : "";
   puEl("puHeiti").value = drog.heiti || "";
   uppfaeraPuHopa();
   if ([...puEl("puHopur").options].some((o) => o.value === drog.hopur)) puEl("puHopur").value = drog.hopur;
@@ -3560,7 +3566,7 @@ async function puBuaTilProf() {
     return;
   }
   const lesVal = puEl("puLesefni");
-  const efni = lesVal.value ? lesVal.selectedOptions[0].textContent.replace(/ \(\d+ glærur\)$/, "") : "Próf";
+  const efni = lesVal.value ? lesVal.selectedOptions[0].textContent.replace(/ \(\d+ glærur\).*$/, "") : "Próf";
   const fornafn = (nemandi.nafn || nemandi.email || "").split(" ")[0];
   const hopurId = puEl("puHopur").value;
   const til = hopurId ? profHoparFyrirUndirbuning.get(hopurId) : null;
