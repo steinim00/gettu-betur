@@ -5582,23 +5582,33 @@ body.upplestur-opinn {
 .spurningaoskir h3 { margin: 0 0 8px; font-size: 1rem; }
 .spurningaoskir-lina { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--litur-jadar); flex-wrap: wrap; }
 
-/* Undirbúa próf (Yfirlit stjórnborðs): spurningablað við hlið lesefnis */
+/* Undirbúa próf (eigin síða á stjórnborði): tvískiptur skjár – spurningablað vinstra megin, lesefni hægra megin */
 .prof-undirbuningur {
   background: var(--litur-korti);
   border-radius: 20px;
   box-shadow: var(--skuggi);
-  padding: 18px 22px;
-  margin-bottom: 18px;
-  border-left: 6px solid var(--litur-lime);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 150px);
+  min-height: 520px;
+  box-sizing: border-box;
 }
-.prof-undirbuningur h3 {
-  margin: 0 0 10px;
+.prof-undirbuningur:fullscreen {
+  height: 100vh;
+  border-radius: 0;
+  padding: 16px 24px;
+  background: var(--litur-korti);
+}
+.prof-undirbuningur::backdrop {
+  background: var(--litur-korti);
 }
 .pu-val {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px;
+  flex: 0 0 auto;
 }
 .pu-val label,
 .pu-adgerdir label {
@@ -5611,21 +5621,35 @@ body.upplestur-opinn {
 }
 .pu-val select {
   min-width: 220px;
-  max-width: 420px;
+  max-width: 460px;
 }
 .pu-vistad {
   font-size: 0.85rem;
   color: var(--litur-daufur);
   margin-left: auto;
+  align-self: center;
 }
 .pu-net {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px;
   margin-top: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .pu-net[hidden] {
   display: none;
+}
+.pu-blad,
+.pu-lesefni {
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid var(--litur-jadar);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.pu-lesefni {
+  background: var(--litur-baksvid);
 }
 .pu-blad h4,
 .pu-lesefni h4 {
@@ -5677,17 +5701,6 @@ body.upplestur-opinn {
   width: auto;
   padding: 12px 22px;
 }
-.pu-lesefni {
-  position: sticky;
-  top: 12px;
-  align-self: start;
-  max-height: calc(100vh - 24px);
-  overflow-y: auto;
-  border: 1px solid var(--litur-jadar);
-  border-radius: 14px;
-  padding: 12px 14px;
-  background: var(--litur-baksvid);
-}
 .pu-glaera {
   background: var(--litur-korti);
   border-radius: 12px;
@@ -5712,11 +5725,22 @@ body.upplestur-opinn {
   display: block;
 }
 @media (max-width: 900px) {
+  .prof-undirbuningur:not(:fullscreen) {
+    height: auto;
+  }
   .pu-net {
     grid-template-columns: 1fr;
   }
-  .pu-lesefni {
-    position: static;
-    max-height: 500px;
+  .prof-undirbuningur:not(:fullscreen) .pu-blad,
+  .prof-undirbuningur:not(:fullscreen) .pu-lesefni {
+    overflow: visible;
   }
+  .prof-undirbuningur:not(:fullscreen) .pu-lesefni {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+/* Undirbúa próf nýtir alla breiddina */
+.stjorn-efni:has(#sida-undirbuningur.virk) {
+  max-width: none;
 }

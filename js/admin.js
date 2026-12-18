@@ -3600,7 +3600,7 @@ async function puBuaTilProf() {
     puTeiknaBlad([]);
     puEl("puHeiti").value = "";
     puEl("puVistad").textContent = "";
-    skilabod.textContent = `Prófið "${heiti}" er tilbúið (lokað) ✓ – það birtist í prófhópunum hér fyrir ofan.`;
+    skilabod.textContent = `Prófið "${heiti}" er tilbúið (lokað) ✓ – það birtist í prófhópunum á Yfirliti.`;
     hladaAllt();
   } catch (villa) {
     console.error(villa);
@@ -3609,6 +3609,15 @@ async function puBuaTilProf() {
   takki.disabled = false;
 }
 
+// Allur skjárinn: tvískipti skjárinn fyllir skjáinn (Esc til að fara til baka)
+puEl("puFullurSkjar")?.addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else puEl("profUndirbuningur").requestFullscreen?.().catch(() => {});
+});
+document.addEventListener("fullscreenchange", () => {
+  const takki = puEl("puFullurSkjar");
+  if (takki) takki.textContent = document.fullscreenElement ? "✕ Loka öllum skjánum" : "⛶ Allur skjárinn";
+});
 puEl("puNemandi")?.addEventListener("change", puVeljaNemanda);
 puEl("puLesefni")?.addEventListener("change", () => {
   puTeiknaLesefni();

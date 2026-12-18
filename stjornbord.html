@@ -27,6 +27,7 @@
       <button type="button" data-malsvaedi="verkefni"><span class="takn">📁</span><span class="texti">Verkefni</span></button>
       <button type="button" data-malsvaedi="serflokkar"><span class="takn">🏛️</span><span class="texti">Sérflokkar</span></button>
       <button type="button" data-malsvaedi="notendur"><span class="takn">👥</span><span class="texti">Notendur</span></button>
+      <button type="button" data-malsvaedi="undirbuningur"><span class="takn">✏️</span><span class="texti">Undirbúa próf</span></button>
       <button type="button" data-malsvaedi="tolfraedi"><span class="takn">📈</span><span class="texti">Tölfræði</span></button>
       <button type="button" data-malsvaedi="graenadeildin"><span class="takn">🏃</span><span class="texti">Æfing</span></button>
       <button type="button" data-malsvaedi="ahugavert"><span class="takn">💡</span><span class="texti">Áhugavert efni</span></button>
@@ -53,29 +54,6 @@
 
     <div class="stjorn-sida virk" id="sida-yfirlit">
       <div id="profHopar" class="prof-hopar"></div>
-      <!-- Undirbúa próf: 10 spurningar skrifaðar við hlið lesefnis nemandans; drögin vistast á notandaskjali admin -->
-      <section class="prof-undirbuningur" id="profUndirbuningur">
-        <h3>✏️ Undirbúa próf</h3>
-        <div class="pu-val">
-          <label>Nemandi <select id="puNemandi"><option value="">Veldu nemanda…</option></select></label>
-          <label>Lesefni <select id="puLesefni" disabled><option value="">Veldu fyrst nemanda</option></select></label>
-          <span class="pu-vistad" id="puVistad"></span>
-        </div>
-        <div class="pu-net" id="puNet" hidden>
-          <div class="pu-blad">
-            <h4>Spurningar</h4>
-            <p class="undirtitill-vinstri">Svar í reitinn fyrir neðan – fleiri rétt svör aðskilin með skástriki (/).</p>
-            <ol id="puSpurningar" class="pu-spurningar"></ol>
-            <div class="pu-adgerdir">
-              <label>Prófhópur <select id="puHopur"></select></label>
-              <input type="text" id="puHeiti" placeholder="Heiti prófsins (t.d. Próf Júlíu: forsetar)">
-              <button type="button" class="aðal-hnappur" id="puBuaTil">Búa til prófið (lokað)</button>
-              <span class="prof-skilabod" id="puSkilabod"></span>
-            </div>
-          </div>
-          <div class="pu-lesefni" id="puLesefniSvaedi"></div>
-        </div>
-      </section>
       <div class="tolu-kort-net" id="yfirlitKortNet">
         <button type="button" class="tolu-kort tolu-kort-aefing" data-malsvaedi="graenadeildin">
           <div class="tolu-kort-haus"><span class="tolu-kort-takn">🏃</span> Æfing</div>
@@ -238,6 +216,32 @@
         </thead>
         <tbody></tbody>
       </table>
+    </div>
+
+    <div class="stjorn-sida" id="sida-undirbuningur">
+      <!-- Undirbúa próf: 10 spurningar skrifaðar við hlið lesefnis nemandans (tvískiptur skjár); drögin vistast á notandaskjali admin -->
+      <section class="prof-undirbuningur" id="profUndirbuningur">
+        <div class="pu-val">
+          <label>Nemandi <select id="puNemandi"><option value="">Veldu nemanda…</option></select></label>
+          <label>Lesefni <select id="puLesefni" disabled><option value="">Veldu fyrst nemanda</option></select></label>
+          <span class="pu-vistad" id="puVistad"></span>
+          <button type="button" class="smabtn" id="puFullurSkjar" title="Fylla allan skjáinn">⛶ Allur skjárinn</button>
+        </div>
+        <div class="pu-net" id="puNet" hidden>
+          <div class="pu-blad">
+            <h4>Spurningar</h4>
+            <p class="undirtitill-vinstri">Svar í reitinn fyrir neðan – fleiri rétt svör aðskilin með skástriki (/).</p>
+            <ol id="puSpurningar" class="pu-spurningar"></ol>
+            <div class="pu-adgerdir">
+              <label>Prófhópur <select id="puHopur"></select></label>
+              <input type="text" id="puHeiti" placeholder="Heiti prófsins (t.d. Próf Júlíu: forsetar)">
+              <button type="button" class="aðal-hnappur" id="puBuaTil">Búa til prófið (lokað)</button>
+              <span class="prof-skilabod" id="puSkilabod"></span>
+            </div>
+          </div>
+          <div class="pu-lesefni" id="puLesefniSvaedi"></div>
+        </div>
+      </section>
     </div>
 
     <div class="stjorn-sida" id="sida-tolfraedi">
@@ -585,12 +589,13 @@
 <script type="module" src="js/admin.js"></script>
 <script>
   (function () {
-    var SIDUR = ["yfirlit", "verkefni", "serflokkar", "notendur", "tolfraedi", "graenadeildin", "ahugavert", "keppni", "stillingar"];
+    var SIDUR = ["yfirlit", "verkefni", "serflokkar", "notendur", "undirbuningur", "tolfraedi", "graenadeildin", "ahugavert", "keppni", "stillingar"];
     var FYRIRSAGNIR = {
       yfirlit: ["Yfirlit", ""],
       verkefni: ["Verkefni og spurningar", ""],
       serflokkar: ["Sérflokkar", ""],
       notendur: ["Notendur", ""],
+      undirbuningur: ["Undirbúa próf", "10 spurningar við hlið lesefnisins sem nemandinn fékk í síðustu viku"],
       tolfraedi: ["Tölfræði", ""],
       graenadeildin: ["Æfing", ""],
       ahugavert: ["Áhugavert efni", ""],
