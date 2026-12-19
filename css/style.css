@@ -5901,3 +5901,254 @@ body.pu-fokus .pu-net {
 .tolu-kort-undirbuningur {
   border-left: 6px solid var(--litur-lime);
 }
+
+/* --- Verkefni-síða stjórnborðs: síur, þétt tafla og samanbrjótanlegir hlutar --- */
+.vk-stjorn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+.vk-stjorn input[type="search"] {
+  flex: 1 1 240px;
+  max-width: 340px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  margin: 0;
+}
+.vk-flipar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  background: var(--litur-korti);
+  border: 1px solid var(--litur-jadar);
+  border-radius: 999px;
+}
+.vk-flipar button {
+  border: 0;
+  background: transparent;
+  color: var(--litur-texti);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.vk-flipar button[style*="--vk-litur"]::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--vk-litur);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+.vk-flipar button:hover {
+  background: var(--litur-baksvid);
+}
+.vk-flipar button.virkur {
+  background: var(--litur-svart);
+  color: #ffffff;
+}
+.vk-hak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--litur-daufur);
+  cursor: pointer;
+}
+.vk-hak input {
+  width: auto;
+  margin: 0;
+}
+.stjorn-sida .vk-tafla {
+  margin-bottom: 6px;
+}
+.vk-tafla th,
+.vk-tafla td {
+  padding: 7px 12px;
+  font-size: 0.9rem;
+}
+.vk-tafla th {
+  font-size: 0.72rem;
+}
+.vk-tafla tbody tr:hover {
+  background: var(--litur-baksvid);
+}
+.vk-tafla tr.vk-ovirk .vk-titill > span:first-child {
+  color: var(--litur-daufur);
+}
+.vk-titill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.vk-merki {
+  display: inline-flex;
+  gap: 4px;
+}
+.vk-nemandi {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #333;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.vk-nemandi-allir {
+  background: var(--litur-baksvid);
+  color: var(--litur-daufur);
+}
+.vk-tala-dalkur {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.vk-tala-dalkur small {
+  color: var(--litur-daufur);
+}
+.vk-stada {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--litur-baksvid);
+  color: var(--litur-daufur);
+}
+.vk-stada.virk {
+  background: #eef6e3;
+  color: var(--litur-rett);
+}
+.vk-adgerd {
+  width: 1%;
+  text-align: right;
+}
+.vk-fjoldi {
+  margin: 0 0 18px;
+  font-size: 0.8rem;
+  color: var(--litur-daufur);
+}
+.vk-hluti {
+  background: var(--litur-korti);
+  border-radius: 14px;
+  box-shadow: var(--skuggi);
+  margin-bottom: 10px;
+}
+.vk-hluti[hidden] {
+  display: none;
+}
+.vk-hluti > summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vk-hluti > summary::-webkit-details-marker {
+  display: none;
+}
+.vk-hluti > summary::after {
+  content: "▸";
+  margin-left: auto;
+  color: var(--litur-daufur);
+  transition: transform 0.15s ease;
+}
+.vk-hluti[open] > summary::after {
+  transform: rotate(90deg);
+}
+.vk-hluti[open] > summary {
+  border-bottom: 1px solid var(--litur-jadar);
+}
+.vk-hluti > :not(summary) {
+  margin: 14px 18px;
+}
+.vk-hluti > form.ny-spurning-form {
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 18px;
+}
+.vk-tala {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--litur-daufur);
+  background: var(--litur-baksvid);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.vk-fyrirsogn {
+  font-size: 1rem;
+  margin: 26px 0 10px;
+  color: var(--litur-daufur);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+/* Spurningamöppur: þéttar raðir í einu spjaldi í stað stórra spjalda */
+#spurningaFlokkar .spurningaflokkur {
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0;
+  border-bottom: 1px solid var(--litur-jadar);
+}
+#spurningaFlokkar .spurningaflokkur:last-child {
+  border-bottom: 0;
+}
+#spurningaFlokkar .spurningaflokkur-haus {
+  padding: 6px 4px;
+}
+#spurningaFlokkar .spurningaflokkur-titill {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+#spurningaFlokkar .smabtn {
+  padding: 3px 10px;
+  font-size: 0.78rem;
+}
+/* Lokuð próf: tveir dálkar af þéttum spjöldum */
+#profHoparLokud {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+}
+#profHoparLokud .prof-hopur {
+  margin: 0;
+  padding: 12px 16px;
+  box-shadow: none;
+  border: 1px solid var(--litur-jadar);
+  border-left: 4px solid var(--litur-jadar);
+  border-radius: 12px;
+}
+#profHoparLokud .prof-hopur h3 {
+  font-size: 1rem;
+}
+#profHoparLokud .prof-listi {
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+}
+@media (max-width: 700px) {
+  .vk-tafla th:nth-child(2),
+  .vk-tafla td:nth-child(2),
+  .vk-tafla th:nth-child(4),
+  .vk-tafla td:nth-child(4) {
+    display: none;
+  }
+  .vk-tafla th,
+  .vk-tafla td {
+    padding: 7px 8px;
+  }
+  table.vk-tafla {
+    display: table;
+    white-space: normal;
+  }
+}
+/* Glærur-flipinn: hak "Aðeins með spurningum" og merki á spjöldum */
+.glaerusafn-leitarlina { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.glaerusafn-leitarlina input[type="search"] { flex: 1 1 260px; max-width: 520px; margin: 0; }
+.glaerusafn-hak { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; white-space: nowrap; }
+.glaerusafn-hak input { width: auto; margin: 0; }
+.glaerusafn-hak span { color: var(--litur-daufur); }
+.glaerusafn-sp-merki { align-self: flex-start; margin-top: 4px; font-size: 0.72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #eef6e3; color: var(--litur-rett); }

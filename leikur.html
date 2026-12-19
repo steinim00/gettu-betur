@@ -85,7 +85,10 @@
 
   <div id="glaerusafnSvaedi" hidden>
     <div class="glaerusafn-stjorn">
-      <input type="search" id="glaerusafnLeit" placeholder="Leita í glærusöfnum, t.d. eldfjöll eða Bubbi" aria-label="Leita í glærusöfnum" autocomplete="off">
+      <div class="glaerusafn-leitarlina">
+        <input type="search" id="glaerusafnLeit" placeholder="Leita í glærusöfnum, t.d. eldfjöll eða Bubbi" aria-label="Leita í glærusöfnum" autocomplete="off">
+        <label class="glaerusafn-hak"><input type="checkbox" id="glaerusafnMedSpurningum"> ❓ Aðeins með spurningum <span id="glaerusafnSpFjoldi"></span></label>
+      </div>
       <div id="glaerusafnFlokkar" class="glaerusafn-flokkar" role="tablist" aria-label="Flokkar"></div>
     </div>
     <p class="glaerusafn-tengill"><a href="glaerur.html" target="_blank" rel="noopener">Opna glærurnar á sér síðu</a> – virkar líka án innskráningar og þar má deila hlekk á hvert glærusafn.</p>

@@ -3523,16 +3523,34 @@ function opnaVerkefni(verkefniId, verkefni) {
 let glaerusafnYfirlit = null;
 let glaerusafnOpid = null; // slug þess safns sem er opið í glæruskoðaranum
 let glaerusafnFlokkur = "";
+// Glærusöfn sem spurningar hafa verið samdar úr: { slug: [titlar verkefna] } (scripts/glaerusafn-spurningar.js)
+let glaerusafnSpurningar = {};
+const glaerusafnMedSpurningum = document.getElementById("glaerusafnMedSpurningum");
+try {
+  glaerusafnMedSpurningum.checked = localStorage.getItem("gb_glaerur_med_spurningum") === "1";
+} catch (villa) {}
+glaerusafnMedSpurningum.addEventListener("change", () => {
+  try {
+    localStorage.setItem("gb_glaerur_med_spurningum", glaerusafnMedSpurningum.checked ? "1" : "0");
+  } catch (villa) {}
+  if (glaerusafnYfirlit) teiknaGlaerusafn();
+});
 const glaerusafnStadla = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 async function hladaGlaerusafni() {
   if (!glaerusafnYfirlit) {
     try {
-      const svar = await fetch("data/glaerusafn/index.json", { cache: "no-cache" });
+      const [svar, sp] = await Promise.all([
+        fetch("data/glaerusafn/index.json", { cache: "no-cache" }),
+        fetch("data/glaerusafn/spurningar.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      ]);
       glaerusafnYfirlit = await svar.json();
+      glaerusafnSpurningar = sp || {};
     } catch (villa) {
       document.getElementById("glaerusafnListi").innerHTML = "<p>Tókst ekki að sækja glærusöfnin.</p>";
       return;
     }
+    const fjSp = glaerusafnYfirlit.stokkar.filter((s) => glaerusafnSpurningar[s.slug]).length;
+    document.getElementById("glaerusafnSpFjoldi").textContent = fjSp ? `(${fjSp})` : "";
     teiknaGlaerusafnFlokka();
   }
   teiknaGlaerusafn();
@@ -3558,7 +3576,10 @@ function teiknaGlaerusafn() {
   const listi = document.getElementById("glaerusafnListi");
   const leit = glaerusafnStadla(document.getElementById("glaerusafnLeit").value.trim());
   const valin = glaerusafnYfirlit.stokkar.filter(
-    (s) => (!glaerusafnFlokkur || s.flokkur.split("/")[0] === glaerusafnFlokkur) && (!leit || glaerusafnStadla(s.titill + " " + s.flokkur).includes(leit))
+    (s) =>
+      (!glaerusafnFlokkur || s.flokkur.split("/")[0] === glaerusafnFlokkur) &&
+      (!leit || glaerusafnStadla(s.titill + " " + s.flokkur).includes(leit)) &&
+      (!glaerusafnMedSpurningum.checked || glaerusafnSpurningar[s.slug])
   );
   listi.innerHTML = "";
   if (!valin.length) {
@@ -3599,6 +3620,13 @@ function teiknaGlaerusafn() {
       const fj = document.createElement("small");
       fj.textContent = `${s.fjoldi} glærur`;
       texti.append(titill, fj);
+      if (glaerusafnSpurningar[s.slug]) {
+        const sp = document.createElement("span");
+        sp.className = "glaerusafn-sp-merki";
+        sp.textContent = "❓ Spurningar";
+        sp.title = `Spurningar úr: ${glaerusafnSpurningar[s.slug].join(", ")}`;
+        texti.appendChild(sp);
+      }
       kort.appendChild(texti);
       kort.addEventListener("click", () => opnaGlaerusafn(s));
       net.appendChild(kort);

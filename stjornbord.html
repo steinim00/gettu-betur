@@ -275,17 +275,24 @@
     </div>
 
     <div class="stjorn-sida" id="sida-verkefni">
-      <!-- Próf sem búið er að loka færast hingað af Yfirlitinu (sjá birtaProfHopa í js/admin.js) -->
-      <section id="lokudProfSvaedi" hidden>
-        <div class="hluti-titill"><h2>Lokuð próf</h2></div>
-        <div id="profHoparLokud" class="prof-hopar"></div>
-      </section>
-      <table id="verkefnaTafla">
+      <!-- Síur á verkefnatöflunni (sjá teiknaVerkefnasiur/siaVerkefnatoflu í js/admin.js) -->
+      <div class="vk-stjorn">
+        <input type="search" id="vkLeit" placeholder="Leita að verkefni eða spurningamöppu…" aria-label="Leita að verkefni" autocomplete="off">
+        <div class="vk-flipar" id="vkStada" role="group" aria-label="Staða">
+          <button type="button" data-stada="virk">Virk</button>
+          <button type="button" data-stada="ovirk">Óvirk</button>
+          <button type="button" data-stada="">Öll</button>
+        </div>
+        <div class="vk-flipar" id="vkNemandi" role="group" aria-label="Nemandi"></div>
+        <label class="vk-hak"><input type="checkbox" id="vkSynaProf"> Sýna próf</label>
+      </div>
+      <table id="verkefnaTafla" class="vk-tafla">
         <thead>
-          <tr><th>Titill</th><th>Tegund</th><th>Glærur</th><th>Spurningar</th><th>Staða</th><th>Sýnileiki</th><th>Aðgerð</th></tr>
+          <tr><th>Verkefni</th><th>Glærur</th><th>Spurningar</th><th>Staða</th><th aria-label="Aðgerð"></th></tr>
         </thead>
         <tbody></tbody>
       </table>
+      <p class="vk-fjoldi" id="vkFjoldi"></p>
 
       <div id="notendaValPanell" class="innflutnings-form" hidden style="flex-direction:column;align-items:stretch;gap:10px;">
         <h3 id="notendaValTitill" style="margin:0;">Veldu notendur</h3>
@@ -298,94 +305,109 @@
         </div>
       </div>
 
-      <div class="hluti-titill">
-        <h2>Spurningar</h2>
-      </div>
-      <div id="spurningaFlokkar"></div>
+      <!-- Próf sem búið er að loka færast hingað af Yfirlitinu (sjá birtaProfHopa í js/admin.js) -->
+      <details class="vk-hluti" id="lokudProfSvaedi" hidden>
+        <summary>📝 Lokuð próf <span class="vk-tala" id="lokudProfFjoldi"></span></summary>
+        <div id="profHoparLokud" class="prof-hopar"></div>
+      </details>
 
-      <h3>Bæta við spurningu handvirkt</h3>
-      <form id="nySpurningForm" class="ny-spurning-form">
-        <label for="text">Spurning</label>
-        <input type="text" id="text" name="text" required>
+      <details class="vk-hluti" id="vkSpurningaHluti">
+        <summary>❓ Spurningar eftir verkefnum <span class="vk-tala" id="spurningaFlokkaFjoldi"></span></summary>
+        <div id="spurningaFlokkar"></div>
+      </details>
 
-        <label for="rettSvar">Rétt svar</label>
-        <input type="text" id="rettSvar" name="rettSvar" required>
+      <h2 class="vk-fyrirsogn">Bæta við efni</h2>
+      <details class="vk-hluti">
+        <summary>✍️ Bæta við spurningu handvirkt</summary>
+        <form id="nySpurningForm" class="ny-spurning-form">
+          <label for="text">Spurning</label>
+          <input type="text" id="text" name="text" required>
 
-        <label for="onnurSvor">Önnur samþykkt svör (valfrjálst, aðskilin með kommu)</label>
-        <input type="text" id="onnurSvor" name="onnurSvor" placeholder="t.d. afbrigði í stafsetningu">
+          <label for="rettSvar">Rétt svar</label>
+          <input type="text" id="rettSvar" name="rettSvar" required>
 
-        <label for="spurningMynd">Mynd (valfrjálst, Wikimedia Commons - ekki AI-generað)</label>
-        <input type="text" id="spurningMynd" name="spurningMynd" placeholder="https://commons.wikimedia.org/wiki/Special:FilePath/Skráarheiti.jpg">
+          <label for="onnurSvor">Önnur samþykkt svör (valfrjálst, aðskilin með kommu)</label>
+          <input type="text" id="onnurSvor" name="onnurSvor" placeholder="t.d. afbrigði í stafsetningu">
 
-        <label for="verkefniValiö">Verkefni</label>
-        <select id="verkefniValiö" name="verkefniValiö">
-          <option value="">Ekkert verkefni (almenn spurning)</option>
-        </select>
+          <label for="spurningMynd">Mynd (valfrjálst, Wikimedia Commons - ekki AI-generað)</label>
+          <input type="text" id="spurningMynd" name="spurningMynd" placeholder="https://commons.wikimedia.org/wiki/Special:FilePath/Skráarheiti.jpg">
 
-        <button type="submit" class="aðal-hnappur">Bæta við spurningu</button>
-      </form>
+          <label for="verkefniValiö">Verkefni</label>
+          <select id="verkefniValiö" name="verkefniValiö">
+            <option value="">Ekkert verkefni (almenn spurning)</option>
+          </select>
 
-      <h3>Flytja inn verkefni úr skrá</h3>
-      <p class="undirtitill-vinstri">
-        Glærur/efni skjalsins verða sjálfkrafa vistuð sem verkefni sem nemandi skoðar.
-        Ef GitHub-teikn er vistað í Stillingum birtist upprunalega skjalið sjálft
-        (raunveruleg PowerPoint-sýn) - annars endursaminn texti/myndir.
-        Sjálfvirka spurningagreiningin virkar best fyrir skjöl sem hafa "Spurning: ..." og
-        "Svar: ..." línur — annars konar skjöl (t.d. glósur/ævisögur) þarf að skrifa
-        spurningar handvirkt hér fyrir ofan, eða senda á umsjónarmann til vinnslu.
-      </p>
-      <div class="innflutnings-form">
-        <input type="text" id="verkefnaTitillInnsl" placeholder="Titill verkefnis (t.d. nafn glæruskjals)">
-      </div>
-      <div class="innflutnings-form">
-        <input type="file" id="innflutningsSkra" accept=".pptx,.docx">
-        <button type="button" class="smabtn" id="vinnaUrSkraBtn">Vinna úr skrá</button>
-      </div>
-      <p id="innflutningsStada"></p>
-      <div class="innflutnings-form" id="drafGatlistaHnappar" hidden>
-        <button type="button" class="smabtn" id="veljaAllarBtn">Velja allar</button>
-        <button type="button" class="smabtn" id="afveljaAllarBtn">Afvelja allar</button>
-      </div>
-      <div id="drafListi"></div>
-      <button type="button" class="aðal-hnappur" id="vistaValdarBtn" hidden>Vista valdar spurningar</button>
+          <button type="submit" class="aðal-hnappur">Bæta við spurningu</button>
+        </form>
+      </details>
 
-      <h3>Búa til spurningar með gervigreind</h3>
-      <p class="undirtitill-vinstri">
-        Veldu verkefni sem þegar hefur glærur/efni — Claude les efnið og semur
-        spurningar-svör pör í sama uppkasts-viðmóti og skjalainnflutningurinn, til
-        yfirferðar áður en neitt er vistað. Krefst Anthropic API-lykils í Stillingum.
-      </p>
-      <div class="innflutnings-form">
-        <select id="aiVerkefniValiö">
-          <option value="">Veldu verkefni…</option>
-        </select>
-        <input type="number" id="aiFjoldiInnsl" value="50" min="1" max="100" style="max-width:100px">
-        <button type="button" class="smabtn" id="generaSpurningarBtn">Generera spurningar</button>
-      </div>
-      <p id="generaStada"></p>
-      <div class="innflutnings-form" id="aiGatlistaHnappar" hidden>
-        <button type="button" class="smabtn" id="aiVeljaAllarBtn">Velja allar</button>
-        <button type="button" class="smabtn" id="aiAfveljaAllarBtn">Afvelja allar</button>
-      </div>
-      <div id="aiDrafListi"></div>
-      <button type="button" class="aðal-hnappur" id="aiVistaValdarBtn" hidden>Vista valdar spurningar</button>
+      <details class="vk-hluti">
+        <summary>📄 Flytja inn verkefni úr skrá (.pptx / .docx)</summary>
+        <p class="undirtitill-vinstri">
+          Glærur/efni skjalsins verða sjálfkrafa vistuð sem verkefni sem nemandi skoðar.
+          Ef GitHub-teikn er vistað í Stillingum birtist upprunalega skjalið sjálft
+          (raunveruleg PowerPoint-sýn) - annars endursaminn texti/myndir.
+          Sjálfvirka spurningagreiningin virkar best fyrir skjöl sem hafa "Spurning: ..." og
+          "Svar: ..." línur — annars konar skjöl (t.d. glósur/ævisögur) þarf að skrifa
+          spurningar handvirkt hér fyrir ofan, eða senda á umsjónarmann til vinnslu.
+        </p>
+        <div class="innflutnings-form">
+          <input type="text" id="verkefnaTitillInnsl" placeholder="Titill verkefnis (t.d. nafn glæruskjals)">
+        </div>
+        <div class="innflutnings-form">
+          <input type="file" id="innflutningsSkra" accept=".pptx,.docx">
+          <button type="button" class="smabtn" id="vinnaUrSkraBtn">Vinna úr skrá</button>
+        </div>
+        <p id="innflutningsStada"></p>
+        <div class="innflutnings-form" id="drafGatlistaHnappar" hidden>
+          <button type="button" class="smabtn" id="veljaAllarBtn">Velja allar</button>
+          <button type="button" class="smabtn" id="afveljaAllarBtn">Afvelja allar</button>
+        </div>
+        <div id="drafListi"></div>
+        <button type="button" class="aðal-hnappur" id="vistaValdarBtn" hidden>Vista valdar spurningar</button>
+      </details>
 
-      <h3>Búa til verkefni handvirkt</h3>
-      <p class="undirtitill-vinstri">
-        Fyrir efni sem tengist ekki endilega neinum spurningum - t.d. listi yfir
-        embættismenn, bókalisti eða annað lesefni sem nemandi á bara að skoða.
-        Hver efnisgrein (aðskilin með auðri línu) verður sín glæra; fyrsta línan í
-        hverri efnisgrein er fyrirsögn hennar.
-      </p>
-      <form id="nyttVerkefniForm" class="ny-spurning-form">
-        <label for="handVerkefniTitill">Titill</label>
-        <input type="text" id="handVerkefniTitill" name="titill" required>
+      <details class="vk-hluti" id="aiHluti">
+        <summary>🤖 Búa til spurningar með gervigreind</summary>
+        <p class="undirtitill-vinstri">
+          Veldu verkefni sem þegar hefur glærur/efni — Claude les efnið og semur
+          spurningar-svör pör í sama uppkasts-viðmóti og skjalainnflutningurinn, til
+          yfirferðar áður en neitt er vistað. Krefst Anthropic API-lykils í Stillingum.
+        </p>
+        <div class="innflutnings-form">
+          <select id="aiVerkefniValiö">
+            <option value="">Veldu verkefni…</option>
+          </select>
+          <input type="number" id="aiFjoldiInnsl" value="50" min="1" max="100" style="max-width:100px">
+          <button type="button" class="smabtn" id="generaSpurningarBtn">Generera spurningar</button>
+        </div>
+        <p id="generaStada"></p>
+        <div class="innflutnings-form" id="aiGatlistaHnappar" hidden>
+          <button type="button" class="smabtn" id="aiVeljaAllarBtn">Velja allar</button>
+          <button type="button" class="smabtn" id="aiAfveljaAllarBtn">Afvelja allar</button>
+        </div>
+        <div id="aiDrafListi"></div>
+        <button type="button" class="aðal-hnappur" id="aiVistaValdarBtn" hidden>Vista valdar spurningar</button>
+      </details>
 
-        <label for="handVerkefniEfni">Efni</label>
-        <textarea id="handVerkefniEfni" name="efni" rows="8" required placeholder="Embættismaður 1&#10;Lýsing hans/hennar...&#10;&#10;Embættismaður 2&#10;Lýsing hans/hennar..."></textarea>
+      <details class="vk-hluti">
+        <summary>📁 Búa til verkefni handvirkt (lesefni án spurninga)</summary>
+        <p class="undirtitill-vinstri">
+          Fyrir efni sem tengist ekki endilega neinum spurningum - t.d. listi yfir
+          embættismenn, bókalisti eða annað lesefni sem nemandi á bara að skoða.
+          Hver efnisgrein (aðskilin með auðri línu) verður sín glæra; fyrsta línan í
+          hverri efnisgrein er fyrirsögn hennar.
+        </p>
+        <form id="nyttVerkefniForm" class="ny-spurning-form">
+          <label for="handVerkefniTitill">Titill</label>
+          <input type="text" id="handVerkefniTitill" name="titill" required>
 
-        <button type="submit" class="aðal-hnappur">Búa til verkefni</button>
-      </form>
+          <label for="handVerkefniEfni">Efni</label>
+          <textarea id="handVerkefniEfni" name="efni" rows="8" required placeholder="Embættismaður 1&#10;Lýsing hans/hennar...&#10;&#10;Embættismaður 2&#10;Lýsing hans/hennar..."></textarea>
+
+          <button type="submit" class="aðal-hnappur">Búa til verkefni</button>
+        </form>
+      </details>
     </div>
 
     <div class="stjorn-sida" id="sida-serflokkar">
