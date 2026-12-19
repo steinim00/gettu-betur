@@ -3434,9 +3434,15 @@ function puTeiknaBlad(spurningar) {
   listi.forEach((sp) => {
     const li = document.createElement("li");
     const t = document.createElement("textarea");
-    t.rows = 2;
+    t.rows = 1; // ein lína; stækkar sjálfkrafa ef spurningin er löng
     t.placeholder = "Spurning";
     t.value = sp.t || "";
+    const stilla = () => {
+      t.style.height = "auto";
+      t.style.height = `${t.scrollHeight + 2}px`;
+    };
+    t.addEventListener("input", stilla);
+    requestAnimationFrame(stilla);
     const svar = document.createElement("input");
     svar.type = "text";
     svar.placeholder = "Svar (t.d. Vigdís Finnbogadóttir / Vigdís)";

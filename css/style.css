@@ -5873,3 +5873,31 @@ body.pu-fokus .pu-net {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 }
+/* Undirbúa próf: þéttara spurningablað – ein lína á spurningu */
+.pu-spurningar {
+  gap: 8px;
+}
+.pu-spurningar li {
+  gap: 3px 6px;
+}
+.pu-spurningar li::before {
+  padding-top: 6px;
+}
+.pu-spurningar textarea,
+.pu-spurningar input {
+  padding: 6px 10px;
+  font-size: 0.92rem;
+  min-height: 0;
+}
+.pu-spurningar textarea {
+  resize: none;
+  overflow: hidden;
+  line-height: 1.35;
+}
+.pu-spurningar input {
+  font-size: 0.85rem;
+}
+/* Yfirlit: Undirbúa próf-kortið við hlið Notenda */
+.tolu-kort-undirbuningur {
+  border-left: 6px solid var(--litur-lime);
+}
