@@ -5281,6 +5281,8 @@ const snRammiVefja = document.getElementById("snRammiVefja");
 const snNyrFlipi = document.getElementById("snNyrFlipi");
 const snValmynd = document.getElementById("semNemandiValmynd");
 let snNemendur = [];
+// Aðgangar sem eru ekki nemendur (prufuaðgangur Þorsteins)
+const SN_EKKI_NEMENDUR = ["dQIDb0KRNWUx0oIB4e2kgJUk7nd2"];
 const snLesa = (k, sj) => {
   try {
     return localStorage.getItem(k) ?? sj;
@@ -5328,7 +5330,7 @@ function snOpna(uid) {
 async function snHlada() {
   const u = await lesaSafn("users");
   snNemendur = u.docs
-    .filter((d) => d.data().role !== "admin" && !d.data().sameinadVid)
+    .filter((d) => d.data().role !== "admin" && !d.data().sameinadVid && !SN_EKKI_NEMENDUR.includes(d.id))
     .map((d) => ({ id: d.id, nafn: (d.data().nafn || d.data().email || "?").trim().split(/\s+/)[0] }))
     .sort((a, b) => a.nafn.localeCompare(b.nafn, "is"));
   snTeikna();

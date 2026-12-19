@@ -611,7 +611,7 @@ vaktaInnskraningu({ requireAuth: true }, async (user, gogn) => {
         });
       }
     }
-    synaLeshamsMerki(gogn?.nafn);
+    document.body.classList.add("leshamur");
   }
   notandi = user;
   erAdminNotandi = gogn?.role === "admin";
@@ -683,14 +683,7 @@ async function opnaProfUrSlod(profId) {
 
 utskraBtn.addEventListener("click", () => !lesHamur && skraUt());
 
-// Merki neðst á síðunni í lesham; útskráning falin (myndi skrá admin út úr stjórnborðinu líka)
-function synaLeshamsMerki(nafn) {
-  document.body.classList.add("leshamur");
-  const m = document.createElement("div");
-  m.className = "leshams-merki";
-  m.textContent = `👀 ${nafn ? `Eins og ${nafn.split(" ")[0]} sér síðuna` : "Lesham"} – ekkert vistast`;
-  document.body.appendChild(m);
-}
+// Í lesham er útskráning falin (myndi skrá admin út úr stjórnborðinu líka), sjá body.leshamur í css/style.css
 
 // --- Nýja útlitið (beta) ---
 // Hliðarvalmynd á tölvu og þriggja lína valmynd í haus á síma, líkt og stjórnborðið.

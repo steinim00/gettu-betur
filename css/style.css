@@ -6157,21 +6157,6 @@ body.leshamur #utskraBtn,
 body.leshamur #betaUtskraBtn {
   display: none !important;
 }
-.leshams-merki {
-  position: fixed;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  z-index: 9999;
-  background: rgba(17, 17, 17, 0.88);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 999px;
-  pointer-events: none;
-  white-space: nowrap;
-}
 
 /* --- Stjórnborð → Sem nemandi --- */
 .stjorn-undirvalmynd {
