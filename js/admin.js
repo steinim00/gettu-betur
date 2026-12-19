@@ -2998,6 +2998,7 @@ async function hladaVerkefnayfirlit() {
   // uid -> litur/fornafn fyrir nemendurna í NOTENDA_LITIR (hópar og merki)
   vkLitir = new Map();
   vkNofn = new Map();
+  vkNotendaGogn = new Map(notendaLitaSnap.docs.map((d) => [d.id, d.data()]));
   notendaLitaSnap.forEach((d) => {
     vkNofn.set(d.id, (d.data().nafn || "").trim().split(/\s+/)[0] || "?");
     const litur = notendaLitur(d.data().nafn);
@@ -3019,6 +3020,7 @@ async function hladaVerkefnayfirlit() {
 let vkFaerslur = [];
 let vkLitir = new Map();
 let vkNofn = new Map();
+let vkNotendaGogn = new Map();
 let avOpidId = "";
 const vkStadla = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const VK_SIA_LYKILL = "gb_vk_sia";
@@ -3070,23 +3072,104 @@ function vkPassar(f, leit) {
     (!leit || vkStadla(f.v.title).includes(leit))
   );
 }
-function byggjaVerkefnaspjald(f, synaNemendur) {
+// --- Myndrænt: forsíðumynd verkefnis (fyrsta mynd í glærunum) og framvinda nemenda ---
+// Framvindan kemur af users/{uid}.verkefnaStada.{verkefniId} = { svarad, pass, rett } (uppfært við hvert svar).
+function vkMyndir(v) {
+  const ut = [];
+  (v.slides || []).forEach((g) => (g.images?.length ? g.images : g.image ? [g.image] : []).forEach((m) => m && ut.push(m)));
+  return ut;
+}
+function vkForsidumynd(v) {
+  const s = v.slides || [];
+  for (let i = s.length > 1 ? 1 : 0; i < s.length; i++) {
+    const m = s[i].images?.[0] || s[i].image;
+    if (m) return m;
+  }
+  return "";
+}
+function vkTakn(v) {
+  const t = vkStadla(v.title);
+  if (v.tegund === "prof") return "📝";
+  if (t.includes("hradaspurning")) return "⚡";
+  if (t.includes("hofudborg")) return "🌍";
+  if (t.includes("bok")) return "📚";
+  if (t.includes("embaett")) return "🏛️";
+  if (t.includes("tonlist") || t.includes("daegur")) return "🎵";
+  if (t.includes("visind") || t.includes("stjornu")) return "🔭";
+  return "🗂️";
+}
+function vkFramvinda(uid, f) {
+  const st = vkNotendaGogn.get(uid)?.verkefnaStada?.[f.id] || {};
+  const alls = f.virkar || f.heild || 0;
+  const svarad = Math.min(st.svarad || 0, alls || st.svarad || 0);
+  const metin = (st.svarad || 0) - (st.pass || 0);
+  return {
+    svarad,
+    alls,
+    hlutfall: alls ? Math.round((svarad / alls) * 100) : 0,
+    rett: metin > 0 ? Math.round(((st.rett || 0) / metin) * 100) : null
+  };
+}
+// Hverra framvinda sést: nemendurnir sem fengu verkefnið, eða (opið öllum) litaðir nemendur sem hafa svarað
+function vkFramvinduNemendur(f) {
+  const l = vkLeyfdir(f);
+  if (l.length) return l.filter((u) => vkLitir.has(u));
+  return [...vkLitir.keys()].filter((u) => vkFramvinda(u, f).svarad > 0);
+}
+function vkFramvinduRod(uid, f, stor = false) {
+  const fr = vkFramvinda(uid, f);
+  const rod = document.createElement("div");
+  rod.className = "av-fr" + (stor ? " stor" : "") + (fr.hlutfall === 100 ? " lokid" : "");
+  rod.style.setProperty("--vk-litur", vkLitir.get(uid) || "#e6e6e0");
+  rod.innerHTML = '<span class="av-fr-nafn"></span><span class="av-fr-stika"><span></span></span><span class="av-fr-tala"></span>';
+  rod.querySelector(".av-fr-nafn").textContent = vkNofn.get(uid) || "?";
+  rod.querySelector(".av-fr-stika > span").style.width = `${fr.hlutfall}%`;
+  rod.querySelector(".av-fr-tala").textContent = stor
+    ? `${fr.svarad}/${fr.alls} · ${fr.hlutfall}%${fr.rett !== null ? ` · ${fr.rett}% rétt` : ""}`
+    : `${fr.hlutfall}%`;
+  rod.title = `${vkNofn.get(uid)}: svarað ${fr.svarad} af ${fr.alls}${fr.rett !== null ? `, ${fr.rett}% rétt` : ""}`;
+  return rod;
+}
+function vkMyndHolf(v, flokkur) {
+  const holf = document.createElement("div");
+  holf.className = flokkur;
+  const src = vkForsidumynd(v);
+  if (src) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    img.loading = "lazy";
+    img.addEventListener("error", () => {
+      img.remove();
+      holf.classList.add("an-myndar");
+      holf.dataset.takn = vkTakn(v);
+    });
+    holf.appendChild(img);
+  } else {
+    holf.classList.add("an-myndar");
+    holf.dataset.takn = vkTakn(v);
+  }
+  return holf;
+}
+
+function byggjaVerkefnaspjald(f) {
   const { v } = f;
   const kort = document.createElement("article");
   kort.className = "av-kort" + (v.active ? "" : " ovirkt") + (f.id === avOpidId ? " valid" : "");
   kort.tabIndex = 0;
   kort.dataset.id = f.id;
-  const haus = document.createElement("div");
-  haus.className = "av-kort-haus";
-  const h = document.createElement("h3");
-  h.textContent = v.title;
-  haus.appendChild(h);
+  const mynd = vkMyndHolf(v, "av-kort-mynd");
   const merki = document.createElement("div");
   merki.className = "av-kort-merki";
   if (v.tegund === "prof") merki.insertAdjacentHTML("beforeend", '<span class="av-chip prof">📝 Próf</span>');
   if (!v.active) merki.insertAdjacentHTML("beforeend", '<span class="av-chip">Óvirkt</span>');
-  if (merki.children.length) haus.appendChild(merki);
-  kort.appendChild(haus);
+  if (merki.children.length) mynd.appendChild(merki);
+  kort.appendChild(mynd);
+  const efni = document.createElement("div");
+  efni.className = "av-kort-efni";
+  const h = document.createElement("h3");
+  h.textContent = v.title;
+  efni.appendChild(h);
   const meta = document.createElement("p");
   meta.className = "av-meta";
   const g = (v.slides || []).length;
@@ -3097,16 +3180,57 @@ function byggjaVerkefnaspjald(f, synaNemendur) {
     ath.textContent = ` · ${f.virkar} virkar`;
     meta.appendChild(ath);
   }
-  kort.appendChild(meta);
-  if (synaNemendur) {
-    const nem = document.createElement("div");
-    nem.className = "vk-merki";
-    const leyfdir = vkLeyfdir(f);
-    if (leyfdir.length) leyfdir.forEach((u) => nem.appendChild(vkNemandaMerki(u)));
-    else nem.insertAdjacentHTML("beforeend", '<span class="vk-nemandi vk-nemandi-allir">Allir</span>');
-    kort.appendChild(nem);
+  efni.appendChild(meta);
+  const nem = vkFramvinduNemendur(f);
+  if (nem.length && f.heild) {
+    const fr = document.createElement("div");
+    fr.className = "av-fr-listi";
+    nem.forEach((u) => fr.appendChild(vkFramvinduRod(u, f)));
+    efni.appendChild(fr);
+  } else if (!vkLeyfdir(f).length) {
+    efni.insertAdjacentHTML("beforeend", '<div class="vk-merki"><span class="vk-nemandi vk-nemandi-allir">Allir</span></div>');
   }
+  kort.appendChild(efni);
   return kort;
+}
+// Haus hóps: upphafsstafur í lit nemandans, fjöldi og heildarframvinda í virkum verkefnum
+function byggjaHopahaus(hopur, lykill) {
+  const h = document.createElement("div");
+  h.className = "av-hopur-haus";
+  if (hopur.litur) h.style.setProperty("--vk-litur", hopur.litur);
+  const avatar = document.createElement("span");
+  avatar.className = "av-avatar";
+  avatar.textContent = vkLitir.has(lykill) ? (hopur.heiti || "?").charAt(0) : lykill === "opid" ? "∞" : lykill === "fleiri" ? "👥" : "•";
+  const texti = document.createElement("div");
+  texti.className = "av-hopur-texti";
+  const titill = document.createElement("h2");
+  titill.className = "av-hopur-titill";
+  titill.textContent = hopur.heiti;
+  const virk = hopur.listi.filter((f) => f.v.active);
+  const lysing = document.createElement("span");
+  lysing.className = "av-hopur-lysing";
+  lysing.textContent = `${hopur.listi.length} ${hopur.listi.length === 1 ? "verkefni" : "verkefni"}` + (virk.length !== hopur.listi.length ? ` · ${virk.length} virk` : "");
+  texti.append(titill, lysing);
+  h.append(avatar, texti);
+  if (vkLitir.has(lykill)) {
+    let svarad = 0;
+    let alls = 0;
+    virk.forEach((f) => {
+      const fr = vkFramvinda(lykill, f);
+      svarad += fr.svarad;
+      alls += fr.alls;
+    });
+    if (alls) {
+      const pct = Math.round((svarad / alls) * 100);
+      const heild = document.createElement("div");
+      heild.className = "av-hopur-framvinda";
+      heild.innerHTML = '<span class="av-fr-stika"><span></span></span><span class="av-hopur-tala"></span>';
+      heild.querySelector(".av-fr-stika > span").style.width = `${pct}%`;
+      heild.querySelector(".av-hopur-tala").textContent = `${svarad} af ${alls} svarað · ${pct}%`;
+      h.appendChild(heild);
+    }
+  }
+  return h;
 }
 function teiknaVerkefni() {
   const leit = vkStadla(document.getElementById("vkLeit").value.trim());
@@ -3137,19 +3261,10 @@ function teiknaVerkefni() {
     if (!hopur.listi.length) return;
     const hluti = document.createElement("section");
     hluti.className = "av-hopur";
-    const h = document.createElement("h2");
-    h.className = "av-hopur-titill";
-    if (hopur.litur) h.style.setProperty("--vk-litur", hopur.litur);
-    else h.classList.add("an-litar");
-    h.textContent = hopur.heiti;
-    const tala = document.createElement("span");
-    tala.className = "vk-tala";
-    tala.textContent = hopur.listi.length;
-    h.appendChild(tala);
     const net = document.createElement("div");
     net.className = "av-net";
-    hopur.listi.forEach((f) => net.appendChild(byggjaVerkefnaspjald(f, lykill === "fleiri" || lykill === "adrir")));
-    hluti.append(h, net);
+    hopur.listi.forEach((f) => net.appendChild(byggjaVerkefnaspjald(f)));
+    hluti.append(byggjaHopahaus(hopur, lykill), net);
     ut.appendChild(hluti);
   });
   if (!ut.children.length) ut.innerHTML = `<p class="vk-tomt">${vkFaerslur.length ? "Ekkert verkefni passar við síurnar." : "Engin verkefni ennþá."}</p>`;
@@ -3246,6 +3361,31 @@ function teiknaSkuffu() {
     t.querySelector("span").textContent = heiti;
     tolur.appendChild(t);
   });
+
+  // Borði með forsíðumynd og renningur með fyrstu glærumyndunum
+  const bordi = document.getElementById("avBordi");
+  bordi.replaceWith(vkMyndHolf(v, "av-bordi"));
+  document.querySelector("#avSkuffa .av-bordi").id = "avBordi";
+  const renningur = document.getElementById("avRenningur");
+  renningur.innerHTML = "";
+  const myndir = vkMyndir(v);
+  myndir.slice(0, 12).forEach((src) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    img.loading = "lazy";
+    img.addEventListener("error", () => img.remove());
+    renningur.appendChild(img);
+  });
+  if (myndir.length > 12) renningur.insertAdjacentHTML("beforeend", `<span class="av-renningur-fleiri">+${myndir.length - 12}</span>`);
+  renningur.hidden = myndir.length < 2;
+  const frHolf = document.getElementById("avFramvinda");
+  frHolf.innerHTML = "";
+  const frNem = vkFramvinduNemendur(f);
+  if (frNem.length && f.heild) {
+    frHolf.insertAdjacentHTML("beforeend", '<h3 class="av-undirfyrirsogn">Framvinda nemenda</h3>');
+    frNem.forEach((u) => frHolf.appendChild(vkFramvinduRod(u, f, true)));
+  }
 
   const adg = document.getElementById("avAdgerdir");
   adg.innerHTML = "";
