@@ -7051,3 +7051,76 @@ body.av-skuffa-opin {
     font-size: 1.6rem;
   }
 }
+
+/* --- Mitt val úr Glærum: „＋ Verkefni“ / „📌 Festa“ undir hverju glærusafni --- */
+.glaerusafn-holf {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.glaerusafn-holf .glaerusafn-kort {
+  flex: 1;
+}
+.glaerusafn-val {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.glaerusafn-val-takki {
+  padding: 6px 4px;
+  border: 1px solid var(--litur-jadar);
+  border-radius: 999px;
+  background: var(--litur-korti);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--litur-daufur);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.glaerusafn-val-takki:hover {
+  border-color: var(--litur-svart);
+  color: var(--litur-texti);
+}
+.glaerusafn-val-takki.valid {
+  background: var(--litur-svart);
+  border-color: var(--litur-svart);
+  color: var(--litur-lime);
+}
+body.leshamur .glaerusafn-val-takki {
+  pointer-events: none;
+}
+.glaerusafn-flokkur.mitt:not(.virkur) {
+  border-color: var(--litur-svart);
+}
+.vs-glaeru-kort {
+  padding-top: 0;
+  overflow: hidden;
+}
+.vs-glaeru-mynd {
+  display: grid;
+  place-items: center;
+  width: calc(100% + 36px);
+  margin: 0 -18px 4px;
+  height: 120px;
+  object-fit: cover;
+  background: #ecece6;
+  font-size: 2rem;
+}
+.vs-glaeru-kort .vs-kort-haus .mitt-efni-takaaf {
+  flex-shrink: 0;
+  margin: -4px -6px 0 0;
+}
+.vs-glaeru-kort .vs-takkar {
+  align-items: center;
+}
+.festar-glaerur-kort {
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .glaerusafn-val-takki {
+    font-size: 0.72rem;
+  }
+}
