@@ -6152,3 +6152,86 @@ body.pu-fokus .pu-net {
 .glaerusafn-hak input { width: auto; margin: 0; }
 .glaerusafn-hak span { color: var(--litur-daufur); }
 .glaerusafn-sp-merki { align-self: flex-start; margin-top: 4px; font-size: 0.72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #eef6e3; color: var(--litur-rett); }
+/* "Sem nemandi" (leikur.html?sem=<uid>): lesham */
+body.leshamur #utskraBtn,
+body.leshamur #betaUtskraBtn {
+  display: none !important;
+}
+.leshams-merki {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: rgba(17, 17, 17, 0.88);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* --- Stjórnborð → Sem nemandi --- */
+.stjorn-undirvalmynd {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0 0 6px 30px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+.stjorn-undirvalmynd[hidden] {
+  display: none;
+}
+.stjorn-nav .stjorn-undirvalmynd button.stjorn-undir {
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #a9a9a2;
+}
+.stjorn-nav .stjorn-undirvalmynd button.stjorn-undir.valinn {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 900px) {
+  .stjorn-undirvalmynd {
+    display: none !important;
+  }
+}
+.stjorn-efni:has(#sida-semnemandi.virk) {
+  max-width: none;
+}
+.sn-stjorn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.sn-stjorn a.smabtn {
+  text-decoration: none;
+}
+.sn-rammi-vefja {
+  height: calc(100vh - 190px);
+  min-height: 480px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--skuggi);
+  background: var(--litur-korti);
+}
+.sn-rammi {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.sn-rammi-vefja.simi {
+  width: 390px;
+  max-width: 100%;
+  height: min(844px, calc(100vh - 190px));
+  margin: 0 auto;
+  border-radius: 28px;
+  border: 8px solid #111;
+}

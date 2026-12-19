@@ -1,6 +1,6 @@
 import { db } from "./firebase-config.js";
 import { vaktaInnskraningu, skraUt } from "./auth.js";
-import { samstillaSpurningasafn, spurningaSnap, merkjaBreyttar } from "./spurningaGeymsla.js";
+import { samstillaSpurningasafn, spurningaSnap, merkjaBreyttar as _merkjaBreyttar } from "./spurningaGeymsla.js";
 import {
   collection,
   query,
@@ -9,16 +9,31 @@ import {
   getDocs,
   doc,
   getDoc,
-  setDoc,
-  updateDoc,
-  deleteDoc,
-  writeBatch,
+  setDoc as _setDoc,
+  updateDoc as _updateDoc,
+  deleteDoc as _deleteDoc,
+  writeBatch as _writeBatch,
   deleteField,
   increment,
   serverTimestamp,
   Timestamp,
   onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+// --- "Sem nemandi" (stjórnborð → 👀 Sem nemandi): leikur.html?sem=<uid> ---
+// Admin sér síðuna nákvæmlega eins og sá nemandi (hans verkefni, svör og staða) - í lesham: engin skrif í
+// gagnagrunninn (admin hefur skrifaðgang að öllum notendum, svo öll skrif eru stöðvuð hér) og enginn tölvupóstur.
+const SEM_UID = new URLSearchParams(window.location.search).get("sem") || "";
+const lesHamur = !!SEM_UID;
+const setDoc = (...a) => (lesHamur ? Promise.resolve() : _setDoc(...a));
+const updateDoc = (...a) => (lesHamur ? Promise.resolve() : _updateDoc(...a));
+const deleteDoc = (...a) => (lesHamur ? Promise.resolve() : _deleteDoc(...a));
+const merkjaBreyttar = (...a) => (lesHamur ? Promise.resolve() : _merkjaBreyttar(...a));
+const writeBatch = (...a) => {
+  if (!lesHamur) return _writeBatch(...a);
+  const gervi = { set: () => gervi, update: () => gervi, delete: () => gervi, commit: async () => {} };
+  return gervi;
+};
 
 const notandaNafn = document.getElementById("notandaNafn");
 const utskraBtn = document.getElementById("utskraBtn");
@@ -574,7 +589,30 @@ setInterval(vistaSkjatima, 120000);
 
 // Óinnskráðir eru sendir á innskráningarsíðuna - gestur sá aðeins Hraðaspurningar (verkefni sem eru takmörkuð
 // við ákveðna nemendur sjást ekki) og hélt að eitthvað væri bilað.
-vaktaInnskraningu({ requireAuth: true }, (user, gogn) => {
+vaktaInnskraningu({ requireAuth: true }, async (user, gogn) => {
+  // "Sem nemandi": admin fær gögn og uid nemandans (sama aðferð og fyrir sameinaða aðganga í js/auth.js)
+  if (SEM_UID) {
+    if (gogn?.role === "admin") {
+      const nemSnap = await getDoc(doc(db, "users", SEM_UID)).catch((villa) => {
+        console.error("Tókst ekki að sækja nemandann", villa);
+        return null;
+      });
+      if (nemSnap?.exists()) {
+        gogn = nemSnap.data();
+        const raunNotandi = user;
+        user = new Proxy(raunNotandi, {
+          get(skotmark, lykill) {
+            if (lykill === "uid") return SEM_UID;
+            if (lykill === "email") return gogn.email || "";
+            if (lykill === "displayName") return gogn.nafn || "";
+            const gildi = skotmark[lykill];
+            return typeof gildi === "function" ? gildi.bind(skotmark) : gildi;
+          }
+        });
+      }
+    }
+    synaLeshamsMerki(gogn?.nafn);
+  }
   notandi = user;
   erAdminNotandi = gogn?.role === "admin";
   biolistiSed = gogn?.biolistiSed || {};
@@ -643,7 +681,16 @@ async function opnaProfUrSlod(profId) {
   opnaVerkefni(snap.id, snap.data());
 }
 
-utskraBtn.addEventListener("click", () => skraUt());
+utskraBtn.addEventListener("click", () => !lesHamur && skraUt());
+
+// Merki neðst á síðunni í lesham; útskráning falin (myndi skrá admin út úr stjórnborðinu líka)
+function synaLeshamsMerki(nafn) {
+  document.body.classList.add("leshamur");
+  const m = document.createElement("div");
+  m.className = "leshams-merki";
+  m.textContent = `👀 ${nafn ? `Eins og ${nafn.split(" ")[0]} sér síðuna` : "Lesham"} – ekkert vistast`;
+  document.body.appendChild(m);
+}
 
 // --- Nýja útlitið (beta) ---
 // Hliðarvalmynd á tölvu og þriggja lína valmynd í haus á síma, líkt og stjórnborðið.
@@ -3678,6 +3725,7 @@ function synaOskaHnappa(s) {
 // þegar póststillingarnar eru vistaðar. Aðgerðin "oskSpurninga" í Apps Script sendir AÐEINS á netfang eigandans.
 // Bregðist sendingin er óskin samt skráð og sést á stjórnborðinu.
 async function tilkynnaOsk(slug, titill) {
+  if (lesHamur) return;
   try {
     const url = (await getDoc(doc(db, "meta", "oskaPostur"))).data()?.url;
     if (!url) return;

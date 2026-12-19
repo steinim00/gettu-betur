@@ -5273,240 +5273,91 @@ aiVistaValdarBtn.addEventListener("click", async () => {
 });
 
 
-// --- Tölfræði-síða: nánari tölfræði um nemendurna og virknikort eftir tæki ---
-// Les attempts-undirsöfn nemendanna (ekki gert í hladaAllt) - bara þegar
-// síðan er opnuð eða smellt er á Endurhlaða, til að spara Firestore-lestra.
-const tolfraediStada = document.getElementById("tolfraediStada");
-const tolfraediKort = document.getElementById("tolfraediKort");
-const tolfraediEndurhladaBtn = document.getElementById("tolfraediEndurhladaBtn");
-const heatmapNemandi = document.getElementById("heatmapNemandi");
-const VIKUDAGAR = ["Mán", "Þri", "Mið", "Fim", "Fös", "Lau", "Sun"];
-const VIKUDAGAR_LANGT = ["mánudagur", "þriðjudagur", "miðvikudagur", "fimmtudagur", "föstudagur", "laugardagur", "sunnudagur"];
-let tolfraediNemendur = [];
-let tolfraediVerkefnaTitlar = new Map();
-let tolfraediHladid = false;
-let tolfraediAdHlada = false;
-
-function dagslykill(ms) {
-  return new Date(ms).toISOString().slice(0, 10);
-}
-
-function sekSemTexti(sek) {
-  if (!sek) return "0 mín";
-  const klst = Math.floor(sek / 3600);
-  const min = Math.round((sek % 3600) / 60);
-  return klst ? `${klst} klst ${min} mín` : `${min} mín`;
-}
-
-function reiknaNemanda(id, notandi, tilraunir, verkefnaTitlar) {
-  const virk = notandi.virkni || {};
-  const reitir = { tolva: [], simi: [] };
-  for (const taeki of Object.keys(reitir)) {
-    reitir[taeki] = Array.from({ length: 7 }, (_, d) => Array.from({ length: 24 }, (_, h) => virk[taeki]?.[`d${d}h${h}`] || 0));
-  }
-  const samtalsTaeki = (taeki) => reitir[taeki].reduce((a, dagur) => a + dagur.reduce((x, y) => x + y, 0), 0);
-
-  const svor = tilraunir.filter((t) => t.svar !== SLEPPT_MERKI && t.ms);
-  const dagar = new Map();
-  const klst = new Array(24).fill(0);
-  const vikudagur = new Array(7).fill(0);
-  for (const t of svor) {
-    dagar.set(dagslykill(t.ms), (dagar.get(dagslykill(t.ms)) || 0) + 1);
-    const d = new Date(t.ms);
-    klst[d.getUTCHours()]++;
-    vikudagur[(d.getUTCDay() + 6) % 7]++;
-  }
-  const dagalisti = [...dagar.keys()].sort();
-  let lengstaRak = 0;
-  let rak = 0;
-  let fyrri = null;
-  for (const d of dagalisti) {
-    const ms = Date.parse(d);
-    rak = fyrri !== null && ms - fyrri === 86400000 ? rak + 1 : 1;
-    lengstaRak = Math.max(lengstaRak, rak);
-    fyrri = ms;
-  }
-  const metDagur = [...dagar.entries()].sort((a, b) => b[1] - a[1])[0];
-  const fyrirViku = Date.now() - 7 * 86400000;
-  const hamark = (listi) => listi.indexOf(Math.max(...listi));
-
-  const flokkar = Object.entries(notandi.verkefnaStada || {})
-    .map(([vid, b]) => {
-      const metin = (b.svarad || 0) - (b.pass || 0);
-      return { titill: verkefnaTitlar.get(vid) || "Ótengdar spurningar", metin, hlutfall: metin ? (b.rett || 0) / metin : 0 };
-    })
-    .filter((f) => f.metin >= 10)
-    .sort((a, b) => b.hlutfall - a.hlutfall);
-
-  const tolvaSek = samtalsTaeki("tolva");
-  const simiSek = samtalsTaeki("simi");
-  const fjoldiRett = notandi.fjoldiRett || 0;
-  const metin = (notandi.fjoldiSvarad || 0) - (notandi.fjoldiPass || 0);
-  const skjatimi = notandi.screenTimeSeconds || 0;
-  return {
-    id,
-    nafn: notandi.nafn || notandi.email,
-    svarad: notandi.fjoldiSvarad || 0,
-    byrjadAftur: Object.values(notandi.verkefnaStada || {}).reduce((a, b) => a + (b.byrjadAftur || 0), 0),
-    pass: notandi.fjoldiPass || 0,
-    nakvaemni: metin ? Math.round((fjoldiRett / metin) * 100) : 0,
-    skjatimi,
-    svorAKlst: skjatimi >= 600 ? (metin / (skjatimi / 3600)).toFixed(1) : null,
-    virkirDagar: dagar.size,
-    medalSvorADag: dagar.size ? Math.round(svor.length / dagar.size) : 0,
-    lengstaRak,
-    metDagur: metDagur ? `${metDagur[1]} svör (${metDagur[0].split("-").reverse().join(".")})` : "—",
-    sidustu7: svor.filter((t) => t.ms >= fyrirViku).length,
-    algengastiTimi: svor.length ? `${String(hamark(klst)).padStart(2, "0")}:00` : "—",
-    algengastiDagur: svor.length ? VIKUDAGAR_LANGT[hamark(vikudagur)] : "—",
-    bestiFlokkur: flokkar.length ? `${flokkar[0].titill} (${Math.round(flokkar[0].hlutfall * 100)}%)` : "—",
-    verstiFlokkur: flokkar.length > 1 ? `${flokkar.at(-1).titill} (${Math.round(flokkar.at(-1).hlutfall * 100)}%)` : "—",
-    tolvaSek,
-    simiSek,
-    reitir,
-  };
-}
-
-async function hladaTolfraedi() {
-  if (tolfraediAdHlada) return;
-  tolfraediAdHlada = true;
-  tolfraediStada.textContent = "Sæki gögn…";
+// --- Sem nemandi: nemendasíðan (leikur.html?sem=<uid>) í ramma, eins og hver nemandi sér hana ---
+// js/quiz.js sér um leshaminn: gögn og uid nemandans, engin skrif. "Nýr nemandi" = ?forskodun=1 (admin sjálfur,
+// án stjórnborðs-snertiflata). Valinn nemandi og skjástærð eru munuð í localStorage.
+const snRammi = document.getElementById("snRammi");
+const snRammiVefja = document.getElementById("snRammiVefja");
+const snNyrFlipi = document.getElementById("snNyrFlipi");
+const snValmynd = document.getElementById("semNemandiValmynd");
+let snNemendur = [];
+const snLesa = (k, sj) => {
   try {
-    const [notendurSnap, verkefnaSnap] = await Promise.all([getDocs(collection(db, "users")), getDocs(collection(db, "verkefni"))]);
-    const verkefnaTitlar = new Map(verkefnaSnap.docs.map((d) => [d.id, d.data().title]));
-    tolfraediVerkefnaTitlar = verkefnaTitlar;
-    const nemendur = notendurSnap.docs.filter((d) => d.data().role !== "admin" && !d.data().sameinadVid && (d.data().flokkur || "MS") !== "aðrir");
-    tolfraediNemendur = [];
-    for (const n of nemendur) {
-      const snap = await getDocs(collection(db, "users", n.id, "attempts"));
-      const tilraunir = snap.docs.map((d) => ({ svar: d.data().svar, ms: d.data().answeredAt?.toMillis?.() ?? null }));
-      tolfraediNemendur.push(reiknaNemanda(n.id, n.data(), tilraunir, verkefnaTitlar));
-    }
-    tolfraediNemendur.sort((a, b) => b.svarad - a.svarad);
-    tolfraediHladid = true;
-    tolfraediStada.textContent = `${tolfraediNemendur.length} nemendur · uppfært ${formatKlukka(new Date())}`;
-    teiknaTolfraedi();
+    return localStorage.getItem(k) ?? sj;
   } catch (villa) {
-    console.error(villa);
-    tolfraediStada.textContent = "Tókst ekki að sækja gögn. Reyndu aftur með Endurhlaða.";
-  } finally {
-    tolfraediAdHlada = false;
+    return sj;
   }
-}
-
-function teiknaTolfraedi() {
-  tolfraediKort.innerHTML = "";
-  for (const n of tolfraediNemendur) {
-    const kort = document.createElement("div");
-    kort.className = "tolfraedi-kort";
-    const titill = document.createElement("h3");
-    titill.textContent = n.nafn;
-    const dl = document.createElement("dl");
-    const samtalsSek = n.tolvaSek + n.simiSek;
-    const linur = [
-      ["Svarað / pass", `${n.svarad} / ${n.pass}`],
-      ["Nákvæmni", `${n.nakvaemni}%`],
-      ["Skjátími", sekSemTexti(n.skjatimi)],
-      ["Byrjaði verkefni aftur", n.byrjadAftur ? `${n.byrjadAftur} sinnum` : "aldrei"],
-      ["Svör á klst. á síðunni", n.svorAKlst ?? "—"],
-      ["Virkir dagar", n.virkirDagar],
-      ["Meðaltal svara á virkum degi", n.medalSvorADag],
-      ["Lengsta rák (dagar í röð)", n.lengstaRak],
-      ["Flest svör á einum degi", n.metDagur],
-      ["Svör síðustu 7 daga", n.sidustu7],
-      ["Algengasti tími dags", n.algengastiTimi],
-      ["Algengasti vikudagur", n.algengastiDagur],
-      ["Sterkasti flokkur", n.bestiFlokkur],
-      ["Veikasti flokkur", n.verstiFlokkur],
-      ["Tölva / sími", samtalsSek ? `${Math.round((n.tolvaSek / samtalsSek) * 100)}% / ${Math.round((n.simiSek / samtalsSek) * 100)}%` : "engin gögn enn"]
-    ];
-    for (const [heiti, gildi] of linur) {
-      const dt = document.createElement("dt");
-      dt.textContent = heiti;
-      const dd = document.createElement("dd");
-      dd.textContent = gildi;
-      dl.append(dt, dd);
-    }
-    kort.append(titill, dl);
-    tolfraediKort.appendChild(kort);
-  }
-
-  const gildi = heatmapNemandi.value || "allir";
-  heatmapNemandi.innerHTML = "";
-  heatmapNemandi.appendChild(new Option("Öll fjögur samanlagt", "allir"));
-  tolfraediNemendur.forEach((n) => heatmapNemandi.appendChild(new Option(n.nafn, n.id)));
-  heatmapNemandi.value = [...heatmapNemandi.options].some((o) => o.value === gildi) ? gildi : "allir";
-  teiknaHeatmap();
-}
-
-function teiknaHeatmap() {
-  const valdir = heatmapNemandi.value === "allir" ? tolfraediNemendur : tolfraediNemendur.filter((n) => n.id === heatmapNemandi.value);
-  [["tolva", "heatmapTolva"], ["simi", "heatmapSimi"]].forEach(([taeki, elId]) => {
-    const el = document.getElementById(elId);
-    const gildi = Array.from({ length: 7 }, (_, d) => Array.from({ length: 24 }, (_, h) => valdir.reduce((a, n) => a + n.reitir[taeki][d][h], 0)));
-    const hamark = Math.max(0, ...gildi.flat());
-    const samtals = gildi.flat().reduce((a, b) => a + b, 0);
-    el.innerHTML = "";
-    el.appendChild(document.createElement("span"));
-    for (let h = 0; h < 24; h++) {
-      const t = document.createElement("span");
-      t.className = "hm-klst";
-      t.textContent = h % 3 === 0 ? h : "";
-      el.appendChild(t);
-    }
-    VIKUDAGAR.forEach((nafn, d) => {
-      const heiti = document.createElement("span");
-      heiti.textContent = nafn;
-      el.appendChild(heiti);
-      for (let h = 0; h < 24; h++) {
-        const reitur = document.createElement("span");
-        reitur.className = "hm-reitur";
-        const v = gildi[d][h];
-        if (v > 0) reitur.style.background = `rgba(93, 143, 31, ${(0.15 + 0.85 * (v / hamark)).toFixed(2)})`;
-        reitur.title = `${VIKUDAGAR[d]} ${String(h).padStart(2, "0")}:00 – ${sekSemTexti(v)}`;
-        el.appendChild(reitur);
-      }
-    });
-    const skyring = document.createElement("div");
-    skyring.className = "heatmap-skyring";
-    skyring.innerHTML = `<span>minna</span><span class="hm-kvardi"></span><span>meira</span>`;
-    const samtalsSpan = document.createElement("span");
-    samtalsSpan.style.marginLeft = "auto";
-    samtalsSpan.textContent = samtals ? `Samtals ${sekSemTexti(samtals)}` : "Engin gögn enn";
-    skyring.appendChild(samtalsSpan);
-    el.appendChild(skyring);
+};
+const snVista = (k, v) => {
+  try {
+    localStorage.setItem(k, v);
+  } catch (villa) {}
+};
+let snValinn = snLesa("gb_sn_valinn", "");
+let snTaeki = snLesa("gb_sn_taeki", "tolva");
+const snSlod = (uid) => (uid ? `leikur.html?sem=${encodeURIComponent(uid)}` : "leikur.html?forskodun=1");
+const snSidaOpin = () => document.getElementById("sida-semnemandi").classList.contains("virk");
+function snTeikna() {
+  const val = [["", "Nýr nemandi"], ...snNemendur.map((n) => [n.id, n.nafn])];
+  if (!val.some(([u]) => u === snValinn)) snValinn = snNemendur[0]?.id || "";
+  const holf = document.getElementById("snVal");
+  holf.innerHTML = "";
+  snValmynd.innerHTML = "";
+  val.forEach(([uid, nafn]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.sem = uid;
+    b.textContent = nafn;
+    b.classList.toggle("virkur", uid === snValinn);
+    holf.appendChild(b);
+    const u = b.cloneNode(true);
+    u.className = "stjorn-undir" + (uid === snValinn ? " valinn" : "");
+    snValmynd.appendChild(u);
   });
+  document.querySelectorAll("#snTaeki button").forEach((b) => b.classList.toggle("virkur", b.dataset.taeki === snTaeki));
+  snRammiVefja.classList.toggle("simi", snTaeki === "simi");
+  snValmynd.hidden = !snSidaOpin();
 }
-
-heatmapNemandi.addEventListener("change", () => {
-  teiknaHeatmap();
-});
-tolfraediEndurhladaBtn.addEventListener("click", hladaTolfraedi);
-document.querySelectorAll("[data-skjaskot]").forEach((hnappur) => {
-  hnappur.addEventListener("click", async () => {
-    const kort = document.getElementById(hnappur.dataset.skjaskot);
-    hnappur.hidden = true;
-    try {
-      const myndflotur = await html2canvas(kort, { backgroundColor: "#ffffff", scale: 2 });
-      const tengill = document.createElement("a");
-      tengill.href = myndflotur.toDataURL("image/png");
-      tengill.download = `heatmap-${hnappur.dataset.skjaskot.replace("heatmap", "").replace("Kort", "").toLowerCase()}-${new Date().toISOString().slice(0, 10)}.png`;
-      tengill.click();
-    } catch (villa) {
-      console.error(villa);
-      alert("Tókst ekki að taka skjáskot. Reyndu aftur.");
-    } finally {
-      hnappur.hidden = false;
-    }
-  });
-});
-
-// Hleður tölfræðinni þegar síðan er opnuð (smellt á valmynd, kort eða
-// opnuð beint með #tolfraedi í slóðinni) - ekki í sjálfvirku endurhleðslunni.
-function athugaTolfraediOpnun() {
-  if (!tolfraediHladid && document.getElementById("sida-tolfraedi").classList.contains("virk")) hladaTolfraedi();
+function snOpna(uid) {
+  snValinn = uid;
+  snVista("gb_sn_valinn", uid);
+  snRammi.src = snSlod(uid);
+  snNyrFlipi.href = snSlod(uid);
+  snTeikna();
 }
-document.getElementById("stjornNav").addEventListener("click", () => setTimeout(athugaTolfraediOpnun, 0));
+async function snHlada() {
+  const u = await lesaSafn("users");
+  snNemendur = u.docs
+    .filter((d) => d.data().role !== "admin" && !d.data().sameinadVid)
+    .map((d) => ({ id: d.id, nafn: (d.data().nafn || d.data().email || "?").trim().split(/\s+/)[0] }))
+    .sort((a, b) => a.nafn.localeCompare(b.nafn, "is"));
+  snTeikna();
+  snAthugaOpnun();
+}
+// Ramminn hleðst fyrst þegar síðan er opnuð (ekki í hvert sinn sem stjórnborðið opnast)
+function snAthugaOpnun() {
+  snValmynd.hidden = !snSidaOpin();
+  if (snSidaOpin() && !snRammi.getAttribute("src") && snNemendur.length) snOpna(snValinn || snNemendur[0].id);
+}
+function snVelja(e) {
+  const b = e.target.closest("button[data-sem]");
+  if (!b) return;
+  // Úr valmyndinni: opna síðuna (lokar líka valmyndinni á síma)
+  if (e.currentTarget === snValmynd) document.querySelector('#stjornNav button[data-malsvaedi="semnemandi"]').click();
+  snOpna(b.dataset.sem);
+}
+snValmynd.addEventListener("click", snVelja);
+document.getElementById("snVal").addEventListener("click", snVelja);
+document.getElementById("snTaeki").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-taeki]");
+  if (!b) return;
+  snTaeki = b.dataset.taeki;
+  snVista("gb_sn_taeki", snTaeki);
+  snTeikna();
+});
+document.getElementById("snEndurhlada").addEventListener("click", () => snOpna(snValinn));
+document.getElementById("stjornNav").addEventListener("click", () => setTimeout(snAthugaOpnun, 0));
+vaktaInnskraningu({ requireAuth: true, requireAdmin: true }, () => snHlada().catch((villa) => console.error(villa)));
 
 // Á síma opnast valmyndin með þriggja lína takka í hausnum
 (() => {
@@ -5528,7 +5379,6 @@ document.getElementById("stjornNav").addEventListener("click", () => setTimeout(
   });
   window.matchMedia("(min-width: 901px)").addEventListener("change", () => opna(false));
 })();
-vaktaInnskraningu({ requireAuth: true, requireAdmin: true }, () => athugaTolfraediOpnun());
 
 // --- Áhugavert efni: hlekkir sem nemendur sjá (nýja útlitið, sjá leikur.html) ---
 const ahugavertForm = document.getElementById("ahugavertForm");
