@@ -5594,15 +5594,6 @@ body.upplestur-opinn {
   min-height: 520px;
   box-sizing: border-box;
 }
-.prof-undirbuningur:fullscreen {
-  height: 100vh;
-  border-radius: 0;
-  padding: 16px 24px;
-  background: var(--litur-korti);
-}
-.prof-undirbuningur::backdrop {
-  background: var(--litur-korti);
-}
 .pu-val {
   display: flex;
   flex-wrap: wrap;
@@ -5725,17 +5716,17 @@ body.upplestur-opinn {
   display: block;
 }
 @media (max-width: 900px) {
-  .prof-undirbuningur:not(:fullscreen) {
+  .prof-undirbuningur {
     height: auto;
   }
   .pu-net {
     grid-template-columns: 1fr;
   }
-  .prof-undirbuningur:not(:fullscreen) .pu-blad,
-  .prof-undirbuningur:not(:fullscreen) .pu-lesefni {
+  .prof-undirbuningur .pu-blad,
+  .prof-undirbuningur .pu-lesefni {
     overflow: visible;
   }
-  .prof-undirbuningur:not(:fullscreen) .pu-lesefni {
+  .prof-undirbuningur .pu-lesefni {
     max-height: 70vh;
     overflow-y: auto;
   }
@@ -5819,4 +5810,51 @@ body.upplestur-opinn {
 }
 .pu-opna-takki:hover {
   transform: translateY(-1px);
+}
+/* Undirbúa próf fyllir vafragluggann: valmynd og fyrirsögn faldar */
+body.pu-fokus .stjorn-grind > .stjorn-hlid,
+body.pu-fokus .stjorn-efni-haus {
+  display: none !important;
+}
+body.pu-fokus .stjorn-efni {
+  max-width: none;
+  padding: 10px;
+  margin: 0;
+}
+body.pu-fokus .prof-undirbuningur {
+  height: calc(100vh - 20px);
+  height: calc(100dvh - 20px);
+  min-height: 0;
+  padding: 12px 16px;
+}
+body.pu-fokus .pu-val select {
+  min-width: 160px;
+}
+/* Tvískipt áfram í hálfum fartölvuskjá (tveir gluggar hlið við hlið); aðeins í síma raðast hliðarnar hvor undir aðra */
+@media (min-width: 601px) and (max-width: 900px) {
+  body.pu-fokus .prof-undirbuningur {
+    height: calc(100dvh - 20px);
+  }
+  body.pu-fokus .pu-net {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+  body.pu-fokus .prof-undirbuningur .pu-blad,
+  body.pu-fokus .prof-undirbuningur .pu-lesefni {
+    overflow-y: auto;
+    max-height: none;
+    padding: 8px 10px;
+  }
+  body.pu-fokus .pu-val select {
+    min-width: 0;
+    max-width: 100%;
+  }
+  body.pu-fokus .pu-val label {
+    flex: 1 1 140px;
+  }
+}
+@media (max-width: 600px) {
+  body.pu-fokus .prof-undirbuningur {
+    height: auto;
+  }
 }

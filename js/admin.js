@@ -3651,15 +3651,6 @@ async function puBuaTilProf() {
   takki.disabled = false;
 }
 
-// Allur skjárinn: tvískipti skjárinn fyllir skjáinn (Esc til að fara til baka)
-puEl("puFullurSkjar")?.addEventListener("click", () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else puEl("profUndirbuningur").requestFullscreen?.().catch(() => {});
-});
-document.addEventListener("fullscreenchange", () => {
-  const takki = puEl("puFullurSkjar");
-  if (takki) takki.textContent = document.fullscreenElement ? "✕ Loka öllum skjánum" : "⛶ Allur skjárinn";
-});
 puEl("puNemandi")?.addEventListener("change", puVeljaNemanda);
 puEl("puLesefni")?.addEventListener("change", () => {
   puMerktar = new Set(); // merkingar eiga við tiltekið lesefni

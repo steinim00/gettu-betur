@@ -229,7 +229,7 @@
           <label>Nemandi <select id="puNemandi"><option value="">Veldu nemanda…</option></select></label>
           <label>Lesefni <select id="puLesefni" disabled><option value="">Veldu fyrst nemanda</option></select></label>
           <span class="pu-vistad" id="puVistad"></span>
-          <button type="button" class="smabtn" id="puFullurSkjar" title="Fylla allan skjáinn">⛶ Allur skjárinn</button>
+          <button type="button" class="smabtn pu-til-baka" data-malsvaedi="yfirlit" title="Aftur á Yfirlit með valmyndinni">← Til baka</button>
         </div>
         <div class="pu-net" id="puNet" hidden>
           <div class="pu-blad">
@@ -628,6 +628,8 @@
       // Munum síðuna í slóðinni svo endurhleðsla (F5) haldist á sömu síðu.
       if (history.replaceState) history.replaceState(null, "", "#" + nafn);
       else location.hash = nafn;
+      // Undirbúa próf fyllir gluggann: valmyndin og fyrirsögnin felast (ekki fullscreen, svo hægt sé að hafa tvo glugga hlið við hlið)
+      document.body.classList.toggle("pu-fokus", nafn === "undirbuningur");
       if (!fyrstaHledsla) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -636,6 +638,14 @@
       if (!btn) return;
       synaSidu(btn.dataset.malsvaedi);
     });
+
+    var puSida = document.getElementById("sida-undirbuningur");
+    if (puSida) {
+      puSida.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-malsvaedi]");
+        if (btn) synaSidu(btn.dataset.malsvaedi);
+      });
+    }
 
     var vistudSida = location.hash.replace("#", "");
     if (SIDUR.indexOf(vistudSida) !== -1) synaSidu(vistudSida, true);
