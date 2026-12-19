@@ -4095,10 +4095,14 @@ async function saekjaRettSvor(ids) {
 }
 
 const HEIMSALFUR = ["Evrópa", "Asía", "Afríka", "Norður-Ameríka", "Suður-Ameríka", "Eyjaálfa"];
+// Sama sía nýtist fleiri verkefnum: spurningar með reitinn "undirflokkur" (t.d. Grísku og rómversku guðirnir)
+const UNDIRFLOKKAR = ["Grísku guðirnir", "Rómversku guðirnir", "Bæði saman"];
+const SIU_GILDI = [...HEIMSALFUR, ...UNDIRFLOKKAR];
+const siuGildi = (d) => d.data().undirflokkur || d.data().heimsalfa;
 function lesaHeimsalfu(verkefniId) {
   try {
     const v = localStorage.getItem(`gb_heimsalfa_${verkefniId}`) || "";
-    return HEIMSALFUR.includes(v) ? v : "";
+    return SIU_GILDI.includes(v) ? v : "";
   } catch (villa) {
     return "";
   }
@@ -4107,7 +4111,7 @@ function lesaHeimsalfu(verkefniId) {
 function byggjaHeimsalfuSiur(docs) {
   const talning = new Map();
   docs.forEach((d) => {
-    const a = d.data().heimsalfa;
+    const a = siuGildi(d);
     if (a) talning.set(a, (talning.get(a) || 0) + 1);
   });
   // Aðeins í verkefni þar sem spurningarnar hafa heimsálfu (ekki Hraðaspurningar eða "Hver er").
@@ -4115,7 +4119,7 @@ function byggjaHeimsalfuSiur(docs) {
   heimsalfaSiur.innerHTML = "";
   if (heimsalfaSiur.hidden) return;
   if (valdHeimsalfa && !talning.has(valdHeimsalfa)) valdHeimsalfa = "";
-  const val = [["", "Allar", docs.length], ...HEIMSALFUR.filter((a) => talning.has(a)).map((a) => [a, a, talning.get(a)])];
+  const val = [["", "Allar", docs.length], ...SIU_GILDI.filter((a) => talning.has(a)).map((a) => [a, a, talning.get(a)])];
   val.forEach(([gildi, nafn, fjoldi]) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -4175,7 +4179,7 @@ async function hladaSpurningum(hoppaIOsvaradar = false) {
 
   // Höfuðborgir heimsins: hægt að velja heimsálfu (reiturinn "heimsalfa" á spurningunum).
   byggjaHeimsalfuSiur(spurningaDocs);
-  if (valdHeimsalfa && !heimsalfaSiur.hidden) spurningaDocs = spurningaDocs.filter((d) => d.data().heimsalfa === valdHeimsalfa);
+  if (valdHeimsalfa && !heimsalfaSiur.hidden) spurningaDocs = spurningaDocs.filter((d) => siuGildi(d) === valdHeimsalfa);
 
   // Aðeins hægt að "byrja aftur" innan eins verkefnis - ekki á rangar-spurningar
   // yfirlitinu (valdVerkefniId er þá null), ekki fyrir gesti og aldrei í prófi sem þjálfarinn fer yfir
@@ -4317,7 +4321,7 @@ async function byrjaVerkefniAftur() {
   if (
     !confirm(
       valdHeimsalfa && !heimsalfaSiur.hidden
-        ? `Byrja spurningarnar um ${valdHeimsalfa} aftur? Þetta eyðir svarasögu þinni fyrir þær og þú getur svarað þeim aftur.`
+        ? `Byrja spurningarnar í „${valdHeimsalfa}“ aftur? Þetta eyðir svarasögu þinni fyrir þær og þú getur svarað þeim aftur.`
         : "Byrja þetta verkefni aftur? Þetta eyðir svarasögu þinni fyrir allar spurningarnar hér og þú getur svarað þeim aftur."
     )
   ) {
