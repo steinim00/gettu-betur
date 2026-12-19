@@ -5858,3 +5858,18 @@ body.pu-fokus .pu-val select {
     height: auto;
   }
 }
+/* Undirbúa próf: glærurnar fá 2/3 breiddarinnar, spurningablaðið 1/3 */
+.pu-net,
+body.pu-fokus .pu-net {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+@media (max-width: 900px) {
+  .pu-net {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  body.pu-fokus .pu-net {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}

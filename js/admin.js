@@ -3475,7 +3475,7 @@ async function puTeiknaLesefni() {
     const haus = document.createElement("div");
     haus.className = "pu-lesefni-haus";
     const h = document.createElement("h4");
-    h.textContent = `${titill} (${slides.length} glærur)`;
+    h.textContent = `${titill} (${Math.max(slides.length - 1, 0)} glærur)`;
     const sia = document.createElement("label");
     sia.className = "pu-sia";
     const siaHak = document.createElement("input");
@@ -3497,13 +3497,15 @@ async function puTeiknaLesefni() {
       puAdeinsMerktar = siaHak.checked;
       uppfaeraSiu();
     });
+    // Fyrsta glæran er titilglæra (heiti, skóli og ár) og er ekki sýnd; glærunúmer haldast eins og í verkefninu
     slides.forEach((sl, i) => {
+      if (i === 0) return;
       const grein = document.createElement("article");
       grein.className = "pu-glaera";
       const st = document.createElement("div");
       st.className = "pu-glaera-haus";
       const h5 = document.createElement("h5");
-      h5.textContent = `${i + 1}. ${sl.title || ""}`;
+      h5.textContent = `${i}. ${sl.title || ""}`;
       const merki = document.createElement("label");
       merki.className = "pu-merki";
       const hak = document.createElement("input");
@@ -3562,7 +3564,7 @@ async function puVeljaNemanda() {
   const sidastaVika = hans.find((v) => timi(v) <= Date.now() - 4 * DAGUR) || hans[hans.length - 1];
   const lota = sidastaVika ? hans.filter((v) => Math.abs(timi(v) - timi(sidastaVika)) < 2 * DAGUR) : [];
   const dags = (v) => (timi(v) ? new Date(timi(v)).toLocaleDateString("is-IS", { day: "numeric", month: "short" }) : "");
-  const valkostur = (v) => new Option(`${v.title} (${v.slides.length} glærur) – fékk ${dags(v)}`, `v:${v.id}`);
+  const valkostur = (v) => new Option(`${v.title} (${Math.max(v.slides.length - 1, 0)} glærur) – fékk ${dags(v)}`, `v:${v.id}`);
   if (lota.length) {
     const hopur = document.createElement("optgroup");
     hopur.label = "Lesefni frá síðustu viku";
