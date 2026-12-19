@@ -3013,6 +3013,7 @@ async function hladaVerkefnayfirlit() {
   teiknaNemendasiu();
   teiknaVerkefni();
   if (avOpidId) teiknaSkuffu();
+  if (!vkGlaerusofn) saekjaGlaeruYfirlitAdmin().then(teiknaVerkefni).catch((villa) => console.error(villa));
 }
 
 // --- Verkefni-síða stjórnborðs: verkefnin flokkuð eftir nemendum í spjöld; smellur opnar skúffu með
@@ -3213,6 +3214,13 @@ function byggjaHopahaus(hopur, lykill) {
   texti.append(titill, lysing);
   h.append(avatar, texti);
   if (vkLitir.has(lykill)) {
+    const gl = document.createElement("button");
+    gl.type = "button";
+    gl.className = "av-hopur-glaerutakki";
+    gl.textContent = "🗂️ Glærur";
+    gl.title = `Setja glærur á ${hopur.heiti}`;
+    gl.addEventListener("click", () => opnaGlaeruval(lykill));
+    h.appendChild(gl);
     let svarad = 0;
     let alls = 0;
     virk.forEach((f) => {
@@ -3258,13 +3266,16 @@ function teiknaVerkefni() {
   const ut = document.getElementById("avHopar");
   ut.innerHTML = "";
   hopar.forEach((hopur, lykill) => {
-    if (!hopur.listi.length) return;
+    const glaerur = vkLitir.has(lykill) && (!vkSia.nemandi || vkSia.nemandi === lykill) ? byggjaGlaeruraemu(lykill) : null;
+    if (!hopur.listi.length && !glaerur) return;
     const hluti = document.createElement("section");
     hluti.className = "av-hopur";
     const net = document.createElement("div");
     net.className = "av-net";
     hopur.listi.forEach((f) => net.appendChild(byggjaVerkefnaspjald(f)));
-    hluti.append(byggjaHopahaus(hopur, lykill), net);
+    hluti.appendChild(byggjaHopahaus(hopur, lykill));
+    if (glaerur) hluti.appendChild(glaerur);
+    if (hopur.listi.length) hluti.appendChild(net);
     ut.appendChild(hluti);
   });
   if (!ut.children.length) ut.innerHTML = `<p class="vk-tomt">${vkFaerslur.length ? "Ekkert verkefni passar við síurnar." : "Engin verkefni ennþá."}</p>`;
@@ -3302,6 +3313,208 @@ document.getElementById("avHopar").addEventListener("keydown", (e) => {
     opnaSkuffu(k.dataset.id);
   }
 });
+// --- Setja glærur á nemanda: sama val og nemandinn gerir sjálfur í Glærum (＋ Verkefni / 📌 Festa),
+// users/{uid}.glaeruVerkefni.{slug} og glaeruFest.{slug} = tími. Sést í hópi nemandans hér og á Verkefni-síðu
+// hans / Heim (sjá birtaMinarGlaerur og birtaFestarGlaerur í js/quiz.js).
+let vkGlaerusofn = null; // Map slug -> { slug, titill, flokkur, fjoldi, mynd }
+let vkGlaeruSpurningar = {};
+let avGlpUid = "";
+async function saekjaGlaeruYfirlitAdmin() {
+  if (vkGlaerusofn) return vkGlaerusofn;
+  const [yfirlit, sp] = await Promise.all([
+    fetch("data/glaerusafn/index.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch("data/glaerusafn/spurningar.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+  ]);
+  vkGlaeruSpurningar = sp || {};
+  vkGlaerusofn = new Map(yfirlit.stokkar.map((s) => [s.slug, s]));
+  return vkGlaerusofn;
+}
+const GLAERU_SVID = { verkefni: "glaeruVerkefni", fest: "glaeruFest" };
+function vkGlaeruVal(uid, tegund) {
+  return (vkNotendaGogn.get(uid) || {})[GLAERU_SVID[tegund]] || {};
+}
+// Valin glærusöfn nemanda: [{ s, verkefni, fest }] - nýjast valið fyrst
+function vkValdarGlaerur(uid) {
+  if (!vkGlaerusofn) return [];
+  const v = vkGlaeruVal(uid, "verkefni");
+  const f = vkGlaeruVal(uid, "fest");
+  return [...new Set([...Object.keys(v), ...Object.keys(f)])]
+    .filter((slug) => vkGlaerusofn.has(slug))
+    .map((slug) => ({ s: vkGlaerusofn.get(slug), verkefni: !!v[slug], fest: !!f[slug], timi: Math.max(v[slug] || 0, f[slug] || 0) }))
+    .sort((a, b) => b.timi - a.timi);
+}
+function byggjaGlaeruraemu(uid) {
+  const valdar = vkValdarGlaerur(uid);
+  if (!valdar.length) return null;
+  const raema = document.createElement("div");
+  raema.className = "av-glaeruraema";
+  const merki = document.createElement("span");
+  merki.className = "av-glaeruraema-merki";
+  merki.textContent = "🗂️ Glærur";
+  raema.appendChild(merki);
+  valdar.forEach(({ s, verkefni, fest }) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "av-glaeruflis";
+    b.title = `${s.titill} - ${[verkefni && "í Verkefnum", fest && "fest á forsíðu"].filter(Boolean).join(" og ")}`;
+    if (s.mynd) {
+      const m = document.createElement("img");
+      m.src = s.mynd;
+      m.alt = "";
+      m.loading = "lazy";
+      b.appendChild(m);
+    }
+    const t = document.createElement("span");
+    t.textContent = s.titill;
+    b.appendChild(t);
+    const tak = document.createElement("small");
+    tak.textContent = (verkefni ? "📁" : "") + (fest ? "📌" : "");
+    b.appendChild(tak);
+    b.addEventListener("click", () => opnaGlaeruval(uid));
+    raema.appendChild(b);
+  });
+  return raema;
+}
+async function vixlaGlaeruNemanda(uid, tegund, slug) {
+  const svid = GLAERU_SVID[tegund];
+  const gogn = vkNotendaGogn.get(uid);
+  if (!gogn) return;
+  gogn[svid] = { ...(gogn[svid] || {}) };
+  const adur = gogn[svid][slug];
+  if (adur) delete gogn[svid][slug];
+  else gogn[svid][slug] = Date.now();
+  teiknaGlaeruval();
+  teiknaVerkefni();
+  try {
+    await updateDoc(doc(db, "users", uid), { [`${svid}.${slug}`]: adur ? deleteField() : Date.now() });
+  } catch (villa) {
+    console.error(villa);
+    if (adur) gogn[svid][slug] = adur;
+    else delete gogn[svid][slug];
+    teiknaGlaeruval();
+    teiknaVerkefni();
+    alert("Tókst ekki að vista. Reyndu aftur.");
+  }
+}
+function glpTakki(uid, tegund, slug) {
+  const a = !!vkGlaeruVal(uid, tegund)[slug];
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "av-glp-takki" + (a ? " valid" : "");
+  b.setAttribute("aria-pressed", a ? "true" : "false");
+  b.textContent = tegund === "verkefni" ? (a ? "✓ Í verkefnum" : "＋ Verkefni") : a ? "📌 Á forsíðu" : "📌 Forsíða";
+  b.addEventListener("click", () => vixlaGlaeruNemanda(uid, tegund, slug));
+  return b;
+}
+function glpRod(uid, s) {
+  const rod = document.createElement("div");
+  rod.className = "av-glp-rod";
+  const m = document.createElement(s.mynd ? "img" : "span");
+  m.className = "av-glp-mynd";
+  if (s.mynd) {
+    m.src = s.mynd;
+    m.alt = "";
+    m.loading = "lazy";
+  } else m.textContent = "🗂️";
+  const texti = document.createElement("div");
+  texti.className = "av-glp-texti";
+  const t = document.createElement("strong");
+  t.textContent = s.titill;
+  const meta = document.createElement("small");
+  meta.textContent = `${s.fjoldi} glærur · ${s.flokkur.replace("/", " · ")}` + (vkGlaeruSpurningar[s.slug] ? " · ❓ spurningar til" : "");
+  texti.append(t, meta);
+  const takkar = document.createElement("div");
+  takkar.className = "av-glp-takkar";
+  takkar.append(glpTakki(uid, "verkefni", s.slug), glpTakki(uid, "fest", s.slug));
+  rod.append(m, texti, takkar);
+  return rod;
+}
+function teiknaGlaeruval() {
+  const panell = document.getElementById("avGlaeruPanell");
+  if (panell.hidden || !vkGlaerusofn) return;
+  // Allir nemendur (ekki admin, sameinaðir aðgangar eða prufuaðgangar); þeir með lit fyrst
+  const nemendur = [...vkNotendaGogn.entries()]
+    .filter(([u, d]) => d.role !== "admin" && !d.sameinadVid && !SN_EKKI_NEMENDUR.includes(u))
+    .map(([u]) => u)
+    .sort((a, b) => vkLitir.has(b) - vkLitir.has(a) || (vkNofn.get(a) || "").localeCompare(vkNofn.get(b) || "", "is"));
+  if (!nemendur.includes(avGlpUid)) avGlpUid = nemendur[0] || "";
+  const nem = document.getElementById("avGlpNemendur");
+  nem.innerHTML = "";
+  nemendur.forEach((u) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "av-glp-nemandi" + (u === avGlpUid ? " virkur" : "");
+    if (vkLitir.has(u)) b.style.setProperty("--vk-litur", vkLitir.get(u));
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", u === avGlpUid ? "true" : "false");
+    const fj = vkValdarGlaerur(u).length;
+    b.textContent = vkNofn.get(u) + (fj ? ` (${fj})` : "");
+    b.addEventListener("click", () => {
+      avGlpUid = u;
+      teiknaGlaeruval();
+    });
+    nem.appendChild(b);
+  });
+  document.getElementById("avGlpTitill").textContent = avGlpUid ? `🗂️ Glærur – ${vkNofn.get(avGlpUid)}` : "🗂️ Setja glærur á nemanda";
+  const valid = document.getElementById("avGlpValid");
+  valid.innerHTML = "";
+  const valdar = avGlpUid ? vkValdarGlaerur(avGlpUid) : [];
+  if (valdar.length) {
+    const h = document.createElement("h4");
+    h.textContent = `Valið (${valdar.length})`;
+    valid.appendChild(h);
+    valdar.forEach(({ s }) => valid.appendChild(glpRod(avGlpUid, s)));
+  }
+  const leit = vkStadla(document.getElementById("avGlpLeit").value.trim());
+  const listi = document.getElementById("avGlpListi");
+  listi.innerHTML = "";
+  if (!avGlpUid) {
+    listi.innerHTML = "<p class='vk-tomt'>Engir nemendur fundust.</p>";
+    return;
+  }
+  const valdarSlug = new Set(valdar.map(({ s }) => s.slug));
+  const synd = [...vkGlaerusofn.values()].filter((s) => !valdarSlug.has(s.slug) && (!leit || vkStadla(s.titill + " " + s.flokkur).includes(leit)));
+  const h = document.createElement("h4");
+  h.textContent = leit ? `Leitarniðurstöður (${synd.length})` : `Öll glærusöfn (${synd.length})`;
+  listi.appendChild(h);
+  synd.forEach((s) => listi.appendChild(glpRod(avGlpUid, s)));
+  if (!synd.length) listi.insertAdjacentHTML("beforeend", "<p class='vk-tomt'>Ekkert glærusafn fannst.</p>");
+}
+async function opnaGlaeruval(uid) {
+  if (uid) avGlpUid = uid;
+  const panell = document.getElementById("avGlaeruPanell");
+  panell.hidden = false;
+  document.body.classList.add("av-skuffa-opin");
+  document.getElementById("avGlpListi").innerHTML = "<p class='vk-tomt'>Hleð glærusöfnum…</p>";
+  try {
+    await saekjaGlaeruYfirlitAdmin();
+  } catch (villa) {
+    console.error(villa);
+    document.getElementById("avGlpListi").innerHTML = "<p class='vk-tomt'>Tókst ekki að sækja glærusöfnin.</p>";
+    return;
+  }
+  teiknaGlaeruval();
+  document.getElementById("avGlpLeit").focus();
+}
+function lokaGlaeruvali() {
+  const panell = document.getElementById("avGlaeruPanell");
+  if (panell.hidden) return;
+  panell.hidden = true;
+  if (document.getElementById("avSkuffa").hidden) document.body.classList.remove("av-skuffa-opin");
+}
+document.getElementById("avGlaeruBtn").addEventListener("click", () => opnaGlaeruval(vkLitir.has(vkSia.nemandi) ? vkSia.nemandi : avGlpUid));
+document.getElementById("avGlpLoka").addEventListener("click", lokaGlaeruvali);
+document.getElementById("avGlaeruPanell").addEventListener("click", (e) => {
+  if (e.target.id === "avGlaeruPanell") lokaGlaeruvali();
+});
+document.getElementById("avGlpLeit").addEventListener("input", teiknaGlaeruval);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !document.getElementById("avGlaeruPanell").hidden) {
+    e.stopImmediatePropagation();
+    lokaGlaeruvali();
+  }
+}, true);
+
 document.getElementById("avNyttEfniBtn").addEventListener("click", () => {
   const fyrsti = document.querySelector("#avNyttEfni details");
   if (fyrsti) fyrsti.open = true;

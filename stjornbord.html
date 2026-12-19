@@ -279,6 +279,7 @@
       </div>
       <div class="av-undirlina">
         <p class="vk-fjoldi" id="vkFjoldi"></p>
+        <button type="button" class="av-nytt av-glaeru-takki" id="avGlaeruBtn">🗂️ Setja glærur</button>
         <button type="button" class="av-nytt" id="avNyttEfniBtn">＋ Nýtt efni</button>
       </div>
       <div id="avHopar"></div>
@@ -291,6 +292,21 @@
         <div style="display:flex;gap:10px;">
           <button type="button" class="aðal-hnappur" id="vistaNotendaValBtn">Vista</button>
           <button type="button" class="smabtn" id="hættaVidNotendaValBtn">Hætta við</button>
+        </div>
+      </div>
+
+      <!-- Setja glærur á nemanda: users/{uid}.glaeruVerkefni / glaeruFest (sjá opnaGlaeruval í js/admin.js) -->
+      <div class="av-glp-bak" id="avGlaeruPanell" hidden>
+        <div class="av-glp" role="dialog" aria-modal="true" aria-labelledby="avGlpTitill">
+          <div class="av-glp-haus">
+            <h3 id="avGlpTitill">🗂️ Setja glærur á nemanda</h3>
+            <button type="button" class="av-loka" id="avGlpLoka" aria-label="Loka">✕</button>
+          </div>
+          <div class="av-glp-nemendur" id="avGlpNemendur" role="tablist" aria-label="Nemandi"></div>
+          <p class="av-glp-skyring"><b>＋ Verkefni</b> setur glærusafnið á Verkefni-síðu nemandans og <b>📌 Forsíða</b> festir það á Heim. Vistast strax.</p>
+          <div class="av-glp-valid" id="avGlpValid"></div>
+          <input type="search" id="avGlpLeit" placeholder="Leita í glærusöfnum, t.d. ólympíu eða Bubbi" autocomplete="off">
+          <div class="av-glp-listi" id="avGlpListi"></div>
         </div>
       </div>
 
