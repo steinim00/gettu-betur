@@ -105,7 +105,6 @@ const yfirlitVirkar = document.getElementById("yfirlitVirkar");
 const yfirlitNotendur = document.getElementById("yfirlitNotendur");
 const utskraBtn = document.getElementById("utskraBtn");
 const notendaTafla = document.getElementById("notendaTafla").querySelector("tbody");
-const verkefnaTafla = document.getElementById("verkefnaTafla").querySelector("tbody");
 const spurningaFlokkar = document.getElementById("spurningaFlokkar");
 const nySpurningForm = document.getElementById("nySpurningForm");
 const verkefniValiö = document.getElementById("verkefniValiö");
@@ -2979,79 +2978,6 @@ async function gefaSvariRett(rad) {
   return fjoldi;
 }
 
-// Setur margar aðgerðir saman í einn "..." hnapp með fellivalmynd í stað
-// þess að hrúga mörgum hnöppum í sama Aðgerð-reitinn. adgerdir: [{texti,
-// smella}]. Aðeins ein valmynd er opin í einu - smellur annars staðar lokar.
-// Valmyndin er "fixed" svo hún skerist ekki af töflunni sem hún er í (síðasta röð /
-// þröng tafla) - sett undir takkann, eða fyrir ofan hann ef ekki er pláss fyrir neðan.
-function stadsetjaValmynd(takki, valmynd) {
-  valmynd.style.position = "fixed";
-  valmynd.style.right = "auto";
-  valmynd.style.maxHeight = `${window.innerHeight - 16}px`;
-  valmynd.style.overflowY = "auto";
-  const t = takki.getBoundingClientRect();
-  const h = valmynd.offsetHeight;
-  const b = valmynd.offsetWidth;
-  const plassNedan = window.innerHeight - t.bottom - 8;
-  const top = plassNedan >= h || t.top < h ? Math.min(t.bottom + 4, Math.max(8, window.innerHeight - h - 8)) : t.top - h - 4;
-  valmynd.style.top = `${Math.max(8, top)}px`;
-  valmynd.style.left = `${Math.max(8, Math.min(t.right - b, window.innerWidth - b - 8))}px`;
-}
-window.addEventListener(
-  "scroll",
-  (e) => {
-    if (e.target?.closest?.(".adgerd-valmynd")) return;
-    document.querySelectorAll(".adgerd-valmynd").forEach((v) => (v.hidden = true));
-  },
-  true
-);
-window.addEventListener("resize", () => document.querySelectorAll(".adgerd-valmynd").forEach((v) => (v.hidden = true)));
-
-function byggjaAdgerdaValmynd(adgerdir) {
-  const vefja = document.createElement("div");
-  vefja.className = "adgerd-valmynd-vefja";
-
-  const takki = document.createElement("button");
-  takki.type = "button";
-  takki.className = "smabtn adgerd-valmynd-takki";
-  takki.textContent = "⋮";
-  takki.setAttribute("aria-label", "Aðgerðir");
-
-  const valmynd = document.createElement("div");
-  valmynd.className = "adgerd-valmynd";
-  valmynd.hidden = true;
-
-  adgerdir.forEach(({ texti, smella }) => {
-    const hnappur = document.createElement("button");
-    hnappur.type = "button";
-    hnappur.textContent = texti;
-    hnappur.addEventListener("click", () => {
-      valmynd.hidden = true;
-      smella();
-    });
-    valmynd.appendChild(hnappur);
-  });
-
-  takki.addEventListener("click", (e) => {
-    e.stopPropagation();
-    document.querySelectorAll(".adgerd-valmynd").forEach((v) => {
-      if (v !== valmynd) v.hidden = true;
-    });
-    valmynd.hidden = !valmynd.hidden;
-    if (!valmynd.hidden) stadsetjaValmynd(takki, valmynd);
-  });
-
-  vefja.appendChild(takki);
-  vefja.appendChild(valmynd);
-  return vefja;
-}
-
-document.addEventListener("click", () => {
-  document.querySelectorAll(".adgerd-valmynd").forEach((v) => {
-    v.hidden = true;
-  });
-});
-
 async function hladaVerkefnayfirlit() {
   const [verkefnaSnap, spurningarSnap, notendaLitaSnap] = await Promise.all([
     lesaSafn("verkefni"),
@@ -3059,162 +2985,41 @@ async function hladaVerkefnayfirlit() {
     lesaSafn("users")
   ]);
   birtaProfHopa(verkefnaSnap, notendaLitaSnap);
-
-  const fjoldiSpurningaPerVerkefni = new Map();
-  const fjoldiVirkraSpurningaPerVerkefni = new Map();
-  spurningarSnap.forEach((qDoc) => {
-    const gogn = qDoc.data();
-    const id = gogn.verkefniId;
-    if (!id) return;
-    fjoldiSpurningaPerVerkefni.set(id, (fjoldiSpurningaPerVerkefni.get(id) || 0) + 1);
-    if (gogn.active) {
-      fjoldiVirkraSpurningaPerVerkefni.set(id, (fjoldiVirkraSpurningaPerVerkefni.get(id) || 0) + 1);
-    }
-  });
-
-  // uid -> litur, fyrir notendurna sem eru í NOTENDA_LITIR - notað til að
-  // lita verkefni sem eru takmörkuð við nákvæmlega einn þeirra.
-  const litirPerUid = new Map();
-  notendaLitaSnap.forEach((d) => {
-    const litur = notendaLitur(d.data().nafn);
-    if (litur) litirPerUid.set(d.id, litur);
-  });
-
   hladaVerkefniSelect(verkefnaSnap);
 
-  // Nöfn nemenda (fornafn) fyrir merkin í töflunni og nemendasíuna
-  const nofnPerUid = new Map(notendaLitaSnap.docs.map((d) => [d.id, (d.data().nafn || "").trim().split(/\s+/)[0] || "?"]));
-
-  verkefnaTafla.innerHTML = "";
-  if (verkefnaSnap.empty) {
-    verkefnaTafla.innerHTML = `<tr><td colspan="5">Engin verkefni ennþá.</td></tr>`;
-    return;
-  }
-
-  // Virk verkefni efst, svo nýjust fyrst
-  const radad = [...verkefnaSnap.docs].sort(
-    (a, b) => !!b.data().active - !!a.data().active || (b.data().createdAt?.toMillis?.() || 0) - (a.data().createdAt?.toMillis?.() || 0)
-  );
-  const nemendurIToflu = new Set();
-  radad.forEach((vDoc) => {
-    const verkefni = vDoc.data();
-    const tr = document.createElement("tr");
-    const erProf = verkefni.tegund === "prof";
-    const leyfdir = verkefni.leyfdirNotendur || [];
-    tr.dataset.stada = verkefni.active ? "virk" : "ovirk";
-    tr.dataset.prof = erProf ? "1" : "";
-    tr.dataset.nemendur = leyfdir.join(" ");
-    tr.dataset.leit = vkStadla(verkefni.title);
-    if (!verkefni.active) tr.classList.add("vk-ovirk");
-
-    const titillTd = document.createElement("td");
-    const titillVefja = document.createElement("div");
-    titillVefja.className = "vk-titill";
-    titillTd.appendChild(titillVefja);
-    const titill = document.createElement("span");
-    titill.textContent = (erProf ? "📝 " : "") + verkefni.title;
-    titillVefja.appendChild(titill);
-    // Hver sér verkefnið: litað merki fyrir nemendurna í NOTENDA_LITIR, annars fjöldi / "Allir"
-    const merki = document.createElement("span");
-    merki.className = "vk-merki";
-    const litadir = leyfdir.filter((uid) => litirPerUid.has(uid));
-    litadir.forEach((uid) => {
-      nemendurIToflu.add(uid);
-      const m = document.createElement("span");
-      m.className = "vk-nemandi";
-      m.style.background = litirPerUid.get(uid);
-      m.textContent = nofnPerUid.get(uid) || "?";
-      merki.appendChild(m);
-    });
-    const adrir = leyfdir.length - litadir.length;
-    if (!leyfdir.length || adrir) {
-      const m = document.createElement("span");
-      m.className = "vk-nemandi vk-nemandi-allir";
-      m.textContent = leyfdir.length ? `+${adrir}` : "Allir";
-      m.title = leyfdir.length ? `${adrir} aðrir notendur` : "Opið öllum";
-      merki.appendChild(m);
-    }
-    titillVefja.appendChild(merki);
-
-    const glaeruTd = document.createElement("td");
-    glaeruTd.className = "vk-tala-dalkur";
-    glaeruTd.textContent = (verkefni.slides || []).length || "–";
-
-    const spurningaTd = document.createElement("td");
-    spurningaTd.className = "vk-tala-dalkur";
-    const heildSpurninga = fjoldiSpurningaPerVerkefni.get(vDoc.id) || 0;
-    const virkarSpurningar = fjoldiVirkraSpurningaPerVerkefni.get(vDoc.id) || 0;
-    spurningaTd.textContent = heildSpurninga || "–";
-    if (heildSpurninga && virkarSpurningar < heildSpurninga) {
-      const ath = document.createElement("small");
-      ath.textContent = ` · ${virkarSpurningar} virkar`;
-      spurningaTd.appendChild(ath);
-    }
-
-    const stodaTd = document.createElement("td");
-    const stada = document.createElement("span");
-    stada.className = "vk-stada" + (verkefni.active ? " virk" : "");
-    stada.textContent = verkefni.active ? "Virkt" : "Óvirkt";
-    stodaTd.appendChild(stada);
-
-    const adgerdTd = document.createElement("td");
-    adgerdTd.appendChild(
-      byggjaAdgerdaValmynd([
-        {
-          texti: verkefni.active ? "Slökkva" : "Kveikja",
-          smella: async () => {
-            await updateDoc(doc(db, "verkefni", vDoc.id), { active: !verkefni.active });
-            hladaVerkefnayfirlit();
-          }
-        },
-        {
-          texti: "Kveikja á öllum spurningum",
-          smella: async () => {
-            const fjoldi = await kveikjaVerkefniOgSpurningar(vDoc.id);
-            alert(`Kveikt á verkefninu og ${fjoldi} óvirkum spurningum.`);
-            hladaVerkefnayfirlit();
-          }
-        },
-        {
-          texti: "Breyta titli",
-          smella: async () => {
-            const nyttNafn = prompt("Nýr titill:", verkefni.title);
-            if (!nyttNafn || !nyttNafn.trim() || nyttNafn.trim() === verkefni.title) return;
-            await updateDoc(doc(db, "verkefni", vDoc.id), { title: nyttNafn.trim() });
-            hladaVerkefnayfirlit();
-          }
-        },
-        {
-          texti: erProf ? "Gera að verkefni" : "Gera að prófi",
-          smella: async () => {
-            await updateDoc(doc(db, "verkefni", vDoc.id), { tegund: erProf ? "verkefni" : "prof" });
-            hladaVerkefnayfirlit();
-          }
-        },
-        {
-          texti: "Velja notendur",
-          smella: () => opnaNotendaValPanell(vDoc.id, verkefni)
-        },
-        {
-          texti: "Generera spurningar",
-          smella: () => {
-            aiVerkefniValiö.value = vDoc.id;
-            document.getElementById("aiHluti").open = true;
-            generaSpurningarBtn.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
-        }
-      ])
-    );
-
-    adgerdTd.className = "vk-adgerd";
-    tr.append(titillTd, glaeruTd, spurningaTd, stodaTd, adgerdTd);
-    verkefnaTafla.appendChild(tr);
+  const heild = new Map();
+  const virkar = new Map();
+  spurningarSnap.forEach((qDoc) => {
+    const g = qDoc.data();
+    if (!g.verkefniId) return;
+    heild.set(g.verkefniId, (heild.get(g.verkefniId) || 0) + 1);
+    if (g.active) virkar.set(g.verkefniId, (virkar.get(g.verkefniId) || 0) + 1);
   });
-  teiknaNemendasiu(nemendurIToflu, nofnPerUid, litirPerUid);
-  siaVerkefnatoflu();
+  // uid -> litur/fornafn fyrir nemendurna í NOTENDA_LITIR (hópar og merki)
+  vkLitir = new Map();
+  vkNofn = new Map();
+  notendaLitaSnap.forEach((d) => {
+    vkNofn.set(d.id, (d.data().nafn || "").trim().split(/\s+/)[0] || "?");
+    const litur = notendaLitur(d.data().nafn);
+    if (litur) vkLitir.set(d.id, litur);
+  });
+  vkFaerslur = verkefnaSnap.docs.map((d) => ({
+    id: d.id,
+    v: d.data(),
+    heild: heild.get(d.id) || 0,
+    virkar: virkar.get(d.id) || 0
+  }));
+  teiknaNemendasiu();
+  teiknaVerkefni();
+  if (avOpidId) teiknaSkuffu();
 }
 
-// --- Síur á verkefnatöflunni: staða, nemandi, próf og leit (vistað í localStorage) ---
+// --- Verkefni-síða stjórnborðs: verkefnin flokkuð eftir nemendum í spjöld; smellur opnar skúffu með
+// upplýsingum, aðgerðum og spurningum verkefnisins. Síur (staða, nemandi, próf, leit) vistast í localStorage.
+let vkFaerslur = [];
+let vkLitir = new Map();
+let vkNofn = new Map();
+let avOpidId = "";
 const vkStadla = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const VK_SIA_LYKILL = "gb_vk_sia";
 let vkSia = { stada: "virk", nemandi: "", prof: false };
@@ -3226,10 +3031,26 @@ function vistaVkSiu() {
     localStorage.setItem(VK_SIA_LYKILL, JSON.stringify(vkSia));
   } catch (villa) {}
 }
-function teiknaNemendasiu(uids, nofnPerUid, litirPerUid) {
-  const holf = document.getElementById("vkNemandi");
-  const val = [["", "Allir nemendur", ""], ...[...uids].sort((a, b) => (nofnPerUid.get(a) || "").localeCompare(nofnPerUid.get(b) || "", "is")).map((u) => [u, nofnPerUid.get(u) || "?", litirPerUid.get(u)]), ["opid", "Opin öllum", ""]];
+const vkTimi = (v) => v.createdAt?.toMillis?.() || 0;
+const vkLeyfdir = (f) => f.v.leyfdirNotendur || [];
+function vkNemandaMerki(uid) {
+  const m = document.createElement("span");
+  m.className = "vk-nemandi";
+  if (vkLitir.has(uid)) m.style.background = vkLitir.get(uid);
+  else m.classList.add("vk-nemandi-allir");
+  m.textContent = vkNofn.get(uid) || "?";
+  return m;
+}
+function teiknaNemendasiu() {
+  const uids = new Set();
+  vkFaerslur.forEach((f) => vkLeyfdir(f).forEach((u) => vkLitir.has(u) && uids.add(u)));
+  const val = [
+    ["", "Allir nemendur", ""],
+    ...[...uids].sort((a, b) => (vkNofn.get(a) || "").localeCompare(vkNofn.get(b) || "", "is")).map((u) => [u, vkNofn.get(u), vkLitir.get(u)]),
+    ["opid", "Opin öllum", ""]
+  ];
   if (!val.some(([g]) => g === vkSia.nemandi)) vkSia.nemandi = "";
+  const holf = document.getElementById("vkNemandi");
   holf.innerHTML = "";
   val.forEach(([gildi, texti, litur]) => {
     const b = document.createElement("button");
@@ -3240,61 +3061,249 @@ function teiknaNemendasiu(uids, nofnPerUid, litirPerUid) {
     holf.appendChild(b);
   });
 }
-function siaVerkefnatoflu() {
+function vkPassar(f, leit) {
+  const nem = vkLeyfdir(f);
+  return (
+    (!vkSia.stada || (vkSia.stada === "virk") === !!f.v.active) &&
+    (vkSia.prof || f.v.tegund !== "prof") &&
+    (!vkSia.nemandi || (vkSia.nemandi === "opid" ? !nem.length : nem.includes(vkSia.nemandi))) &&
+    (!leit || vkStadla(f.v.title).includes(leit))
+  );
+}
+function byggjaVerkefnaspjald(f, synaNemendur) {
+  const { v } = f;
+  const kort = document.createElement("article");
+  kort.className = "av-kort" + (v.active ? "" : " ovirkt") + (f.id === avOpidId ? " valid" : "");
+  kort.tabIndex = 0;
+  kort.dataset.id = f.id;
+  const haus = document.createElement("div");
+  haus.className = "av-kort-haus";
+  const h = document.createElement("h3");
+  h.textContent = v.title;
+  haus.appendChild(h);
+  const merki = document.createElement("div");
+  merki.className = "av-kort-merki";
+  if (v.tegund === "prof") merki.insertAdjacentHTML("beforeend", '<span class="av-chip prof">📝 Próf</span>');
+  if (!v.active) merki.insertAdjacentHTML("beforeend", '<span class="av-chip">Óvirkt</span>');
+  if (merki.children.length) haus.appendChild(merki);
+  kort.appendChild(haus);
+  const meta = document.createElement("p");
+  meta.className = "av-meta";
+  const g = (v.slides || []).length;
+  meta.textContent = `${g ? `${g} glærur` : "Engar glærur"} · ${f.heild} spurningar`;
+  if (f.heild && f.virkar < f.heild) {
+    const ath = document.createElement("span");
+    ath.className = "av-ath";
+    ath.textContent = ` · ${f.virkar} virkar`;
+    meta.appendChild(ath);
+  }
+  kort.appendChild(meta);
+  if (synaNemendur) {
+    const nem = document.createElement("div");
+    nem.className = "vk-merki";
+    const leyfdir = vkLeyfdir(f);
+    if (leyfdir.length) leyfdir.forEach((u) => nem.appendChild(vkNemandaMerki(u)));
+    else nem.insertAdjacentHTML("beforeend", '<span class="vk-nemandi vk-nemandi-allir">Allir</span>');
+    kort.appendChild(nem);
+  }
+  return kort;
+}
+function teiknaVerkefni() {
   const leit = vkStadla(document.getElementById("vkLeit").value.trim());
   document.querySelectorAll("#vkStada button").forEach((b) => b.classList.toggle("virkur", b.dataset.stada === vkSia.stada));
   document.querySelectorAll("#vkNemandi button").forEach((b) => b.classList.toggle("virkur", b.dataset.nemandi === vkSia.nemandi));
   document.getElementById("vkSynaProf").checked = vkSia.prof;
-  let synd = 0;
-  let alls = 0;
-  verkefnaTafla.querySelectorAll("tr[data-stada]").forEach((tr) => {
-    alls++;
-    const nem = tr.dataset.nemendur;
-    const ok =
-      (!vkSia.stada || tr.dataset.stada === vkSia.stada) &&
-      (vkSia.prof || !tr.dataset.prof) &&
-      (!vkSia.nemandi || (vkSia.nemandi === "opid" ? !nem : nem.split(" ").includes(vkSia.nemandi))) &&
-      (!leit || tr.dataset.leit.includes(leit));
-    tr.hidden = !ok;
-    if (ok) synd++;
+  const synd = vkFaerslur
+    .filter((f) => vkPassar(f, leit))
+    .sort((a, b) => !!b.v.active - !!a.v.active || vkTimi(b.v) - vkTimi(a.v));
+  // Hópar: hver nemandi (verkefni bara fyrir hann), sameiginleg (fleiri nemendur), opin öllum, aðrir notendur
+  const hopar = new Map();
+  const baeta = (lykill, heiti, litur, f) => {
+    if (!hopar.has(lykill)) hopar.set(lykill, { heiti, litur, listi: [] });
+    hopar.get(lykill).listi.push(f);
+  };
+  const nemendur = [...vkLitir.keys()].sort((a, b) => (vkNofn.get(a) || "").localeCompare(vkNofn.get(b) || "", "is"));
+  nemendur.forEach((u) => hopar.set(u, { heiti: vkNofn.get(u), litur: vkLitir.get(u), listi: [] }));
+  synd.forEach((f) => {
+    const l = vkLeyfdir(f);
+    if (!l.length) baeta("opid", "Opin öllum", "", f);
+    else if (l.length > 1) baeta("fleiri", "Fleiri nemendur", "", f);
+    else if (vkLitir.has(l[0])) baeta(l[0], vkNofn.get(l[0]), vkLitir.get(l[0]), f);
+    else baeta("adrir", "Aðrir notendur", "", f);
   });
-  document.getElementById("vkFjoldi").textContent = synd === alls ? `${alls} verkefni` : `Sýni ${synd} af ${alls} verkefnum`;
-  // Leitin síar líka spurningamöppurnar
-  document.querySelectorAll("#spurningaFlokkar .spurningaflokkur").forEach((k) => {
-    k.hidden = !!leit && !vkStadla(k.querySelector(".spurningaflokkur-titill")?.textContent).includes(leit);
+  const ut = document.getElementById("avHopar");
+  ut.innerHTML = "";
+  hopar.forEach((hopur, lykill) => {
+    if (!hopur.listi.length) return;
+    const hluti = document.createElement("section");
+    hluti.className = "av-hopur";
+    const h = document.createElement("h2");
+    h.className = "av-hopur-titill";
+    if (hopur.litur) h.style.setProperty("--vk-litur", hopur.litur);
+    else h.classList.add("an-litar");
+    h.textContent = hopur.heiti;
+    const tala = document.createElement("span");
+    tala.className = "vk-tala";
+    tala.textContent = hopur.listi.length;
+    h.appendChild(tala);
+    const net = document.createElement("div");
+    net.className = "av-net";
+    hopur.listi.forEach((f) => net.appendChild(byggjaVerkefnaspjald(f, lykill === "fleiri" || lykill === "adrir")));
+    hluti.append(h, net);
+    ut.appendChild(hluti);
   });
+  if (!ut.children.length) ut.innerHTML = `<p class="vk-tomt">${vkFaerslur.length ? "Ekkert verkefni passar við síurnar." : "Engin verkefni ennþá."}</p>`;
+  document.getElementById("vkFjoldi").textContent =
+    synd.length === vkFaerslur.length ? `${vkFaerslur.length} verkefni` : `Sýni ${synd.length} af ${vkFaerslur.length} verkefnum`;
 }
 document.getElementById("vkStada").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-stada]");
   if (!b) return;
   vkSia.stada = b.dataset.stada;
   vistaVkSiu();
-  siaVerkefnatoflu();
+  teiknaVerkefni();
 });
 document.getElementById("vkNemandi").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-nemandi]");
   if (!b) return;
   vkSia.nemandi = b.dataset.nemandi;
   vistaVkSiu();
-  siaVerkefnatoflu();
+  teiknaVerkefni();
 });
 document.getElementById("vkSynaProf").addEventListener("change", (e) => {
   vkSia.prof = e.target.checked;
   vistaVkSiu();
-  siaVerkefnatoflu();
+  teiknaVerkefni();
 });
-document.getElementById("vkLeit").addEventListener("input", siaVerkefnatoflu);
-// Spurningamöppurnar: muna hvort hlutinn er opinn
-{
-  const hluti = document.getElementById("vkSpurningaHluti");
-  try {
-    hluti.open = localStorage.getItem("gb_vk_spurningar_opid") === "1";
-  } catch (villa) {}
-  hluti.addEventListener("toggle", () => {
-    try {
-      localStorage.setItem("gb_vk_spurningar_opid", hluti.open ? "1" : "0");
-    } catch (villa) {}
+document.getElementById("vkLeit").addEventListener("input", teiknaVerkefni);
+document.getElementById("avHopar").addEventListener("click", (e) => {
+  const k = e.target.closest(".av-kort");
+  if (k) opnaSkuffu(k.dataset.id);
+});
+document.getElementById("avHopar").addEventListener("keydown", (e) => {
+  const k = e.target.closest(".av-kort");
+  if (k && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    opnaSkuffu(k.dataset.id);
+  }
+});
+document.getElementById("avNyttEfniBtn").addEventListener("click", () => {
+  const fyrsti = document.querySelector("#avNyttEfni details");
+  if (fyrsti) fyrsti.open = true;
+  document.getElementById("avNyttEfni").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// --- Skúffan: upplýsingar, aðgerðir og spurningar eins verkefnis ---
+const avSkuffa = document.getElementById("avSkuffa");
+const avSkuggi = document.getElementById("avSkuggi");
+function opnaSkuffu(id) {
+  avOpidId = id;
+  opnirSpurningaflokkar.add(id);
+  avSkuffa.hidden = false;
+  avSkuggi.hidden = false;
+  document.body.classList.add("av-skuffa-opin");
+  document.querySelectorAll(".av-kort").forEach((k) => k.classList.toggle("valid", k.dataset.id === id));
+  teiknaSkuffu();
+  avSkuffa.scrollTop = 0;
+  if (!spurningayfirlitHladid) hladaSpurningayfirlit();
+}
+function lokaSkuffu() {
+  avOpidId = "";
+  avSkuffa.hidden = true;
+  avSkuggi.hidden = true;
+  document.body.classList.remove("av-skuffa-opin");
+  document.querySelectorAll(".av-kort.valid").forEach((k) => k.classList.remove("valid"));
+}
+document.getElementById("avLoka").addEventListener("click", lokaSkuffu);
+avSkuggi.addEventListener("click", lokaSkuffu);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && avOpidId && notendaValPanell.hidden) lokaSkuffu();
+});
+function teiknaSkuffu() {
+  const f = vkFaerslur.find((x) => x.id === avOpidId);
+  if (!f) return lokaSkuffu();
+  const { v } = f;
+  const erProf = v.tegund === "prof";
+  document.getElementById("avTitill").textContent = v.title;
+  const merki = document.getElementById("avMerki");
+  merki.innerHTML = `<span class="av-chip ${v.active ? "virkt" : ""}">${v.active ? "Virkt" : "Óvirkt"}</span>` + (erProf ? '<span class="av-chip prof">📝 Próf</span>' : "");
+  const leyfdir = vkLeyfdir(f);
+  if (leyfdir.length) leyfdir.forEach((u) => merki.appendChild(vkNemandaMerki(u)));
+  else merki.insertAdjacentHTML("beforeend", '<span class="vk-nemandi vk-nemandi-allir">Allir</span>');
+
+  const tolur = document.getElementById("avTolur");
+  tolur.innerHTML = "";
+  [
+    ["Glærur", (v.slides || []).length],
+    ["Spurningar", f.heild],
+    ["Virkar spurningar", f.virkar],
+    ["Sýnileiki", leyfdir.length ? `${leyfdir.length} valdir` : "Allir"]
+  ].forEach(([heiti, gildi]) => {
+    const t = document.createElement("div");
+    t.className = "av-tala";
+    t.innerHTML = "<strong></strong><span></span>";
+    t.querySelector("strong").textContent = gildi;
+    t.querySelector("span").textContent = heiti;
+    tolur.appendChild(t);
   });
+
+  const adg = document.getElementById("avAdgerdir");
+  adg.innerHTML = "";
+  [
+    [v.active ? "⏸ Slökkva" : "▶ Kveikja", async () => {
+      await updateDoc(doc(db, "verkefni", f.id), { active: !v.active });
+      hladaVerkefnayfirlit();
+    }],
+    ["✅ Kveikja á öllum spurningum", async () => {
+      const fjoldi = await kveikjaVerkefniOgSpurningar(f.id);
+      alert(`Kveikt á verkefninu og ${fjoldi} óvirkum spurningum.`);
+      hladaVerkefnayfirlit();
+      if (spurningayfirlitHladid) hladaSpurningayfirlit();
+    }],
+    ["✏️ Breyta titli", async () => {
+      const nyttNafn = prompt("Nýr titill:", v.title);
+      if (!nyttNafn || !nyttNafn.trim() || nyttNafn.trim() === v.title) return;
+      await updateDoc(doc(db, "verkefni", f.id), { title: nyttNafn.trim() });
+      hladaVerkefnayfirlit();
+    }],
+    [erProf ? "📁 Gera að verkefni" : "📝 Gera að prófi", async () => {
+      await updateDoc(doc(db, "verkefni", f.id), { tegund: erProf ? "verkefni" : "prof" });
+      hladaVerkefnayfirlit();
+    }],
+    ["👥 Velja notendur", () => opnaNotendaValPanell(f.id, v)],
+    ["🤖 Generera spurningar", () => {
+      lokaSkuffu();
+      aiVerkefniValiö.value = f.id;
+      document.getElementById("aiHluti").open = true;
+      generaSpurningarBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+    }]
+  ].forEach(([texti, smella]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "smabtn";
+    b.textContent = texti;
+    b.addEventListener("click", smella);
+    adg.appendChild(b);
+  });
+  teiknaSkuffuSpurningar();
+}
+// Spurningamappa verkefnisins (sama tafla og aðgerðir og áður) - úr spurningasafninu (hladaSpurningayfirlit)
+let spurningaflokkarGogn = { flokkar: new Map(), rettSvor: new Map() };
+function teiknaSkuffuSpurningar() {
+  const holf = document.getElementById("avSpurningar");
+  if (!avOpidId) return;
+  if (!spurningayfirlitHladid || !spurningaflokkarGogn.hladid) {
+    holf.innerHTML = '<p class="vk-tomt">Hleð spurningum…</p>';
+    return;
+  }
+  const flokkur = spurningaflokkarGogn.flokkar.get(avOpidId);
+  holf.innerHTML = "";
+  if (!flokkur) {
+    holf.innerHTML = '<p class="vk-tomt">Engar spurningar í þessu verkefni.</p>';
+    return;
+  }
+  opnirSpurningaflokkar.add(avOpidId);
+  holf.appendChild(byggjaSpurningaflokkur(flokkur, spurningaflokkarGogn.rettSvor));
 }
 
 function hladaVerkefniSelect(verkefnaSnap) {
@@ -4286,11 +4295,14 @@ async function hladaSpurningayfirlit() {
     }))
     .sort((a, b) => a.titill.localeCompare(b.titill, "is"));
 
-  flokkar.forEach((flokkur) => {
-    spurningaFlokkar.appendChild(byggjaSpurningaflokkur(flokkur, rettSvor));
-  });
-  document.getElementById("spurningaFlokkaFjoldi").textContent = `${flokkar.length} möppur · ${spurningarSnap.size} spurningar`;
-  siaVerkefnatoflu();
+  // Möppur verkefna birtast í skúffu verkefnisins; hér aðeins spurningar án (eða með horfnu) verkefni
+  spurningaflokkarGogn = { flokkar: new Map(flokkar.map((f) => [f.verkefniId, f])), rettSvor, hladid: true };
+  const otengdar = flokkar.filter((f) => !f.verkefniId || !verkefnaTitlar.has(f.verkefniId));
+  otengdar.forEach((flokkur) => spurningaFlokkar.appendChild(byggjaSpurningaflokkur(flokkur, rettSvor)));
+  const hluti = document.getElementById("vkSpurningaHluti");
+  hluti.hidden = !otengdar.length;
+  document.getElementById("spurningaFlokkaFjoldi").textContent = otengdar.reduce((s, f) => s + f.skjol.length, 0);
+  teiknaSkuffuSpurningar();
 }
 
 // Sækir attempts-undirsöfn nemendanna (ekki admin) einu sinni og geymir í 30

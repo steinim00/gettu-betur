@@ -266,9 +266,9 @@
     </div>
 
     <div class="stjorn-sida" id="sida-verkefni">
-      <!-- Síur á verkefnatöflunni (sjá teiknaNemendasiu/siaVerkefnatoflu í js/admin.js) -->
-      <div class="vk-stjorn">
-        <input type="search" id="vkLeit" placeholder="Leita að verkefni eða spurningamöppu…" aria-label="Leita að verkefni" autocomplete="off">
+      <!-- Verkefnin flokkuð eftir nemendum; smellur á spjald opnar skúffuna (sjá teiknaVerkefni/opnaSkuffu í js/admin.js) -->
+      <div class="av-stjorn">
+        <input type="search" id="vkLeit" placeholder="Leita að verkefni…" aria-label="Leita að verkefni" autocomplete="off">
         <div class="vk-flipar" id="vkStada" role="group" aria-label="Staða">
           <button type="button" data-stada="virk">Virk</button>
           <button type="button" data-stada="ovirk">Óvirk</button>
@@ -277,13 +277,11 @@
         <div class="vk-flipar" id="vkNemandi" role="group" aria-label="Nemandi"></div>
         <label class="vk-hak"><input type="checkbox" id="vkSynaProf"> Sýna próf</label>
       </div>
-      <table id="verkefnaTafla" class="vk-tafla">
-        <thead>
-          <tr><th>Verkefni</th><th>Glærur</th><th>Spurningar</th><th>Staða</th><th aria-label="Aðgerð"></th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      <p class="vk-fjoldi" id="vkFjoldi"></p>
+      <div class="av-undirlina">
+        <p class="vk-fjoldi" id="vkFjoldi"></p>
+        <button type="button" class="av-nytt" id="avNyttEfniBtn">＋ Nýtt efni</button>
+      </div>
+      <div id="avHopar"></div>
 
       <div id="notendaValPanell" class="innflutnings-form" hidden style="flex-direction:column;align-items:stretch;gap:10px;">
         <h3 id="notendaValTitill" style="margin:0;">Veldu notendur</h3>
@@ -302,12 +300,13 @@
         <div id="profHoparLokud" class="prof-hopar"></div>
       </details>
 
-      <details class="vk-hluti" id="vkSpurningaHluti">
-        <summary>❓ Spurningar eftir verkefnum <span class="vk-tala" id="spurningaFlokkaFjoldi"></span></summary>
+      <details class="vk-hluti" id="vkSpurningaHluti" hidden>
+        <summary>❓ Spurningar án verkefnis <span class="vk-tala" id="spurningaFlokkaFjoldi"></span></summary>
         <div id="spurningaFlokkar"></div>
       </details>
 
-      <h2 class="vk-fyrirsogn">Bæta við efni</h2>
+      <div id="avNyttEfni">
+      <h2 class="vk-fyrirsogn">Nýtt efni</h2>
       <details class="vk-hluti">
         <summary>✍️ Bæta við spurningu handvirkt</summary>
         <form id="nySpurningForm" class="ny-spurning-form">
@@ -399,6 +398,23 @@
           <button type="submit" class="aðal-hnappur">Búa til verkefni</button>
         </form>
       </details>
+      </div>
+
+      <!-- Skúffa: upplýsingar, aðgerðir og spurningar eins verkefnis -->
+      <div class="av-skuggi" id="avSkuggi" hidden></div>
+      <aside class="av-skuffa" id="avSkuffa" hidden aria-label="Verkefni">
+        <div class="av-skuffa-haus">
+          <div>
+            <h2 id="avTitill"></h2>
+            <div class="av-skuffa-merki" id="avMerki"></div>
+          </div>
+          <button type="button" class="av-loka" id="avLoka" aria-label="Loka">✕</button>
+        </div>
+        <div class="av-tolur" id="avTolur"></div>
+        <div class="av-adgerdir" id="avAdgerdir"></div>
+        <h3 class="av-undirfyrirsogn">Spurningar</h3>
+        <div id="avSpurningar"></div>
+      </aside>
     </div>
 
     <div class="stjorn-sida" id="sida-serflokkar">
@@ -609,7 +625,7 @@
     var SIDUR = ["yfirlit", "verkefni", "serflokkar", "notendur", "undirbuningur", "semnemandi", "graenadeildin", "ahugavert", "keppni", "stillingar"];
     var FYRIRSAGNIR = {
       yfirlit: ["Yfirlit", ""],
-      verkefni: ["Verkefni og spurningar", ""],
+      verkefni: ["Verkefni", "Smelltu á verkefni til að sjá spurningarnar og breyta því"],
       serflokkar: ["Sérflokkar", ""],
       notendur: ["Notendur", ""],
       undirbuningur: ["Undirbúa próf", "10 spurningar við hlið lesefnisins sem nemandinn fékk í síðustu viku"],

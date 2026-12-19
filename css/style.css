@@ -6510,3 +6510,271 @@ main:has(.verkefna-sida) {
     text-align: center;
   }
 }
+
+/* ===== Verkefni-síða stjórnborðs (endurhönnuð): hópar eftir nemendum, spjöld og skúffa ===== */
+.av-stjorn {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 0;
+  margin: -10px 0 4px;
+  background: var(--litur-baksvid);
+}
+.av-stjorn input[type="search"] {
+  flex: 1 1 200px;
+  max-width: 280px;
+  padding: 8px 14px;
+  margin: 0;
+  border-radius: 999px;
+}
+.av-undirlina {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.av-undirlina .vk-fjoldi {
+  margin: 0;
+}
+.av-nytt {
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background: var(--litur-svart);
+  color: var(--litur-lime);
+  cursor: pointer;
+}
+.av-hopur {
+  margin-bottom: 26px;
+}
+.av-hopur-titill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+.av-hopur-titill::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--vk-litur, var(--litur-jadar));
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.av-net {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.av-kort {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 15px;
+  background: var(--litur-korti);
+  border: 1px solid var(--litur-jadar);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+.av-kort:hover,
+.av-kort:focus-visible {
+  border-color: var(--litur-svart);
+  box-shadow: var(--skuggi);
+  transform: translateY(-1px);
+  outline: none;
+}
+.av-kort.valid {
+  border-color: var(--litur-svart);
+  box-shadow: 0 0 0 2px var(--litur-lime);
+}
+.av-kort.ovirkt {
+  background: transparent;
+  border-style: dashed;
+}
+.av-kort.ovirkt h3 {
+  color: var(--litur-daufur);
+}
+.av-kort-haus {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.av-kort h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.av-kort-merki {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.av-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--litur-baksvid);
+  color: var(--litur-daufur);
+  white-space: nowrap;
+}
+.av-chip.virkt {
+  background: #eef6e3;
+  color: var(--litur-rett);
+}
+.av-chip.prof {
+  background: #fde8ee;
+  color: var(--litur-rangt);
+}
+.av-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--litur-daufur);
+}
+.av-ath {
+  color: var(--litur-rangt);
+}
+.vk-tomt {
+  color: var(--litur-daufur);
+}
+/* Skúffan */
+.av-skuggi {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(22, 22, 22, 0.25);
+}
+.av-skuggi[hidden],
+.av-skuffa[hidden] {
+  display: none;
+}
+.av-skuffa {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 201;
+  width: min(760px, 100vw);
+  overflow-y: auto;
+  padding: 22px 24px 40px;
+  background: var(--litur-baksvid);
+  box-shadow: -12px 0 40px -12px rgba(22, 22, 22, 0.3);
+  animation: av-inn 0.18s ease-out;
+}
+@keyframes av-inn {
+  from {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+}
+body.av-skuffa-opin {
+  overflow: hidden;
+}
+.av-skuffa-haus {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.av-skuffa-haus h2 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+.av-skuffa-merki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.av-loka {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--litur-jadar);
+  background: var(--litur-korti);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.av-tolur {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.av-tala {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--litur-korti);
+  border-radius: 10px;
+}
+.av-tala strong {
+  font-size: 1.15rem;
+}
+.av-tala span {
+  font-size: 0.72rem;
+  color: var(--litur-daufur);
+}
+.av-adgerdir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.av-adgerdir .smabtn {
+  background: var(--litur-korti);
+}
+.av-undirfyrirsogn {
+  margin: 0 0 8px !important;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--litur-daufur);
+}
+.av-skuffa .spurningaflokkur {
+  margin: 0;
+}
+.av-skuffa .spurningaflokkur-tafla td,
+.av-skuffa .spurningaflokkur-tafla th {
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+/* "Veldu notendur" opnast ofan á skúffunni */
+#notendaValPanell:not([hidden]) {
+  position: fixed;
+  z-index: 210;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 20px;
+  background: var(--litur-korti);
+  border-radius: 16px;
+  box-shadow: var(--skuggi-stor);
+}
+@media (max-width: 700px) {
+  .av-tolur {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .av-skuffa {
+    padding: 16px 14px 40px;
+  }
+}
