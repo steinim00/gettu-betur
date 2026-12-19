@@ -3023,49 +3023,76 @@ function byggjaFramvindukort(spurningaIds, svaradIds) {
   return brot;
 }
 
+// --- Verkefni-síða nemenda: "Í gangi" (virk glæruverkefni), "Spurningabankar" og "Eldri verkefni" ---
+// (sjá hladaVerkefnaListi). Hvert spjald: titill, glærur · spurningar, framvinda og takkar.
+function vsFramvinda(spurningaIds, svaradIds, flokkur = "vs-framvinda") {
+  const { svaradFjoldi, hlutfall } = framvinda(spurningaIds, svaradIds);
+  const holf = document.createElement("div");
+  holf.className = flokkur;
+  holf.innerHTML = `<div class="vs-stika"><span style="width:${hlutfall}%"></span></div><span class="vs-framvinda-texti"></span>`;
+  holf.querySelector(".vs-framvinda-texti").textContent = `Svarað ${svaradFjoldi} af ${spurningaIds.length} (${hlutfall}%)`;
+  return holf;
+}
+function vsTakki(texti, flokkur, smella) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = flokkur;
+  b.textContent = texti;
+  b.addEventListener("click", smella);
+  return b;
+}
+function vsMeta(verkefni, spurningaIds) {
+  const g = (verkefni.slides || []).length;
+  return `${g} ${g === 1 ? "glæra" : "glærur"} · ${spurningaIds.length} ${spurningaIds.length === 1 ? "spurning" : "spurningar"}`;
+}
 function byggjaVerkefniKort(vDoc, verkefni, spurningaIds, svaradIds) {
-  const fjoldiGlaera = (verkefni.slides || []).length;
+  const { hlutfall } = framvinda(spurningaIds, svaradIds);
+  const lokid = notandi && spurningaIds.length > 0 && hlutfall === 100;
   const kort = document.createElement("article");
-  kort.className = "spurning-kort verkefni-kort";
-
+  kort.className = "vs-kort" + (lokid ? " lokid" : "");
+  const haus = document.createElement("div");
+  haus.className = "vs-kort-haus";
   const titill = document.createElement("h3");
   titill.textContent = verkefni.title;
-  kort.appendChild(titill);
-
-  // Bara þú (admin) sérð þetta kort yfir höfuð - nemendur sjá ekki óvirk
-  // verkefni (sjá hladaVerkefnaListi). Minnir á að slökkt er á því fyrir þau.
-  if (!verkefni.active && erAdminNotandi) {
-    const ovirktMerki = document.createElement("p");
-    ovirktMerki.className = "forskodun-ovirkt-merki";
-    ovirktMerki.textContent = "Lokað fyrir nemendur - bara þú sérð þetta";
-    kort.appendChild(ovirktMerki);
+  haus.appendChild(titill);
+  if (lokid) {
+    const merki = document.createElement("span");
+    merki.className = "vs-merki lokid";
+    merki.textContent = "✓ Lokið";
+    haus.appendChild(merki);
   }
-
-  const lysing = document.createElement("p");
-  lysing.className = "verkefni-lysing";
-  lysing.textContent = `${fjoldiGlaera} ${fjoldiGlaera === 1 ? "glæra" : "glærur"} · ${spurningaIds.length} spurningar`;
-  kort.appendChild(lysing);
-
-  if (notandi && spurningaIds.length > 0) {
-    kort.appendChild(byggjaFramvindukort(spurningaIds, svaradIds));
-  }
-
-  const beintBtn = document.createElement("button");
-  beintBtn.type = "button";
-  beintBtn.className = "aðal-hnappur";
-  beintBtn.textContent = "Fara í spurningar →";
-  beintBtn.addEventListener("click", () => opnaSpurningarBeint(vDoc.id, verkefni));
-  kort.appendChild(beintBtn);
-
-  const hnappur = document.createElement("button");
-  hnappur.type = "button";
-  hnappur.className = "smabtn";
-  hnappur.style.marginTop = "10px";
-  hnappur.textContent = "Skoða glærur";
-  hnappur.addEventListener("click", () => opnaVerkefni(vDoc.id, verkefni));
-  kort.appendChild(hnappur);
-
+  kort.appendChild(haus);
+  const meta = document.createElement("p");
+  meta.className = "vs-meta";
+  meta.textContent = vsMeta(verkefni, spurningaIds);
+  kort.appendChild(meta);
+  if (notandi && spurningaIds.length > 0) kort.appendChild(vsFramvinda(spurningaIds, svaradIds));
+  const takkar = document.createElement("div");
+  takkar.className = "vs-takkar";
+  if (spurningaIds.length > 0) takkar.appendChild(vsTakki("Spurningar →", "vs-adal", () => opnaSpurningarBeint(vDoc.id, verkefni)));
+  takkar.appendChild(vsTakki("📖 Glærur", "vs-auka", () => opnaVerkefni(vDoc.id, verkefni)));
+  kort.appendChild(takkar);
   return kort;
+}
+// Eldri verkefni (óvirk glæruverkefni nemandans): þétt röð, sömu upplýsingar og takkar
+function byggjaEldraVerkefni(vDoc, verkefni, spurningaIds, svaradIds) {
+  const rod = document.createElement("article");
+  rod.className = "vs-eldri-rad";
+  const texti = document.createElement("div");
+  texti.className = "vs-eldri-texti";
+  const titill = document.createElement("h3");
+  titill.textContent = verkefni.title;
+  const meta = document.createElement("p");
+  meta.className = "vs-meta";
+  meta.textContent = vsMeta(verkefni, spurningaIds);
+  texti.append(titill, meta);
+  if (notandi && spurningaIds.length > 0) texti.appendChild(vsFramvinda(spurningaIds, svaradIds, "vs-framvinda smaa"));
+  const takkar = document.createElement("div");
+  takkar.className = "vs-takkar";
+  if (spurningaIds.length > 0) takkar.appendChild(vsTakki("Spurningar →", "vs-auka", () => opnaSpurningarBeint(vDoc.id, verkefni)));
+  takkar.appendChild(vsTakki("📖 Glærur", "vs-auka", () => opnaVerkefni(vDoc.id, verkefni)));
+  rod.append(texti, takkar);
+  return rod;
 }
 
 // Hoppar beint í spurningalistu verkefnisins, án þess að fara í gegnum
@@ -3341,51 +3368,49 @@ function birtaVikuAherslu(verkefnaSnap) {
 }
 
 function byggjaHradaspurningarKort(vDoc, verkefni, spurningaIds, svaradIds) {
+  const erProf = verkefni.tegund === "prof";
   const kort = document.createElement("article");
-  kort.className = "hradaspurning-kort";
-
+  kort.className = "vs-banki" + (erHradaVerkefni(verkefni) ? " hrada" : "") + (erProf ? " prof" : "");
+  const texti = document.createElement("div");
+  texti.className = "vs-banki-texti";
   const titill = document.createElement("h3");
-  titill.textContent = verkefni.title;
-  kort.appendChild(titill);
-
+  titill.textContent = (erProf ? "📝 " : "") + verkefni.title;
+  texti.appendChild(titill);
   if (!verkefni.active && erAdminNotandi) {
-    const ovirktMerki = document.createElement("p");
-    ovirktMerki.className = "forskodun-ovirkt-merki";
-    ovirktMerki.textContent = "Lokað fyrir nemendur - bara þú sérð þetta";
-    kort.appendChild(ovirktMerki);
+    const ovirkt = document.createElement("span");
+    ovirkt.className = "vs-ovirkt";
+    ovirkt.textContent = "Lokað fyrir nemendur - bara þú sérð þetta";
+    texti.appendChild(ovirkt);
   }
-
-  const lysing = document.createElement("p");
-  lysing.className = "verkefni-lysing";
+  const meta = document.createElement("p");
+  meta.className = "vs-meta";
   // fjoldiSpurninga á prófinu sjálfu ef yfirlitið í vafranum er eldra en prófið (nýopnað próf).
-  lysing.textContent = `${spurningaIds.length || verkefni.fjoldiSpurninga || 0} spurningar`;
-  kort.appendChild(lysing);
-
-  if (notandi && spurningaIds.length > 0) {
-    kort.appendChild(byggjaFramvindukort(spurningaIds, svaradIds));
-  }
-
-  const hnappur = document.createElement("button");
-  hnappur.type = "button";
-  hnappur.className = "aðal-hnappur";
-  hnappur.textContent = "Byrja";
-  hnappur.addEventListener("click", () => {
-    if (verkefni.tegund === "prof") {
-      // Alvöru próf (tegund: "prof" - t.d. "Mannkynssöguprófið") opnast í
-      // sérstökum flipa (sjá líka "?prof="-vöktunina neðar í skránni) með
-      // viðvörun við að fara út. Fastanafn á flipanum ("gettu-betur-prof")
-      // þýðir að endurteknir smellir opna EKKI nýjan flipa í hvert sinn -
-      // sami flipinn er bara endurnýttur/færður í forgrunn.
+  meta.textContent = `${spurningaIds.length || verkefni.fjoldiSpurninga || 0} spurningar`;
+  texti.appendChild(meta);
+  if (notandi && spurningaIds.length > 0) texti.appendChild(vsFramvinda(spurningaIds, svaradIds, "vs-framvinda smaa"));
+  const takkar = document.createElement("div");
+  takkar.className = "vs-takkar";
+  const hnappur = vsTakki("Byrja", "vs-adal", () => {
+    if (erProf) {
+      // Alvöru próf (tegund: "prof") opnast í sérstökum flipa (sjá "?prof="-vöktunina) með viðvörun við að
+      // fara út. Fastanafn á flipanum þýðir að endurteknir smellir endurnýta sama flipann.
       window.open(`leikur.html?prof=${encodeURIComponent(vDoc.id)}`, "gettu-betur-prof");
     } else {
-      // Venjulegir spurningabankar (Hraðaspurningar, Höfuðborgir heimsins
-      // o.fl. - ekkert alvöru "próf" þó þau birtist eins hér) opnast
-      // áfram í sama flipa, engin "fara út?" viðvörun.
+      // Venjulegir spurningabankar (Hraðaspurningar, Höfuðborgir heimsins o.fl.) opnast í sama flipa.
       opnaVerkefni(vDoc.id, verkefni);
     }
   });
-  kort.appendChild(hnappur);
-
+  takkar.appendChild(hnappur);
+  if (verkefni.formSlod) {
+    const formTengill = document.createElement("a");
+    formTengill.className = "vs-auka";
+    formTengill.href = verkefni.formSlod;
+    formTengill.target = "_blank";
+    formTengill.rel = "noopener";
+    formTengill.textContent = "📝 Skila svörum";
+    takkar.appendChild(formTengill);
+  }
+  kort.append(texti, takkar);
   // Hraðaspurningar-spjaldið er allt takki, eins og borðinn á Heim.
   if (erHradaVerkefni(verkefni)) {
     kort.classList.add("smellanlegt-kort");
@@ -3393,7 +3418,7 @@ function byggjaHradaspurningarKort(vDoc, verkefni, spurningaIds, svaradIds) {
     kort.setAttribute("role", "button");
     kort.setAttribute("aria-label", `${verkefni.title} - byrja`);
     kort.addEventListener("click", (e) => {
-      if (!e.target.closest("button")) hnappur.click();
+      if (!e.target.closest("button, a")) hnappur.click();
     });
     kort.addEventListener("keydown", (e) => {
       if ((e.key === "Enter" || e.key === " ") && e.target === kort) {
@@ -3402,54 +3427,38 @@ function byggjaHradaspurningarKort(vDoc, verkefni, spurningaIds, svaradIds) {
       }
     });
   }
-
-  if (verkefni.formSlod) {
-    const formTengill = document.createElement("a");
-    formTengill.className = "smabtn";
-    formTengill.href = verkefni.formSlod;
-    formTengill.target = "_blank";
-    formTengill.rel = "noopener";
-    formTengill.textContent = "📝 Skila svörum";
-    formTengill.style.marginLeft = "8px";
-    kort.appendChild(formTengill);
-  }
-
   return kort;
 }
 
+const vsEldriHluti = document.getElementById("vsEldriHluti");
+const vsEldriListi = document.getElementById("vsEldriListi");
+const vsSamantekt = document.getElementById("vsSamantekt");
 async function hladaVerkefnaListi() {
   verkefnaListi.innerHTML = skeletonKort(3);
   hradaspurningarSvaedi.hidden = true;
+  vsEldriHluti.hidden = true;
+  vsSamantekt.textContent = "";
 
-  // Admin sér líka óvirk verkefni (forskoðun) - allir aðrir bara virk.
-  // Verkefni, spurningayfirlit og svörin sótt samhliða. Nemendur lesa lítið yfirlitsskjal í stað
-  // allra spurninganna (sjá saekjaSpurningaYfirlit) - mun ódýrara og fljótara.
-  const [snap, yfirlit, svaradIds] = await Promise.all([
+  // Admin sér öll verkefni (forskoðun). Nemendur: virk verkefni + óvirk (eldri verkefni þeirra).
+  // Nemendur lesa lítið yfirlitsskjal (meta/virkarSpurningar) í stað allra spurninganna - ódýrara og fljótara.
+  const [snap, eldriSnap, yfirlit, svaradIds] = await Promise.all([
     getDocs(erAdminNotandi ? collection(db, "verkefni") : query(collection(db, "verkefni"), where("active", "==", true))),
-    // Admin líka: yfirlitið (meta/virkarSpurningar, 1 lestur) í stað allra ~2.400 spurninganna.
-    // Óvirkar spurningar teljast þá ekki í fjölda á kortunum, en sjást þegar verkefnið er opnað.
+    erAdminNotandi ? Promise.resolve({ docs: [] }) : getDocs(query(collection(db, "verkefni"), where("active", "==", false))).catch(() => ({ docs: [] })),
     saekjaSpurningaYfirlit().then(Object.entries),
     saekjaSvaradIds()
   ]);
-
-  if (snap.empty) {
-    verkefnaListi.innerHTML = "<p>Engin verkefni eru virk eins og er.</p>";
-    return;
-  }
 
   const spurningaIdEftirVerkefni = new Map();
   yfirlit.forEach(([id, vid]) => {
     if (!spurningaIdEftirVerkefni.has(vid)) spurningaIdEftirVerkefni.set(vid, []);
     spurningaIdEftirVerkefni.get(vid).push(id);
   });
+  const timi = (v) => v.createdAt?.toMillis?.() || 0;
 
-  verkefnaListi.innerHTML = "";
-  hradaspurningarListi.innerHTML = "";
-
-  let fjoldiGlaeruverkefna = 0;
-  let fjoldiHradaspurninga = 0;
-
-  snap.forEach((vDoc) => {
+  const virk = [];
+  const bankar = [];
+  const eldri = [];
+  [...snap.docs, ...eldriSnap.docs].forEach((vDoc) => {
     const verkefni = vDoc.data();
     if (!synilegtNotanda(verkefni)) return;
     let spurningaIds = spurningaIdEftirVerkefni.get(vDoc.id) || [];
@@ -3457,24 +3466,39 @@ async function hladaVerkefnaListi() {
       const aukaIds = uthlutadVerkefniFyrirNotanda(snap.docs).flatMap((d) => spurningaIdEftirVerkefni.get(d.id) || []);
       spurningaIds = spurningaIds.concat(aukaIds);
     }
-
+    const faersla = { vDoc, verkefni, spurningaIds };
     if (erProfVerkefni(verkefni)) {
-      hradaspurningarListi.appendChild(byggjaHradaspurningarKort(vDoc, verkefni, spurningaIds, svaradIds));
-      fjoldiHradaspurninga++;
-    } else {
-      verkefnaListi.appendChild(byggjaVerkefniKort(vDoc, verkefni, spurningaIds, svaradIds));
-      fjoldiGlaeruverkefna++;
-    }
+      // Óvirk próf og spurningabankar eru ekki "eldri verkefni" (próf sjást í Mín staða) - admin sér þau samt
+      if (verkefni.active || erAdminNotandi) bankar.push(faersla);
+    } else if (verkefni.active) virk.push(faersla);
+    else eldri.push(faersla);
   });
 
-  // Engin glæruverkefni: fela "Verkefni" dálkinn ef Hraðaspurningar eru til
-  // (annars lítur út eins og eitthvað vanti), annars segja að ekkert sé virkt.
-  const adalDalkur = verkefnaListi.closest(".verkefna-adal");
-  if (adalDalkur) adalDalkur.hidden = fjoldiGlaeruverkefna === 0 && fjoldiHradaspurninga > 0;
-  if (fjoldiGlaeruverkefna === 0 && fjoldiHradaspurninga === 0) {
-    verkefnaListi.innerHTML = "<p>Engin verkefni eru virk eins og er.</p>";
+  // Í gangi: ókláruð fyrst, nýjust efst; kláruð aftast
+  const klarad = (f) => notandi && f.spurningaIds.length > 0 && framvinda(f.spurningaIds, svaradIds).hlutfall === 100;
+  virk.sort((a, b) => klarad(a) - klarad(b) || timi(b.verkefni) - timi(a.verkefni));
+  // Spurningabankar: opin próf og Hraðaspurningar efst
+  const vaegi = (f) => (f.verkefni.tegund === "prof" && f.verkefni.active ? 0 : erHradaVerkefni(f.verkefni) ? 1 : f.verkefni.active ? 2 : 3);
+  bankar.sort((a, b) => vaegi(a) - vaegi(b) || a.verkefni.title.localeCompare(b.verkefni.title, "is"));
+  eldri.sort((a, b) => timi(b.verkefni) - timi(a.verkefni));
+
+  verkefnaListi.innerHTML = "";
+  hradaspurningarListi.innerHTML = "";
+  vsEldriListi.innerHTML = "";
+  virk.forEach((f) => verkefnaListi.appendChild(byggjaVerkefniKort(f.vDoc, f.verkefni, f.spurningaIds, svaradIds)));
+  bankar.forEach((f) => hradaspurningarListi.appendChild(byggjaHradaspurningarKort(f.vDoc, f.verkefni, f.spurningaIds, svaradIds)));
+  eldri.forEach((f) => vsEldriListi.appendChild(byggjaEldraVerkefni(f.vDoc, f.verkefni, f.spurningaIds, svaradIds)));
+
+  document.getElementById("vsVirkHluti").hidden = !virk.length && (bankar.length > 0 || eldri.length > 0);
+  if (!virk.length && !bankar.length && !eldri.length) verkefnaListi.innerHTML = "<p class='vs-tomt'>Engin verkefni eru virk eins og er.</p>";
+  hradaspurningarSvaedi.hidden = !bankar.length;
+  vsEldriHluti.hidden = !eldri.length;
+  document.getElementById("vsEldriFjoldi").textContent = eldri.length;
+  // Samantekt efst: verkefni í gangi og ósvaraðar spurningar í þeim
+  if (notandi && virk.length) {
+    const osvarad = virk.reduce((s, f) => s + f.spurningaIds.filter((id) => !svaradIds.has(id)).length, 0);
+    vsSamantekt.textContent = `${virk.length} ${virk.length === 1 ? "verkefni" : "verkefni"} í gangi · ${osvarad} ${osvarad === 1 ? "spurning" : "spurningar"} ósvaraðar`;
   }
-  hradaspurningarSvaedi.hidden = fjoldiHradaspurninga === 0;
 }
 
 let pptxIframe = null;

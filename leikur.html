@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219b">
+<link rel="stylesheet" href="css/style.css?v=20261219c">
 </head>
 <body>
 
@@ -226,15 +226,24 @@
     </div>
   </div>
 
-  <div id="verkefnaSvaedi" class="verkefna-yfirlit">
-    <div class="verkefna-adal">
-      <h2>Verkefni</h2>
-      <div id="verkefnaListi"></div>
-    </div>
-    <aside class="verkefna-hlid" id="hradaspurningarSvaedi" hidden>
-      <h2>Hraðaspurningar</h2>
-      <div id="hradaspurningarListi"></div>
-    </aside>
+  <!-- Verkefni nemanda (sjá hladaVerkefnaListi í js/quiz.js) -->
+  <div id="verkefnaSvaedi" class="verkefna-sida">
+    <p class="vs-samantekt" id="vsSamantekt"></p>
+    <section class="vs-hluti" id="vsVirkHluti">
+      <h2 class="vs-fyrirsogn">Í gangi</h2>
+      <div class="vs-net" id="verkefnaListi"></div>
+    </section>
+    <section class="vs-hluti" id="hradaspurningarSvaedi" hidden>
+      <h2 class="vs-fyrirsogn">Spurningabankar</h2>
+      <div class="vs-bankar" id="hradaspurningarListi"></div>
+    </section>
+    <section class="vs-hluti" id="vsEldriHluti" hidden>
+      <details class="vs-eldri">
+        <summary><h2 class="vs-fyrirsogn">Eldri verkefni <span class="vs-tala" id="vsEldriFjoldi"></span></h2></summary>
+        <p class="vs-eldri-skyring">Verkefni sem þú hefur fengið áður - glærurnar og spurningarnar eru enn opnar.</p>
+        <div class="vs-eldri-listi" id="vsEldriListi"></div>
+      </details>
+    </section>
   </div>
 
   <div id="glaeruSvaedi" hidden>
@@ -291,6 +300,6 @@
   </div>
 </div>
 
-<script type="module" src="js/quiz.js?v=20261219b"></script>
+<script type="module" src="js/quiz.js?v=20261219c"></script>
 </body>
 </html>
