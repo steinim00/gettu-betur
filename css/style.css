@@ -7387,3 +7387,6 @@ body.leshamur .glaerusafn-val-takki {
   position: static;
   box-shadow: none;
 }
+.glaerusafn-val-takki.hrada {
+  grid-column: 1 / -1;
+}

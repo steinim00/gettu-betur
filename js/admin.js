@@ -3201,7 +3201,7 @@ function byggjaHopahaus(hopur, lykill) {
   if (hopur.litur) h.style.setProperty("--vk-litur", hopur.litur);
   const avatar = document.createElement("span");
   avatar.className = "av-avatar";
-  avatar.textContent = vkLitir.has(lykill) ? (hopur.heiti || "?").charAt(0) : lykill === "opid" ? "∞" : lykill === "fleiri" ? "👥" : "•";
+  avatar.textContent = vkLitir.has(lykill) ? (hopur.heiti || "?").charAt(0) : lykill === "opid" ? "∞" : lykill === "fleiri" ? "👥" : lykill === "safn" ? "🗂️" : "•";
   const texti = document.createElement("div");
   texti.className = "av-hopur-texti";
   const titill = document.createElement("h2");
@@ -3258,7 +3258,8 @@ function teiknaVerkefni() {
   nemendur.forEach((u) => hopar.set(u, { heiti: vkNofn.get(u), litur: vkLitir.get(u), listi: [] }));
   synd.forEach((f) => {
     const l = vkLeyfdir(f);
-    if (!l.length) baeta("opid", "Opin öllum", "", f);
+    if (f.v.glaerusafn) baeta("safn", "Spurningar úr glærusöfnum", "", f);
+    else if (!l.length) baeta("opid", "Opin öllum", "", f);
     else if (l.length > 1) baeta("fleiri", "Fleiri nemendur", "", f);
     else if (vkLitir.has(l[0])) baeta(l[0], vkNofn.get(l[0]), vkLitir.get(l[0]), f);
     else baeta("adrir", "Aðrir notendur", "", f);
@@ -3318,29 +3319,33 @@ document.getElementById("avHopar").addEventListener("keydown", (e) => {
 // hans / Heim (sjá birtaMinarGlaerur og birtaFestarGlaerur í js/quiz.js).
 let vkGlaerusofn = null; // Map slug -> { slug, titill, flokkur, fjoldi, mynd }
 let vkGlaeruSpurningar = {};
+let vkGlaeruSpVerkefni = {}; // { slug: [ID virkra verkefna með spurningum úr safninu] } - hraðapakkinn
 let avGlpUid = "";
 async function saekjaGlaeruYfirlitAdmin() {
   if (vkGlaerusofn) return vkGlaerusofn;
-  const [yfirlit, sp] = await Promise.all([
+  const [yfirlit, sp, spv] = await Promise.all([
     fetch("data/glaerusafn/index.json", { cache: "no-cache" }).then((r) => r.json()),
-    fetch("data/glaerusafn/spurningar.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch("data/glaerusafn/spurningar.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch("data/glaerusafn/spurningaverkefni.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
   ]);
   vkGlaeruSpurningar = sp || {};
+  vkGlaeruSpVerkefni = spv || {};
   vkGlaerusofn = new Map(yfirlit.stokkar.map((s) => [s.slug, s]));
   return vkGlaerusofn;
 }
-const GLAERU_SVID = { verkefni: "glaeruVerkefni", fest: "glaeruFest" };
+const GLAERU_SVID = { verkefni: "glaeruVerkefni", fest: "glaeruFest", hrada: "glaeruHrada" };
 function vkGlaeruVal(uid, tegund) {
   return (vkNotendaGogn.get(uid) || {})[GLAERU_SVID[tegund]] || {};
 }
-// Valin glærusöfn nemanda: [{ s, verkefni, fest }] - nýjast valið fyrst
+// Valin glærusöfn nemanda: [{ s, verkefni, fest, hrada }] - nýjast valið fyrst
 function vkValdarGlaerur(uid) {
   if (!vkGlaerusofn) return [];
   const v = vkGlaeruVal(uid, "verkefni");
   const f = vkGlaeruVal(uid, "fest");
-  return [...new Set([...Object.keys(v), ...Object.keys(f)])]
+  const h = vkGlaeruVal(uid, "hrada");
+  return [...new Set([...Object.keys(v), ...Object.keys(f), ...Object.keys(h)])]
     .filter((slug) => vkGlaerusofn.has(slug))
-    .map((slug) => ({ s: vkGlaerusofn.get(slug), verkefni: !!v[slug], fest: !!f[slug], timi: Math.max(v[slug] || 0, f[slug] || 0) }))
+    .map((slug) => ({ s: vkGlaerusofn.get(slug), verkefni: !!v[slug], fest: !!f[slug], hrada: !!h[slug], timi: Math.max(v[slug] || 0, f[slug] || 0, h[slug] || 0) }))
     .sort((a, b) => b.timi - a.timi);
 }
 function byggjaGlaeruraemu(uid) {
@@ -3352,11 +3357,11 @@ function byggjaGlaeruraemu(uid) {
   merki.className = "av-glaeruraema-merki";
   merki.textContent = "🗂️ Glærur";
   raema.appendChild(merki);
-  valdar.forEach(({ s, verkefni, fest }) => {
+  valdar.forEach(({ s, verkefni, fest, hrada }) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "av-glaeruflis";
-    b.title = `${s.titill} - ${[verkefni && "í Verkefnum", fest && "fest á forsíðu"].filter(Boolean).join(" og ")}`;
+    b.title = `${s.titill} - ${[verkefni && "í Verkefnum", fest && "fest á forsíðu", hrada && "í hraðapakka"].filter(Boolean).join(", ")}`;
     if (s.mynd) {
       const m = document.createElement("img");
       m.src = s.mynd;
@@ -3368,7 +3373,7 @@ function byggjaGlaeruraemu(uid) {
     t.textContent = s.titill;
     b.appendChild(t);
     const tak = document.createElement("small");
-    tak.textContent = (verkefni ? "📁" : "") + (fest ? "📌" : "");
+    tak.textContent = (verkefni ? "📁" : "") + (fest ? "📌" : "") + (hrada ? "⚡" : "");
     b.appendChild(tak);
     b.addEventListener("click", () => opnaGlaeruval(uid));
     raema.appendChild(b);
@@ -3402,7 +3407,12 @@ function glpTakki(uid, tegund, slug) {
   b.type = "button";
   b.className = "av-glp-takki" + (a ? " valid" : "");
   b.setAttribute("aria-pressed", a ? "true" : "false");
-  b.textContent = tegund === "verkefni" ? (a ? "✓ Í verkefnum" : "＋ Verkefni") : a ? "📌 Á forsíðu" : "📌 Forsíða";
+  b.textContent = {
+    verkefni: a ? "✓ Í verkefnum" : "＋ Verkefni",
+    fest: a ? "📌 Á forsíðu" : "📌 Forsíða",
+    hrada: a ? "⚡ Í hraðapakka" : "⚡ Hraðapakki"
+  }[tegund];
+  if (tegund === "hrada") b.title = "Spurningarnar úr glærusafninu bætast í Hraðaspurningar nemandans";
   b.addEventListener("click", () => vixlaGlaeruNemanda(uid, tegund, slug));
   return b;
 }
@@ -3426,6 +3436,7 @@ function glpRod(uid, s) {
   const takkar = document.createElement("div");
   takkar.className = "av-glp-takkar";
   takkar.append(glpTakki(uid, "verkefni", s.slug), glpTakki(uid, "fest", s.slug));
+  if (vkGlaeruSpVerkefni[s.slug]?.length) takkar.appendChild(glpTakki(uid, "hrada", s.slug));
   rod.append(m, texti, takkar);
   return rod;
 }

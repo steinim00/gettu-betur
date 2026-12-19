@@ -197,8 +197,11 @@ const profDomar = new Map();
 
 function uthlutadVerkefniFyrirNotanda(verkefniDocs) {
   if (!notandi || erAdminNotandi) return [];
+  const iHradapakka = hradapakkaVerkefnaIds();
   return verkefniDocs.filter((d) => {
     const v = d.data();
+    // Glærusöfn sem nemandinn (eða þjálfarinn fyrir hann) setti í hraðapakkann (⚡ Hraðapakki í Glærum)
+    if (iHradapakka.has(d.id)) return v.active && !erHradaVerkefni(v) && v.tegund !== "prof" && !v.profHopur;
     if (!(v.active && !erHradaVerkefni(v) && !v.serverkefni && (v.leyfdirNotendur || []).includes(notandi.uid))) return false;
     // Próf blandast ekki inn í Hraðaspurningar fyrr en þjálfarinn hefur farið yfir það - þá fara spurningarnar
     // í persónulega hraðapakkann með dómi þjálfarans og réttu svari.
@@ -620,6 +623,7 @@ vaktaInnskraningu({ requireAuth: true }, async (user, gogn) => {
   spurningaOskir = { ...(gogn?.spurningaOskir || {}) };
   glaeruVal.verkefni = { ...(gogn?.glaeruVerkefni || {}) };
   glaeruVal.fest = { ...(gogn?.glaeruFest || {}) };
+  glaeruVal.hrada = { ...(gogn?.glaeruHrada || {}) };
   oskaNafn = gogn?.nafn || user?.displayName || "";
   notandaKyn = gogn?.kyn || kynNemandaUrNafni(gogn?.nafn);
   kveikjaBeta(gogn, user);
@@ -3444,11 +3448,13 @@ async function hladaVerkefnaListi() {
 
   // Admin sér öll verkefni (forskoðun). Nemendur: virk verkefni + óvirk (eldri verkefni þeirra).
   // Nemendur lesa lítið yfirlitsskjal (meta/virkarSpurningar) í stað allra spurninganna - ódýrara og fljótara.
+  // (glærusafnayfirlitið þarf að vera komið áður en hraðapakkinn er reiknaður - sjá uthlutadVerkefniFyrirNotanda)
   const [snap, eldriSnap, yfirlit, svaradIds] = await Promise.all([
     getDocs(erAdminNotandi ? collection(db, "verkefni") : query(collection(db, "verkefni"), where("active", "==", true))),
     erAdminNotandi ? Promise.resolve({ docs: [] }) : getDocs(query(collection(db, "verkefni"), where("active", "==", false))).catch(() => ({ docs: [] })),
     saekjaSpurningaYfirlit().then(Object.entries),
-    saekjaSvaradIds()
+    saekjaSvaradIds(),
+    saekjaGlaerusafnYfirlit().catch(() => null)
   ]);
 
   const spurningaIdEftirVerkefni = new Map();
@@ -3464,6 +3470,8 @@ async function hladaVerkefnaListi() {
   [...snap.docs, ...eldriSnap.docs].forEach((vDoc) => {
     const verkefni = vDoc.data();
     if (!synilegtNotanda(verkefni)) return;
+    // Spurningar úr glærusöfnum (gs-<slug>) birtast aðeins ef nemandinn velur þær (Glærur sem ég valdi / hraðapakki)
+    if (verkefni.glaerusafn) return;
     let spurningaIds = spurningaIdEftirVerkefni.get(vDoc.id) || [];
     if (erHradaVerkefni(verkefni)) {
       const aukaIds = uthlutadVerkefniFyrirNotanda(snap.docs).flatMap((d) => spurningaIdEftirVerkefni.get(d.id) || []);
@@ -3593,6 +3601,8 @@ let glaerusafnOpid = null; // slug þess safns sem er opið í glæruskoðaranum
 let glaerusafnFlokkur = "";
 // Glærusöfn sem spurningar hafa verið samdar úr: { slug: [titlar verkefna] } (scripts/glaerusafn-spurningar.js)
 let glaerusafnSpurningar = {};
+// { slug: [ID virkra verkefna með spurningum úr safninu] } - fyrir hraðapakkann og „Spurningar →“
+let glaerusafnSpVerkefni = {};
 const glaerusafnMedSpurningum = document.getElementById("glaerusafnMedSpurningum");
 try {
   glaerusafnMedSpurningum.checked = localStorage.getItem("gb_glaerur_med_spurningum") === "1";
@@ -3610,11 +3620,13 @@ function saekjaGlaerusafnYfirlit() {
   if (!glaerusafnSokn) {
     glaerusafnSokn = Promise.all([
       fetch("data/glaerusafn/index.json", { cache: "no-cache" }).then((r) => r.json()),
-      fetch("data/glaerusafn/spurningar.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      fetch("data/glaerusafn/spurningar.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch("data/glaerusafn/spurningaverkefni.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ])
-      .then(([yfirlit, sp]) => {
+      .then(([yfirlit, sp, spv]) => {
         glaerusafnYfirlit = yfirlit;
         glaerusafnSpurningar = sp || {};
+        glaerusafnSpVerkefni = spv || {};
         return yfirlit;
       })
       .catch((villa) => {
@@ -3752,11 +3764,17 @@ async function opnaGlaerusafn(s) {
 // users/{uid}.glaeruVerkefni.{slug} = tími og users/{uid}.glaeruFest.{slug} = tími (deleteField til að taka af).
 // Þannig sér hann aðeins það sem hann valdi á Verkefni-síðunni og Heim, ekki öll ~300 glærusöfnin.
 const GLAERU_MITT = "__mitt";
-const glaeruVal = { verkefni: {}, fest: {} };
-const erGlaeraValin = (slug) => !!(glaeruVal.verkefni[slug] || glaeruVal.fest[slug]);
+const glaeruVal = { verkefni: {}, fest: {}, hrada: {} };
+const GLAERU_SVID = { verkefni: "glaeruVerkefni", fest: "glaeruFest", hrada: "glaeruHrada" };
+const erGlaeraValin = (slug) => !!(glaeruVal.verkefni[slug] || glaeruVal.fest[slug] || glaeruVal.hrada[slug]);
+// Verkefni (ID) sem eru í hraðapakka notandans vegna glærusafna sem hann valdi
+function hradapakkaVerkefnaIds() {
+  return new Set(Object.keys(glaeruVal.hrada).flatMap((slug) => glaerusafnSpVerkefni[slug] || []));
+}
 const GLAERU_VAL_TEXTI = {
   verkefni: [["＋ Verkefni", "Setja í Verkefnin mín"], ["✓ Í verkefnum", "Taka úr Verkefnunum mínum"]],
-  fest: [["📌 Festa", "Festa á forsíðuna"], ["📌 Fest", "Taka af forsíðunni"]]
+  fest: [["📌 Festa", "Festa á forsíðuna"], ["📌 Fest", "Taka af forsíðunni"]],
+  hrada: [["⚡ Setja í hraðapakka", "Bæta spurningunum í Hraðaspurningarnar mínar"], ["⚡ Í hraðapakkanum", "Taka spurningarnar úr Hraðaspurningunum mínum"]]
 };
 function stillaGlaeruValtakka(b, tegund, slug) {
   const a = !!glaeruVal[tegund][slug];
@@ -3769,10 +3787,11 @@ function stillaGlaeruValtakka(b, tegund, slug) {
 function byggjaGlaeruValtakka(s) {
   const rod = document.createElement("div");
   rod.className = "glaerusafn-val";
-  ["verkefni", "fest"].forEach((tegund) => {
+  const tegundir = glaerusafnSpVerkefni[s.slug]?.length ? ["verkefni", "fest", "hrada"] : ["verkefni", "fest"];
+  tegundir.forEach((tegund) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "glaerusafn-val-takki";
+    b.className = "glaerusafn-val-takki" + (tegund === "hrada" ? " hrada" : "");
     b.dataset.slug = s.slug;
     b.dataset.tegund = tegund;
     stillaGlaeruValtakka(b, tegund, s.slug);
@@ -3783,11 +3802,13 @@ function byggjaGlaeruValtakka(s) {
 }
 async function vixlaGlaeruVali(tegund, slug) {
   if (!notandi) return;
-  const svid = tegund === "verkefni" ? "glaeruVerkefni" : "glaeruFest";
+  const svid = GLAERU_SVID[tegund];
   const adur = glaeruVal[tegund][slug];
   if (adur) delete glaeruVal[tegund][slug];
   else glaeruVal[tegund][slug] = Date.now();
   uppfaeraGlaeruVal();
+  // Fjöldi spurninga í Hraðaspurningum (Spurningabankar) breytist
+  if (tegund === "hrada") hladaVerkefnaListi().catch((villa) => console.error(villa));
   try {
     await updateDoc(doc(db, "users", notandi.uid), { [`${svid}.${slug}`]: adur ? deleteField() : Date.now() });
   } catch (villa) {
@@ -3863,17 +3884,28 @@ async function birtaMinarGlaerur() {
     meta.textContent = `${s.fjoldi} glærur · ${s.flokkur.replace("/", " · ")}`;
     const takkar = document.createElement("div");
     takkar.className = "vs-takkar";
-    takkar.appendChild(vsTakki("📖 Glærur", "vs-adal", () => opnaGlaerusafn(s)));
-    if (glaerusafnSpurningar[s.slug]) {
+    const spVid = (glaerusafnSpVerkefni[s.slug] || [])[0];
+    if (spVid) takkar.appendChild(vsTakki("Spurningar →", "vs-adal", () => opnaSpurningarGlaerusafns(spVid)));
+    takkar.appendChild(vsTakki("📖 Glærur", spVid ? "vs-auka" : "vs-adal", () => opnaGlaerusafn(s)));
+    if (glaeruVal.hrada[s.slug]) {
       const sp = document.createElement("span");
       sp.className = "glaerusafn-sp-merki";
-      sp.textContent = "❓ Spurningar til";
-      sp.title = `Spurningar úr: ${glaerusafnSpurningar[s.slug].join(", ")}`;
+      sp.textContent = "⚡ Í hraðapakka";
       takkar.appendChild(sp);
     }
     kort.append(haus, meta, takkar);
     listi.appendChild(kort);
   });
+}
+async function opnaSpurningarGlaerusafns(vid) {
+  try {
+    const snap = await getDoc(doc(db, "verkefni", vid));
+    if (!snap.exists()) throw new Error("Verkefni fannst ekki");
+    opnaSpurningarBeint(vid, snap.data());
+  } catch (villa) {
+    console.error(villa);
+    alert("Tókst ekki að opna spurningarnar.");
+  }
 }
 // Heim: "Festar glærur"
 async function birtaFestarGlaerur() {
@@ -4454,6 +4486,7 @@ async function hladaSpurningum(hoppaIOsvaradar = false) {
     if (valdHverErFlokkur.adminEingongu && erKennileitaYfirferd()) hreinsaUtrunninMerki(spurningaDocs);
   }
   if (valdVerkefniErHrada && notandi && !erAdminNotandi) {
+    await saekjaGlaerusafnYfirlit().catch(() => null);
     const verkefnaSnap = await getDocs(query(collection(db, "verkefni"), where("active", "==", true)));
     const aukaVerkefniIds = uthlutadVerkefniFyrirNotanda(verkefnaSnap.docs).map((d) => d.id);
     if (aukaVerkefniIds.length > 0) {
