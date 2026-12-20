@@ -51,6 +51,12 @@
  "islensk-ljodlist-i": [
   "gs-100-fraeg-islensk-ljod"
  ],
+ "jonas-hallgrimsson": [
+  "gs-jonas-hallgrimsson"
+ ],
+ "william-shakespeare": [
+  "gs-william-shakespeare"
+ ],
  "tiska-og-fraegir-honnudir": [
   "gs-tiska-og-fraegir-honnudir"
  ],
@@ -59,6 +65,9 @@
  ],
  "islensk-myndlistarsaga": [
   "serverkefni5-julia-myndlist"
+ ],
+ "bitlarnir": [
+  "gs-bitlarnir"
  ],
  "bubbi-morthens": [
   "gs-bubbi-morthens"
@@ -97,6 +106,9 @@
  "fuglar-ii-islenskir-varpfuglar": [
   "gs-fuglar-ii-islenskir-varpfuglar"
  ],
+ "hvalir-vid-island": [
+  "gs-hvalir-vid-island"
+ ],
  "jardfraedi": [
   "serverkefni5-julia-jardfraedi"
  ],
@@ -120,6 +132,9 @@
  ],
  "stjornufraedi-1-stjornur-reikistjornur-og-fleira": [
   "serverkefni5-julia-stjornufraedi"
+ ],
+ "stjornufraedi-2-konnun-geimsins": [
+  "gs-stjornufraedi-2-konnun-geimsins"
  ],
  "island-a-sumar-olympiuleikunum": [
   "hinrik-olympiuleikar"
