@@ -3,6 +3,7 @@
   "Alþingismannatal"
  ],
  "belle-epoque-island": [
+  "Belle époque - Útlönd 1990-2015",
   "Belle époque – Ísland 1990–2010"
  ],
  "forsetar-lydveldisins-islands": [
@@ -14,6 +15,9 @@
  "stjornmalasaga-island": [
   "Stjórnmálasaga Íslands",
   "Stjórnmálasaga Íslands á 20. og 21. öld"
+ ],
+ "belle-epoque-utlond-1990-2015": [
+  "Belle époque - Útlönd 1990-2015"
  ],
  "forsetar-bandarikjanna": [
   "Forsetar Bandaríkjanna"
@@ -86,11 +90,20 @@
  "visindasaga-6-natturufraedi": [
   "Vísindasaga"
  ],
+ "eldfjoll": [
+  "Eldfjöll"
+ ],
  "jardfraedi": [
   "Jarðfræði"
  ],
+ "madurinn-thath": [
+  "Maðurinn"
+ ],
  "sjukdomar": [
   "Sjúkdómar"
+ ],
+ "vedurfraedi": [
+  "Veðurfræði"
  ],
  "ymis-dyr": [
   "Ýmis dýr"
@@ -104,6 +117,9 @@
  ],
  "svipmyndir-af-sumar-olympium": [
   "Svipmyndir af sumarólympíuleikum"
+ ],
+ "heimspeki-heimspekingar": [
+  "Heimspeki & heimspekingar"
  ],
  "surt-sykurlaust": [
   "Súrt & sykurlaust"

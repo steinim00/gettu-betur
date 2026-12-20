@@ -3,6 +3,7 @@
   "serverkefni4-hinrik"
  ],
  "belle-epoque-island": [
+  "gs-belle-epoque-utlond-1990-2015",
   "serverkefni5-julia-belle-epoque"
  ],
  "forsetar-lydveldisins-islands": [
@@ -13,6 +14,9 @@
  ],
  "stjornmalasaga-island": [
   "serverkefni5-julia-stjornmal"
+ ],
+ "belle-epoque-utlond-1990-2015": [
+  "gs-belle-epoque-utlond-1990-2015"
  ],
  "forsetar-bandarikjanna": [
   "serverkefni5-julia-forsetar-usa"
@@ -57,11 +61,20 @@
  "visindasaga-6-natturufraedi": [
   "wCC28TzKy7aQUGV9zREM"
  ],
+ "eldfjoll": [
+  "gs-eldfjoll"
+ ],
  "jardfraedi": [
   "serverkefni5-julia-jardfraedi"
  ],
+ "madurinn-thath": [
+  "gs-madurinn-thath"
+ ],
  "sjukdomar": [
   "serverkefni5-julia-sjukdomar"
+ ],
+ "vedurfraedi": [
+  "gs-vedurfraedi"
  ],
  "ymis-dyr": [
   "serverkefni5-julia-dyr"
@@ -71,6 +84,9 @@
  ],
  "island-a-sumar-olympiuleikunum": [
   "hinrik-olympiuleikar"
+ ],
+ "heimspeki-heimspekingar": [
+  "gs-heimspeki-heimspekingar"
  ],
  "surt-sykurlaust": [
   "serverkefni5-julia-surt"
