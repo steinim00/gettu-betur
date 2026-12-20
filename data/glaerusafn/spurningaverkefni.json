@@ -51,8 +51,17 @@
  "islensk-ljodlist-i": [
   "gs-100-fraeg-islensk-ljod"
  ],
+ "tiska-og-fraegir-honnudir": [
+  "gs-tiska-og-fraegir-honnudir"
+ ],
+ "20-fraeg-islensk-verk": [
+  "gs-20-fraeg-islensk-verk"
+ ],
  "islensk-myndlistarsaga": [
   "serverkefni5-julia-myndlist"
+ ],
+ "bubbi-morthens": [
+  "gs-bubbi-morthens"
  ],
  "islensk-daegurtonlist-ii": [
   "serverkefni4-hekla"
@@ -91,6 +100,9 @@
  "jardfraedi": [
   "serverkefni5-julia-jardfraedi"
  ],
+ "kattardyr": [
+  "gs-kattardyr"
+ ],
  "madurinn-thath": [
   "gs-madurinn-thath"
  ],
@@ -102,6 +114,9 @@
  ],
  "ymis-dyr": [
   "serverkefni5-julia-dyr"
+ ],
+ "dyrahringurinn": [
+  "gs-dyrahringurinn"
  ],
  "stjornufraedi-1-stjornur-reikistjornur-og-fleira": [
   "serverkefni5-julia-stjornufraedi"
