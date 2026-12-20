@@ -1,32 +1,26 @@
 # Röð glærusafna í daglegu spurningagerðinni (5 á dag frá 20.12.2026, sjá scripts/glaerusafn-dagleg.js).
 # Óskir nemenda (spurningaOskir) ganga fyrir; söfn sem þegar eru með spurningum (data/glaerusafn/spurningar.json) eru hoppuð yfir.
 heimspeki-heimspekingar
-fanar-heimsins
 100-fraeg-islensk-ljod
 merkir-islendingar-vinnugogn
 fuglar-ii-islenskir-varpfuglar
 fraegir-knattspyrnukappar
 fraegir-ithrottaleikvangar
-merki-bilaframleidenda
-hver-er-kaupstaduinn-uppfaert
 80-omissandi-ljod-i-870-1900
 biblian-og-kristinfraedi
 100-fraegar-uppfinningar
-hver-er-islenski-leikarinn-ppsx
 ithrottir-og-ithrottamot-pptm
 gjaldmidlar
 islensk-fjoll
 erlendir-myndlistamenn
 kongafolk-a-20-old
 hundategundir
-stef-ur-utvarpsthattum
 fraegir-tennisleikarar
 flugfelog
 umhverfis-jordina-a-80-stodum-ii
 fraegir-rithofundar
 fraegir-hershofdingjar
 lotukerfid
-haestu-tindar-heimsalfanna
 stormot-i-knattspyrnu
 fraegir-bilar
 umhverfis-jordina-a-80-stodum-i
@@ -36,7 +30,6 @@ jurtir-og-blom-i-i-islenskri-floru
 formula-1
 matur-vin
 gettu-betur-stiklur
-hver-er-hofundurinn
 merkir-islendingar-iii-1550-1843
 bergtegundir-steindir
 fraegir-golfarar
@@ -55,12 +48,10 @@ islenskar-thjodsogur
 heimsatlasinn-3-n-amerika
 lista-munasofn
 islandssagan-874-1900
-primatar
 fraeg-atvik-ur-ithrottasogunni
 fraeg-skip
 minnisvardar-og-utilistaverk-si
 tonskald-i-sigildri-tonlist
-20-oldin-i-myndum
 spendyr-ii-randyr
 fraegir-okuthorar-i-formulu-1
 avextir
@@ -71,11 +62,9 @@ fuglar-i-heimsfuglar
 skak-skakmenn
 matarheimshornid
 fanar-ii-asia
-kontrapunktur
 mannvirki-i
 nytjafiskar-vid-island
 islensk-ithrottasaga
-pasta
 islensk-sveitafelog
 islensk-bokmenntassaga-iii-1945-2019
 strid-atok
@@ -86,9 +75,7 @@ islensk-landafraedi-i-vestfirdingafjordungur
 erlendur-arkitektur
 biskupar-a-islandi
 stjornufraedi-2-konnun-geimsins
-hnetur
 kirkjur-islands
-kontrapunktur-i
 fridarverdlaunahafar-nobels
 bjarndyr
 krydd
@@ -151,7 +138,6 @@ islensk-fljot
 islendinga-sogurnar
 merkir-islendingar-vi-1944-1971
 spendyr-iv-nagdyr
-islenskir-thjodbuningar
 islensk-hofdingjasetur
 islenskir-arkitektar
 stjornarrad-islands
@@ -160,18 +146,15 @@ erlend-landafraedi-iii-eyjar
 erlendar-sjonvarpsthattaradir-ii-fra-2000
 kongar-drottningar-keisarar-ynjur-iii
 atomid
-lond-eftir-staerd
 islensk-bokmenntasaga-ii-1850-1945
 leidtogar-asiu
 ranadyr
-sogufraegar-byggingar-a-islandi
 erlend-daegurlog-3-1960-1970
 island-og-umheimurinn
 vedurfraedi
 fjallvegir-a-islandi
 islensk-bokmenntasaga-i-til-1850
 islandssaga-20-old
-vitar-a-islandi
 islenskir-sjonvarpsthaettir
 merkir-islendingar-ii-1261-1551
 fraeg-operu-og-tonlistarhus
@@ -181,7 +164,6 @@ landkonnudir
 honnunarsagan
 forsaetisradherrar-bretlands
 fornar-menningarborgir
-afangar
 seinni-heimsstyrjoldin
 islensk-bokmennta-landafraedi
 william-shakespeare
@@ -195,7 +177,6 @@ noregskonungatal
 evropskar-borgir-iii-thyskaland
 halldor-laxness
 pafar-sidustu-100-ar
-erlend-landafraedi-iv-heimshofin
 jonas-hallgrimsson
 kongar-drottningar-keisarar-ynjur-ii
 fraegar-bryr
@@ -207,7 +188,6 @@ kanslarar-thyskalands
 lundunir-i-vinnslu
 islensk-leikhussaga
 stiftamtmenn-landshofdingjar-radherrar-islands-hao
-eyjar-vid-island
 bubbi-morthens
 leidtogar-sudur-ameriku
 evropskar-borgir-v-bretland
@@ -245,13 +225,11 @@ evropskar-borgir-i-frakkland
 songleikir
 paris-la-ville-des-lumieres
 wolfgang-amadeus-mozart
-erlend-landafraedi-v-haestu-tindar-heimsalfanna
 aevintyri-grimm-braedra
 heimsatlasinn-4-s-amerika
 islenskir-operusongvarar
 rom-borgin-a-haedunum-sjo
 disneyheimur-mikka-felaga
-riki-i-evropu-herud
 islenskar-barnabaekur
 megas
 tolvuleikir-pptm
@@ -260,3 +238,26 @@ ludwig-van-beethoven
 astrid-lindgren
 landnamsmenn-a-islandi
 kalli-kanina-vinir
+# Myndasöfn með litlum sem engum texta (minna en 1500 stafir) - sleppt í daglegu spurningagerðinni:
+# fanar-heimsins
+# merki-bilaframleidenda
+# hver-er-kaupstaduinn-uppfaert
+# hver-er-islenski-leikarinn-ppsx
+# stef-ur-utvarpsthattum
+# haestu-tindar-heimsalfanna
+# hver-er-hofundurinn
+# primatar
+# 20-oldin-i-myndum
+# kontrapunktur
+# pasta
+# hnetur
+# kontrapunktur-i
+# islenskir-thjodbuningar
+# lond-eftir-staerd
+# sogufraegar-byggingar-a-islandi
+# vitar-a-islandi
+# afangar
+# erlend-landafraedi-iv-heimshofin
+# eyjar-vid-island
+# erlend-landafraedi-v-haestu-tindar-heimsalfanna
+# riki-i-evropu-herud

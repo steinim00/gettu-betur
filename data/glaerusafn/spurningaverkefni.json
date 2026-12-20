@@ -12,6 +12,15 @@
  "forsaetisradherrar-islands": [
   "serverkefni5-julia-forsaetisradherrar"
  ],
+ "merkir-islendingar-vinnugogn": [
+  "gs-merkir-islendingar-vinnugogn"
+ ],
+ "merkir-islendingar-ii-1261-1551": [
+  "gs-merkir-islendingar-vinnugogn"
+ ],
+ "merkir-islendingar-iii-1550-1843": [
+  "gs-merkir-islendingar-vinnugogn"
+ ],
  "stjornmalasaga-island": [
   "serverkefni5-julia-stjornmal"
  ],
@@ -29,6 +38,18 @@
  ],
  "truarbrogd-almennt-yfirlit": [
   "serverkefni4-julia"
+ ],
+ "80-omissandi-ljod-i-870-1900": [
+  "gs-100-fraeg-islensk-ljod"
+ ],
+ "80-omissandi-ljod-ii-1900-2018": [
+  "gs-100-fraeg-islensk-ljod"
+ ],
+ "100-fraeg-islensk-ljod": [
+  "gs-100-fraeg-islensk-ljod"
+ ],
+ "islensk-ljodlist-i": [
+  "gs-100-fraeg-islensk-ljod"
  ],
  "islensk-myndlistarsaga": [
   "serverkefni5-julia-myndlist"
@@ -64,6 +85,9 @@
  "eldfjoll": [
   "gs-eldfjoll"
  ],
+ "fuglar-ii-islenskir-varpfuglar": [
+  "gs-fuglar-ii-islenskir-varpfuglar"
+ ],
  "jardfraedi": [
   "serverkefni5-julia-jardfraedi"
  ],
@@ -93,5 +117,8 @@
  ],
  "ordbragd": [
   "serverkefni5-julia-ordbragd"
+ ],
+ "fraegir-knattspyrnukappar": [
+  "gs-fraegir-knattspyrnukappar"
  ]
 }
