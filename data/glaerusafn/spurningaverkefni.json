@@ -1,8 +1,10 @@
 {
  "althingismannatal": [
+  "gs-althingismannatal",
   "serverkefni4-hinrik"
  ],
  "belle-epoque-island": [
+  "gs-belle-epoque-island",
   "gs-belle-epoque-utlond-1990-2015",
   "serverkefni5-julia-belle-epoque"
  ],
@@ -32,6 +34,15 @@
  ],
  "girls-just-wanna-have-fun": [
   "serverkefni5-julia-konur"
+ ],
+ "keisarar-romar": [
+  "gs-keisarar-romar"
+ ],
+ "merkileg-artol-i-mannkynssogunni-i": [
+  "gs-merkileg-artol-i-mannkynssogunni-i"
+ ],
+ "biblian-og-kristinfraedi": [
+  "gs-biblian-og-kristinfraedi"
  ],
  "grisk-romversk-godafraedi": [
   "julia-gudir"
@@ -95,6 +106,9 @@
  ],
  "islensk-daegurtonlist-ii": [
   "serverkefni4-hekla"
+ ],
+ "100-fraegar-uppfinningar": [
+  "gs-100-fraegar-uppfinningar"
  ],
  "islenskir-visindamenn": [
   "wCC28TzKy7aQUGV9zREM"
@@ -163,8 +177,17 @@
  "enska-knattspyrnan-2019-2020": [
   "gs-enska-knattspyrnan-2019-2020"
  ],
+ "fraegir-ithrottaleikvangar": [
+  "gs-fraegir-ithrottaleikvangar"
+ ],
  "island-a-sumar-olympiuleikunum": [
   "hinrik-olympiuleikar"
+ ],
+ "ithrottir-og-ithrottamot-pptm": [
+  "gs-ithrottir-og-ithrottamot-pptm"
+ ],
+ "gjaldmidlar": [
+  "gs-gjaldmidlar"
  ],
  "heimspeki-heimspekingar": [
   "gs-heimspeki-heimspekingar"

@@ -1,8 +1,10 @@
 {
  "althingismannatal": [
+  "Alþingismannatal",
   "Alþingismannatal"
  ],
  "belle-epoque-island": [
+  "Belle époque – Ísland",
   "Belle époque - Útlönd 1990-2015",
   "Belle époque – Ísland 1990–2010"
  ],
@@ -35,10 +37,15 @@
   "Girls just wanna have fun"
  ],
  "keisarar-romar": [
-  "Fyrstu sex keisarar Rómar og merkileg ártöl I"
+  "Fyrstu sex keisarar Rómar og merkileg ártöl I",
+  "Keisarar Rómar"
  ],
  "merkileg-artol-i-mannkynssogunni-i": [
+  "Merkileg ártöl í mannkynssögunni I",
   "Fyrstu sex keisarar Rómar og merkileg ártöl I"
+ ],
+ "biblian-og-kristinfraedi": [
+  "Biblían og kristinfræði"
  ],
  "grisk-romversk-godafraedi": [
   "Grísku og rómversku guðirnir"
@@ -121,6 +128,9 @@
  "islensk-daegurtonlist-ii": [
   "Íslensk dægurtónlist II (1980–2010)"
  ],
+ "100-fraegar-uppfinningar": [
+  "100 frægar uppfinningar"
+ ],
  "islenskir-visindamenn": [
   "Vísindasaga"
  ],
@@ -192,12 +202,21 @@
  "enska-knattspyrnan-2019-2020": [
   "Enska knattspyrnan 2019-2020"
  ],
+ "fraegir-ithrottaleikvangar": [
+  "Frægir íþróttaleikvangar"
+ ],
  "island-a-sumar-olympiuleikunum": [
   "Ísland á sumarólympíuleikunum",
   "Svipmyndir af sumarólympíuleikum"
  ],
+ "ithrottir-og-ithrottamot-pptm": [
+  "Íþróttir og íþróttamót"
+ ],
  "svipmyndir-af-sumar-olympium": [
   "Svipmyndir af sumarólympíuleikum"
+ ],
+ "gjaldmidlar": [
+  "Gjaldmiðlar"
  ],
  "heimspeki-heimspekingar": [
   "Heimspeki & heimspekingar"
