@@ -38,6 +38,9 @@
  "keisarar-romar": [
   "gs-keisarar-romar"
  ],
+ "kongafolk-a-20-old": [
+  "gs-kongafolk-a-20-old"
+ ],
  "merkileg-artol-i-mannkynssogunni-i": [
   "gs-merkileg-artol-i-mannkynssogunni-i"
  ],
@@ -49,6 +52,9 @@
  ],
  "truarbrogd-almennt-yfirlit": [
   "serverkefni4-julia"
+ ],
+ "islensk-fjoll": [
+  "gs-islensk-fjoll"
  ],
  "80-omissandi-ljod-i-870-1900": [
   "gs-100-fraeg-islensk-ljod"
@@ -141,6 +147,9 @@
  "fuglar-ii-islenskir-varpfuglar": [
   "gs-fuglar-ii-islenskir-varpfuglar"
  ],
+ "hundategundir": [
+  "gs-hundategundir"
+ ],
  "hvalir-vid-island": [
   "gs-hvalir-vid-island"
  ],
@@ -180,11 +189,17 @@
  "fraegir-ithrottaleikvangar": [
   "gs-fraegir-ithrottaleikvangar"
  ],
+ "fraegir-tennisleikarar": [
+  "gs-fraegir-tennisleikarar"
+ ],
  "island-a-sumar-olympiuleikunum": [
   "hinrik-olympiuleikar"
  ],
  "ithrottir-og-ithrottamot-pptm": [
   "gs-ithrottir-og-ithrottamot-pptm"
+ ],
+ "flugfelog": [
+  "gs-flugfelog"
  ],
  "gjaldmidlar": [
   "gs-gjaldmidlar"
