@@ -2,39 +2,41 @@
 // svo til baka-hnappurinn og hlekkir virka.
 import { stada, vista, nullstilla, hladaYfirlit, safnid, hladaStokk, spurningar, biolisti, hverEr, myndaslod } from "./gogn.js";
 import { ros } from "./teikningar.js";
+import { stjornbord, stjornsmellur, stjornleit, teiknaUthlutun } from "./stjorn.js";
 import { hljod, rolegt, litur, framhlid, spila, synaHeim, skilabod, laus, lokaSpurningu } from "./leikur.js";
 
 const TAKN = {
   heim: '<path d="M12 2 1 12h3v10h6v-6h4v6h6V12h3z"/>', verkefni: '<path d="M3 5l9-3 2 5H9a2 2 0 0 0-2 2v9l-2 .7zM9 8h11a1.500 1.500 0 0 1 1.500 1.500v11A1.500 1.500 0 0 1 20 22H9z"/>', glaerur: '<path fill-rule="evenodd" d="M2 4h20v16H2zM5 17h14l-5-7-3 4-2-2zM8 7a1.800 1.800 0 1 0 .01 0z"/>',
   glosur: '<path d="M16 2l6 6L9 21l-7 1 1-7z"/>', ahugavert: '<path d="M12 1l3 7.500 8 .6-6 5.200 2 7.900L12 18l-7 4.200 2-7.900-6-5.200 8-.6z"/>', bio: '<path fill-rule="evenodd" d="M2 4h20v16H2zM4 6v2h2V6zM4 11v2h2v-2zM4 16v2h2v-2zM18 6v2h2V6zM18 11v2h2v-2zM18 16v2h2v-2zM10 8.500v7l6-3.500z"/>', hverer: '<path d="M12 2a5.500 5.500 0 1 1-.01 0zM1.500 23c0-6 4-9 10.500-9s10.500 3 10.500 9z"/>',
+  stjorn: '<path d="M3 13h5v8H3zM10 3h5v18h-5zM17 8h5v13h-5z"/>', elding: '<path d="M14 0 3 14h7l-2 10L21 9h-8z"/>',
   sjonvarp: '<path fill-rule="evenodd" d="M8 1l4 4 4-4 1.500 1.500L14.500 5.500H22V20H2V5.500h7.500l-3-3zM4.500 8v9.500h11V8zM18 9v2h2V9zM18 13v2h2v-2z"/>', spila: '<path fill-rule="evenodd" d="M4 4h16a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM10 8v8l6.500-4z"/>', hljodnemi: '<path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4zM5 10h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.900V20h4v2H7v-2h4v-3.100A7 7 0 0 1 5 10z"/>'
 };
 const takn = (n) => `<svg class="takn" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${TAKN[n]}</svg>`;
-const SIDUR = [["heim", "Heim"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["glosur", "Glósur"], ["ahugavert", "Áhugavert"], ["bio", "Bíólisti"], ["hverer", "Hver er"]];
+const SIDUR = [["heim", "Heim"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["glosur", "Glósur"], ["ahugavert", "Áhugavert"], ["bio", "Bíólisti"], ["hverer", "Hver er"], ["stjorn", "Stjórnborð"]];
 const LITIR = ["#0b7a4c", "#2350d8", "#c62b24", "#7a2f9e", "#d22f6c", "#c4500a", "#0a7280"], lit = (i) => LITIR[i % LITIR.length];
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const stadla = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 // Á síðunni sjálfri koma hlekkirnir úr gagnagrunninum. Hér er sama efni, með myndunum úr images/ahugavert.
-// [flokkur, titill, mynd, slóð ef hún er þekkt]
+// [flokkur, titill, mynd, slóð]
 const HLEKKIR = [
   ["Gamlar keppnir", "Gettu betur 2025", "ruv-2025", "https://www.ruv.is/sjonvarp/spila/gettu-betur/37029/b14ban"],
-  ["Gamlar keppnir", "Gettu betur 2023", "ruv-2023", ""],
-  ["Gamlar keppnir", "Gettu betur 2022", "ruv-2022", ""],
-  ["Gamlar keppnir", "Gettu betur 2021", "ruv-2021", ""],
-  ["Gamlar keppnir", "Gettu betur 2020", "ruv-2020", ""],
-  ["Gamlar keppnir", "Gettu betur 2019", "ruv-2019", ""],
-  ["Gamlar keppnir", "Gettu betur 2018", "ruv-2018", ""],
-  ["Gamlar keppnir", "Gettu betur 2017", "ruv-2017", ""],
-  ["Gamlar keppnir", "Gettu betur 2016", "ruv-2016", ""],
-  ["Gamlar keppnir", "Gettu betur 2015", "ruv-2015", ""],
+  ["Gamlar keppnir", "Gettu betur 2023", "ruv-2023", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2023/34075/a4urlj"],
+  ["Gamlar keppnir", "Gettu betur 2022", "ruv-2022", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2022/32260/9jkv21"],
+  ["Gamlar keppnir", "Gettu betur 2021", "ruv-2021", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2021/30942/972nv1"],
+  ["Gamlar keppnir", "Gettu betur 2020", "ruv-2020", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2020/29059/8l439h"],
+  ["Gamlar keppnir", "Gettu betur 2019", "ruv-2019", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2019/27854/89kbn1"],
+  ["Gamlar keppnir", "Gettu betur 2018", "ruv-2018", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2018/25763/7lm7ph"],
+  ["Gamlar keppnir", "Gettu betur 2017", "ruv-2017", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2017/24061/75eqmh"],
+  ["Gamlar keppnir", "Gettu betur 2016", "ruv-2016", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2016/21247/6ak27h"],
+  ["Gamlar keppnir", "Gettu betur 2015", "ruv-2015", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2015/19766/5sg3b2"],
   ["Gamlar keppnir", "Gettu betur 2003", "ruv-2003", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2003/70344/kur943"],
   ["Gamlar keppnir", "Gettu betur 2002", "ruv-2002", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2002/88427/qb9oti"],
   ["Gamlar keppnir", "Gettu betur 2000", "ruv-2000", "https://www.ruv.is/sjonvarp/spila/gettu-betur-2000/29849/8sl64h"],
   ["Gamlar keppnir", "Gettu betur 1999", "ruv-1999", "https://www.ruv.is/sjonvarp/spila/gettu-betur-1999/29848/8sksc7"],
-  ["YouTube", "Geography Now", "geography-now", ""],
-  ["YouTube", "OverSimplified", "oversimplified", ""],
-  ["YouTube", "Great Art Explained", "great-art-explained", ""],
-  ["YouTube", "Great Books Explained", "great-books-explained", ""],
+  ["YouTube", "Geography Now", "geography-now", "https://www.youtube.com/@GeographyNow"],
+  ["YouTube", "OverSimplified", "oversimplified", "https://www.youtube.com/@OverSimplified"],
+  ["YouTube", "Great Art Explained", "great-art-explained", "https://www.youtube.com/@GreatArtExplained"],
+  ["YouTube", "Great Books Explained", "great-books-explained", "https://www.youtube.com/@greatbooksexplained371"],
   ["YouTube", "History Matters", "history-matters", "https://www.youtube.com/@HistoryMatters"],
   ["YouTube", "Horrible Histories", "horrible-histories", "https://www.youtube.com/@HorribleHistoriesOfficial"],
   ["Hlaðvörp", "Í ljósi sögunnar", "i-ljosi-sogunnar", "https://open.spotify.com/show/4z956m0MLbaecUeSjlJmw2"],
@@ -52,7 +54,7 @@ export function stillaSidur(app) {
   const merki = (tegund, i, a, ja, nei) => `<button class="gera" data-${tegund}="${h(i)}" aria-pressed="${a}">${a ? ja : nei}</button>`;
   let siad = { leit: "", flokkur: "Allt", fjoldi: 24, bio: "Allar" };
 
-  const glaeruspil = (s) => tvihlida(litur(s), `<span class="nafn L">${h(s.titill)}</span>${s.mynd && myndaslod(s.mynd) ? `<img src="${h(myndaslod(s.mynd))}" alt="" loading="lazy">` : `<span class="stafur"><svg viewBox="0 0 100 100" aria-hidden="true">${ros(50, 50, 46, "#ffcb1f")}</svg></span>`}<span class="smatt">${s.fjoldi} glærur</span>`, `<span class="L nafn">${h(s.titill)}</span><p>${h(s.flokkur.replace("/", ", "))}</p><button class="gera" data-slod="glaerur/${h(s.slug)}">Skoða glærur</button>${merki("hond", s.slug, stada.hond.includes(s.slug), "Á hendi", "Setja á hendi")}`);
+  const glaeruspil = (s) => tvihlida(litur(s), `<span class="nafn L">${h(s.titill)}</span>${s.mynd && myndaslod(s.mynd) ? `<img src="${h(myndaslod(s.mynd))}" alt="" loading="lazy">` : `<span class="stafur"><svg viewBox="0 0 100 100" aria-hidden="true">${ros(50, 50, 46, "#ffcb1f")}</svg></span>`}<span class="smatt">${s.fjoldi} glærur</span>`, `<span class="L nafn">${h(s.titill)}</span><p>${h(s.flokkur.replace("/", ", "))}</p><button class="gera" data-slod="glaerur/${h(s.slug)}">Skoða glærur</button>${merki("hond", s.slug, stada.hond.includes(s.slug), "Á hendi", "Setja á hendi")}${merki("hradi", s.slug, stada.hradi.includes(s.slug), "Í hraðapakka", "Setja í hraðapakka")}`);
   async function teiknaGlaerur() {
     const l = stadla(siad.leit.trim()), v = (await hladaYfirlit()).filter((s) => (siad.flokkur === "Allt" || s.flokkur.split("/")[0] === siad.flokkur) && (!l || stadla(s.titill + " " + s.flokkur).includes(l)));
     q("#glnet").innerHTML = v.slice(0, siad.fjoldi).map(glaeruspil).join(""); q("#fundust").textContent = v.length ? `${v.length} glærusöfn` : "Ekkert glærusafn fannst. Prófaðu styttra orð eða annan flokk."; q(".fleiri").hidden = v.length <= siad.fjoldi;
@@ -60,15 +62,16 @@ export function stillaSidur(app) {
   const S = {
     async verkefni() {
       const sofn = stada.hond.map(safnid).filter(Boolean), alls = await Promise.all(sofn.map((s) => spurningar(s.slug).then((x) => x.length, () => 0)));
-      return `<h1>Verkefni</h1><p class="undir">Spilin sem þú ert með á hendi. Bættu við úr glærunum</p><div class="net verk">${sofn.map((s, i) => { const u = Math.min(alls[i], (stada.unnid[s.slug] || []).length), p = alls[i] ? Math.ceil((u / alls[i]) * 5) : 0, buid = alls[i] && u === alls[i]; return `<article class="verk1 ${buid ? "buid" : ""}"><button class="stort" data-spila="${h(s.slug)}" aria-label="Spila ${h(s.titill)}"><span class="spil"><span class="i"><span class="h">${framhlid(s)}</span></span></span></button><div class="pinnar" aria-hidden="true">${[0, 1, 2, 3, 4].map((x) => `<i class="${x < p ? "a" : ""}"></i>`).join("")}</div><div class="stada">${buid ? "Búið!" : `${u} af ${alls[i]} unnin`}</div><button class="fjarl" data-hond="${h(s.slug)}" data-ur="1">Taka úr</button></article>`; }).join("") || "<p>Þú ert ekki með nein spil.</p>"}</div><h2>Allt í bland</h2><article class="sp breitt"><div class="fr"><div class="stafli" aria-hidden="true"><i></i><i></i><i>${takn("ahugavert")}</i></div><div><div class="L">Hraðaspurningar</div><div>Tíu spurningar, blandað úr öllum spilunum</div></div><button class="takki" data-spila="*" ${sofn.length ? "" : "disabled"}>Byrja</button></div></article><div class="fotur">Þetta er demó. Framvindan geymist bara í þessum vafra. <a href="../leikur.html">Opna síðuna eins og hún er núna</a><br><button class="lina-takki" id="hreinsa">Byrja demóið upp á nýtt</button></div>`;
+      return `<h1>Verkefni</h1><p class="undir">Spilin sem þú ert með á hendi. Bættu við úr glærunum</p><div class="net verk">${sofn.map((s, i) => { const u = Math.min(alls[i], (stada.unnid[s.slug] || []).length), p = alls[i] ? Math.ceil((u / alls[i]) * 5) : 0, buid = alls[i] && u === alls[i]; return `<article class="verk1 ${buid ? "buid" : ""}"><button class="stort" data-spila="${h(s.slug)}" aria-label="Spila ${h(s.titill)}"><span class="spil"><span class="i"><span class="h">${framhlid(s)}</span></span></span></button><div class="pinnar" aria-hidden="true">${[0, 1, 2, 3, 4].map((x) => `<i class="${x < p ? "a" : ""}"></i>`).join("")}</div><div class="stada">${buid ? "Búið!" : `${u} af ${alls[i]} unnin`}</div><button class="fjarl" data-hond="${h(s.slug)}" data-ur="1">Taka úr</button></article>`; }).join("") || "<p>Þú ert ekki með nein spil.</p>"}</div><h2>Hraðapakki</h2><article class="sp breitt"><div class="fr"><div class="stafli" aria-hidden="true"><i></i><i></i><i>${takn("elding")}</i></div><div><div class="L">Hraðapakki</div><div>25 spurningar úr ${stada.hradi.length} söfnum. Þú velur söfnin í Glærum</div></div><button class="takki" data-spila="hradapakki" ${stada.hradi.length ? "" : "disabled"}>Byrja</button></div></article><div class="fotur">Þetta er demó. Framvindan geymist bara í þessum vafra. <a href="../leikur.html">Opna síðuna eins og hún er núna</a><br><button class="lina-takki" id="hreinsa">Byrja demóið upp á nýtt</button></div>`;
     },
     async glaerur(slug) {
       if (slug) return skodari(slug);
       const fl = ["Allt", ...new Set((await hladaYfirlit()).map((s) => s.flokkur.split("/")[0]))];
       return `<h1>Glærur</h1><div class="leit"><label class="sr" for="leit">Leita í glærum</label><input id="leit" type="search" placeholder="Leita, t.d. eldfjöll" value="${h(siad.leit)}"><div class="flisar" role="group" aria-label="Flokkar">${fl.map((f) => `<button aria-pressed="${f === siad.flokkur}" data-flokkur="${h(f)}">${h(f)}</button>`).join("")}</div></div><p class="undir" id="fundust" aria-live="polite"></p><div class="net" id="glnet"></div><button class="takki fleiri">Sýna fleiri</button>`;
     },
+    stjorn: (undir) => stjornbord(undir),
     glosur: () => `<h1>Glósur</h1><div class="glos"><article class="sp blokk" style="--c:#0b7a4c"><div class="fr"><label class="L" for="blokk">Minnisblaðið mitt</label><textarea id="blokk" placeholder="Skrifaðu glósurnar þínar hér"></textarea></div></article><div><h2>Þarf að rifja upp</h2>${stada.missti.length ? `<div class="net glnet">${stada.missti.map((m, i) => tvihlida(lit(i), `<span class="nafn L">${h(safnid(m.slug)?.titill)}</span>${m.mynd ? `<img src="${h(myndaslod(m.mynd))}" alt="" loading="lazy">` : ""}<span class="smatt">${h(m.texti)}</span>`, `<span class="L nafn">${h(m.svar)}</span><p>${h(m.texti)}</p>`)).join("")}</div>` : "<p>Spilin sem þú missir af safnast hingað.</p>"}</div></div>`,
-    ahugavert: () => `<h1>Áhugavert efni</h1><p class="undir">Merktu við það sem þú ætlar að taka</p>${[...new Set(HLEKKIR.map((x) => x[0]))].map((f, j) => `<h2>${f}</h2><div class="net ah">${HLEKKIR.filter((x) => x[0] === f).map(([, n, m, slod]) => `<article class="sp" style="--c:${["#2350d8", "#c62b24", "#7a2f9e"][j]}"><div class="fr"><img src="${h(myndaslod(`images/ahugavert/${m}.jpg`))}" alt="" loading="lazy"><span class="nafn L">${h(n)}</span><div class="tveir">${slod ? `<a class="gera" href="${h(slod)}" target="_blank" rel="noopener">Opna</a>` : ""}${merki("tek", n, stada.tek.includes(n), "Tek þetta", "Ætla að taka")}</div></div></article>`).join("")}</div>`).join("")}`,
+    ahugavert: () => `<h1>Áhugavert efni</h1><p class="undir">Merktu við það sem þú ætlar að taka</p>${[...new Set(HLEKKIR.map((x) => x[0]))].map((f, j) => `<h2>${f}</h2><div class="net ah">${HLEKKIR.filter((x) => x[0] === f).map(([, n, m, slod]) => `<article class="sp" style="--c:${["#2350d8", "#c62b24", "#7a2f9e"][j]}"><div class="fr"><img src="${h(myndaslod(`images/ahugavert/${m}.jpg`))}" alt="" loading="lazy"><span class="nafn L">${h(n)}</span><div class="tveir"><a class="gera" href="${h(slod)}" target="_blank" rel="noopener" aria-label="Opna ${h(n)}">Opna</a>${merki("tek", n, stada.tek.includes(n), "Tek þetta", "Ætla að taka")}</div></div></article>`).join("")}</div>`).join("")}`,
     async bio() {
       const l = await biolisti(), v = l.filter((m) => siad.bio === "Allar" || m.flokkar.includes(siad.bio));
       return `<h1>Bíólisti</h1><p class="undir"><b class="L" id="sedtala">${stada.sed.length}</b> af ${l.length} séðar. Snúðu spili til að sjá meira</p><div class="leit"><div class="flisar" role="group" aria-label="Flokkar">${["Allar", ...new Set(l.flatMap((m) => m.flokkar))].map((f) => `<button aria-pressed="${f === siad.bio}" data-bio="${h(f)}">${h(f)}</button>`).join("")}</div></div><div class="net bio">${v.map((m, i) => { const p = m.plagat && myndaslod(m.plagat), sed = stada.sed.includes(m.titill); return tvihlida(lit(i + 1), `<span class="nafn L">${h(m.titill)}</span>${p ? `<img class="plakat" src="${h(p)}" alt="" loading="lazy">` : '<span class="filma" aria-hidden="true"></span>'}<span class="ar L">${m.ar}</span><span class="smatt">${h(m.islenskt)}</span><span class="einkunn">${takn("ahugavert")} ${String((+m.einkunn).toFixed(1)).replace(".", ",")}</span><span class="sedst L">Séð</span>`, `<span class="L nafn">${h(m.titill)}</span><p>${h(m.lysing)}</p><p>${Math.floor(m.minutur / 60)} klst ${m.minutur % 60} mín</p>${merki("sed", m.titill, sed, "Búin(n) að sjá", "Merkja séða")}`, sed ? "sed" : ""); }).join("")}</div>`;
@@ -93,12 +96,13 @@ export function stillaSidur(app) {
   /* ---------- Leiðir ---------- */
   const gefa = () => { if (rolegt.matches) return; const r = sida.getBoundingClientRect(); [...sida.querySelectorAll(".net .sp,.verk1,.blokk")].slice(0, 12).forEach((e, i) => { const b = e.getBoundingClientRect(); if (b.top > r.bottom) return; e.animate([{ transform: `translate(${r.left + r.width / 2 - b.left - b.width / 2}px,${r.bottom - b.top + 60}px) rotate(${i % 2 ? 35 : -35}deg)` }, { transform: "none" }], { duration: 460, delay: i * 45, fill: "backwards", easing: "cubic-bezier(.2,1.15,.4,1)" }); }); };
   let beidni = 0;
-  async function leid() {
+  async function leid(kyrr) {
+    kyrr = kyrr === true; const skrun = sida.scrollTop;
     const [n, undir] = decodeURIComponent(location.hash.slice(1) || "heim").split("/"), v = S[n] ? n : "heim", min = ++beidni; valm.hidden = true; app.dataset.sida = v; gl = null; lokaSpurningu();
     heim.hidden = v !== "heim"; sida.hidden = v === "heim"; if (v === "heim") { document.title = "Spilin – Gettu betur demó"; return synaHeim(); }
-    document.title = `${SIDUR.find((s) => s[0] === v)[1]} – Gettu betur demó`; sida.innerHTML = `<div class="haus">${haus(v)}</div><main class="efni s-${v}"></main>`; sida.scrollTop = 0; let t;
+    document.title = `${SIDUR.find((s) => s[0] === v)[1]} – Gettu betur demó`; if (!kyrr) { sida.innerHTML = `<div class="haus">${haus(v)}</div><main class="efni s-${v}"></main>`; sida.scrollTop = 0; } let t;
     try { t = await S[v](undir); } catch (e) { console.error(e); t = `<h1>Náði ekki í síðuna</h1><p>Athugaðu netsambandið og reyndu aftur.</p><button class="takki" data-slod="heim">Heim</button>`; }
-    if (min !== beidni) return; q("main").innerHTML = t; if (v === "glaerur" && !undir) await teiknaGlaerur(); if (gl) synaGlaeru(0); if (v === "glosur") q("#blokk").value = stada.glosur; gefa();
+    if (min !== beidni) return; q("main").innerHTML = t; if (v === "glaerur" && !undir) await teiknaGlaerur(); if (gl) synaGlaeru(0); if (q("#nemhond")) teiknaUthlutun(sida); { const f = q(".stfl"), v2 = f && q('[aria-pressed="true"]', f); if (v2) f.scrollLeft = v2.offsetLeft - f.offsetLeft - 60; } if (v === "glosur") q("#blokk").value = stada.glosur; kyrr ? (sida.scrollTop = skrun) : gefa();
   }
   addEventListener("hashchange", leid);
   const fara = (s) => { if (decodeURIComponent(location.hash.slice(1) || "heim") === s) leid(); else location.hash = s; };
@@ -108,8 +112,10 @@ export function stillaSidur(app) {
   app.addEventListener("click", async (ev) => {
     const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
     if (d.slod) return fara(d.slod);
+    if (d.hattasem) { stada.sem = ""; vista(); return fara("stjorn"); }
+    if (stjornsmellur(b, { fara, rot: sida, endurteikna: () => leid(true) })) return;
     if (b.classList.contains("valbtn")) { const o = valm.hidden; if (o) valm.innerHTML = `<button class="valbtn loka">Loka</button><div class="valnet">${SIDUR.map(([i, n], j) => `<button data-slod="${i}" style="--c:${lit(j)};--r:${j % 2 ? 1.5 : -1.5}deg" ${app.dataset.sida === i ? 'aria-current="page"' : ""}>${takn(i)}<span class="L">${n}</span></button>`).join("")}</div>`; valm.hidden = !o; if (o) { hljod("spil"); q("[data-slod]", valm).focus(); if (!rolegt.matches) valm.querySelectorAll("[data-slod]").forEach((e, i) => e.animate([{ transform: "translateY(110vh) rotate(20deg)" }, { transform: "rotate(var(--r))" }], { duration: 420, delay: i * 35, fill: "backwards", easing: "cubic-bezier(.2,1.2,.4,1)" })); } return; }
-    if (d.spila) { location.hash = "heim"; await new Promise((r) => setTimeout(r, 60)); if (laus()) d.spila === "*" ? spila([...stada.hond], "Hraðaspurningar") : spila([d.spila]); return; }
+    if (d.spila) { location.hash = "heim"; await new Promise((r) => setTimeout(r, 60)); if (laus()) spila([d.spila]); return; }
     if (b.classList.contains("fr")) return snua(b.closest(".sp"), true);
     if (b.classList.contains("snuabtn")) return snua(b.closest(".sp"), false);
     if (d.fletta) return fletta(+d.fletta);
@@ -117,13 +123,14 @@ export function stillaSidur(app) {
     if (d.bio) { siad.bio = d.bio; return leid(); }
     if (b.classList.contains("fleiri")) { siad.fjoldi += 24; return teiknaGlaerur(); }
     if (b.id === "hreinsa") { if (!d.viss) { d.viss = 1; b.textContent = "Ýttu aftur til að eyða framvindunni"; return; } nullstilla(); skilabod("Demóið er eins og nýtt"); return leid(); }
+    if (d.hradi) { if (!stada.hradi.includes(d.hradi)) { let n = 0; try { n = (await spurningar(d.hradi)).length; } catch { return skilabod("Náði ekki í glærurnar. Reyndu aftur."); } if (n < 4) return skilabod("Þetta safn hefur of fáar merktar myndir til að spila."); } const inn = vixla(stada.hradi, d.hradi); hljod(inn ? "rett" : "spil"); b.setAttribute("aria-pressed", inn); b.textContent = inn ? "Í hraðapakka" : "Setja í hraðapakka"; return; }
     if (d.hond) {
       if (!stada.hond.includes(d.hond)) { let n = 0; try { n = (await spurningar(d.hond)).length; } catch { return skilabod("Náði ekki í glærurnar. Reyndu aftur."); } if (n < 4) return skilabod("Þetta safn hefur of fáar merktar myndir til að spila."); }
       const inn = vixla(stada.hond, d.hond); hljod(inn ? "rett" : "spil"); if (d.ur) return leid(); b.setAttribute("aria-pressed", inn); b.textContent = inn ? "Á hendi" : "Setja á hendi"; return;
     }
     for (const [k, ja, nei] of [["tek", "Tek þetta", "Ætla að taka"], ["sed", "Búin(n) að sjá", "Merkja séða"]]) if (d[k]) { const a = vixla(stada[k], d[k]); b.setAttribute("aria-pressed", a); b.textContent = a ? ja : nei; hljod(a ? "rett" : "spil"); if (k === "sed") { b.closest(".sp").classList.toggle("sed", a); q("#sedtala").textContent = stada.sed.length; } }
   });
-  app.addEventListener("input", (e) => { if (e.target.id === "leit") { siad.leit = e.target.value; siad.fjoldi = 24; teiknaGlaerur(); } if (e.target.id === "blokk") { stada.glosur = e.target.value; vista(); } });
+  app.addEventListener("input", (e) => { if (e.target.id === "leit") { siad.leit = e.target.value; siad.fjoldi = 24; teiknaGlaerur(); } if (e.target.id === "stleit") stjornleit(e.target.value, sida); if (e.target.id === "blokk") { stada.glosur = e.target.value; vista(); } });
   addEventListener("keydown", (e) => { if (e.key === "Escape") valm.hidden = true; if (gl && !e.target.matches("input,textarea")) { if (e.key === "ArrowRight") fletta(1); if (e.key === "ArrowLeft") fletta(-1); } });
   leid();
 }

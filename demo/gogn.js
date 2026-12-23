@@ -8,7 +8,7 @@ const saekja = async (slod) => { if (pakki) return pakki.skrar[slod]; const s = 
 
 /* ---------- Geymsla í vafranum ---------- */
 const LYKILL = "gb-demo-spilin", UPPHAF = ["eldfjoll", "borgir-a-nordurlondum", "fraeg-skip", "fraegar-bryr", "fraegir-bilar", "hvalir-vid-island", "ostar", "hljodfaeri-sinfo"];
-const nytt = () => ({ hond: [...UPPHAF], unnid: {}, svorud: 0, rett: 0, missti: [], glosur: "", sed: [], tek: [] });
+const nytt = () => ({ hond: [...UPPHAF], hradi: [...UPPHAF], nem: { Anna: ["eldfjoll", "fraeg-skip", "ostar"], Birkir: ["borgir-a-nordurlondum", "fraegir-bilar", "hvalir-vid-island", "fraegar-bryr"], Sunna: ["hljodfaeri-sinfo", "fraegar-bryr", "eldfjoll", "ostar", "hvalir-vid-island"] }, sem: "", ytt: [], prof: {}, profBuin: [], unnid: {}, svorud: 0, rett: 0, missti: [], glosur: "", sed: [], tek: [] });
 export let stada = nytt();
 try { stada = { ...stada, ...JSON.parse(localStorage.getItem(LYKILL) || "{}") }; } catch { /* byrjað upp á nýtt */ }
 export const vista = () => { try { localStorage.setItem(LYKILL, JSON.stringify(stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };
@@ -17,13 +17,14 @@ export const nullstilla = () => { stada = nytt(); vista(); };
 /* ---------- Glærusöfn ---------- */
 let yfirlit; const stokkar = new Map();
 export const hladaYfirlit = async () => (yfirlit ??= (await saekja("data/glaerusafn/index.json")).stokkar);
-export const safnid = (slug) => yfirlit.find((s) => s.slug === slug);
+export const HRADI = { slug: "hradapakki", titill: "Hraðapakki", flokkur: "Hraðapakki" };
+export const safnid = (slug) => slug === HRADI.slug ? HRADI : yfirlit.find((s) => s.slug === slug);
 export async function hladaStokk(slug) { if (!stokkar.has(slug)) stokkar.set(slug, await saekja(`data/glaerusafn/${slug}.json`)); return stokkar.get(slug); }
 
 /* ---------- Spurningar ---------- */
 // Spurningabankarnir eru bak við innskráningu og eiga ekki heima í opnu demói. Hér eru myndaspurningar
 // búnar til úr glærunum sjálfum, og fáeinar sýnispurningar fyrir teiknuðu spilin.
-const SYNI = {
+export const SYNI = {
   eldfjoll: [["Hvaða eldfjall gróf borgina Pompeii árið 79?", "Vesúvíus"], ["Á hvaða eyju er eldfjallið Etna?", "Sikiley"], ["Hvaða gos stöðvaði flugumferð í Evrópu árið 2010?", "Eyjafjallajökull"], ["Í hvaða landi er eldfjallið Fuji?", "Japan"], ["Hvaða eyja myndaðist í gosi sem hófst árið 1963?", "Surtsey"]],
   "borgir-a-nordurlondum": [["Hver er höfuðborg Finnlands?", "Helsinki"], ["Í hvaða borg situr Litla hafmeyjan?", "Kaupmannahöfn"], ["Hver er höfuðborg Færeyja?", "Þórshöfn"], ["Í hvaða landi er borgin Tampere?", "Finnland"], ["Hver er höfuðborg Svíþjóðar?", "Stokkhólmur"]],
   "fraeg-skip": [["Hvaða sænska herskip sökk í jómfrúarferð sinni árið 1628?", "Vasa"], ["Hvaða skip rakst á ísjaka í jómfrúarferð sinni árið 1912?", "Titanic"], ["Á hvaða skipi sigldi Charles Darwin umhverfis jörðina?", "Beagle"], ["Hvert var stærsta skip Kólumbusar árið 1492?", "Santa María"], ["Hvaða skip flutti pílagrímana til Ameríku árið 1620?", "Mayflower"]],

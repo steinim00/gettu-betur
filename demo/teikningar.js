@@ -6,6 +6,10 @@ export const geislar = (cx, cy, r, n, lit) => { let s = ""; for (let i = 0; i < 
 const alda = (y, h, lit, fasi = 0) => { let d = `M-60 ${y + 60}V${y}`; for (let x = -60; x < 280; x += 40) d += `q10 ${-h} 20 0t20 0`; return `<path d="${d}V${y + 60}z" fill="${lit}" class="alda" style="animation-delay:${fasi}s"/>`; };
 
 export const LIST = {
+  hradi: {
+    bak: `<g class="sol">${geislar(100, 108, 240, 16, "#3a3222")}</g>${rasti(8, 140, 184, 76, "#4d4022")}`,
+    ut: `<g class="elding"><path d="M122-2 40 116h50L66 212 168 82h-56z" fill="${V}" stroke="${V}" stroke-width="13" stroke-linejoin="round"/><path d="M122-2 40 116h50L66 212 168 82h-56z" fill="${G}"/><path d="M122-2 40 116h22L122-2z" fill="#ffe58a"/><path d="M168 82 66 212l16-66z" fill="#e79a00"/></g>`
+  },
   eld: {
     bak: `${geislar(100, 92, 240, 14, "#0a6b43")}${rasti(8, 150, 184, 70, "#075233")}<path d="M-10 214 40 168 84 214z" fill="#064a2e"/><path d="M130 214 172 160 220 214z" fill="#064a2e"/>`,
     ut: `<g class="reykur"><circle cx="78" cy="24" r="21" fill="${V}"/><circle cx="104" cy="8" r="27" fill="${V}"/><circle cx="131" cy="25" r="19" fill="${V}"/><circle cx="106" cy="30" r="20" fill="${V}"/><path d="M88 4a20 20 0 0 1 22-14" fill="none" stroke="#d9e6dd" stroke-width="5" stroke-linecap="round"/></g>
