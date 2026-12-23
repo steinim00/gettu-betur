@@ -4763,7 +4763,7 @@ async function svaraEndurtekningu(questionId, hraSvar, form, nidurstada, spurnin
     nidurstada.textContent = "Rétt núna! 🎉 Þetta telst nú rétt.";
     nidurstada.classList.add("rett");
   } else {
-    nidurstada.textContent = `${svar === SLEPPT_MERKI ? "Pass" : "Rangt aftur"}. Rétt svar: ${rettSvor[0] ?? "—"} - hún kemur aftur seinna.`;
+    birtaRettSvar(nidurstada, `${svar === SLEPPT_MERKI ? "Pass" : "Rangt aftur"}, spurningin kemur aftur seinna. Rétt svar:`, rettSvor[0]);
     nidurstada.classList.add("rangt");
     skraEndurtekningu(questionId);
   }
@@ -4848,7 +4848,7 @@ function byggjaSpurningaGlosu(questionId, spurning) {
 
 function byggjaSpurningaKort(questionId, spurning, buidSvarad, valkostir = {}) {
   const korti = document.createElement("article");
-  korti.className = "spurning-kort" + (buidSvarad ? " svarad" : "");
+  korti.className = "spurning-kort" + (buidSvarad ? " svarad" : "") + (valkostir.einn ? " ein-spurning" : "");
 
   if (valkostir.endurtekning) {
     const merki = document.createElement("p");
@@ -4974,7 +4974,7 @@ function birtaAeftinguEftirRangt(svaedi, rettSvor, questionId, spurning, korti) 
   synaSvarBtn.textContent = "Sýna rétt svar";
   synaSvarBtn.addEventListener("click", () => {
     aefingaNidurstada.className = "spurning-nidurstada";
-    aefingaNidurstada.textContent = `Rétt svar: ${rettSvor[0] ?? "—"}`;
+    aefingaNidurstada.textContent = `Rétt svar: ${storUpphafsstafur(rettSvor[0]) ?? "—"}`;
     synaSvarBtn.remove();
   });
 
@@ -5260,6 +5260,14 @@ function birtaSpurningamynd(korti, spurning) {
   }
 }
 
+// "Rangt svar. Rétt svar: Helsinki" - svarið í eigin <span> svo það geti verið stórt (css/nemendur.css).
+function birtaRettSvar(nidurstada, inngangur, svar) {
+  const el = document.createElement("span");
+  el.className = "rett-svar";
+  el.textContent = storUpphafsstafur(svar) ?? "—";
+  nidurstada.replaceChildren(`${inngangur} `, el);
+}
+
 async function synaNidurstodu(questionId, korti, nidurstada, gefidSvar, aefingaSvaedi, spurning) {
   let mittSvar = gefidSvar;
   if (mittSvar === undefined) {
@@ -5288,7 +5296,8 @@ async function synaNidurstodu(questionId, korti, nidurstada, gefidSvar, aefingaS
   if (mittSvar === SLEPPT_MERKI) {
     // Pass sýnir rétta svarið svo nemandinn læri það.
     const passRettSvar = (await saekjaRettSvor([questionId])).get(questionId)[0] || null;
-    nidurstada.textContent = passRettSvar ? `Pass ⏭ Rétt svar: ${passRettSvar}` : "Pass ⏭";
+    if (passRettSvar) birtaRettSvar(nidurstada, "Pass. Rétt svar:", passRettSvar);
+    else nidurstada.textContent = "Pass ⏭";
     nidurstada.classList.add("sleppt");
     birtaSpurningamynd(korti, spurning);
     return { pass: true, rett: false };
@@ -5309,7 +5318,7 @@ async function synaNidurstodu(questionId, korti, nidurstada, gefidSvar, aefingaS
     nidurstada.classList.add("rangt");
     birtaAeftinguEftirRangt(aefingaSvaedi, rettSvor, questionId, spurning, korti);
   } else {
-    nidurstada.textContent = `Rangt svar. Rétt svar: ${rettSvor[0] ?? "—"}`;
+    birtaRettSvar(nidurstada, "Rangt svar. Rétt svar:", rettSvor[0]);
     nidurstada.classList.add("rangt");
   }
   birtaSpurningamynd(korti, spurning);

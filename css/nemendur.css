@@ -1,0 +1,456 @@
+/* Útlit nemendasíðunnar (leikur.html). Hleðst á eftir style.css og snertir ekki stjórnborðið.
+   Hugmyndin: spurningin er sviðið. Hún er stór á svörtu spjaldi; allt í kringum hana er hljóðlátt.
+   Kantað form alls staðar, vinstri jafnað, lime aðeins þar sem eitthvað gerist (framvinda, rétt svar, aðalhnappur). */
+
+body.beta .smabtn,
+body.beta .vs-adal,
+body.beta .vs-auka {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+}
+body.beta .smabtn[hidden] {
+  display: none;
+}
+body.beta .smabtn {
+  background: var(--litur-korti);
+}
+body.beta button:focus-visible,
+body.beta a:focus-visible,
+body.beta summary:focus-visible {
+  outline: 3px solid var(--litur-svart);
+  outline-offset: 2px;
+}
+
+/* --- Spurningasíðan --- */
+body.beta #spurningaSvaedi:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0 16px;
+  max-width: 860px;
+}
+body.beta #spurningaSvaedi > * {
+  grid-column: 1 / -1;
+}
+body.beta #spurningaSvaedi > #tilbakaFraSpurningum {
+  justify-self: start;
+  margin: 0 0 14px;
+}
+body.beta #spurningaSvaedi > #spurningaTitill {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+body.beta #spurningaSvaedi > #stodurNiðurstada {
+  grid-column: 1;
+  align-self: center;
+  margin: 6px 0 14px;
+  min-height: 0;
+  text-align: left;
+  font-size: 0.95rem;
+}
+body.beta #spurningaSvaedi > .spurningar-adgerdir {
+  grid-column: 2;
+  align-self: center;
+  flex-wrap: nowrap;
+  margin: 6px 0 14px;
+}
+body.beta .spurningar-adgerdir .smabtn {
+  font-size: 0.85rem;
+}
+
+body.beta .ein-framvinda {
+  gap: 6px;
+  margin-bottom: 0;
+}
+body.beta .ein-stika {
+  background: #dcdcd4;
+}
+
+/* Sviðið: ein spurning í einu */
+body.beta .ein-spurning {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  padding: 40px 40px 28px;
+  background: var(--litur-svart);
+  color: #ffffff;
+  box-shadow: none;
+}
+body.beta .ein-spurning h3 {
+  margin: 0 0 32px;
+  max-width: 32ch;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+body.beta .ein-spurning .svar-form input {
+  min-width: 0;
+  padding: 15px 18px;
+  border: 2px solid #ffffff;
+  background: #ffffff;
+  color: var(--litur-texti);
+  font-size: 1.2rem;
+}
+body.beta .ein-spurning .svar-form input:focus-visible {
+  outline: 3px solid var(--litur-lime);
+  outline-offset: 0;
+}
+body.beta .ein-spurning .svar-form.svarad input {
+  border-color: #4a4a4a;
+  background: transparent;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  opacity: 1;
+}
+body.beta .ein-spurning .svar-form button {
+  min-height: 52px;
+  padding: 0 30px;
+  background: var(--litur-lime);
+  color: #202b0a;
+  font-size: 1.05rem;
+}
+body.beta .ein-spurning .svar-form button:hover:not(:disabled) {
+  background: #e4ff7a;
+  transform: none;
+}
+body.beta .ein-spurning .svar-form button.sleppa-btn {
+  padding: 0 22px;
+  border: 1px solid #5c5c5c;
+  background: transparent;
+  color: #ffffff;
+}
+body.beta .ein-spurning .svar-form button.sleppa-btn:hover:not(:disabled) {
+  border-color: #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+body.beta .ein-spurning button:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Niðurstaðan: rétta svarið er það sem á að sitja eftir */
+body.beta .ein-spurning .spurning-nidurstada {
+  margin: 0;
+}
+body.beta .ein-spurning .spurning-nidurstada:is(.rett, .rangt, .sleppt, .handvirk-skrad) {
+  display: block;
+  margin-top: 14px;
+  padding: 16px 18px;
+  font-size: 1.1rem;
+}
+body.beta .ein-spurning .spurning-nidurstada.rett {
+  background: var(--litur-lime);
+  color: #202b0a;
+}
+body.beta .ein-spurning .spurning-nidurstada.rangt {
+  background: #ffd9e1;
+  color: #8f1636;
+}
+body.beta .ein-spurning .spurning-nidurstada:is(.sleppt, .handvirk-skrad) {
+  background: #ecece6;
+  color: var(--litur-texti);
+}
+body.beta .ein-spurning .rett-svar {
+  display: block;
+  margin-top: 2px;
+  color: var(--litur-texti);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+body.beta .ein-spurning .spurning-mynd {
+  height: 320px;
+  border: 0;
+  background: #242424;
+}
+body.beta .ein-spurning .heimild-tilvitnun {
+  background: transparent;
+  color: #b9b9b2;
+}
+body.beta .ein-spurning .endurtekning-merki {
+  align-self: flex-start;
+  margin-bottom: 16px;
+  background: #33391c;
+  color: var(--litur-lime);
+}
+body.beta .ein-spurning .spurning-glosa {
+  margin-top: 18px;
+}
+body.beta .ein-spurning .spurning-glosa .smabtn {
+  border-color: #4a4a4a;
+  background: transparent;
+  color: #ffffff;
+}
+body.beta .ein-spurning .spurning-glosa .smabtn:hover {
+  border-color: #ffffff;
+}
+body.beta .ein-naesta {
+  min-height: 56px;
+  margin-top: 10px;
+  background: var(--litur-lime);
+  color: #202b0a;
+  font-size: 1.1rem;
+}
+body.beta .ein-naesta:hover {
+  background: #e4ff7a;
+}
+/* Fær fókusinn sjálfkrafa eftir hvert svar (Enter heldur áfram) - mjórri rammi en annars staðar */
+body.beta .ein-naesta:focus-visible {
+  outline: 2px solid var(--litur-svart);
+  outline-offset: -2px;
+}
+
+/* --- Heim --- */
+body.beta #serverkefniSvaedi .serverkefni-takki,
+body.beta .prof-bordi-takki {
+  border-radius: 0 !important;
+}
+body.beta .serverkefni-merki {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.95rem;
+}
+body.beta #serverkefniSvaedi .serverkefni-bordi h3 {
+  margin: 4px 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+body.beta .viku-ahersla {
+  min-height: 60px;
+  margin-bottom: 18px;
+}
+body.beta .viku-ahersla.smellanlegur:hover {
+  transform: none;
+  box-shadow: inset 0 0 0 2px var(--litur-svart);
+}
+/* Tölurnar fjórar eru ein heild, ekki fjögur spjöld (og ekki takkar) */
+body.beta #minStadaSvaedi .tolu-kort-net:not(.beta-flytileidir) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 18px;
+  background: var(--litur-korti);
+  box-shadow: var(--skuggi);
+}
+body.beta #minStadaSvaedi .tolu-kort-net:not(.beta-flytileidir) .tolu-kort {
+  padding: 18px 20px;
+  border-left: 1px solid var(--litur-jadar);
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+  transform: none;
+}
+body.beta #minStadaSvaedi .tolu-kort-net:not(.beta-flytileidir) .tolu-kort:first-child {
+  border-left: 0;
+}
+body.beta #minStadaSvaedi .tolu-kort-net .tolu-kort-takn {
+  display: none;
+}
+body.beta #minStadaSvaedi .tolu-kort-net .tolu-kort-haus {
+  margin-bottom: 4px;
+}
+body.beta #minStadaSvaedi .tolu-kort-gildi .tala {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+body.beta #minStadaSvaedi .mitt-efni-haus {
+  align-items: center;
+  margin: 26px 0 10px;
+}
+body.beta #minStadaSvaedi .mitt-efni-haus h3 {
+  margin: 0;
+}
+body.beta #rangarSpurningarBtn {
+  margin-top: 20px;
+}
+
+/* --- Verkefni --- */
+body.beta .vs-fyrirsogn {
+  margin-bottom: 10px;
+  color: var(--litur-texti);
+  font-size: 1.15rem !important;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body.beta .vs-net {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+}
+body.beta .vs-bankar {
+  grid-template-columns: 1fr;
+}
+body.beta .vs-kort {
+  gap: 6px;
+  padding: 20px;
+}
+body.beta .vs-kort h3 {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+body.beta .vs-banki h3 {
+  font-size: 1.15rem;
+}
+body.beta .vs-kort:hover {
+  transform: none;
+}
+body.beta .vs-kort .vs-takkar {
+  padding-top: 12px;
+}
+body.beta .vs-stika {
+  background: var(--litur-jadar);
+}
+
+/* --- Glærur: takkarnir eru hluti af spjaldinu --- */
+body.beta .glaerusafn-net {
+  gap: 16px;
+}
+body.beta .glaerusafn-holf {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--litur-korti);
+  box-shadow: var(--skuggi);
+}
+body.beta .glaerusafn-holf .glaerusafn-kort {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.beta .glaerusafn-holf .glaerusafn-kort:hover {
+  transform: none;
+}
+body.beta .glaerusafn-holf .glaerusafn-kort:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.beta .glaerusafn-texti strong {
+  font-size: 1.02rem;
+}
+body.beta .glaerusafn-sp-merki {
+  color: #3f6413;
+}
+body.beta .glaerusafn-val {
+  gap: 1px;
+  margin: 0;
+  padding-top: 1px;
+  background: var(--litur-jadar);
+}
+body.beta .glaerusafn-val-takki {
+  min-height: 42px;
+  border: 0;
+  background: var(--litur-korti);
+  color: var(--litur-texti);
+  font-size: 0.82rem;
+}
+body.beta .glaerusafn-val-takki:hover {
+  background: var(--litur-baksvid);
+}
+body.beta .glaerusafn-val-takki.valid {
+  background: var(--litur-svart);
+  color: var(--litur-lime);
+}
+body.beta .glaerusafn-flokkur {
+  min-height: 40px;
+}
+
+/* --- Glæruskoðarinn --- */
+body.beta .glaeru-tolusvaedi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+body.beta .glaeru-tolusvaedi #faraBeintISpurningarBtn {
+  margin-left: auto;
+  border-color: var(--litur-svart);
+  border-radius: 0 !important;
+  background: var(--litur-svart);
+  color: var(--litur-lime);
+}
+body.beta #glaeruSvaedi > h2 {
+  margin: 20px 0 14px;
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+body.beta .glaera-kort h3 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+body.beta .glaera-kort p {
+  max-width: 70ch;
+}
+
+@media (max-width: 600px) {
+  body.beta #spurningaSvaedi > #spurningaTitill,
+  body.beta #glaeruSvaedi > h2 {
+    font-size: 1.55rem;
+  }
+  body.beta #spurningaSvaedi > #stodurNiðurstada,
+  body.beta #spurningaSvaedi > .spurningar-adgerdir {
+    grid-column: 1 / -1;
+  }
+  body.beta #spurningaSvaedi > #stodurNiðurstada {
+    margin-bottom: 0;
+  }
+  body.beta .ein-spurning {
+    padding: 26px 20px 20px;
+  }
+  body.beta .ein-spurning h3 {
+    margin-bottom: 22px;
+    font-size: 1.55rem;
+  }
+  /* Svara og Pass hlið við hlið svo allt sjáist fyrir ofan lyklaborðið */
+  body.beta .ein-spurning .svar-form {
+    flex-flow: row wrap;
+  }
+  body.beta .ein-spurning .svar-form input {
+    flex: 1 0 100%;
+  }
+  body.beta .ein-spurning .svar-form button[type="submit"] {
+    flex: 1;
+  }
+  body.beta .ein-spurning .spurning-mynd {
+    height: 230px;
+  }
+  body.beta #minStadaSvaedi .tolu-kort-net:not(.beta-flytileidir) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.beta #minStadaSvaedi .tolu-kort-net:not(.beta-flytileidir) .tolu-kort {
+    padding: 14px 16px;
+  }
+  body.beta #minStadaSvaedi .tolu-kort-net:not(.beta-flytileidir) .tolu-kort:nth-child(odd) {
+    border-left: 0;
+  }
+  body.beta #minStadaSvaedi .tolu-kort-net:not(.beta-flytileidir) .tolu-kort:nth-child(n + 3) {
+    border-top: 1px solid var(--litur-jadar);
+  }
+  body.beta #minStadaSvaedi .tolu-kort-gildi .tala {
+    font-size: 1.4rem;
+  }
+  body.beta .glaerusafn-net {
+    gap: 10px;
+  }
+  body.beta .glaeru-tolusvaedi .smabtn {
+    flex: 1 1 auto;
+  }
+  body.beta .glaeru-tolusvaedi #faraBeintISpurningarBtn {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.beta *,
+  body.beta *::before,
+  body.beta *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
