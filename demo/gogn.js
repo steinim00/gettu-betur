@@ -3,7 +3,7 @@
 import { samraema, erSvarRett } from "../js/yfirferd.js";
 
 const pakki = window.DEMO_PAKKI; // aðeins til í sýnishorni utan síðunnar
-export const myndaslod = (s) => (pakki ? pakki.myndir[s] || "" : "../" + s.split("/").map(encodeURIComponent).join("/"));
+export const myndaslod = (s) => (!s ? "" : pakki ? pakki.myndir[s] || "" : "../" + s.split("/").map(encodeURIComponent).join("/"));
 const saekja = async (slod) => { if (pakki) return pakki.skrar[slod]; const s = await fetch("../" + slod); if (!s.ok) throw new Error(s.status); return slod.endsWith(".html") ? s.text() : s.json(); };
 
 /* ---------- Geymsla í vafranum ---------- */
@@ -58,5 +58,5 @@ export const unninAlls = () => Object.values(stada.unnid).reduce((a, l) => a + l
 export async function biolisti() { const d = await saekja("data/biolisti.json"), ut = []; for (const [f, l] of Object.entries(d)) for (const m of l) { const til = ut.find((x) => x.imdb === m.imdb); til ? til.flokkar.push(f) : ut.push({ ...m, flokkar: [f] }); } return ut.sort((a, b) => a.ar - b.ar); }
 export async function hverEr() {
   const s = new DOMParser().parseFromString(await saekja("hver-er.html"), "text/html");
-  return [...s.querySelectorAll(".spb-kort")].map((k) => ({ sp: k.querySelector(".spb-spurning").textContent.replace(/^\d+\.\s*/, ""), sv: k.querySelector(".spb-svar")?.textContent || "", mynd: k.querySelector("img.mynd")?.getAttribute("src") || "" })).filter((x) => x.sv);
+  return [...s.querySelectorAll(".spb-kort")].map((k) => ({ sp: k.querySelector(".spb-spurning").textContent.replace(/^\d+\.\s*/, ""), sv: k.querySelector(".spb-svar")?.textContent || "", mynd: k.querySelector("img")?.getAttribute("src") || "", merki: !!k.querySelector("img.merki") })).filter((x) => x.sv);
 }

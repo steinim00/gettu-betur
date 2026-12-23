@@ -164,13 +164,11 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .spurt{font-size:72px;line-height:1;padding-top:6px}.hv .fr,.hv .ba{min-height:240px}.hv .ba .nafn{font-size:23px}
 @media(max-width:759px){
  .nafn{font-size:18.500px}
- .net.ah{grid-template-columns:1fr;gap:14px}.ah .fr{display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto auto auto;gap:4px 14px;align-items:center;justify-items:start;text-align:left;padding:14px}
- .ah .mynd{grid-area:1/1/4/2;width:76px;height:76px;margin:0;font-size:42px}.ah .gera{margin-top:6px}.ah .nafn{font-size:22px}
 }
 @media(min-width:760px){
  .haus nav{display:flex;gap:2px}.haus .valbtn{display:none}
  .efni{padding:14px 40px 60px}.efni h1{font-size:64px}.efni h2{font-size:30px}
- .net{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}.net.verk{grid-template-columns:repeat(5,minmax(0,1fr))}.net.ah{grid-template-columns:repeat(3,minmax(0,1fr))}.net.bio{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .net{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}.net.verk{grid-template-columns:repeat(5,minmax(0,1fr))}.net.bio{grid-template-columns:repeat(5,minmax(0,1fr))}
  .nafn{font-size:24px}.breitt{max-width:620px}.breitt .fr{flex-wrap:nowrap}
  .leit{grid-template-columns:340px 1fr;align-items:center}.flisar{margin:0;padding:4px;flex-wrap:wrap}
  .glos{display:grid;grid-template-columns:1.6fr 1fr;gap:34px}.glos .net{grid-template-columns:1fr}.glos h2{margin-top:10px}#blokk{min-height:430px}
@@ -209,4 +207,9 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .breitt .fr{border-color:var(--blek);background:var(--blek)}.flisar [aria-pressed=true]{background:#fff;border-color:#fff}
 .s-bio .leit{grid-template-columns:1fr}.svarreitur{margin-top:auto}
 .lina-takki:disabled,.takki:disabled{opacity:.5}
-@media(max-width:759px){.net .nafn{font-size:17px}.net.ah .nafn{font-size:22px}}
+@media(max-width:759px){.net .nafn{font-size:17px}}
+.stafur{order:-1;display:grid;place-items:center;align-self:stretch;margin:0 -10px 6px;aspect-ratio:7/5;border-radius:12px 12px 0 0;background:rgb(0 0 0/.18);padding:14px}.stafur svg{height:100%;min-height:0;max-height:120px}
+.ba .merkid{background:#fff;padding:8px;width:min(100%,130px)}
+.ah .fr{padding-bottom:10px}.tveir{display:grid;gap:8px;align-self:stretch;margin-top:auto;padding-top:6px}.tveir .gera{margin:0;display:grid;place-items:center;color:#fff;text-decoration:none}.tveir .gera[aria-pressed=true]{color:var(--c)}
+@media(min-width:760px){.tveir{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}}
+.hv .fr .nafn{font-size:20px}@media(max-width:759px){.hv .fr .nafn{font-size:14.500px}}
