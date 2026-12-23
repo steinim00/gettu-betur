@@ -5,7 +5,7 @@ import { ros } from "./teikningar.js";
 import { stjorninntak, stjornbord, stjornsmellur, stjornleit, teiknaUthlutun } from "./stjorn.js";
 import { aefingSmellur, aefingInntak, nyttMinnis, lokaUpplestri } from "./aefing.js";
 import { appsida, appsmellur, raesaAppid } from "./app.js";
-import { hljod, rolegt, litur, framhlid, spila, synaHeim, skilabod, laus, lokaSpurningu } from "./leikur.js";
+import { hljod, mutatakki, vixlaHljodi, rolegt, litur, framhlid, spila, synaHeim, skilabod, laus, lokaSpurningu } from "./leikur.js";
 
 const TAKN = {
   heim: '<path d="M12 2 1 12h3v10h6v-6h4v6h6V12h3z"/>', verkefni: '<path d="M3 5l9-3 2 5H9a2 2 0 0 0-2 2v9l-2 .7zM9 8h11a1.500 1.500 0 0 1 1.500 1.500v11A1.500 1.500 0 0 1 20 22H9z"/>', glaerur: '<path fill-rule="evenodd" d="M2 4h20v16H2zM5 17h14l-5-7-3 4-2-2zM8 7a1.800 1.800 0 1 0 .01 0z"/>',
@@ -54,7 +54,7 @@ const HLEKKIR = [
 export function stillaSidur(app) {
   const heim = app.querySelector("#heim"), sida = app.querySelector("#sida"), q = (s, r = sida) => r.querySelector(s), valm = document.createElement("div");
   valm.id = "valmynd"; valm.hidden = true; app.append(valm);
-  const haus = (v) => `<span class="merki">${MERKI}Gettu betur</span><nav aria-label="Síður">${SIDUR.map(([i, n]) => `<button data-slod="${i}" ${i === v ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav><button class="valbtn" aria-label="Opna valmynd"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 2h24M1 10h24M1 18h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>`;
+  const haus = (v) => `<span class="merki">${MERKI}Gettu betur</span><nav aria-label="Síður">${SIDUR.map(([i, n]) => `<button data-slod="${i}" ${i === v ? 'aria-current="page"' : ""}>${n}</button>`).join("")}</nav>${mutatakki()}<button class="valbtn" aria-label="Opna valmynd"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 2h24M1 10h24M1 18h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>`;
   q(".haus", heim).innerHTML = haus("heim");
   const tvihlida = (c, fram, bak, k = "") => `<article class="sp snuanlegt ${k}" style="--c:${c}"><div class="si"><button class="fr" aria-label="Snúa spilinu">${fram}</button><div class="ba" inert>${bak}<button class="snuabtn">Snúa aftur</button></div></div></article>`;
   const merki = (tegund, i, a, ja, nei) => `<button class="gera" data-${tegund}="${h(i)}" aria-pressed="${a}">${a ? ja : nei}</button>`;
@@ -136,6 +136,7 @@ export function stillaSidur(app) {
 
   app.addEventListener("click", async (ev) => {
     const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
+    if (d.muta) return vixlaHljodi();
     if (d.slod) return fara(d.slod);
     if (d.hattasem) { sem.id = ""; return fara("stjorn"); }
     if (b.closest("#upplestur")) return;

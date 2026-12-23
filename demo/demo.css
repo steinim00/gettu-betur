@@ -324,3 +324,8 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 #app[data-sida=heim] #skilabod{bottom:226px}
 @media(min-width:760px){.tilkbord{grid-template-columns:340px minmax(0,1fr)}#app[data-sida=heim] #skilabod{bottom:132px}}
 @media(max-height:568px) and (min-width:600px){#app[data-sida=heim] #skilabod{bottom:90px}}
+/* ===== Hljóð af og á ===== */
+.muta{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:inherit}.muta svg{width:28px;height:24px}.muta path:not(:first-child){fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round}
+.muta .kross,.muta[aria-pressed=true] .bylgjur{display:none}.muta[aria-pressed=true] .kross{display:inline}@media(hover:hover){.muta:hover{background:rgb(0 0 0/.18)}}
+.haus .merki{margin-right:auto}.haus .muta{margin-left:6px}.uppi #aftur{margin-right:auto}.uppi .muta{margin-right:10px}
+@media(max-width:759px){.leit{grid-template-columns:minmax(0,1fr)}.hak{white-space:normal}}
