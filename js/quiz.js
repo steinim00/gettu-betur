@@ -412,6 +412,7 @@ vaktaInnskraningu({ requireAuth: true }, async (user, gogn) => {
   glaeruVal.verkefni = { ...(gogn?.glaeruVerkefni || {}) };
   glaeruVal.fest = { ...(gogn?.glaeruFest || {}) };
   glaeruVal.hrada = { ...(gogn?.glaeruHrada || {}) };
+  glaeruLesid = { ...(gogn?.glaeruLesid || {}) };
   oskaNafn = gogn?.nafn || user?.displayName || "";
   notandaKyn = gogn?.kyn || kynNemandaUrNafni(gogn?.nafn);
   kveikjaBeta(gogn, user);
@@ -2778,7 +2779,13 @@ async function hladaRangarSpurningar() {
   spurningaBunkastaerd = SPURNINGAR_A_SIDU_VENJULEGT;
   allarSpurningaskjol = skjol;
   spurningaSida = 0;
-  synaSpurningaSidu();
+  rangarOpnar = true;
+  if (einnHamur()) {
+    // Nemendur: ein í einu, eins og í verkefnunum. Allar röngu fara í endurtekningarbunkann (bara hér í vafranum).
+    await hladaEndurtokuStodu();
+    rangarIds.forEach((id) => endurtaka.has(id) || endurtaka.set(id, 0));
+  }
+  birtaSpurningar();
   stodurNiðurstada.textContent = `${skjol.length} spurning${skjol.length === 1 ? "" : "ar"} sem þú átt eftir að ná réttri.`;
 }
 
@@ -2855,7 +2862,7 @@ function byggjaVerkefniKort(vDoc, verkefni, spurningaIds, svaradIds) {
     merki.className = "vs-merki lokid";
     merki.textContent = "✓ Lokið";
     haus.appendChild(merki);
-  }
+  } else if (glaeruLesid[vDoc.id]) haus.appendChild(lesidMerki(vDoc.id));
   kort.appendChild(haus);
   const meta = document.createElement("p");
   meta.className = "vs-meta";
@@ -2879,7 +2886,7 @@ function byggjaEldraVerkefni(vDoc, verkefni, spurningaIds, svaradIds) {
   titill.textContent = verkefni.title;
   const meta = document.createElement("p");
   meta.className = "vs-meta";
-  meta.textContent = vsMeta(verkefni, spurningaIds);
+  meta.textContent = vsMeta(verkefni, spurningaIds) + (glaeruLesid[vDoc.id] ? " · ✓ Lesið" : "");
   texti.append(titill, meta);
   if (notandi && spurningaIds.length > 0) texti.appendChild(vsFramvinda(spurningaIds, svaradIds, "vs-framvinda smaa"));
   const takkar = document.createElement("div");
@@ -3080,7 +3087,7 @@ async function birtaServerkefni(verkefnaSnap, notandaGogn) {
     titill.textContent = verkefni.title;
     const lysing = document.createElement("p");
     const buid = svarad >= alls;
-    lysing.textContent = `${fjoldiGlaera(verkefni)} glærur · ${alls} æfingaspurningar${buid ? " · Allar svaraðar ✓" : svarad ? ` · ${svarad} af ${alls} svarað` : ""}`;
+    lysing.textContent = `${fjoldiGlaera(verkefni)} glærur${glaeruLesid[vDoc.id] ? " (lesnar ✓)" : ""} · ${alls} æfingaspurningar${buid ? " · Allar svaraðar ✓" : svarad ? ` · ${svarad} af ${alls} svarað` : ""}`;
     const hnappar = document.createElement("div");
     hnappar.className = "serverkefni-hnappar";
     const glaerur = document.createElement("button");
@@ -3430,6 +3437,8 @@ function opnaVerkefni(verkefniId, verkefni) {
     });
   }
 
+  lesefniOpid = verkefniId;
+  stillaLesidHnappa();
   synaSvaedi("glaerur");
   byrjaGlaeruSkraningu(verkefniId, pptxIframe ? 0 : (verkefni.slides || []).length);
 }
@@ -3569,6 +3578,8 @@ function teiknaGlaerusafn() {
         sp.title = `Spurningar úr: ${glaerusafnSpurningar[s.slug].join(", ")}`;
         texti.appendChild(sp);
       }
+      const lesid = lesidMerki(`glaerusafn-${s.slug}`);
+      if (lesid) texti.appendChild(lesid);
       kort.appendChild(texti);
       kort.addEventListener("click", () => opnaGlaerusafn(s));
       const holf = document.createElement("div");
@@ -3606,6 +3617,7 @@ async function opnaGlaerusafn(s) {
 // Þannig sér hann aðeins það sem hann valdi á Verkefni-síðunni og Heim, ekki öll ~300 glærusöfnin.
 const GLAERU_MITT = "__mitt";
 const glaeruVal = { verkefni: {}, fest: {}, hrada: {} };
+let glaeruLesid = {}; // sjá "Búin(n) að lesa" neðar
 const GLAERU_SVID = { verkefni: "glaeruVerkefni", fest: "glaeruFest", hrada: "glaeruHrada" };
 const erGlaeraValin = (slug) => !!(glaeruVal.verkefni[slug] || glaeruVal.fest[slug] || glaeruVal.hrada[slug]);
 // Verkefni (ID) sem eru í hraðapakka notandans vegna glærusafna sem hann valdi
@@ -3722,7 +3734,7 @@ async function birtaMinarGlaerur() {
     haus.append(titill, takaAfTakki(`Taka ${s.titill} úr Verkefnunum mínum`, () => vixlaGlaeruVali("verkefni", s.slug)));
     const meta = document.createElement("p");
     meta.className = "vs-meta";
-    meta.textContent = `${s.fjoldi} glærur · ${s.flokkur.replace("/", " · ")}`;
+    meta.textContent = `${s.fjoldi} glærur · ${s.flokkur.replace("/", " · ")}${glaeruLesid[`glaerusafn-${s.slug}`] ? " · ✓ Lesið" : ""}`;
     const takkar = document.createElement("div");
     takkar.className = "vs-takkar";
     const spVid = (glaerusafnSpVerkefni[s.slug] || [])[0];
@@ -3772,7 +3784,7 @@ async function birtaFestarGlaerur() {
     titill.textContent = s.titill;
     const undir = document.createElement("span");
     undir.className = "mitt-efni-undir";
-    undir.textContent = `${s.fjoldi} glærur`;
+    undir.textContent = `${s.fjoldi} glærur${glaeruLesid[`glaerusafn-${s.slug}`] ? " · ✓ Lesið" : ""}`;
     texti.append(titill, undir);
     kort.append(glaeruMynd(s, "mitt-efni-mynd"), texti, takaAfTakki(`Taka ${s.titill} af forsíðunni`, () => vixlaGlaeruVali("fest", s.slug)));
     kort.addEventListener("click", () => opnaGlaerusafn(s));
@@ -3842,6 +3854,55 @@ oskaHnappar.forEach((b) =>
   })
 );
 document.getElementById("glaerusafnLeit").addEventListener("input", () => glaerusafnYfirlit && teiknaGlaerusafn());
+
+// --- Búin(n) að lesa: nemandinn merkir sjálfur við lesefni sem hann hefur lesið. ---
+// users/{uid}.glaeruLesid.{verkefniId} = tími (glærusöfn: "glaerusafn-<slug>"; deleteField til að taka af).
+let lesefniOpid = null; // verkefniId lesefnisins sem er opið í glæruskoðaranum
+const lesidHnappar = [...document.querySelectorAll(".lesid-takki")];
+function stillaLesidHnappa() {
+  const a = !!glaeruLesid[lesefniOpid];
+  const lesinn = notandaKyn === "kk" ? "Búinn að lesa" : notandaKyn === "kvk" ? "Búin að lesa" : "Búin(n) að lesa";
+  lesidHnappar.forEach((b) => {
+    b.hidden = !notandi || !lesefniOpid;
+    b.textContent = a ? `✓ ${lesinn}` : "Merkja sem lesið";
+    b.title = a ? "Taka merkinguna af" : "";
+    b.classList.toggle("lesid", a);
+    b.setAttribute("aria-pressed", a ? "true" : "false");
+  });
+}
+function lesidMerki(vid) {
+  if (!glaeruLesid[vid]) return null;
+  const m = document.createElement("span");
+  m.className = "vs-merki lokid lesid-merki";
+  m.textContent = "✓ Lesið";
+  return m;
+}
+function endurteiknaLesid() {
+  stillaLesidHnappa();
+  if (glaerusafnYfirlit && glaerusafnFlokkarTeiknadir) teiknaGlaerusafn();
+  birtaMinarGlaerur();
+  birtaFestarGlaerur();
+  hladaVerkefnaListi().catch((villa) => console.error(villa));
+}
+lesidHnappar.forEach((b) =>
+  b.addEventListener("click", async () => {
+    const vid = lesefniOpid;
+    if (!notandi || !vid || lesHamur) return;
+    const adur = glaeruLesid[vid];
+    if (adur) delete glaeruLesid[vid];
+    else glaeruLesid[vid] = Date.now();
+    endurteiknaLesid();
+    try {
+      await updateDoc(doc(db, "users", notandi.uid), { [`glaeruLesid.${vid}`]: adur ? deleteField() : Date.now() });
+    } catch (villa) {
+      console.error(villa);
+      if (adur) glaeruLesid[vid] = adur;
+      else delete glaeruLesid[vid];
+      endurteiknaLesid();
+      alert("Tókst ekki að vista merkinguna. Reyndu aftur.");
+    }
+  })
+);
 
 // --- Skráning á glæruáhorfi: users/{uid}.glaerurOpnad.{verkefniId} = { fjoldi, sidast, af, lengst } ---
 // fjoldi/sidast: 1 skrif við hverja opnun. lengst: lengsta glæra sem sást (meira en hálf á skjánum, eða á
@@ -4584,13 +4645,14 @@ byrjaAfturBtn.addEventListener("click", byrjaVerkefniAftur);
 const ENDURTAKA_LAGMARK = 15;
 const ENDURTAKA_HAMARK = 20;
 let endurtaka = new Map(); // spurningaID -> "fjoldiSvarad" þegar hún á að koma aftur
+let rangarOpnar = false; // "Rangt svaraðar spurningar" hafa verið opnaðar (skiptir aðeins máli þegar valdVerkefniId er null)
 let svaradTalning = 0; // fjöldi svarða spurninga hjá notandanum (users/{uid}.fjoldiSvarad)
 
 function einnHamur() {
   return (
     !!notandi &&
     !erAdminNotandi &&
-    valdVerkefniId !== null &&
+    (valdVerkefniId !== null || rangarOpnar) &&
     !valdHverErFlokkur &&
     spurningaBunkastaerd !== SPURNINGAR_A_SIDU_PROF_SKRAD
   );
@@ -4655,11 +4717,13 @@ function birtaEinaSpurningu(fokus = false) {
   const framvinda = document.createElement("div");
   framvinda.className = "ein-framvinda";
   const framvindaTexti = document.createElement("span");
-  framvindaTexti.textContent = `Svarað ${svaradAlls} af ${heild}`;
+  const rangarNuna = valdVerkefniId === null;
+  const rangarEftir = rangarNuna ? allarSpurningaskjol.filter((d) => endurtaka.has(d.id)).length : 0;
+  framvindaTexti.textContent = rangarNuna ? `${heild - rangarEftir} af ${heild} orðnar réttar` : `Svarað ${svaradAlls} af ${heild}`;
   const stika = document.createElement("div");
   stika.className = "ein-stika";
   const stikaFyllt = document.createElement("div");
-  stikaFyllt.style.width = `${heild ? Math.round((svaradAlls / heild) * 100) : 0}%`;
+  stikaFyllt.style.width = `${heild ? Math.round(((rangarNuna ? heild - rangarEftir : svaradAlls) / heild) * 100) : 0}%`;
   stika.appendChild(stikaFyllt);
   framvinda.append(framvindaTexti, stika);
   spurningaListi.appendChild(framvinda);
@@ -4668,7 +4732,9 @@ function birtaEinaSpurningu(fokus = false) {
   if (!naest) {
     const lok = document.createElement("div");
     lok.className = "spurning-kort";
-    lok.innerHTML = valdVerkefniErHandvirkt
+    lok.innerHTML = rangarNuna
+      ? "<h3>Engar rangt svaraðar eftir 🎉</h3><p>Þú hefur náð þeim öllum réttum.</p>"
+      : valdVerkefniErHandvirkt
       ? "<h3>Prófinu er lokið 🎉</h3><p>Öll svörin eru skráð. Þjálfarinn fer yfir prófið.</p>"
       : "<h3>Þú hefur svarað öllum spurningunum hér 🎉</h3><p>Þú getur stokkað eða byrjað verkefnið aftur hér fyrir ofan.</p>";
     spurningaListi.appendChild(lok);
