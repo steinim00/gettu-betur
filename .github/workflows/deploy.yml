@@ -27,6 +27,9 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      # Skriftur, próf og stillingar eiga ekkert erindi á vefinn (skrifturnar innihalda m.a. spurningar og svör).
+      - name: Taka út það sem á ekki að birtast
+        run: rm -rf scripts tests README.md firebase.json firestore.rules
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
