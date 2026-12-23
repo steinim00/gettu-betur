@@ -3,7 +3,7 @@
 import { db } from "../js/firebase-config.js";
 import { samstillaSpurningasafn } from "../js/spurningaGeymsla.js";
 import { vekjaVerkefni } from "../js/verkefnayfirlit.js";
-import { collection, doc, getDoc, getDocs, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, query, where, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { erSvarRett, samraema } from "../js/yfirferd.js";
 import { HVER_ER, ms, stort, erHradi, aukasafn, glaerurVerkefnis } from "./reglur.js";
 
@@ -41,7 +41,7 @@ export async function saekjaAlvoru() {
     Object.entries(n.glaeruLesid || {}).forEach(([vid, t]) => { const slug = vid.startsWith("glaerusafn-") ? vid.slice(11) : slugFyrir.get(vid); if (slug) { v(slug).lesid = t; v(slug).opnad ||= t; } });
     const valin = {}; ["glaeruFest", "glaeruVerkefni", "glaeruHrada"].forEach((k) => Object.entries(n[k] || {}).forEach(([slug, t]) => { valin[slug] = Math.max(valin[slug] || 1, ms(t)); }));
     const uthlutad = [...new Set([...Object.keys(n.fraThjalfara || {}), ...[...verkefni].filter(([, x]) => x.active && x.tegund !== "prof" && !x.profHopur && (x.leyfdirNotendur || []).includes(n.id)).map(([id]) => slugFyrir.get(id)).filter(Boolean)])];
-    return { id: n.id, nafn: fornafn(n.nafn || n.email), svarad: n.fjoldiSvarad || 0, pass: n.fjoldiPass || 0, rett: n.fjoldiRett || 0, sidast: ms(n.lastActive), virkni, valin, uthlutad, eigin: Object.keys({ ...n.glaeruFest, ...n.glaeruVerkefni }), urVerkefni: uthlutad.filter((x) => !n.fraThjalfara?.[x]), falin: n.forsidaFalin || {}, fraThjalfara: n.fraThjalfara || {}, dagar: n.svarDagar || {}, hradi: Object.keys(n.glaeruHrada || {}), taeki: Object.values(n.tilkynningar || {}).map((t) => t.token).filter(Boolean) };
+    return { id: n.id, nafn: fornafn(n.nafn || n.email), svarad: n.fjoldiSvarad || 0, pass: n.fjoldiPass || 0, rett: n.fjoldiRett || 0, sidast: ms(n.lastActive), farinn: ms(n.farinnKl), virkni, valin, uthlutad, eigin: Object.keys({ ...n.glaeruFest, ...n.glaeruVerkefni }), urVerkefni: uthlutad.filter((x) => !n.fraThjalfara?.[x]), falin: n.forsidaFalin || {}, fraThjalfara: n.fraThjalfara || {}, dagar: n.svarDagar || {}, hradi: Object.keys(n.glaeruHrada || {}), taeki: Object.values(n.tilkynningar || {}).map((t) => t.token).filter(Boolean) };
   }));
   const tvitekid = new Map(); nemendur.forEach((n) => tvitekid.set(n.nafn, (tvitekid.get(n.nafn) || 0) + 1));
   nemendur.forEach((n) => { if (tvitekid.get(n.nafn) > 1) { const f = nemar.find((x) => x.id === n.id).nafn || ""; n.nafn = f.trim() || n.nafn; } });
@@ -55,5 +55,7 @@ export async function saekjaAlvoru() {
     for (const lm of lidsmenn.filter((l) => ids.includes(l.id))) { const uids = new Set(nemar.filter((n) => lykill(n.nafn) === lykill(lm.nafn)).map((n) => n.id)); profin.filter((p) => p.active === false && uids.has((p.leyfdirNotendur || [])[0])).forEach((p) => Object.entries(p.yfirferd || {}).forEach(([id, r]) => { if (r === false && texti(id)) ut.push({ id, texti: texti(id), svar: svarid(id) }); })); }
     return ut;
   };
-  return { glaerur: glaerurVerkefnis, nemendur: nemendur.sort((a, b) => b.sidast - a.sidast), aukasofn, spurningar, hradi: eftirVerkefni.get(hradiId) || [], lidsmenn, saga, profVillur, fjoldi: [...eftirVerkefni.values()].reduce((a, l) => a + l.length, 0), erRett: (s, q) => erSvarRett(samraema(s), q.rett) };
+  // Fylgst með því hver er á síðunni, aðeins á meðan stjórnborðið er opið. Skilar falli sem hættir.
+  const vaktaVirkni = (breytt) => onSnapshot(collection(db, "users"), (s) => { s.docs.forEach((d) => { const n = nemendur.find((x) => x.id === d.id), g = d.data({ serverTimestamps: "estimate" }); if (n) Object.assign(n, { sidast: ms(g.lastActive), farinn: ms(g.farinnKl), svarad: g.fjoldiSvarad || 0, rett: g.fjoldiRett || 0, pass: g.fjoldiPass || 0 }); }); breytt(); }, (e) => console.warn("Virknivakt", e));
+  return { vaktaVirkni, glaerur: glaerurVerkefnis, nemendur: nemendur.sort((a, b) => b.sidast - a.sidast), aukasofn, spurningar, hradi: eftirVerkefni.get(hradiId) || [], lidsmenn, saga, profVillur, fjoldi: [...eftirVerkefni.values()].reduce((a, l) => a + l.length, 0), erRett: (s, q) => erSvarRett(samraema(s), q.rett) };
 }

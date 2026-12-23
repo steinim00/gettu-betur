@@ -183,12 +183,14 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   function vistaTima() {
     stodva(); const s = Math.round(sek), b = {}, d = new Date(); sek = 0; if (hreyfing || s >= 1) { b.lastActive = serverTimestamp(); online(); } hreyfing = false;
     if (s >= 1) { b.screenTimeSeconds = increment(s); b[`virkni.${simi}.d${(d.getUTCDay() + 6) % 7}h${d.getUTCHours()}`] = increment(s); }
+    if (document.visibilityState === "hidden") b.farinnKl = b.lastActive = serverTimestamp(); // fer strax af listanum yfir þá sem eru á síðunni
     if (Object.keys(b).length) updateDoc(eg, b).catch(() => (sek += s)); if (document.visibilityState === "visible") fra = nu();
   }
   for (const a of ["click", "touchstart", "keydown", "scroll", "mousemove"]) addEventListener(a, () => { if (document.visibilityState === "visible" && nu() - snerting > 30000) { stodva(); fra = nu(); } snerting = nu(); hreyfing = true; }, { passive: true, capture: true });
   for (const a of ["click", "touchstart", "keydown"]) addEventListener(a, () => { if (nu() - sidastSkrifad < 120000) return; sidastSkrifad = nu(); updateDoc(eg, { lastActive: serverTimestamp() }).catch(() => {}); online(); }, { passive: true });
+  const maettur = () => { sidastSkrifad = nu(); updateDoc(eg, { lastActive: serverTimestamp() }).catch(() => {}); }; if (document.visibilityState === "visible") maettur();
   setInterval(vistaTima, 120000);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { vistaTima(); fra = 0; vistaLengst(); vistaDrog(); vistaBlad(); } else fra = nu(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { vistaTima(); fra = 0; vistaLengst(); vistaDrog(); vistaBlad(); } else { fra = snerting = nu(); maettur(); } });
   addEventListener("online", vistaBlad); addEventListener("pagehide", () => { vistaDrog(); vistaBlad(); });
   // Síða eða verkefni opnað: talið mest einu sinni á tíu mínútum, eins og á gömlu síðunni
   const sidast = {}, telja = (slod) => { if (nu() - (sidast[slod] || 0) < 600000) return; sidast[slod] = nu(); skrifa({ [`${slod}.fjoldi`]: increment(1), [`${slod}.sidast`]: serverTimestamp() }); };
