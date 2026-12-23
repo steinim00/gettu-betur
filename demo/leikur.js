@@ -136,6 +136,7 @@ for (const a of ["pointerup", "pointercancel"]) addEventListener(a, () => { clea
 addEventListener("pointerdown", (e) => { if (!spilval.hidden && !spilval.contains(e.target)) lokaVali(); }, true);
 addEventListener("keydown", (e) => {
   if (!spilval.hidden) { const l = [...spilval.children], i = l.indexOf(document.activeElement); if (e.key === "Escape") { const p = valspil; lokaVali(); p?.e.focus(); } if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); l[(i + 1) % l.length].focus(); } return; }
+  if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && ham === "hond" && !$("heim").hidden && $("valmynd")?.hidden !== false) { velja(valid + (e.key === "ArrowLeft" ? -1 : 1)); if (document.activeElement?.matches(".spil")) spil[valid]?.e.focus({ preventScroll: true }); return; }
   if (e.key === "Delete" && !sem.id && laus() && e.target.matches?.(".spil")) { const p = spil.find((x) => x.e === e.target); if (p) takaSpilAf(p); }
 });
 const lokaOllum = () => { if (ham === "oll") ham = "hond"; $("oll").textContent = ollTexti(); titill(fyrirsogn()); };
