@@ -1,9 +1,10 @@
 // Stjórnborðið. Alvöru nemendur þegar þjálfarinn er innskráður, sýnigögn í sýnishorninu.
-// Engu er breytt í gagnagrunninum. Tilkynningar fara aðeins út ef stillingar.js er útfyllt og þjálfarinn staðfestir.
+// Tilkynningar fara aðeins út ef stillingar.js er útfyllt og þjálfarinn staðfestir.
 import { reiknaRunu } from "./runa.js";
 import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, hladaYfirlit, safnid } from "./gogn.js";
 import { framhlid, hljod, skilabod } from "./leikur.js";
 import { senda, synaHer, tilbuid } from "./app.js";
+import { erInni, virknitexti } from "./virkni.js";
 import { iLidinu, nemlitur, nemspil } from "./nemspil.js";
 import { aefingSida } from "./aefing.js";
 
@@ -12,7 +13,15 @@ const stadla = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLower
 const litur = (n) => nemlitur(n.nafn);
 const lidid = () => { const l = nemendur().filter((n) => iLidinu(n.nafn)); return l.length ? l : nemendur(); }, adrir = () => { const l = new Set(lidid().map((n) => n.id)); return nemendur().filter((n) => !l.has(n.id)); };
 const dagar = (n) => (n.sidast ? Math.floor((Date.now() - n.sidast) / 86400000) : Infinity);
-const virkni = (n) => { const d = dagar(n); return d === Infinity ? "Hefur ekki byrjað" : d <= 0 ? "Virkni í dag" : d === 1 ? "Virkni í gær" : `Síðast fyrir ${d} dögum`; };
+const virkni = (n) => `<span class="virk ${erInni(n) ? "inni" : ""}" data-virk="${h(n.id)}">${virknitexti(n)}</span>`;
+const inni = () => { const l = nemendur().filter((n) => erInni(n)); return l.length ? `<b>Á síðunni núna:</b> ${l.map((n) => `<span class="innimerki">${h(n.nafn)}</span>`).join(" ")}` : "Enginn nemandi er á síðunni núna."; };
+// Tímarnir og merkin uppfærast á staðnum, án þess að síðan teiknist aftur (það myndi trufla það sem er verið að gera)
+let haetta = null, klukka = 0;
+export function vaktaVirkni(rot, a) {
+  if (!a) { haetta?.(); haetta = null; clearInterval(klukka); klukka = 0; return; } if (klukka) return;
+  const syna = () => { rot.querySelectorAll("[data-virk]").forEach((e) => { const n = nemandi(e.dataset.virk); if (!n) return; e.textContent = virknitexti(n); e.classList.toggle("inni", erInni(n)); }); const l = rot.querySelector("#innilisti"), t = inni(); if (l && l.dataset.t !== t) { l.dataset.t = t; l.innerHTML = t; } };
+  klukka = setInterval(syna, 20000); haetta = alvoru?.vaktaVirkni(syna) || null;
+}
 const nakv = (n) => { const m = n.svarad - (n.pass || 0); return m > 0 ? Math.min(100, Math.round((n.rett / m) * 100)) : 0; };
 const PROF = [
   { id: "p1", nem: "Sunna", heiti: "Fræg skip", svor: [["Hvaða skip rakst á ísjaka árið 1912?", "Titanic", "Titanic"], ["Hvaða sænska herskip sökk 1628?", "Vasa", "Vaasa"], ["Á hvaða skipi sigldi Darwin?", "Beagle", "Bounty"], ["Hvaða skip flutti pílagrímana 1620?", "Mayflower", "Mayflower"]] },
@@ -35,7 +44,7 @@ const S = {
     <h2>Hver er með hvað á forsíðunni</h2><p class="skyring">Röðin er reiknuð út frá því hvað hver og einn er að svara, hvað gengur illa, hvað hann valdi og hvað þú settir.</p><div class="nemnet">${lidid().map((n) => { const l = hondFyrir(n.id); return `<article class="spj nemi" style="--c:${litur(n)}"><div class="nemh"><b class="L">${h(n.nafn)}</b><span>${virkni(n)}</span></div>${l.length ? smaspil(l.map((x) => x.slug)) : '<p class="autt">Engin virkni enn. Settu efni á forsíðuna.</p>'}<ul class="astl">${l.slice(0, 3).map((x) => `<li><b>${h(safnid(x.slug).titill)}</b> ${h(x.astaeda)}</li>`).join("")}</ul><div class="tvo"><button class="gera" data-nem="${h(n.id)}">Úthluta</button><button class="gera" data-sem="${h(n.id)}">Skoða síðuna</button></div></article>`; }).join("")}</div>`;
   },
   uthluta: () => { if (val.nem !== "*" && !nemandi(val.nem)) val.nem = nemendur()[0]?.id || "*"; return `<h2>Hver á að fá efni?</h2><div class="flisar" role="group" aria-label="Nemandi">${[...lidid(), ...adrir(), { id: "*", nafn: "Allir" }].map((n) => `<button data-nem="${h(n.id)}" aria-pressed="${val.nem === n.id}">${h(n.nafn)}</button>`).join("")}</div>${alvoru ? '<p class="skyring">Það sem þú setur hér birtist á forsíðu nemandans, og hverfur þegar þú tekur það af.</p>' : ""}<h2 id="handheiti"></h2><div id="nemhond"></div><h2>Bæta við</h2><label class="sr" for="stleit">Leita í glærusöfnum</label><input id="stleit" class="leitin" type="search" placeholder="Leita í glærusöfnum" value="${h(val.leit)}"><div id="stval"></div>`; },
-  nemendur: () => `${[["Liðið", lidid()], ["Aðrir", adrir()]].filter(([, l]) => l.length).map(([t, l]) => `<h2>${t}</h2><div class="spj toflan"><table><thead><tr><th>Nafn</th><th>Svarað</th><th>Rétt</th><th>Nákvæmni</th><th>Dagar í röð</th><th>Virkni</th><th><span class="sr">Aðgerð</span></th></tr></thead><tbody>${l.map((n) => `<tr><th scope="row" class="L">${h(n.nafn)}</th><td data-h="Svarað">${n.svarad}</td><td data-h="Rétt">${n.rett}</td><td data-h="Nákvæmni"><span class="maelir"><i style="width:${nakv(n)}%"></i></span>${nakv(n)}%</td><td data-h="Dagar í röð">${reiknaRunu(n.dagar).lengd}</td><td data-h="Virkni">${virkni(n)}</td><td><button class="gera" data-ytt="${h(n.id)}" ${stada.ytt.includes(n.id) ? "disabled" : ""}>${stada.ytt.includes(n.id) ? "Búið að ýta við" : "Ýta við"}</button></td></tr>`).join("")}</tbody></table></div>`).join("")}`,
+  nemendur: () => `${[["Liðið", lidid()], ["Aðrir", adrir()]].filter(([, l]) => l.length).map(([t, l]) => `<h2>${t}</h2><div class="spj toflan"><table><thead><tr><th>Nafn</th><th>Svarað</th><th>Rétt</th><th>Nákvæmni</th><th>Dagar í röð</th><th>Síðast virk/ur</th><th><span class="sr">Aðgerð</span></th></tr></thead><tbody>${l.map((n) => `<tr><th scope="row" class="L">${h(n.nafn)}</th><td data-h="Svarað">${n.svarad}</td><td data-h="Rétt">${n.rett}</td><td data-h="Nákvæmni"><span class="maelir"><i style="width:${nakv(n)}%"></i></span>${nakv(n)}%</td><td data-h="Dagar í röð">${reiknaRunu(n.dagar).lengd}</td><td data-h="Síðast virk/ur">${virkni(n)}</td><td><button class="gera" data-ytt="${h(n.id)}" ${stada.ytt.includes(n.id) ? "disabled" : ""}>${stada.ytt.includes(n.id) ? "Búið að ýta við" : "Ýta við"}</button></td></tr>`).join("")}</tbody></table></div>`).join("")}`,
   prof: () => alvoru ? `<h2>Próf</h2><p>Prófin sjálf eru enn á gamla stjórnborðinu.</p><p><a class="takki tengt" href="${ROT}stjornbord.html#yfirlit" target="_top">Opna prófin</a></p>` : `${obuin().map((p) => { const d = domar(p), r = d.filter((x) => x === 1).length; return `<h2>${h(p.heiti)}, ${h(p.nem)}</h2><article class="spj profid"><ol>${p.svor.map(([sp, re, sv], i) => `<li><div><b>${h(sp)}</b><p>Svar: <strong class="${d[i] === 1 ? "ok" : d[i] === 0 ? "ekki" : ""}">${h(sv)}</strong>${sv === re ? "" : `, rétt svar er ${h(re)}`}</p></div><div class="domur"><button data-dom="${p.id}/${i}/1" aria-pressed="${d[i] === 1}">Rétt</button><button data-dom="${p.id}/${i}/0" aria-pressed="${d[i] === 0}">Rangt</button></div></li>`).join("")}</ol><div class="profl"><span class="L">${r} af ${d.length} rétt</span><button class="takki" data-skila="${p.id}" ${d.includes(null) ? "disabled" : ""}>Birta fyrir nemanda</button></div></article>`; }).join("") || `<h2>Engin próf bíða</h2><p>Nemendur sjá niðurstöðurnar næst þegar þeir opna síðuna.</p>`}`,
   aefing: () => aefingSida(),
   tilkynning: () => {
@@ -50,7 +59,7 @@ const S = {
 export async function stjornbord(undir = "") {
   await hladaYfirlit(); const u = S[undir] ? undir : "";
   if (tenging !== "syni" && !alvoru) return `<h1>Stjórnborð</h1>${{ saeki: '<p role="status">Sæki nemendur og spurningar …</p>', oinnskradur: "<p>Aðeins þjálfarinn sér stjórnborðið.</p>", villa: '<p>Náði ekki í gögnin. Athugaðu netsambandið og endurhlaðaðu síðuna.</p>' }[tenging]}`;
-  return `<div class="sttopp"><h1>Stjórnborð</h1><span class="syni">${alvoru ? `Alvöru gögn, ${alvoru.fjoldi.toLocaleString("de-DE")} spurningar` : "Sýnigögn"}</span>${alvoru ? `<a class="textatakki" href="${ROT}stjornbord.html" target="_top">Gamla stjórnborðið</a>` : ""}</div><div class="flisar stfl" role="group" aria-label="Hlutar stjórnborðsins">${FLIPAR.map(([i, n]) => `<button data-slod="stjorn${i ? "/" + i : ""}" aria-pressed="${i === u}">${n}${i === "prof" && obuin().length ? ` <span class="tala">${obuin().length}</span>` : ""}</button>`).join("")}</div>${await S[u]()}`;
+  return `<div class="sttopp"><h1>Stjórnborð</h1><span class="syni">${alvoru ? `Alvöru gögn, ${alvoru.fjoldi.toLocaleString("de-DE")} spurningar` : "Sýnigögn"}</span>${alvoru ? `<a class="textatakki" href="${ROT}stjornbord.html" target="_top">Gamla stjórnborðið</a>` : ""}</div><div class="flisar stfl" role="group" aria-label="Hlutar stjórnborðsins">${FLIPAR.map(([i, n]) => `<button data-slod="stjorn${i ? "/" + i : ""}" aria-pressed="${i === u}">${n}${i === "prof" && obuin().length ? ` <span class="tala">${obuin().length}</span>` : ""}</button>`).join("")}</div>${["", "nemendur"].includes(u) ? `<p id="innilisti" aria-live="polite">${inni()}</p>` : ""}${await S[u]()}`;
 }
 export async function teiknaUthlutun(rot) {
   const allir = val.nem === "*", l = stadla(val.leit.trim()), hond = allir ? nemendur().map((n) => n.uthlutad).reduce((a, b) => a.filter((s) => b.includes(s))).map((slug) => ({ slug, tegund: "uthlutad", astaeda: "Hjá öllum" })) : hondFyrir(val.nem);

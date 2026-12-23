@@ -124,7 +124,7 @@ export async function hverEr() {
 /* ---------- Hver á að fá hvað á forsíðuna? (reikningurinn er í tillogur.js) ---------- */
 const DAGUR = 86400000, fyrir = (d) => Date.now() - d * DAGUR;
 const SYNINEM = [
-  { id: "Anna", nafn: "Anna", svarad: 412, rett: 326, pass: 0, sidast: fyrir(0.1), virkni: { ostar: { svarad: 11, rett: 9, sidast: fyrir(0.2), nyleg: 11 }, krydd: { svarad: 6, rett: 5, sidast: fyrir(2), nyleg: 6 }, eldfjoll: { svarad: 21, rett: 20, sidast: fyrir(9) } }, valin: {}, hradi: [] },
+  { id: "Anna", nafn: "Anna", svarad: 412, rett: 326, pass: 0, sidast: fyrir(0), virkni: { ostar: { svarad: 11, rett: 9, sidast: fyrir(0.2), nyleg: 11 }, krydd: { svarad: 6, rett: 5, sidast: fyrir(2), nyleg: 6 }, eldfjoll: { svarad: 21, rett: 20, sidast: fyrir(9) } }, valin: {}, hradi: [] },
   { id: "Birkir", nafn: "Birkir", svarad: 187, rett: 131, pass: 0, sidast: fyrir(6), virkni: { "borgir-a-nordurlondum": { svarad: 12, rett: 5, sidast: fyrir(6), nyleg: 4 }, "fraegir-bilar": { svarad: 9, rett: 8, sidast: fyrir(6), nyleg: 9 } }, valin: { "borgir-evropa": fyrir(8) }, hradi: [] },
   { id: "Sunna", nafn: "Sunna", svarad: 298, rett: 251, pass: 0, sidast: fyrir(1), virkni: { "hljodfaeri-sinfo": { svarad: 12, rett: 11, sidast: fyrir(1), nyleg: 12 }, "mannvirki-i": { svarad: 10, rett: 8, sidast: fyrir(3), nyleg: 10 }, "fraegar-bryr": { opnad: fyrir(1), lengst: 12, af: 26 } }, valin: { avextir: fyrir(4) }, hradi: [] }
 ];
