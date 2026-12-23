@@ -50,7 +50,7 @@ export async function saekjaAlvoru() {
     Object.entries(n.glaeruLesid || {}).forEach(([vid, t]) => { const slug = vid.startsWith("glaerusafn-") ? vid.slice(11) : slugFyrir.get(vid); if (slug) { v(slug).lesid = t; v(slug).opnad ||= t; } });
     const valin = {}; ["glaeruFest", "glaeruVerkefni", "glaeruHrada"].forEach((k) => Object.entries(n[k] || {}).forEach(([slug, t]) => { valin[slug] = Math.max(valin[slug] || 1, ms(t)); }));
     const uthlutad = [...new Set([...verkefni].filter(([, x]) => x.active && x.tegund !== "prof" && !x.profHopur && (x.leyfdirNotendur || []).includes(n.id)).map(([id]) => slugFyrir.get(id)).filter(Boolean))];
-    return { id: n.id, nafn: fornafn(n.nafn || n.email), svarad: n.fjoldiSvarad || 0, pass: n.fjoldiPass || 0, rett: n.fjoldiRett || 0, sidast: ms(n.lastActive), virkni, valin, uthlutad, hradi: Object.keys(n.glaeruHrada || {}) };
+    return { id: n.id, nafn: fornafn(n.nafn || n.email), svarad: n.fjoldiSvarad || 0, pass: n.fjoldiPass || 0, rett: n.fjoldiRett || 0, sidast: ms(n.lastActive), virkni, valin, uthlutad, hradi: Object.keys(n.glaeruHrada || {}), taeki: Object.values(n.tilkynningar || {}).map((t) => t.token).filter(Boolean) };
   }));
   const tvitekid = new Map(); nemendur.forEach((n) => tvitekid.set(n.nafn, (tvitekid.get(n.nafn) || 0) + 1));
   nemendur.forEach((n) => { if (tvitekid.get(n.nafn) > 1) { const f = nemar.find((x) => x.id === n.id).nafn || ""; n.nafn = f.trim() || n.nafn; } });

@@ -278,3 +278,15 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .logo img{background:#fff;border-radius:50%;padding:3px;height:34px}
 @media (max-width:600px){.snuanlegt .ba p{font-size:14px;hyphens:auto;overflow-wrap:anywhere}}
 .lesidtakki{display:block;width:100%;margin:14px 0 18px}.lesidtakki[aria-pressed=true]{background:#fff;box-shadow:0 5px 0 #c9d6cc;color:#0b6b35}
+
+/* ===== Lestrarhamur, merki og appið ===== */
+.merki{display:flex;align-items:center;gap:8px}.merki img{width:40px;height:40px}
+.lesval{margin:0 0 18px;padding:4px 0}.skodari.allt .stikan{display:none}.skodari.allt .glaera{margin-bottom:22px;scroll-margin-top:84px}.skodari.allt .glaera .fr{min-height:0}
+.appnet{display:grid;gap:20px;max-width:860px;margin-top:18px}.appkort{display:flex;gap:18px;padding:20px}.appkort>img{flex:none;width:84px;height:84px}.appkort>div{flex:1;min-width:0}.appkort h2{margin:0 0 8px;font-size:26px}.appkort .takki{margin-top:14px}.appkort a.takki{padding:0 24px}
+.skref{margin:0;padding-left:24px}.skref li{padding:4px 0}.smaletur{margin-top:12px!important;font-size:16px}
+.tilkgrind{display:grid;gap:22px;margin-top:22px;align-items:start}.tilkform b{font-weight:800}
+.tilkform textarea,.tilkform select{width:100%;min-height:50px;padding:12px 14px;border:2px solid var(--blek);border-radius:12px;background:#fff;color:var(--blek);font:inherit}.tilkform .takki{margin-top:12px}.tilkform .gera{align-self:stretch}
+.simi{padding:26px 18px;border-radius:26px;background:var(--blek)}.tilk{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:18px;background:#fff;color:var(--blek);font-size:16px}.tilk img{width:42px;height:42px}.tilk>div{flex:1;min-width:0;overflow-wrap:anywhere}.tilk p{margin:0}.tilk span{font-size:14px}
+@media(min-width:760px){.tilkgrind{grid-template-columns:1.4fr 1fr}.appnet{grid-template-columns:1fr 1fr;max-width:none}}
+@media(min-width:760px) and (max-width:1180px){.haus nav button{padding:0 7px!important;font-size:15px!important}.haus .merki{font-size:0}}
+@supports(padding:env(safe-area-inset-top)){.haus{box-sizing:content-box;padding-top:env(safe-area-inset-top)}}

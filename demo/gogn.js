@@ -12,7 +12,7 @@ const saekja = async (slod) => { if (pakki) return pakki.skrar[slod]; const s = 
 
 /* ---------- Geymsla í vafranum ---------- */
 const LYKILL = "gb-demo-spilin2", UPPHAF = ["eldfjoll", "borgir-a-nordurlondum", "fraeg-skip", "fraegar-bryr", "fraegir-bilar", "hvalir-vid-island", "ostar", "hljodfaeri-sinfo"];
-const nytt = () => ({ hond: [...UPPHAF], hradi: [...UPPHAF], nem: { Anna: ["fraeg-skip"], Birkir: ["hvalir-vid-island"], Sunna: [] }, ytt: [], prof: {}, profBuin: [], virkni: {}, aef: null, aefSaga: [], unnid: {}, svorud: 0, rett: 0, missti: [], glosur: "", sed: [], stjornur: {}, tek: [] });
+const nytt = () => ({ hond: [...UPPHAF], hradi: [...UPPHAF], nem: { Anna: ["fraeg-skip"], Birkir: ["hvalir-vid-island"], Sunna: [] }, ytt: [], prof: {}, profBuin: [], virkni: {}, aef: null, aefSaga: [], unnid: {}, svorud: 0, rett: 0, missti: [], glosur: "", sed: [], stjornur: {}, tek: [], lestur: "glaerur" });
 export let stada = nytt();
 try { stada = { ...stada, ...JSON.parse(localStorage.getItem(LYKILL) || "{}") }; } catch { /* byrjað upp á nýtt */ }
 export const vista = () => { try { localStorage.setItem(LYKILL, JSON.stringify(stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };

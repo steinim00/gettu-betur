@@ -1,0 +1,67 @@
+// Appið: setja síðuna upp á síma eða tölvu, og tilkynningar.
+import { PUSH_LYKILL, SENDINGARSLOD } from "./stillingar.js";
+const syni = !!window.DEMO_PAKKI, rammi = window.top !== window.self;
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+export const uppsett = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+export const tilbuid = !!(PUSH_LYKILL && SENDINGARSLOD);
+const kveikt = () => { try { return localStorage.getItem("gb-tilkynningar") === "1"; } catch { return false; } }, muna = (a) => { try { a ? localStorage.setItem("gb-tilkynningar", "1") : localStorage.removeItem("gb-tilkynningar"); } catch { /* skiptir ekki máli */ } };
+
+let bod = null, uppfaera = () => {}, skraning = null;
+export function raesaAppid(endurteikna, fara) {
+  uppfaera = endurteikna; if (syni) return;
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); bod = e; uppfaera(); });
+  addEventListener("appinstalled", () => { bod = null; uppfaera(); });
+  if ("serviceWorker" in navigator) { skraning = navigator.serviceWorker.register("sw.js").catch((v) => { console.warn(v); return null; }); navigator.serviceWorker.addEventListener("message", (e) => e.data?.slod && fara(e.data.slod)); }
+}
+
+const skref = (l) => `<ol class="skref">${l.map((s) => `<li>${s}</li>`).join("")}</ol>`;
+function uppsetning() {
+  if (syni) return "<p>Þetta er bara sýnishorn. Appið er sett upp af síðunni sjálfri.</p>";
+  if (uppsett()) return "<p>Appið er uppsett og þú ert að nota það.</p>";
+  if (rammi) return `<p>Opnaðu síðuna í eigin glugga til að setja appið upp.</p><a class="takki tengt" href="./#app" target="_blank" rel="noopener">Opna í glugga</a>`;
+  if (bod) return `<p>Síðan opnast þá eins og önnur öpp, án vafrastikunnar.</p><button class="takki" data-app="setjaupp">Sækja appið</button>`;
+  if (ios) return skref(["Ýttu á deilingarhnappinn í Safari", "Veldu „Bæta á heimaskjá“ (Add to Home Screen)", "Opnaðu appið af heimaskjánum og kveiktu á tilkynningum þar"]);
+  return skref(["Opnaðu síðuna í Chrome eða Edge", "Opnaðu valmynd vafrans, punktana þrjá", "Veldu „Setja upp“ (Install) eða „Bæta á heimaskjá“"]);
+}
+function tilkynningar() {
+  if (syni || rammi) return `<p>${syni ? "Tilkynningar virka á síðunni sjálfri, ekki í sýnishorninu." : "Opnaðu síðuna í eigin glugga til að kveikja á tilkynningum."}</p>`;
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) return `<p>${ios ? "Á iPhone virka tilkynningar aðeins í appinu. Settu það fyrst upp og opnaðu það af heimaskjánum." : "Þessi vafri styður ekki tilkynningar."}</p>`;
+  if (Notification.permission === "denied") return "<p>Lokað er á tilkynningar. Opnaðu fyrir þær í stillingum símans eða vafrans.</p>";
+  if (Notification.permission === "granted" && kveikt()) return `<p>Kveikt er á tilkynningum í þessu tæki.</p><div class="tvo"><button class="gera" data-app="profa">Prófa</button><button class="gera" data-app="slokkva">Slökkva</button></div>${tilbuid ? "" : '<p class="smaletur">Sendingar frá þjálfaranum eru ekki tengdar enn.</p>'}`;
+  return `<p>Fáðu að vita þegar þjálfarinn sendir skilaboð.</p><button class="takki" data-app="kveikja">Kveikja á tilkynningum</button>`;
+}
+export const appsida = () => `<h1>Appið</h1><div class="appnet"><article class="spj appkort"><img src="${syni ? window.DEMO_PAKKI.myndir["ikon"] || "" : "ikon/ikon.svg"}" alt="" width="96" height="96"><div><h2>Sækja appið</h2>${uppsetning()}</div></article><article class="spj appkort"><div><h2>Tilkynningar</h2>${tilkynningar()}</div></article></div>`;
+
+/* ---------- Tækið skráð svo þjálfarinn geti sent ---------- */
+// Einu skrifin: tækið sett á eigið notandaskjal, users/{uid}.tilkynningar.{lykill} = { token, timi }.
+async function eldur() {
+  const s = "https://www.gstatic.com/firebasejs/10.12.5/", [{ app, auth, db }, a, f, m] = await Promise.all([import("../js/firebase-config.js"), import(s + "firebase-auth.js"), import(s + "firebase-firestore.js"), import(s + "firebase-messaging.js")]);
+  const u = await new Promise((r) => { const h = a.onAuthStateChanged(auth, (x) => { r(x); setTimeout(() => h()); }); }); return { app, db, u, f, m };
+}
+async function skraTaeki(a) {
+  const { app, db, u, f, m } = await eldur(); if (!u) throw new Error("innskraning");
+  const token = await m.getToken(m.getMessaging(app), { vapidKey: PUSH_LYKILL, serviceWorkerRegistration: await navigator.serviceWorker.ready });
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)), lykill = [...new Uint8Array(b)].slice(0, 10).map((x) => x.toString(16).padStart(2, "0")).join("");
+  await f.updateDoc(f.doc(db, "users", u.uid), { [`tilkynningar.${lykill}`]: a ? { token, timi: Date.now() } : f.deleteField() });
+}
+export async function synaHer(titill, texti, slod = "") {
+  if (syni || !("Notification" in window) || !skraning) return false;
+  if ((Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission) !== "granted" || !(await skraning)) return false;
+  await (await navigator.serviceWorker.ready).showNotification(titill || "Gettu betur", { body: texti, icon: "ikon/ikon-192.png", badge: "ikon/takn-96.png", lang: "is", data: { slod } }); return true;
+}
+// Sendir á tækin í gegnum Apps Script. Skriptan staðfestir sjálf að sendandinn sé þjálfarinn.
+export async function senda({ taeki, titill, texti, slod }) {
+  const { u } = await eldur(); if (!u) throw new Error("innskraning");
+  const s = await (await fetch(SENDINGARSLOD, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ idToken: await u.getIdToken(), taeki, titill, texti, slod }) })).json();
+  if (!s.ok) throw new Error(s.villa || "Óþekkt villa"); return s;
+}
+export async function appsmellur(hvad, skilabod) {
+  if (hvad === "setjaupp") { if (!bod) return; bod.prompt(); await bod.userChoice; bod = null; }
+  if (hvad === "profa") await synaHer("Gettu betur", "Tilkynningar virka í þessu tæki.");
+  if (hvad === "kveikja") {
+    const l = await Notification.requestPermission(); // verður að vera fyrsta kallið eftir smellinn (krafa á iPhone)
+    if (l === "granted") try { if (tilbuid) await skraTaeki(true); muna(true); await synaHer("Gettu betur", "Þú færð núna tilkynningar hér."); } catch (v) { console.error(v); skilabod(v.message === "innskraning" ? "Skráðu þig fyrst inn á síðunni og reyndu svo aftur" : "Náði ekki að kveikja. Reyndu aftur."); }
+  }
+  if (hvad === "slokkva") try { if (tilbuid) await skraTaeki(false); muna(false); } catch (v) { console.error(v); skilabod("Náði ekki að slökkva. Reyndu aftur."); }
+  uppfaera();
+}

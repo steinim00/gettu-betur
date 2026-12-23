@@ -1,7 +1,8 @@
 // Stjórnborðið í demóinu. Sé þjálfarinn innskráður sýnir það alvöru nemendur (aðeins lesið), annars sýnigögn.
-// Ekkert er sent og engu er breytt í gagnagrunninum.
+// Engu er breytt í gagnagrunninum. Tilkynningar fara aðeins út ef stillingar.js er útfyllt og þjálfarinn staðfestir.
 import { stada, vista, alvoru, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, hladaYfirlit, safnid } from "./gogn.js";
 import { framhlid, hljod, skilabod } from "./leikur.js";
+import { senda, synaHer, tilbuid } from "./app.js";
 import { aefingSida } from "./aefing.js";
 
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -17,10 +18,12 @@ const PROF = [
   { id: "p1", nem: "Sunna", heiti: "Fræg skip", svor: [["Hvaða skip rakst á ísjaka árið 1912?", "Titanic", "Titanic"], ["Hvaða sænska herskip sökk 1628?", "Vasa", "Vaasa"], ["Á hvaða skipi sigldi Darwin?", "Beagle", "Bounty"], ["Hvaða skip flutti pílagrímana 1620?", "Mayflower", "Mayflower"]] },
   { id: "p2", nem: "Birkir", heiti: "Norðurlönd", svor: [["Hver er höfuðborg Færeyja?", "Þórshöfn", "Þórshöfn"], ["Í hvaða landi er Tampere?", "Finnland", "Svíþjóð"], ["Hver er höfuðborg Svíþjóðar?", "Stokkhólmur", "Stokhólmur"]] }
 ];
-const FLIPAR = [["", "Yfirlit"], ["uthluta", "Úthluta"], ["nemendur", "Nemendur"], ["prof", "Próf"], ["aefing", "Æfing"]];
+const FLIPAR = [["", "Yfirlit"], ["uthluta", "Úthluta"], ["nemendur", "Nemendur"], ["prof", "Próf"], ["aefing", "Æfing"], ["tilkynning", "Tilkynning"]];
 let val = { nem: "", leit: "" };
 
 const smaspil = (slugs, n = 5) => `<div class="smaspil" aria-hidden="true">${slugs.slice(0, n).map((s, i, l) => `<span style="--i:${i - (Math.min(n, l.length) - 1) / 2}">${framhlid(safnid(s))}</span>`).join("")}</div>`;
+const til = { hverjir: [], titill: "Gettu betur", texti: "Nýjar spurningar bíða þín.", slod: "", viss: false };
+export function stjorninntak(e) { const k = { tiltitill: "titill", tiltexti: "texti", tilslod: "slod" }[e.id]; if (!k) return; til[k] = e.value; til.viss = false; const s = document.getElementById(k === "titill" ? "tilsyni" : "tilsynitexti"); if (k !== "slod") s.textContent = e.value; }
 const domar = (p) => (stada.prof[p.id] ??= p.svor.map(([, r, s]) => (r === s ? 1 : null)));
 const obuin = () => (alvoru ? [] : PROF).filter((p) => !stada.profBuin.includes(p.id));
 
@@ -33,7 +36,11 @@ const S = {
   uthluta: () => { if (val.nem !== "*" && !nemandi(val.nem)) val.nem = nemendur()[0]?.id || "*"; return `<h2>Hver á að fá spil?</h2><div class="flisar" role="group" aria-label="Nemandi">${[...lidid(), ...adrir(), { id: "*", nafn: "Allir" }].map((n) => `<button data-nem="${h(n.id)}" aria-pressed="${val.nem === n.id}">${h(n.nafn)}</button>`).join("")}</div>${alvoru ? '<p class="skyring">Þetta er til að prófa. Úthlutun hér breytir engu hjá nemendum.</p>' : ""}<h2 id="handheiti"></h2><div id="nemhond"></div><h2>Bæta við</h2><label class="sr" for="stleit">Leita í glærusöfnum</label><input id="stleit" class="leitin" type="search" placeholder="Leita í glærusöfnum" value="${h(val.leit)}"><div id="stval"></div>`; },
   nemendur: () => `${[["Liðið", lidid()], ["Aðrir", adrir()]].filter(([, l]) => l.length).map(([t, l]) => `<h2>${t}</h2><div class="spj toflan"><table><thead><tr><th>Nafn</th><th>Svarað</th><th>Rétt</th><th>Nákvæmni</th><th>Virkni</th><th><span class="sr">Aðgerð</span></th></tr></thead><tbody>${l.map((n) => `<tr><th scope="row" class="L">${h(n.nafn)}</th><td data-h="Svarað">${n.svarad}</td><td data-h="Rétt">${n.rett}</td><td data-h="Nákvæmni"><span class="maelir"><i style="width:${nakv(n)}%"></i></span>${nakv(n)}%</td><td data-h="Virkni">${virkni(n)}</td><td><button class="gera" data-ytt="${h(n.id)}" ${stada.ytt.includes(n.id) ? "disabled" : ""}>${stada.ytt.includes(n.id) ? "Búið að ýta við" : "Ýta við"}</button></td></tr>`).join("")}</tbody></table></div>`).join("")}`,
   prof: () => alvoru ? `<h2>Próf</h2><p>Prófin sjálf eru enn á gamla stjórnborðinu.</p><p><a class="takki tengt" href="../stjornbord.html#yfirlit" target="_top">Opna prófin</a></p>` : `${obuin().map((p) => { const d = domar(p), r = d.filter((x) => x === 1).length; return `<h2>${h(p.heiti)}, ${h(p.nem)}</h2><article class="spj profid"><ol>${p.svor.map(([sp, re, sv], i) => `<li><div><b>${h(sp)}</b><p>Svar: <strong class="${d[i] === 1 ? "ok" : d[i] === 0 ? "ekki" : ""}">${h(sv)}</strong>${sv === re ? "" : `, rétt svar er ${h(re)}`}</p></div><div class="domur"><button data-dom="${p.id}/${i}/1" aria-pressed="${d[i] === 1}">Rétt</button><button data-dom="${p.id}/${i}/0" aria-pressed="${d[i] === 0}">Rangt</button></div></li>`).join("")}</ol><div class="profl"><span class="L">${r} af ${d.length} rétt</span><button class="takki" data-skila="${p.id}" ${d.includes(null) ? "disabled" : ""}>Birta fyrir nemanda</button></div></article>`; }).join("") || `<h2>Engin próf bíða</h2><p>Nemendur sjá niðurstöðurnar næst þegar þeir opna síðuna.</p>`}`,
-  aefing: () => aefingSida()
+  aefing: () => aefingSida(),
+  tilkynning: () => {
+    til.hverjir = til.hverjir.filter(nemandi); const valdir = nemendur().filter((n) => til.hverjir.includes(n.id)), an = tilbuid && alvoru ? valdir.filter((n) => !n.taeki?.length) : [];
+    return `<div class="tilkgrind"><div class="spj aefform tilkform"><h2>Senda tilkynningu</h2><b>Til hverra?</b><div class="maettu"><button data-til="*" aria-pressed="${valdir.length === nemendur().length}">Allir</button>${[...lidid(), ...adrir()].map((n) => `<button data-til="${h(n.id)}" aria-pressed="${til.hverjir.includes(n.id)}">${h(n.nafn)}</button>`).join("")}</div>${an.length ? `<p>Ekki með kveikt á tilkynningum: ${h(an.map((n) => n.nafn).join(", "))}</p>` : ""}<label for="tiltitill">Fyrirsögn</label><input id="tiltitill" maxlength="60" value="${h(til.titill)}"><label for="tiltexti">Skilaboð</label><textarea id="tiltexti" rows="3" maxlength="180">${h(til.texti)}</textarea><label for="tilslod">Opnar</label><select id="tilslod">${[["", "Forsíðuna"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]].map(([i, n]) => `<option value="${i}" ${til.slod === i ? "selected" : ""}>${n}</option>`).join("")}</select>${tilbuid && alvoru ? `<button class="takki" data-senda="1" ${valdir.length > an.length ? "" : "disabled"}>${til.viss ? `Já, senda á ${valdir.length - an.length}` : "Senda"}</button>` : ""}<button class="gera" data-senda="her">Prófa á þessu tæki</button>${tilbuid ? "" : "<p>Sendingar til nemenda eru ekki tengdar enn. Prófunin sýnir hvernig tilkynningin lítur út.</p>"}</div><div class="simi" aria-hidden="true"><div class="tilk"><img src="${window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.ikon || "" : "ikon/ikon.svg"}" alt=""><div><b id="tilsyni">${h(til.titill)}</b><p id="tilsynitexti">${h(til.texti)}</p></div><span>núna</span></div></div></div>`;
+  }
 };
 
 export async function stjornbord(undir = "") {
@@ -53,10 +60,22 @@ export function stjornsmellur(b, { fara, endurteikna, rot }) {
   const d = b.dataset;
   if (d.nem) { val.nem = d.nem; if (rot.querySelector("#nemhond")) { rot.querySelectorAll("[data-nem]").forEach((x) => x.setAttribute("aria-pressed", x === b)); teiknaUthlutun(rot); } else fara("stjorn/uthluta"); return true; }
   if (d.uth) { const inn = val.nem === "*" ? nemendur() : [nemandi(val.nem)], til = !inn.every((n) => n.uthlutad.includes(d.uth)); inn.forEach((n) => setjaUthlutun(n.id, til ? [...new Set([...n.uthlutad, d.uth])] : n.uthlutad.filter((s) => s !== d.uth))); hljod(til ? "rett" : "spil"); teiknaUthlutun(rot); return true; }
-  if (d.ytt) { stada.ytt.push(d.ytt); vista(); hljod("rett"); skilabod(`Hér færi áminning (${nemandi(d.ytt).nafn}). Ekkert var sent.`); endurteikna(); return true; }
+  if (d.ytt) { const n = nemandi(d.ytt); Object.assign(til, { hverjir: [d.ytt], titill: `Hæ ${n.nafn}!`, texti: "Spilin sakna þín. Taktu nokkrar spurningar í dag.", slod: "", viss: false }); fara("stjorn/tilkynning"); return true; }
+  if (d.til) { const allir = nemendur().map((n) => n.id); til.hverjir = d.til === "*" ? (til.hverjir.length === allir.length ? [] : allir) : til.hverjir.includes(d.til) ? til.hverjir.filter((x) => x !== d.til) : [...til.hverjir, d.til]; til.viss = false; hljod("spil"); endurteikna(); return true; }
+  if (d.senda) { sendaTilkynningu(d.senda, b, endurteikna); return true; }
   if (d.dom) { const [p, i, r] = d.dom.split("/"); stada.prof[p][i] = +r; vista(); hljod(+r ? "rett" : "spil"); endurteikna(); return true; }
   if (d.skila) { stada.profBuin.push(d.skila); vista(); hljod("rett"); skilabod("Prófið er yfirfarið"); endurteikna(); return true; }
   if (d.sem) { sem.id = d.sem; fara("heim"); return true; }
   return false;
 }
 export const stjornleit = (t, rot) => { val.leit = t; teiknaUthlutun(rot); };
+
+async function sendaTilkynningu(hvad, b, endurteikna) {
+  if (!til.texti.trim()) return skilabod("Skrifaðu skilaboð fyrst");
+  if (hvad === "her") return skilabod((await synaHer(til.titill, til.texti, til.slod)) ? "Tilkynningin birtist í þessu tæki" : "Tilkynningar virka ekki hér. Prófaðu í eigin glugga á síðunni eða í appinu.");
+  if (!til.viss) { til.viss = true; return endurteikna(); }
+  const valdir = nemendur().filter((n) => til.hverjir.includes(n.id) && n.taeki?.length); b.disabled = true; b.textContent = "Sendi …";
+  try { const s = await senda({ taeki: valdir.flatMap((n) => n.taeki), titill: til.titill, texti: til.texti, slod: til.slod }); valdir.forEach((n) => stada.ytt.includes(n.id) || stada.ytt.push(n.id)); vista(); hljod("rett"); skilabod(s.mistokst ? `Sent á ${s.sent} tæki, ${s.mistokst} svöruðu ekki` : `Sent á ${s.sent} tæki`); }
+  catch (v) { console.error(v); skilabod("Náði ekki að senda. " + v.message); }
+  til.viss = false; endurteikna();
+}
