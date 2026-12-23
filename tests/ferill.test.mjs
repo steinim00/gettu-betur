@@ -1,0 +1,10 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { lina, lesaFeril, heimsoknir, samantekt, gamlirDagar } from "../vefur/ferill.js";
+const A = Date.UTC(2026, 11, 24, 18), l = (sek, k, ...a) => lina(k, a, A + sek * 1000);
+const ferill = { d20261224: [l(0, "inn", "simi", "vafri", 1800), l(0, "s", "heim"), l(20, "b", "eldfjoll"), l(80, "h", "eldfjoll", 3, 10), l(80, "s", "heim"), l(90, "s", "glaerur"), l(100, "f", "Mars|x", 0), l(110, "v", "Náði ekki"), l(120, "ut"), l(7200, "inn", "tolva", "vafri", 900), l(7200, "s", "bio"), l(9000, "ut")] };
+test("lína verður aftur að sama atburði og | skemmir ekkert", () => { const x = lesaFeril(ferill); assert.equal(x[0].t, A); assert.deepEqual(x.find((y) => y.k === "f").a, ["Mars x", "0"]); });
+test("röð helst rétt þótt vistað hafi verið í óreglu", () => assert.deepEqual(lesaFeril({ d20261224: [l(5, "ut"), l(1, "s", "heim")] }).map((x) => x.k), ["s", "ut"]));
+test("heimsóknir skiptast og opin síða telur mest fimm mínútur", () => { const h = heimsoknir(lesaFeril(ferill)); assert.equal(h.length, 2); assert.equal(h[0].sek, 120); assert.equal(h[1].sek, 300); assert.equal(h[1].taeki, "tolva"); });
+test("samantekt", () => { const s = samantekt([{ id: "a", ferill }, { id: "b", ferill: {} }]); assert.equal(s.heims, 2); assert.deepEqual(s.sofn.eldfjoll, { byrjad: 1, klarad: 0, haett: 1, svarad: 3, sek: 60 }); assert.equal(s.sidur.heim.fjoldi, 2); assert.equal(s.sidur.heim.sek, 30); assert.equal(s.sidur.glaerur.sek, 30); assert.equal(s.leit["mars x"].fjoldi, 1); assert.equal(s.villur["Náði ekki"].hverjir.size, 1); assert.deepEqual(s.taeki, { simi: 1, tolva: 1 }); });
+test("eldri en 14 dagar falla út", () => assert.deepEqual(gamlirDagar({ d20261201: [], d20261220: [] }, A), ["d20261201"]));

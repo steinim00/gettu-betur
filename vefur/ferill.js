@@ -1,0 +1,37 @@
+// Hvað gera nemendur á síðunni? Atburðirnir eru stuttar línur í users/{uid}.ferill.{dagur}: "HHMMSS|gerð|a|b|c" (UTC, sem er íslenskur tími).
+// Skráð í nemandi.js, sýnt þjálfaranum í Notkun á stjórnborðinu. Nemendum er sagt frá þessu á Verkefni. Hreinn reikningur hér
+// (tests/ferill.test.mjs). Aldrei er skráð hvað stendur í glósum eða hvað er skrifað í svarreiti.
+//   inn tæki app ms   kom á síðuna (ms = hve lengi hún var að opnast)     ut / aftur   fór úr glugganum / kom aftur
+//   s slóð            opnaði síðu                                          l slug nr af  las glærur, komst á glæru nr af af
+//   b slug            byrjaði á spurningum     k slug rétt af              kláraði       h slug svarað af   hætti í miðju
+//   f orð fjöldi      leitaði í glærum         t takki                     v texti       villa eða eitthvað sem tókst ekki
+import { daglykill } from "./runa.js";
+export const DAGAR = 14, HLE = 30 * 60000, DAGUR = 86400000;
+const hreint = (x) => String(x ?? "").replace(/[|\n]/g, " ").slice(0, 90);
+export const lina = (k, a, t = Date.now()) => [new Date(t).toISOString().slice(11, 19).replaceAll(":", ""), k, ...a.map(hreint)].join("|");
+export const gamlirDagar = (ferill, nu = Date.now()) => { const mork = daglykill(nu - DAGAR * DAGUR); return Object.keys(ferill || {}).filter((d) => d < mork); };
+
+export function lesaFeril(ferill = {}) {
+  return Object.entries(ferill).flatMap(([d, l]) => { const g = Date.UTC(+d.slice(1, 5), +d.slice(5, 7) - 1, +d.slice(7, 9)); return (Array.isArray(l) ? l : []).map((x, i) => { const [t, k, ...a] = String(x).split("|"); return { t: g + (+t.slice(0, 2) * 3600 + +t.slice(2, 4) * 60 + +t.slice(4, 6)) * 1000, i, k, a }; }); }).filter((x) => x.t && x.k).sort((a, b) => a.t - b.t || a.i - b.i);
+}
+// Heimsókn endar þegar nemandinn opnar síðuna upp á nýtt eða ekkert gerist í hálftíma. sek er tíminn sem fór í hvern atburð,
+// mest fimm mínútur í einu svo opin síða sem enginn horfir á telji ekki.
+export function heimsoknir(atburdir) {
+  const ut = []; let h = null;
+  atburdir.forEach((x, i) => { if (!h || x.k === "inn" || x.t - h.til > HLE) ut.push((h = { fra: x.t, til: x.t, sek: 0, taeki: "", atburdir: [] })); if (x.k === "inn") h.taeki = x.a[0] || ""; const n = atburdir[i + 1], sek = x.k === "ut" || !n || n.k === "inn" || n.t - x.t > HLE ? 0 : Math.min(300, (n.t - x.t) / 1000); h.til = x.t; h.sek += sek; h.atburdir.push({ ...x, sek }); }); return ut;
+}
+const SIDUR = ["heim", "verkefni", "glaerur", "glosur", "ahugavert", "bio", "hverer", "app", "prof"];
+// Allt saman, yfir alla nemendur: [{ id, ferill }]
+export function samantekt(nemendur, fra = 0) {
+  const sidur = Object.fromEntries(SIDUR.map((s) => [s, { fjoldi: 0, sek: 0, hverjir: new Set() }])), sofn = {}, leit = {}, villur = {}, takkar = {}, hle = []; let heims = 0, sek = 0; const taeki = { simi: 0, tolva: 0 };
+  const telja = (o, k, id) => { const x = (o[k] ??= { fjoldi: 0, hverjir: new Set() }); x.fjoldi++; x.hverjir.add(id); return x; };
+  for (const { id, ferill } of nemendur) for (const h of heimsoknir(lesaFeril(ferill).filter((x) => x.t >= fra))) {
+    heims++; sek += h.sek; if (h.taeki in taeki) taeki[h.taeki]++; let sida = "";
+    for (const { k, a, sek: s } of h.atburdir) {
+      if (k === "s") { sida = a[0].split("/")[0]; const x = sidur[sida]; if (x) { x.fjoldi++; x.hverjir.add(id); } } if (k === "b") sida = ""; if (sidur[sida]) sidur[sida].sek += s;
+      if (k === "b" || k === "k" || k === "h") { const x = (sofn[a[0]] ??= { byrjad: 0, klarad: 0, haett: 0, svarad: 0, sek: 0 }); if (k === "b") { x.byrjad++; x.sek += s; } if (k === "k") x.klarad++; if (k === "h") { x.haett++; x.svarad += +a[1] || 0; } }
+      if (k === "f" && a[1] === "0") telja(leit, a[0].toLowerCase(), id); if (k === "v") telja(villur, a[0], id); if (k === "t") telja(takkar, a[0], id); if (k === "inn" && +a[2] > 0) hle.push(+a[2]);
+    }
+  }
+  hle.sort((a, b) => a - b); return { sidur, sofn, leit, villur, takkar, taeki, heims, sek, bid: hle.length ? hle[Math.floor(hle.length / 2)] : 0 };
+}

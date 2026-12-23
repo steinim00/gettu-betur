@@ -1,0 +1,49 @@
+// Notkun á stjórnborðinu: hvað nemendur gera á síðunni og hvar þeir detta út, svo hægt sé að bæta hana. Reikningurinn er í ferill.js.
+import { nemendur, nemandi, safnid } from "./gogn.js";
+import { lesaFeril, heimsoknir, samantekt, DAGUR } from "./ferill.js";
+import { iLidinu } from "./nemspil.js";
+const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const HEITI = { heim: "Forsíða", verkefni: "Verkefni", glaerur: "Glærur", glosur: "Glósur", ahugavert: "Áhugavert", bio: "Bíó", hverer: "Hver er?", app: "Appið", prof: "Próf" };
+export const val = { dagar: 7, nem: "" };
+const safn = (slug) => (slug === "hradapakki" ? "Hraðapakki" : safnid(slug)?.titill || slug);
+const eitt = (n) => n % 10 === 1 && n % 100 !== 11, sinnum = (n) => (n === 1 ? "einu sinni" : `${n} ${eitt(n) ? "sinni" : "sinnum"}`);
+const lengd = (s) => (s < 60 ? `${Math.round(s)} sek.` : s < 3600 ? `${Math.round(s / 60)} mín.` : `${Math.floor(s / 3600)} klst. ${Math.round((s % 3600) / 60)} mín.`);
+const kl = (t) => new Date(t).toISOString().slice(11, 16), MAN = ["jan.", "feb.", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "sept.", "okt.", "nóv.", "des."];
+const dags = (t) => { const n = Math.floor(Date.now() / DAGUR) - Math.floor(t / DAGUR), d = new Date(t); return n === 0 ? "Í dag" : n === 1 ? "Í gær" : `${d.getUTCDate()}. ${MAN[d.getUTCMonth()]}`; };
+const nofn = (m) => [...m].map((id) => nemandi(id)?.nafn).filter(Boolean).join(", ");
+
+// Það sem helst bendir til að eitthvað megi laga, mikilvægast fyrst
+function abendingar(s) {
+  const ut = []; Object.entries(s.villur).sort((a, b) => b[1].fjoldi - a[1].fjoldi).slice(0, 4).forEach(([t, x]) => ut.push(["Villa", `„${t}“ kom upp ${sinnum(x.fjoldi)} (${nofn(x.hverjir)})`]));
+  Object.entries(s.sofn).filter(([, x]) => x.haett >= 2 && x.haett / x.byrjad >= 0.5).sort((a, b) => b[1].haett - a[1].haett).slice(0, 4).forEach(([slug, x]) => ut.push(["Hætt í miðju", `${safn(slug)}: hætt í ${x.haett} af ${x.byrjad} skiptum, að jafnaði eftir ${Math.round(x.svarad / x.haett)} spurningar`]));
+  Object.entries(s.leit).sort((a, b) => b[1].fjoldi - a[1].fjoldi).slice(0, 5).forEach(([t, x]) => ut.push(["Fannst ekki", `Leitað að „${t}“ í glærum ${sinnum(x.fjoldi)} (${nofn(x.hverjir)})`]));
+  const g = s.takkar["Gamli vefurinn"]; if (g) ut.push(["Gamli vefurinn", `${nofn(g.hverjir)} fór þangað ${sinnum(g.fjoldi)}`]);
+  if (s.bid > 4000) ut.push(["Hægt", `Síðan er að jafnaði ${(s.bid / 1000).toFixed(1).replace(".", ",")} sek. að opnast`]);
+  if (s.heims >= 10) { const o = ["glosur", "ahugavert", "bio", "hverer"].filter((k) => !s.sidur[k].fjoldi).map((k) => HEITI[k]); if (o.length) ut.push(["Ónotað", `Enginn opnaði ${o.join(", ")}`]); }
+  return ut;
+}
+function setning({ k, a, sek }) {
+  const e = sek >= 5 ? ` <small>${lengd(sek)}</small>` : ""; if (k === "s") { const [v, u] = a[0].split("/"); return u && v === "glaerur" ? `Opnaði glærurnar ${h(safn(u))}${e}` : v === "prof" ? `Opnaði próf${e}` : `Fór á ${{ heim: "forsíðuna", verkefni: "Verkefni", glaerur: "Glærur", glosur: "Glósur", ahugavert: "Áhugavert", bio: "Bíó", hverer: "Hver er?", app: "Appið" }[v] || h(v)}${e}`; }
+  if (k === "b") return `Byrjaði á spurningum: ${h(safn(a[0]))}${e}`; if (k === "k") return `<b>Kláraði ${h(safn(a[0]))}, ${h(a[1])} af ${h(a[2])} rétt</b>`; if (k === "h") return `<b class="ekki1">Hætti í ${h(safn(a[0]))} eftir ${h(a[1])} af ${h(a[2])}</b>`;
+  if (k === "l") return `Las ${h(safn(a[0]))}, komst á glæru ${h(a[1])} af ${h(a[2])}`; if (k === "f") return `Leitaði að „${h(a[0])}“, ${a[1] === "0" ? '<b class="ekki1">ekkert fannst</b>' : `fann ${h(a[1])}`}`;
+  if (k === "t") return a[0].includes(":") ? h(a[0]) : `Ýtti á „${h(a[0])}“`; if (k === "v") return `<b class="ekki1">${h(a[0])}</b>`; if (k === "inn") return `Opnaði síðuna í ${a[0] === "simi" ? "síma" : "tölvu"}${a[1] === "app" ? ", sem app" : ""}`; return k === "aftur" ? "Kom aftur" : k === "ut" ? "Fór af síðunni" : "";
+}
+function einn(n) {
+  const l = heimsoknir(lesaFeril(n.ferill)).filter((x) => x.til >= Date.now() - val.dagar * DAGUR).reverse(), t = n.talid;
+  return `${l.length ? l.slice(0, 30).map((x, i) => `<details class="spj heims" ${i ? "" : "open"}><summary><b class="L">${dags(x.fra)} kl. ${kl(x.fra)}</b><span>${lengd(x.sek)}${x.taeki ? `, ${x.taeki === "simi" ? "sími" : "tölva"}` : ""}</span></summary><ol>${x.atburdir.map((y) => [y, setning(y)]).filter(([, s]) => s).map(([y, s]) => `<li><time>${kl(y.t)}</time><span>${s}</span></li>`).join("")}</ol></details>`).join("") : `<p>Ekkert skráð hjá ${h(n.nafn)} á þessu tímabili. Skráningin byrjar þegar nemandinn opnar nýja vefinn næst.</p>`}
+  ${t ? `<h2>Frá upphafi, ${h(n.nafn)}</h2><div class="notnet"><article class="spj notsp"><b class="L">Tími á síðunni</b><p>${lengd(t.sek)}</p><p>Sími ${lengd(t.simi)}, tölva ${lengd(t.tolva)}</p></article><article class="spj notsp"><b class="L">Síður</b>${listi(t.sidur.map((x) => [x.nafn, `${x.fjoldi} sinnum`]))}</article><article class="spj notsp"><b class="L">Nýjustu glærur</b>${listi(t.glaerur.slice(0, 8).map((x) => [x.slug ? safn(x.slug) : x.titill, x.af ? `glæra ${x.lengst} af ${x.af}` : ""]))}</article><article class="spj notsp"><b class="L">Spurningar opnaðar</b>${listi(t.verkefni.slice(0, 8).map((x) => [x.nafn, `${x.fjoldi} sinnum`]))}</article></div>` : ""}`;
+}
+const listi = (l) => { const v = l.filter(([a]) => a); return v.length ? `<ul>${v.map(([a, b]) => `<li><span>${h(a)}</span><span>${h(b).replace(/^1 sinnum/, "1 sinni")}</span></li>`).join("")}</ul>` : "<p>Ekkert skráð</p>"; };
+function innihald() {
+  const allir = nemendur(), lid = allir.filter((n) => iLidinu(n.nafn)), l = lid.length ? [...lid, ...allir.filter((n) => !lid.includes(n))] : allir, s = samantekt(l, Date.now() - val.dagar * DAGUR), a = abendingar(s); if (!nemandi(val.nem)) val.nem = l[0]?.id || ""; const n = nemandi(val.nem), mest = Math.max(1, ...Object.values(s.sidur).map((x) => x.sek));
+  const spurt = Object.entries(s.sofn).filter(([, x]) => x.byrjad).sort((x, y) => y[1].byrjad - x[1].byrjad).slice(0, 12);
+  return `<div class="flisar" role="group" aria-label="Tímabil">${[[1, "Síðasti sólarhringur"], [7, "7 dagar"], [14, "14 dagar"]].map(([d, t]) => `<button data-notdagar="${d}" aria-pressed="${val.dagar === d}">${t}</button>`).join("")}</div>
+  ${s.heims ? `<p class="notyfir"><b>${s.heims}</b> ${eitt(s.heims) ? "heimsókn" : "heimsóknir"}, <b>${lengd(s.sek)}</b> samtals. Sími ${s.taeki.simi}, tölva ${s.taeki.tolva}.</p>
+  <h2>Hvað má skoða</h2>${a.length ? `<div class="spj abend"><ul>${a.map(([t, x]) => `<li><b>${t}</b><span>${h(x)}</span></li>`).join("")}</ul></div>` : "<p>Ekkert sem sker sig úr á þessu tímabili.</p>"}
+  <div class="nottvo"><section><h2>Síðurnar</h2><div class="spj abend"><ul>${Object.entries(s.sidur).sort((x, y) => y[1].sek - x[1].sek).map(([k, x]) => `<li class="sul"><b>${HEITI[k]}</b><span class="maelir"><i style="width:${(x.sek / mest) * 100}%"></i></span><span>${x.fjoldi ? `${sinnum(x.fjoldi)}, ${lengd(x.sek)}` : "ekki opnuð"}</span></li>`).join("")}</ul></div></section>
+  <section><h2>Spurningarnar</h2><div class="spj abend"><ul>${spurt.length ? spurt.map(([k, x]) => `<li class="sul"><b>${h(safn(k))}</b><span>${x.klarad} af ${x.byrjad} klárað</span></li>`).join("") : "<li>Engar lotur á tímabilinu</li>"}</ul></div></section></div>` : `<p class="notyfir">Engin notkun skráð á þessu tímabili. Skráningin byrjaði 23. des. og fyllist um leið og nemendur opna síðuna.</p>`}
+  <h2>Skref fyrir skref</h2><div class="flisar" role="group" aria-label="Nemandi">${l.map((x) => `<button data-notnem="${h(x.id)}" aria-pressed="${x.id === val.nem}">${h(x.nafn)}</button>`).join("")}</div>${n ? einn(n) : ""}`;
+}
+export const notkunSida = () => `<div id="notkun">${innihald()}</div>`;
+// Teiknað aftur á staðnum þegar ný virkni berst. Það sem er opið helst opið.
+export function teiknaNotkun(rot) { const e = rot.querySelector("#notkun"); if (!e) return; const op = new Set([...e.querySelectorAll("details[open] summary b")].map((b) => b.textContent)), nem = e.dataset.nem; const t = innihald(); if (e.dataset.t === t) return; e.innerHTML = t; e.dataset.t = t; if (nem === val.nem) e.querySelectorAll("details").forEach((d) => (d.open = op.has(d.querySelector("b").textContent))); e.dataset.nem = val.nem; }
