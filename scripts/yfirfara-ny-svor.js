@@ -24,12 +24,7 @@ const LAGMARK = 100;
 const SLEPPT_MERKI = "__sleppt__";
 const merkiRef = db.collection("meta").doc("yfirferdSvara");
 
-function hladaErSvarRett() {
-  const kodi = fs.readFileSync(path.join(__dirname, "..", "js", "quiz.js"), "utf8");
-  const start = kodi.indexOf("function samraema(text)");
-  const end = kodi.indexOf("function formatSkjatimi");
-  return new Function(kodi.slice(start, end) + "; return erSvarRett;")();
-}
+const { erSvarRett } = require("./hlada-yfirferd.js");
 
 async function nySvor(fra) {
   const notendur = await db.collection("users").get();
@@ -65,7 +60,6 @@ async function main() {
   const [spurn, rettSnap] = await Promise.all([db.collection("questions").get(), db.collection("answers").get()]);
   const texti = new Map(spurn.docs.map((d) => [d.id, d.data().text]));
   const rett = new Map(rettSnap.docs.map((d) => [d.id, d.data().correctAnswers || []]));
-  const erSvarRett = hladaErSvarRett();
 
   const rongu = new Map();
   for (const s of ekkiPass) {

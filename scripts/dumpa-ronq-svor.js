@@ -1,15 +1,12 @@
 // Safnar öllum svörum sem eru enn metin röng (ekki pass) með núverandi erSvarRett
-// úr js/quiz.js, til yfirferðar: eru einhver þeirra í raun rétt?
+// úr js/yfirferd.js, til yfirferðar: eru einhver þeirra í raun rétt?
 const path = require("path");
 const fs = require("fs");
 const admin = require("firebase-admin");
 admin.initializeApp({ credential: admin.credential.cert(require(path.join(__dirname, "serviceAccountKey.json"))) });
 const db = admin.firestore();
 
-const kvizSrc = fs.readFileSync(path.join(__dirname, "..", "js", "quiz.js"), "utf8");
-const start = kvizSrc.indexOf("function samraema(text)");
-const end = kvizSrc.indexOf("function formatSkjatimi");
-eval(kvizSrc.slice(start, end));
+const { erSvarRett } = require("./hlada-yfirferd.js");
 
 const SLEPPT_MERKI = "__sleppt__";
 

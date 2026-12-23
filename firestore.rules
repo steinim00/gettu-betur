@@ -24,8 +24,11 @@ service cloud.firestore {
     }
 
     // Netföng sem fá sjálfkrafa admin-aðgang (haldist í takt við ADMIN_NETFONG í js/auth.js).
-    function erAdminNetfang(email) {
-      return email in ['steinim00@gmail.com'];
+    // Netfangið er lesið úr innskráningunni sjálfri (request.auth.token), ALDREI úr "email" reit
+    // notendaskjalsins - notandinn skrifar þann reit sjálfur og gæti sett hvaða netfang sem er í hann.
+    function erAdminNetfang() {
+      return request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', '') in ['steinim00@gmail.com'];
     }
 
     // Notendaskjöl: hver notandi má lesa/skrifa sitt eigið, admin má lesa/skrifa allt.
@@ -37,13 +40,13 @@ service cloud.firestore {
                     && !('sameinadVid' in request.resource.data)
                     && (request.resource.data.role == 'user'
                         || (request.resource.data.role == 'admin'
-                            && erAdminNetfang(request.resource.data.email)));
+                            && erAdminNetfang()));
       allow update: if erAdmin()
                     || (erEigandi(userId)
                         && request.resource.data.get('sameinadVid', '') == resource.data.get('sameinadVid', '')
                         && (request.resource.data.role == resource.data.role
                             || (request.resource.data.role == 'admin'
-                                && erAdminNetfang(resource.data.email))));
+                                && erAdminNetfang())));
       allow delete: if erAdmin();
 
       // Tilraunir (svör) notandans. Óbreytanlegar eftir að þær eru skráðar - en
