@@ -26,6 +26,9 @@ export const safnid = (slug) => slug === HRADI.slug ? HRADI : yfirlit.find((s) =
 /* ---------- Alvöru gögn, aðeins lesin ---------- */
 export let alvoru = null;
 export async function tengjaAlvoru() { if (pakki) return false; try { alvoru = await (await import("./alvoru.js")).saekjaAlvoru(); } catch (e) { console.warn("Alvöru gögn náðust ekki", e); } return !!alvoru; }
+// Söfn sem spurningar hafa verið samdar úr (sama skrá og hakið á Glærum í leikur.html notar)
+let medSp;
+export const medSpurningum = async () => (medSp ??= new Set(Object.keys((await saekja("data/glaerusafn/spurningar.json").catch(() => null)) || {})));
 export async function hladaStokk(slug) { if (!stokkar.has(slug)) stokkar.set(slug, await saekja(`data/glaerusafn/${slug}.json`)); return stokkar.get(slug); }
 
 /* ---------- Spurningar ---------- */

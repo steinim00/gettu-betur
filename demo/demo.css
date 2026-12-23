@@ -267,3 +267,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .upefni li.ja{background:#e9f6ee}.upefni li.nei{background:#fdebe9}.upefni li.nei .sv1{color:#a3201a}.upefni footer{align-items:center;padding-top:22px}
 @media(max-width:759px){.upefni{padding-inline:14px}#upplestur header{padding-inline:14px}#upplestur header .L{font-size:20px}.upefni li{grid-template-columns:32px 1fr auto;gap:8px}.upefni[data-yfir] li{grid-template-columns:32px 1fr}.merkja{grid-column:2;display:grid;grid-template-columns:1fr 1fr}.sidasta{padding:0 9px}}
 #blad.an #mynd{display:none}#blad.an #spurn{margin:auto 0;font-size:clamp(25px,min(9cqw,9cqh),46px)}.flisar+.skyring{margin-top:14px}
+/* Hak og merki: söfn með sömdum spurningum */
+.hak{display:inline-flex;align-items:center;gap:12px;min-height:44px;width:max-content;font-weight:800;font-size:18px;cursor:pointer}.hak input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid #fff;border-radius:8px;background:none;cursor:pointer}.hak input:checked{background:var(--gult) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l5 5L19.500 7' fill='none' stroke='%231d1a16' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;border-color:var(--gult)}
+.spmerki{position:absolute;left:6px;top:6px;z-index:1;padding:3px 9px;border-radius:8px;background:var(--gult);color:var(--blek);font-size:15px;font-weight:800;line-height:1.25}
+@media(min-width:760px){.leit .hak{grid-column:1/-1}}
