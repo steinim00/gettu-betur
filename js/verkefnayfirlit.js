@@ -25,7 +25,9 @@ function vekjaGildi(v) {
 
 export function anGlaera(gogn) {
   const { slides, ...rest } = gogn;
-  return { ...rest, fjoldiGlaera: (slides || []).length };
+  const medMynd = (slides || []).find((s) => s.image || s.images?.length);
+  const forsidumynd = medMynd ? medMynd.image || medMynd.images[0] : null;
+  return { ...rest, fjoldiGlaera: (slides || []).length, ...(forsidumynd ? { forsidumynd } : {}) };
 }
 // Reitirnir eru raðaðir svo sama verkefni gefi alltaf sama streng (stjórnborðið ber strengina saman).
 export function pakkaVerkefni(gogn) {

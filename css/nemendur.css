@@ -454,3 +454,398 @@ body.beta .glaera-kort p {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* =====================================================================
+   SVIÐIÐ - sjónvarpssalurinn
+   Rautt tjald, dökkt borð og látúnsbjalla (myndir/utlit/, þrívíddarmyndir gerðar fyrir vefinn).
+   Látúnsguli liturinn merkir "gerðu þetta" og "rétt"; vínrautt er sviðið; allt annað er hlutlaust.
+   ===================================================================== */
+body.beta,
+body.innskraning-sida {
+  --litur-baksvid: #f4eeed;
+  --litur-jadar: #e4d8d6;
+  --litur-texti: #24090d;
+  --litur-daufur: #735a5c;
+  --litur-svart: #2b070d;
+  --litur-svart-daufur: #471019;
+  --litur-lime: #f6b93b;
+  --litur-lime-deild: rgba(246, 185, 59, 0.3);
+  --litur-merki: #24090d;
+  --skuggi: 0 1px 2px rgba(43, 7, 13, 0.08);
+  --skuggi-stor: 0 10px 28px -10px rgba(43, 7, 13, 0.35);
+  --leturgerd-svid: "Caprasimo", "Cooper Black", Georgia, serif;
+}
+body.beta .stjorn-efni-haus h1,
+body.beta #spurningaSvaedi > #spurningaTitill,
+body.beta #glaeruSvaedi > h2,
+body.beta .vs-kort h3,
+body.beta .vs-banki h3,
+body.beta .vs-fyrirsogn,
+body.beta #minStadaSvaedi h3,
+body.beta .glaerusafn-hopur,
+body.beta .glaera-kort h3 {
+  font-family: var(--leturgerd-svid);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+body.beta .stjorn-efni-haus h1 {
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+body.beta .glaerusafn-hopur {
+  font-size: 1.45rem;
+}
+
+/* Hliðarvalmyndin: tjaldið í hálfrökkri */
+body.beta .beta-hlid {
+  background: linear-gradient(rgba(30, 4, 9, 0.8), rgba(30, 4, 9, 0.93)), url("../myndir/utlit/tjald.webp") left center / auto 100%;
+}
+body.beta .stjorn-nav button {
+  color: #ecd9d3;
+  font-size: 1.02rem;
+}
+body.beta .stjorn-nav .takn {
+  display: none;
+}
+body.beta .stjorn-nav button.virkur {
+  background: var(--litur-lime);
+  color: var(--litur-texti);
+}
+
+/* Heim: sviðið. Hlutföllin fylgja myndinni svo bjallan sé alltaf á sama stað. */
+.svid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1600 / 730;
+  margin-bottom: 14px;
+  padding: 36px 40px;
+  background: #3a0a11 url("../myndir/utlit/svid.webp") center / cover;
+  color: #ffffff;
+  overflow: hidden;
+}
+.svid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(30, 4, 9, 0.78), rgba(30, 4, 9, 0.35) 42%, transparent 60%);
+}
+.svid > * {
+  position: relative;
+}
+.svid-kvedja {
+  margin: 0;
+  font-family: var(--leturgerd-svid);
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+body.beta #serverkefniSvaedi {
+  width: 46%;
+  margin-top: auto;
+}
+body.beta #serverkefniSvaedi .serverkefni-bordi {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.beta #serverkefniSvaedi .serverkefni-bordi + .serverkefni-bordi {
+  margin-top: 16px;
+}
+body.beta #serverkefniSvaedi .serverkefni-bordi h3 {
+  color: #ffffff;
+  font-size: 2rem;
+}
+body.beta #serverkefniSvaedi .serverkefni-bordi p {
+  color: #f0dcd6;
+}
+body.beta .serverkefni-hnappar {
+  display: flex;
+  flex-wrap: wrap;
+}
+body.beta #serverkefniSvaedi .serverkefni-takki {
+  flex: 0 1 auto;
+  min-height: 50px;
+  padding: 0 24px;
+}
+body.beta #serverkefniSvaedi .serverkefni-takki.hvitur {
+  order: 2;
+  background: rgba(30, 4, 9, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+}
+
+/* Bjallan er takki: hægri helmingur sviðsins */
+.svid > #vikuAherslaSvaedi {
+  position: absolute;
+  inset: 0 0 0 50%;
+}
+body.beta .svid .viku-ahersla,
+body.beta .svid .viku-ahersla.smellanlegur:hover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.beta #minStadaSvaedi .svid .viku-ahersla h3 {
+  position: absolute;
+  top: 9%;
+  left: 36.5%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 1.7rem;
+  text-align: center;
+  white-space: nowrap;
+}
+body.beta .svid .viku-ahersla h3::after {
+  content: "Sláðu á bjölluna";
+  display: block;
+  width: max-content;
+  margin: 10px auto 0;
+  padding: 8px 16px;
+  background: var(--litur-lime);
+  color: #24090d;
+  font-family: var(--leturgerd);
+  font-size: 1rem;
+  font-weight: 700;
+}
+body.beta .svid .viku-ahersla:hover h3::after {
+  background: #ffd06b;
+}
+/* Hljóðbylgjan þegar slegið er á bjölluna */
+.svid .viku-ahersla::after {
+  content: "";
+  position: absolute;
+  top: 57%;
+  left: 36.5%;
+  width: 44%;
+  aspect-ratio: 1;
+  border: 5px solid #ffe2a0;
+  border-radius: 50% !important;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+}
+.svid .viku-ahersla.slegin::after {
+  animation: bjolla-hringur 0.42s ease-out;
+}
+@keyframes bjolla-hringur {
+  from { opacity: 0.9; transform: translate(-50%, -50%) scale(0.45); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1.7); }
+}
+
+/* Stigataflan */
+body.beta #minStadaSvaedi .tolu-kort-net:not(.beta-flytileidir) {
+  background: var(--litur-svart);
+  box-shadow: none;
+}
+body.beta #minStadaSvaedi .tolu-kort-net:not(.beta-flytileidir) .tolu-kort {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+body.beta #minStadaSvaedi .tolu-kort-net .tolu-kort-haus {
+  color: #dcc4bf;
+}
+body.beta #minStadaSvaedi .tolu-kort-gildi .tala {
+  color: var(--litur-lime);
+  font-family: var(--leturgerd-svid);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+/* Verkefni: hvert þeirra á sína forsíðumynd */
+body.beta .vs-net {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.vs-mynd {
+  display: none;
+}
+body.beta .vs-mynd {
+  display: block;
+  margin: -20px -20px 12px;
+  aspect-ratio: 16 / 9;
+  background: #5a0f1b url("../myndir/utlit/tjald.webp") center / cover;
+  overflow: hidden;
+}
+body.beta .vs-mynd img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body.beta .vs-kort h3 {
+  font-size: 1.5rem;
+}
+body.beta .vs-stika span {
+  background: #a31a2c;
+}
+body.beta .vs-banki {
+  border-left-width: 6px;
+}
+
+/* Spurningin stendur fyrir framan tjaldið */
+body.beta .ein-spurning {
+  background: linear-gradient(rgba(38, 5, 11, 0.62), rgba(38, 5, 11, 0.86)), url("../myndir/utlit/tjald.webp") center / cover;
+}
+body.beta .ein-spurning h3 {
+  max-width: 28ch;
+  font-family: var(--leturgerd-svid);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+body.beta .ein-spurning .svar-form button:hover:not(:disabled, .sleppa-btn),
+body.beta .ein-naesta:hover {
+  background: #ffd06b;
+}
+body.beta .ein-spurning .svar-form button.sleppa-btn,
+body.beta .ein-spurning .spurning-glosa .smabtn,
+body.beta .ein-spurning .svar-form.svarad input {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(30, 4, 9, 0.35);
+}
+body.beta .ein-spurning .rett-svar {
+  font-family: var(--leturgerd-svid);
+  font-size: 1.9rem;
+  font-weight: 400;
+}
+body.beta .ein-spurning .spurning-mynd {
+  background: rgba(20, 2, 5, 0.6);
+}
+body.beta .ein-spurning .endurtekning-merki {
+  background: rgba(20, 2, 5, 0.6);
+}
+
+/* Innskráningin er líka á sviðinu */
+body.innskraning-sida {
+  min-height: 100vh;
+  background: #2b070d url("../myndir/utlit/svid.webp") 62% center / cover fixed;
+}
+body.innskraning-sida main {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 24px clamp(16px, 7vw, 110px);
+}
+body.innskraning-sida .innskraning-box {
+  width: 100%;
+  max-width: 390px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+body.innskraning-sida .innskraning-box * {
+  border-radius: 0;
+}
+body.innskraning-sida .merki-fyrirsogn {
+  font-family: var(--leturgerd-svid);
+  font-size: 2.4rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body.innskraning-sida .undirtitill {
+  margin-top: 0;
+}
+
+@media (min-width: 601px) and (max-width: 1080px) {
+  .svid {
+    padding: 24px 28px;
+  }
+  .svid-kvedja {
+    font-size: 2.6rem;
+  }
+  body.beta #serverkefniSvaedi {
+    width: 52%;
+    padding-top: 12px;
+  }
+  body.beta #serverkefniSvaedi .serverkefni-bordi h3 {
+    font-size: 1.6rem;
+  }
+  body.beta #serverkefniSvaedi .serverkefni-hnappar {
+    flex-wrap: nowrap;
+  }
+  body.beta #serverkefniSvaedi .serverkefni-takki {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 0.95rem;
+  }
+  body.beta #minStadaSvaedi .svid .viku-ahersla h3 {
+    font-size: 1.3rem;
+  }
+  body.beta #minStadaSvaedi .tolu-kort-gildi .tala {
+    font-size: 1.25rem;
+  }
+}
+@media (max-width: 600px) {
+  body.beta .stjorn-efni-haus h1 {
+    font-size: 2rem;
+  }
+  .svid {
+    aspect-ratio: auto;
+    margin: -14px -16px 14px;
+    padding: 0;
+    background: var(--litur-svart);
+  }
+  /* Myndin er efri hlutinn (bjallan), æfingin kemur fyrir neðan */
+  .svid::before {
+    position: relative;
+    order: 1;
+    width: 100%;
+    aspect-ratio: 800 / 800;
+    background: url("../myndir/utlit/svid-simi.webp") center bottom / cover;
+    inset: auto;
+  }
+  .svid > * {
+    z-index: 1;
+  }
+  body.beta #minStadaSvaedi .tolu-kort-gildi .tala {
+    font-size: 1.3rem;
+  }
+  .svid-kvedja {
+    position: absolute;
+    top: 22px;
+    left: 20px;
+    right: 20px;
+    font-size: 2.3rem;
+    text-align: center;
+  }
+  .svid > #vikuAherslaSvaedi {
+    inset: 0 0 auto 0;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  body.beta #minStadaSvaedi .svid .viku-ahersla h3 {
+    top: 21%;
+    left: 50%;
+    font-size: 1.25rem;
+  }
+  .svid .viku-ahersla::after {
+    top: 72%;
+    left: 50%;
+  }
+  body.beta #serverkefniSvaedi {
+    order: 2;
+    width: auto;
+    margin: 0;
+    padding: 20px;
+  }
+  body.beta #serverkefniSvaedi .serverkefni-takki {
+    flex: 1 1 auto;
+  }
+  body.beta .ein-spurning h3 {
+    font-size: 1.6rem;
+  }
+  body.innskraning-sida {
+    background: #2b070d url("../myndir/utlit/svid-simi.webp") center / cover fixed;
+  }
+  body.innskraning-sida main {
+    align-items: flex-start;
+  }
+}

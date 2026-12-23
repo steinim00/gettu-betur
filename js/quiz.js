@@ -495,7 +495,7 @@ function kveikjaBeta(gogn, user) {
   document.querySelectorAll(".beta-admin").forEach((e) => (e.hidden = !erKennileitaYfirferd()));
   betaNotandaNafn.textContent = gogn.nafn || user.email;
   const fornafn = (gogn.nafn || user.email || "").split(" ")[0];
-  BETA_FYRIRSAGNIR.heim[0] = `Hæ, ${fornafn} 👋`;
+  BETA_FYRIRSAGNIR.heim[0] = `Hæ, ${fornafn}`;
   // Hver síða hefur sína slóð (#ahugavert o.s.frv.) svo endurhleðsla heldur nemandanum
   // á sömu síðu og bakkhnappurinn virkar. Upphafssíðan er munuð áður en nokkuð breytir slóðinni.
   const upphaf = location.hash.replace("#", "");
@@ -551,6 +551,11 @@ function uppfaeraBetaNav(svaedi) {
   if (fyrirsogn) {
     betaFyrirsogn.textContent = fyrirsogn[0];
     betaUndirtitill.textContent = fyrirsogn[1];
+  }
+  // Heim: kveðjan er á sviðinu sjálfu, ekki í hausnum.
+  if (svaedi === "minstada") {
+    betaHaus.hidden = true;
+    document.getElementById("svidKvedja").textContent = fyrirsogn[0];
   }
 }
 
@@ -2845,6 +2850,16 @@ function byggjaVerkefniKort(vDoc, verkefni, spurningaIds, svaradIds) {
   const lokid = notandi && spurningaIds.length > 0 && hlutfall === 100;
   const kort = document.createElement("article");
   kort.className = "vs-kort" + (lokid ? " lokid" : "");
+  const mynd = document.createElement("div");
+  mynd.className = "vs-mynd";
+  if (verkefni.forsidumynd) {
+    const img = document.createElement("img");
+    img.src = verkefni.forsidumynd;
+    img.alt = "";
+    img.loading = "lazy";
+    mynd.appendChild(img);
+  }
+  kort.appendChild(mynd);
   const haus = document.createElement("div");
   haus.className = "vs-kort-haus";
   const titill = document.createElement("h3");
@@ -3075,7 +3090,7 @@ async function birtaServerkefni(verkefnaSnap, notandaGogn) {
     kort.className = "serverkefni-bordi";
     const merki = document.createElement("span");
     merki.className = "serverkefni-merki";
-    merki.textContent = "📌 Æfingin þín";
+    merki.textContent = "Æfingin þín";
     const titill = document.createElement("h3");
     titill.textContent = verkefni.title;
     const lysing = document.createElement("p");
@@ -3086,12 +3101,12 @@ async function birtaServerkefni(verkefnaSnap, notandaGogn) {
     const glaerur = document.createElement("button");
     glaerur.type = "button";
     glaerur.className = "serverkefni-takki hvitur";
-    glaerur.textContent = "📖 Lesefni";
+    glaerur.textContent = "Lesefni";
     glaerur.addEventListener("click", () => opnaVerkefniMedGlaerum(vDoc.id, verkefni));
     const spurningar = document.createElement("button");
     spurningar.type = "button";
     spurningar.className = "serverkefni-takki";
-    spurningar.textContent = buid ? "↺ Æfingaspurningar aftur" : svarad ? "✏️ Halda áfram í æfingaspurningum" : "✏️ Æfingaspurningar";
+    spurningar.textContent = buid ? "↺ Æfingaspurningar aftur" : svarad ? "Halda áfram að æfa" : "Æfingaspurningar";
     // Búið: "Gera aftur" opnar spurningarnar og byrjar verkefnið aftur (eins og "Byrja aftur" í öðrum verkefnum).
     spurningar.addEventListener("click", async () => {
       await opnaSpurningarBeint(vDoc.id, verkefni);
@@ -3102,6 +3117,33 @@ async function birtaServerkefni(verkefnaSnap, notandaGogn) {
     serverkefniSvaedi.appendChild(kort);
   });
   serverkefniSvaedi.hidden = !serverkefniSvaedi.children.length;
+}
+
+// Bjallan á Heim: hringir (WebAudio, engin hljóðskrá), hringir breiðast út og svo opnast spurningarnar.
+function slaBjollu(bordi, svo) {
+  if (bordi.classList.contains("slegin")) return;
+  bordi.classList.add("slegin");
+  try {
+    const hljod = new (window.AudioContext || window.webkitAudioContext)();
+    // Yfirtónar bjöllu: [tíðni, styrkur, lengd í sek.]
+    [[2093, 0.1, 1.4], [4210, 0.05, 0.9], [6480, 0.025, 0.5]].forEach(([tidni, styrkur, lengd]) => {
+      const tonn = hljod.createOscillator();
+      const magn = hljod.createGain();
+      tonn.frequency.value = tidni;
+      magn.gain.setValueAtTime(styrkur, hljod.currentTime);
+      magn.gain.exponentialRampToValueAtTime(0.0001, hljod.currentTime + lengd);
+      tonn.connect(magn).connect(hljod.destination);
+      tonn.start();
+      tonn.stop(hljod.currentTime + lengd);
+    });
+    setTimeout(() => hljod.close(), 1600);
+  } catch (villa) {
+    console.warn("Bjölluhljóð", villa);
+  }
+  setTimeout(() => {
+    bordi.classList.remove("slegin");
+    svo();
+  }, 380);
 }
 
 function birtaVikuAherslu(verkefnaSnap) {
@@ -3149,13 +3191,13 @@ function birtaVikuAherslu(verkefnaSnap) {
   borði.setAttribute("aria-label", `${verkefni.title} - fara í spurningar`);
   const opnaBordann = (e) => {
     if (e.target.closest("button")) return;
-    opnaSpurningarBeint(vDoc.id, verkefni);
+    slaBjollu(borði, () => opnaSpurningarBeint(vDoc.id, verkefni));
   };
   borði.addEventListener("click", opnaBordann);
   borði.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target === borði) {
       e.preventDefault();
-      opnaSpurningarBeint(vDoc.id, verkefni);
+      slaBjollu(borði, () => opnaSpurningarBeint(vDoc.id, verkefni));
     }
   });
   vikuAherslaSvaedi.appendChild(borði);
