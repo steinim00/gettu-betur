@@ -5,7 +5,7 @@ import { ros } from "./teikningar.js";
 import { stjorninntak, stjornbord, stjornsmellur, stjornleit, teiknaUthlutun } from "./stjorn.js";
 import { aefingSmellur, aefingInntak, nyttMinnis, lokaUpplestri } from "./aefing.js";
 import { appsida, appsmellur, raesaAppid } from "./app.js";
-import { hljod, mutatakki, vixlaHljodi, rolegt, litur, framhlid, spila, synaHeim, skilabod, laus, lokaSpurningu } from "./leikur.js";
+import { hljod, mutatakki, vixlaHljodi, rolegt, litur, framhlid, spila, synaHeim, skilabod, laus, lokaSpurningu, pakkiBidur, afturISpurningar, haldaAfram, takaGlaeruUmSvar } from "./leikur.js";
 
 const TAKN = {
   heim: '<path d="M12 2 1 12h3v10h6v-6h4v6h6V12h3z"/>', verkefni: '<path d="M3 5l9-3 2 5H9a2 2 0 0 0-2 2v9l-2 .7zM9 8h11a1.500 1.500 0 0 1 1.500 1.500v11A1.500 1.500 0 0 1 20 22H9z"/>', glaerur: '<path fill-rule="evenodd" d="M2 4h20v16H2zM5 17h14l-5-7-3 4-2-2zM8 7a1.800 1.800 0 1 0 .01 0z"/>',
@@ -89,11 +89,14 @@ export function stillaSidur(app) {
   };
 
   /* ---------- Glæruskoðarinn: ein glæra í einu eða allar á einni síðu, notandinn ræður ---------- */
+  const OR = '<svg viewBox="0 0 12 16" width="12" height="16" aria-hidden="true"><path d="M10 2 3 8l7 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let gl = null;
   const lesTexti = (slug) => (erLesid(slug) ? "✓ Búin(n) að lesa" : "Merkja sem lesið");
   async function skodari(slug) {
     const g = await hladaStokk(slug); gl = { g, i: 0, slug };
-    return `<div class="skodari"><div class="adgerdir"><button class="lina-takki tilbaka" data-tilbaka="1"><svg viewBox="0 0 12 16" width="12" height="16" aria-hidden="true"><path d="M10 2 3 8l7 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Til baka</button><button class="takki litill" data-spila="${h(slug)}">Spurningar</button>${`<button class="lina-takki" data-hond="${h(slug)}" aria-pressed="${stada.hond.includes(slug)}">${stada.hond.includes(slug) ? "Á hendi" : "Setja á hendi"}</button>`}</div><h1>${h(g.titill)}</h1><div class="flisar lesval" role="group" aria-label="Hvernig viltu lesa?">${[["glaerur", "Ein glæra í einu"], ["sida", "Allt á einni síðu"]].map(([i, n]) => `<button data-lestur="${i}" aria-pressed="${stada.lestur === i}">${n}</button>`).join("")}</div><div id="glaeran"></div><button class="takki lesidtakki" data-lesid="${h(slug)}" aria-pressed="${erLesid(slug)}">${lesTexti(slug)}</button><div class="stikan"><button class="takki" data-fletta="-1">Fyrri</button><span id="glnr" aria-live="polite"></span><button class="takki" data-fletta="1">Næsta</button></div></div>`;
+    // Komið úr svaraðri spurningu: opnast á glærunni þar sem svarið kemur fyrir
+    const svar = stadla(takaGlaeruUmSvar(slug)); if (svar.length > 2) gl.i = Math.max(0, g.slides.findIndex((s) => stadla(`${s.title || ""} ${s.body || ""}`).includes(svar)));
+    return `<div class="skodari"><div class="adgerdir">${pakkiBidur() ? `<button class="takki litill tilbaka" data-afram="1">${OR}Aftur í spurningar</button>` : `<button class="lina-takki tilbaka" data-tilbaka="1">${OR}Til baka</button><button class="takki litill" data-spila="${h(slug)}">Spurningar</button>`}${`<button class="lina-takki" data-hond="${h(slug)}" aria-pressed="${stada.hond.includes(slug)}">${stada.hond.includes(slug) ? "Á hendi" : "Setja á hendi"}</button>`}</div><h1>${h(g.titill)}</h1><div class="flisar lesval" role="group" aria-label="Hvernig viltu lesa?">${[["glaerur", "Ein glæra í einu"], ["sida", "Allt á einni síðu"]].map(([i, n]) => `<button data-lestur="${i}" aria-pressed="${stada.lestur === i}">${n}</button>`).join("")}</div><div id="glaeran"></div><button class="takki lesidtakki" data-lesid="${h(slug)}" aria-pressed="${erLesid(slug)}">${lesTexti(slug)}</button><div class="stikan"><button class="takki" data-fletta="-1">Fyrri</button><span id="glnr" aria-live="polite"></span><button class="takki" data-fletta="1">Næsta</button></div></div>`;
   }
   const glaera = (s, i, c, ein) => { const m = (s.images?.length ? s.images : s.image ? [s.image] : []).map(myndaslod).filter(Boolean); return `<article class="sp glaera" data-i="${i}" style="--c:${c}"><div class="fr"><h2 class="nafn L">${h(s.title)}</h2>${m.length ? `<div class="glmyndir">${m.map((x) => `<img src="${h(x)}" alt="${h(s.title)}" ${ein ? "" : 'loading="lazy"'}>`).join("")}</div>` : ""}${s.body?.trim() ? `<p>${h(s.body)}</p>` : ""}</div></article>`; };
   let sjar = null;
@@ -125,7 +128,7 @@ export function stillaSidur(app) {
   async function leid(kyrr) {
     kyrr = kyrr === true; const skrun = sida.scrollTop;
     const [n, undir] = decodeURIComponent(location.hash.slice(1) || "heim").split("/"), v = S[n] ? n : "heim", min = ++beidni, her = undir ? `${v}/${undir}` : v; if (her !== nuna) { if (nuna && !nuna.startsWith("glaerur/")) fyrri = nuna; nuna = her; } valm.hidden = true; app.dataset.sida = v; gl = null; lokaSpurningu(); if (!kyrr) lokaUpplestri();
-    heim.hidden = v !== "heim"; sida.hidden = v === "heim"; if (v === "heim") { document.title = "Gettu betur"; return synaHeim(); }
+    heim.hidden = v !== "heim"; sida.hidden = v === "heim"; if (v === "heim") { document.title = "Gettu betur"; synaHeim(); return haldaAfram(); }
     document.title = `${SIDUR.find((s) => s[0] === v)?.[1] || "Appið"} – Gettu betur`; if (!kyrr) { sida.innerHTML = `<div class="haus">${haus(v)}</div><main class="efni s-${v}"></main>`; sida.scrollTop = 0; } let t;
     try { t = await S[v](undir); } catch (e) { console.error(e); t = `<h1>Náði ekki í síðuna</h1><p>Athugaðu netsambandið og reyndu aftur.</p><button class="takki" data-slod="heim">Heim</button>`; }
     if (min !== beidni) return; q("main").innerHTML = t; if (v === "glaerur" && !undir) await teiknaGlaerur(); if (gl) synaGlaeru(0); if (q("#nemhond")) teiknaUthlutun(sida); { const f = q(".stfl"), v2 = f && q('[aria-pressed="true"]', f); if (v2) f.scrollLeft = v2.offsetLeft - f.offsetLeft - 60; } if (v === "glosur") q("#blokk").value = stada.glosur; kyrr ? (sida.scrollTop = skrun) : gefa();
@@ -139,6 +142,7 @@ export function stillaSidur(app) {
     const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
     if (d.muta) return vixlaHljodi();
     if (d.slod) return fara(d.slod);
+    if (d.afram) return afturISpurningar();
     if (d.tilbaka) return fara(fyrri);
     if (d.hattasem) { sem.id = ""; return fara("stjorn"); }
     if (b.closest("#upplestur")) return;

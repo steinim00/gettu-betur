@@ -339,3 +339,5 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .tilbaka{display:flex;align-items:center;gap:9px}.takki.litill{min-height:46px;padding:0 20px;font-size:20px;box-shadow:0 4px 0 #b98700}
 #app[data-sida=heim] #skilabod{bottom:210px}@media(min-width:760px){#app[data-sida=heim] #skilabod{bottom:156px}}@media(max-height:568px) and (min-width:600px){#app[data-sida=heim] #skilabod{bottom:84px}}
 .aukaval .textatakki{white-space:nowrap}@media(max-width:759px){.aukaval{gap:20px;font-size:16px}.adgerdir{gap:8px}.adgerdir .lina-takki,.adgerdir .takki.litill{padding:0 14px;font-size:16px}.adgerdir .takki.litill{font-size:18px}}
+#lesaur{min-height:44px;margin-left:10px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:var(--blek);font-weight:800}.uppi #aftur{margin-right:0}.uppi .muta{margin-left:auto}@media(max-width:379px){#aftur,#lesaur{padding:0 11px!important}#lesaur{margin-left:7px}.uppi{padding:0 14px}.uppi .muta{margin-right:2px}}
+.uppi>span{white-space:nowrap}@media(max-width:379px){.uppi>span{font-size:0}.uppi #unninq{font-size:28px}}

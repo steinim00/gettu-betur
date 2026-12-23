@@ -151,7 +151,7 @@ $("stokka").onclick = async () => {
 };
 
 /* ---------- Spurningin ---------- */
-$("aftur").insertAdjacentHTML("afterend", mutatakki());
+$("lesaur").insertAdjacentHTML("afterend", mutatakki());
 let rod = [], nr = 0, fyrst = 0, fjoldi = 0, heiti = "", sed = new Set(), rettNuna = false, lit = "#0b7a4c";
 function fylla() {
   const q = rod[nr], s = safnid(q.slug), l = LIST[TEIKNING[q.slug]]; lit = litur(s); $("spurning").style.setProperty("--lit", lit);
@@ -160,6 +160,7 @@ function fylla() {
   if (m) { m.el.alt = "Mynd með spurningunni"; $("mynd").append(m.el); }
   blad.classList.toggle("an", !$("mynd").firstChild);
   for (const x of rod.slice(nr, nr + 5)) saekjaMynd(x.mynd || x.myndEftir); // myndin í þessari spurningu og næstu fjórum
+  $("lesaur").hidden = !s.fjoldi; // Hraðaspurningar og sérverkefni eiga engar glærur
   $("stimpill").hidden = true; $("form").hidden = false; $("urslit").hidden = true; $("svar").value = ""; const o = ["#c62b24", "#ffcb1f", "#2350d8", "#7a2f9e"].filter((c) => c !== lit); $("spurning").style.setProperty("--l1", o[nr % o.length]); $("spurning").style.setProperty("--l2", o[(nr + 1) % o.length]);
 }
 const fokus = () => { if (matchMedia("(pointer:fine)").matches) $("svar").focus(); };
@@ -168,7 +169,7 @@ export async function spila(slugs, nafn) {
   if (hradi) { slugs = [...new Set([...(alvoru ? ["hradapakki"] : []), ...(sem.id ? nemandi(sem.id).hradi : alvoru ? [] : stada.hradi)])]; if (!slugs.length) slugs = hondFyrir(sem.id).map((x) => x.slug); nafn = "Hraðapakki"; }
   try { allar = (await Promise.all(slugs.map(spurningar))).flat(); } catch { ham = "hond"; rada(); return skilabod("Náði ekki í spurningarnar. Athugaðu netið og reyndu aftur."); }
   if (!allar.length) { ham = "hond"; rada(); return skilabod(hradi ? "Hraðapakkinn er tómur. Settu söfn í hann í Glærum." : "Þetta safn hefur engar myndir til að spyrja um."); }
-  rod = umferd(allar, hradi ? 25 : 10); nr = 0; fyrst = 0; sed = new Set(); fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; fylla(); tolur(); $("spurning").hidden = false; ham = "spurning";
+  rod = umferd(allar, hradi ? 25 : 10); nr = 0; fyrst = 0; sed = new Set(); fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; bidur = false; fylla(); tolur(); $("spurning").hidden = false; ham = "spurning";
   try { history.pushState({ spurning: 1 }, ""); } catch { /* þá virkar bara Hætta-takkinn */ } // svo „til baka“ í símanum loki spurningunum en ekki síðunni
   fokus();
 }
@@ -185,6 +186,17 @@ function naesta() {
   if (ham !== "spurning") return; hljod("spil"); tolur();
   if (++nr >= rod.length) return heimAftur(true);
   fylla(); fokus();
+}
+// Lesefni úr miðri spurningu: pakkinn bíður óhreyfður, líka hálfskrifað svar. Til baka-takki símans virkar eins og „Aftur í spurningar“.
+let bidur = false, aframNu = false, glaeraUmSvar = null;
+export const pakkiBidur = () => bidur;
+export const takaGlaeruUmSvar = (slug) => { const g = glaeraUmSvar; glaeraUmSvar = null; return g?.slug === slug ? g.svar : ""; };
+$("lesaur").onclick = () => { if (ham !== "spurning") return; const q = rod[nr]; bidur = true; glaeraUmSvar = $("form").hidden ? { slug: q.slug, svar: q.svar } : null; $("svar").blur(); $("spurning").hidden = true; ham = "hond"; hljod("spil"); location.hash = "glaerur/" + q.slug; };
+export const afturISpurningar = () => { aframNu = true; location.hash = "heim"; };
+export function haldaAfram() {
+  const vill = aframNu || history.state?.spurning; aframNu = false; if (!bidur || !vill) return;
+  bidur = false; if (!history.state?.spurning) try { history.pushState({ spurning: 1 }, ""); } catch { /* sjá spila */ }
+  ham = "spurning"; $("spurning").hidden = false; $("form").hidden ? $("naesta").focus({ preventScroll: true }) : fokus();
 }
 function heimAftur(buid) {
   tolur(); $("svar").blur(); $("spurning").hidden = true; ham = "hond"; velja(valid, true); titill(fyrirsogn());
