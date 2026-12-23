@@ -82,8 +82,14 @@ export async function aefingSmellur(b, { app, endurteikna }) {
   if (d.ae === "taka") a.listi.splice(+d.id, 1);
   if (d.ae === "baeta") { const x = (await banki()).find((s) => s.id === d.id); a.listi.push({ id: x.id, texti: x.texti, svar: x.svar, rett: null }); leit = ""; }
   if (d.ae === "vista") {
-    const l = a.listi.filter((s) => s.rett !== null); stada.aefSaga.push({ dags: a.dags || idag(), maettir: [...a.maettir], spurningar: l }); a.listi = a.listi.filter((s) => s.rett === null); a.umferd = 1; a.dags = idag(); a.minnis = a.minnis.filter((m) => !m.b); hljod("rett");
-    stadan = a.listi.length ? `Æfingin er vistuð í demóinu. ${a.listi.length} ólesnar bíða næstu æfingar.` : "Æfingin er vistuð í demóinu."; skilabod(`Æfing vistuð: ${l.filter((s) => s.rett).length} af ${l.length} rétt`);
+    const l = a.listi.filter((s) => s.rett !== null), ny = { dags: a.dags || idag(), maettir: [...a.maettir], spurningar: l };
+    if (alvoru) {
+      const nr = new Map((await banki()).map((s) => [s.id, s.grNr])); b.disabled = true; b.textContent = "Vista …";
+      try { await (await import("./thjalfari.js")).vistaAefingu({ ...ny, spurningar: l.map((s) => ({ ...s, grNr: nr.get(s.id) })), minnis: a.minnis.map((m) => ({ texti: m.t, buid: !!m.b })) }); } catch (e) { console.error(e); skilabod("Náði ekki að vista æfinguna. Reyndu aftur."); return endurteikna(); }
+      alvoru.saga.push(ny);
+    } else stada.aefSaga.push(ny);
+    a.listi = a.listi.filter((s) => s.rett === null); a.umferd = 1; a.dags = idag(); a.minnis = a.minnis.filter((m) => !m.b); hljod("rett");
+    stadan = a.listi.length ? `Æfingin er vistuð. ${a.listi.length} ólesnar bíða næstu æfingar.` : "Æfingin er vistuð."; skilabod(`Æfing vistuð: ${l.filter((s) => s.rett).length} af ${l.length} rétt`);
   }
   vista(); endurteikna();
 }

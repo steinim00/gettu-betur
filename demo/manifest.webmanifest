@@ -1,7 +1,7 @@
 {
   "id": "/gettu-betur/",
-  "name": "Gettu betur",
-  "short_name": "Gettu betur",
+  "name": "GB",
+  "short_name": "GB",
   "description": "Spurningar og glærur fyrir Gettu betur lið MS",
   "lang": "is",
   "start_url": "./",

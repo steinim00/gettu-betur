@@ -1,7 +1,7 @@
 // Þjónustuvinna appsins: tilkynningar, og síðan opnast án nets með því sem var skoðað síðast.
-const GEYMSLA = "gb-app-2", MYNDIR = "gb-myndir-2", HAMARK_MYNDA = 400;
+const GEYMSLA = "gb-app-3", MYNDIR = "gb-myndir-2", HAMARK_MYNDA = 400;
 
-self.addEventListener("install", (e) => e.waitUntil(caches.open(GEYMSLA).then((c) => c.addAll(["./", "demo.css", "leikur.js", "sidur.js", "gogn.js", "stjorn.js", "aefing.js", "aefingaval.js", "tillogur.js", "teikningar.js", "glaerur.js", "fjoldi.js", "app.js", "myndir.js", "nemspil.js", "stillingar.js", "ikon/merki.svg", "../data/glaerusafn/index.json"])).then(() => self.skipWaiting())));
+self.addEventListener("install", (e) => e.waitUntil(caches.open(GEYMSLA).then((c) => c.addAll(["./", "demo.css", "leikur.js", "sidur.js", "gogn.js", "stjorn.js", "aefing.js", "aefingaval.js", "tillogur.js", "teikningar.js", "glaerur.js", "fjoldi.js", "app.js", "myndir.js", "nemspil.js", "stillingar.js", "runa.js", "innskraning.js", "profid.js", "ikon/merki.svg", "../data/glaerusafn/index.json"])).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((n) => n.startsWith("gb-") && n !== GEYMSLA && n !== MYNDIR).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 
 self.addEventListener("fetch", (e) => {

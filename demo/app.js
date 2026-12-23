@@ -1,6 +1,7 @@
 // Appið: setja síðuna upp á síma eða tölvu, og tilkynningar.
 import { LIST } from "./teikningar.js";
 import { PUSH_LYKILL, SENDINGARSLOD } from "./stillingar.js";
+const IKON = window.DEMO_PAKKI ? "" : new URL("ikon/", import.meta.url).href;
 const syni = !!window.DEMO_PAKKI, rammi = window.top !== window.self;
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 export const uppsett = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -53,7 +54,7 @@ async function skraTaeki(a) {
 export async function synaHer(titill, texti, slod = "") {
   if (syni || !("Notification" in window) || !skraning) return false;
   if ((Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission) !== "granted" || !(await skraning)) return false;
-  await (await navigator.serviceWorker.ready).showNotification(titill || "Gettu betur", { body: texti, icon: "ikon/ikon-192.png", badge: "ikon/takn-96.png", lang: "is", data: { slod } }); return true;
+  await (await navigator.serviceWorker.ready).showNotification(titill || "Gettu betur", { body: texti, icon: IKON + "ikon-192.png", badge: IKON + "takn-96.png", lang: "is", data: { slod } }); return true;
 }
 // Sendir á tækin í gegnum Apps Script. Skriptan staðfestir sjálf að sendandinn sé þjálfarinn.
 export async function senda({ taeki, titill, texti, slod }) {
