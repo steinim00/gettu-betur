@@ -5,6 +5,8 @@ import { samstillaSpurningasafn } from "../js/spurningaGeymsla.js";
 import { vekjaVerkefni } from "../js/verkefnayfirlit.js";
 import { collection, doc, getDoc, getDocs, query, where, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { erSvarRett, samraema } from "../js/yfirferd.js";
+import { telja } from "./tillogur.js";
+import { daglykill, eldriHeimsoknir } from "./runa.js";
 import { HVER_ER, ms, stort, erHradi, aukasafn, glaerurVerkefnis } from "./reglur.js";
 
 const EKKI_NEMENDUR = ["dQIDb0KRNWUx0oIB4e2kgJUk7nd2"]; // prufuaðgangur, sjá SN_EKKI_NEMENDUR í js/admin.js
@@ -41,7 +43,11 @@ export async function saekjaAlvoru() {
     Object.entries(n.glaeruLesid || {}).forEach(([vid, t]) => { const slug = vid.startsWith("glaerusafn-") ? vid.slice(11) : slugFyrir.get(vid); if (slug) { v(slug).lesid = t; v(slug).opnad ||= t; } });
     const valin = {}; ["glaeruFest", "glaeruVerkefni", "glaeruHrada", "forsida"].forEach((k) => Object.entries(n[k] || {}).forEach(([slug, t]) => { valin[slug] = Math.max(valin[slug] || 1, ms(t)); }));
     const uthlutad = [...new Set([...Object.keys(n.fraThjalfara || {}), ...[...verkefni].filter(([, x]) => x.active && x.tegund !== "prof" && !x.profHopur && (x.leyfdirNotendur || []).includes(n.id)).map(([id]) => slugFyrir.get(id)).filter(Boolean)])];
-    return { id: n.id, nafn: fornafn(n.nafn || n.email), svarad: n.fjoldiSvarad || 0, pass: n.fjoldiPass || 0, rett: n.fjoldiRett || 0, sidast: ms(n.lastActive), farinn: ms(n.farinnKl), virkni, valin, uthlutad, eigin: Object.keys(n.forsida || {}), gamaltVal: Object.keys({ ...n.glaeruFest, ...n.glaeruVerkefni }), urVerkefni: uthlutad.filter((x) => !n.fraThjalfara?.[x]), falin: n.forsidaFalin || {}, fraThjalfara: n.fraThjalfara || {}, dagar: n.svarDagar || {}, hradi: Object.keys(n.glaeruHrada || {}), taeki: Object.values(n.tilkynningar || {}).map((t) => t.token).filter(Boolean) };
+    // Hafi nemandinn ekki opnað nýju síðuna eru heimsóknirnar lesnar úr eldri svörum, í mesta lagi tvisvar á dag
+    let dagar = n.heimsoknir; if (!dagar) { const k = "gb-heims-" + n.id; let g = null; try { g = JSON.parse(localStorage.getItem(k) || "null"); } catch { /* sótt aftur */ }
+      if (!g || Date.now() - g.t > 43200000) { const allt = await getDocs(collection(db, "users", n.id, "attempts")).catch(() => svor); g = { t: Date.now(), d: [...new Set(allt.docs.map((d) => ms(d.data().answeredAt)).filter(Boolean).map(daglykill))] }; try { localStorage.setItem(k, JSON.stringify(g)); } catch { /* sótt aftur næst */ } }
+      dagar = { ...Object.fromEntries(g.d.map((d) => [d, 1])), ...eldriHeimsoknir(n, svor.docs.map((d) => d.data().answeredAt)) }; }
+    return { id: n.id, nafn: fornafn(n.nafn || n.email), svarad: n.fjoldiSvarad || 0, pass: n.fjoldiPass || 0, rett: n.fjoldiRett || 0, sidast: ms(n.lastActive), farinn: ms(n.farinnKl), virkni, valin, uthlutad, eigin: Object.keys(n.forsida || {}), gamaltVal: Object.keys({ ...n.glaeruFest, ...n.glaeruVerkefni }), urVerkefni: uthlutad.filter((x) => !n.fraThjalfara?.[x]), falin: n.forsidaFalin || {}, fraThjalfara: n.fraThjalfara || {}, dagar: { heimsoknir: dagar, svor: n.svarDagar || {} }, stada: n.verkefnaStada || {}, endursvor: n.endursvor || {}, hradi: Object.keys(n.glaeruHrada || {}), taeki: Object.values(n.tilkynningar || {}).map((t) => t.token).filter(Boolean) };
   }));
   const tvitekid = new Map(); nemendur.forEach((n) => tvitekid.set(n.nafn, (tvitekid.get(n.nafn) || 0) + 1));
   nemendur.forEach((n) => { if (tvitekid.get(n.nafn) > 1) { const f = nemar.find((x) => x.id === n.id).nafn || ""; n.nafn = f.trim() || n.nafn; } });
@@ -55,7 +61,12 @@ export async function saekjaAlvoru() {
     for (const lm of lidsmenn.filter((l) => ids.includes(l.id))) { const uids = new Set(nemar.filter((n) => lykill(n.nafn) === lykill(lm.nafn)).map((n) => n.id)); profin.filter((p) => p.active === false && uids.has((p.leyfdirNotendur || [])[0])).forEach((p) => Object.entries(p.yfirferd || {}).forEach(([id, r]) => { if (r === false && texti(id)) ut.push({ id, texti: texti(id), svar: svarid(id) }); })); }
     return ut;
   };
+  // Sama tala og nemandinn sér sjálfur: aðeins verkefni sem hann hefur aðgang að
+  const sinVerkefni = (n, slug) => { const ma = (id) => { const v = verkefni.get(id); return v?.active && !v.profHopur && v.tegund !== "prof" && (!v.leyfdirNotendur?.length || v.leyfdirNotendur.includes(n.id)) && eftirVerkefni.has(id); };
+    if (slug.startsWith("v:")) return [slug.slice(2)].filter(ma); if (slug !== "hradapakki") return (spv[slug] || []).filter(ma);
+    return [...new Set([hradiId, ...n.hradi.flatMap((s) => spv[s] || []), ...[...verkefni].filter(([, v]) => !v.serverkefni && (v.leyfdirNotendur || []).includes(n.id)).map(([id]) => id)])].filter(ma); };
+  const framvinda = (n, slug) => { const l = sinVerkefni(n, slug), q = l.flatMap((id) => eftirVerkefni.get(id)), gert = l.reduce((a, id) => a + Math.min(n.stada[id]?.svarad || 0, eftirVerkefni.get(id).length), 0); if (!q.length || gert < q.length) return { alls: q.length, umferdir: 0, nu: gert, gert }; return telja(q.map((x) => 1 + (n.endursvor[x.id] || 0))); };
   // Fylgst með því hver er á síðunni, aðeins á meðan stjórnborðið er opið. Skilar falli sem hættir.
-  const vaktaVirkni = (breytt) => onSnapshot(collection(db, "users"), (s) => { s.docs.forEach((d) => { const n = nemendur.find((x) => x.id === d.id), g = d.data({ serverTimestamps: "estimate" }); if (n) Object.assign(n, { sidast: ms(g.lastActive), farinn: ms(g.farinnKl), svarad: g.fjoldiSvarad || 0, rett: g.fjoldiRett || 0, pass: g.fjoldiPass || 0 }); }); breytt(); }, (e) => console.warn("Virknivakt", e));
-  return { vaktaVirkni, glaerur: glaerurVerkefnis, nemendur: nemendur.sort((a, b) => b.sidast - a.sidast), aukasofn, spurningar, hradi: eftirVerkefni.get(hradiId) || [], lidsmenn, saga, profVillur, fjoldi: [...eftirVerkefni.values()].reduce((a, l) => a + l.length, 0), erRett: (s, q) => erSvarRett(samraema(s), q.rett) };
+  const vaktaVirkni = (breytt) => onSnapshot(collection(db, "users"), (s) => { s.docs.forEach((d) => { const n = nemendur.find((x) => x.id === d.id), g = d.data({ serverTimestamps: "estimate" }); if (n) Object.assign(n, { sidast: ms(g.lastActive), farinn: ms(g.farinnKl), dagar: { heimsoknir: g.heimsoknir || n.dagar.heimsoknir, svor: g.svarDagar || {} }, endursvor: g.endursvor || {}, stada: g.verkefnaStada || {}, svarad: g.fjoldiSvarad || 0, rett: g.fjoldiRett || 0, pass: g.fjoldiPass || 0 }); }); breytt(); }, (e) => console.warn("Virknivakt", e));
+  return { vaktaVirkni, framvinda, glaerur: glaerurVerkefnis, nemendur: nemendur.sort((a, b) => b.sidast - a.sidast), aukasofn, spurningar, hradi: eftirVerkefni.get(hradiId) || [], lidsmenn, saga, profVillur, fjoldi: [...eftirVerkefni.values()].reduce((a, l) => a + l.length, 0), erRett: (s, q) => erSvarRett(samraema(s), q.rett) };
 }
