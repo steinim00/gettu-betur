@@ -3,14 +3,12 @@
 // yfir nemandann koma þær ein á þriggja spurninga fresti, elstu fyrst, fyrst
 // eftir 15 spurningar. Sleppir admin, óvirkum spurningum og þeim sem eru þegar í bunkanum.
 const path = require("path");
-const fs = require("fs");
 const admin = require("firebase-admin");
 
 admin.initializeApp({ credential: admin.credential.cert(require(path.join(__dirname, "serviceAccountKey.json"))) });
 const db = admin.firestore();
 
-const kvizSrc = fs.readFileSync(path.join(__dirname, "..", "js", "quiz.js"), "utf8");
-eval(kvizSrc.slice(kvizSrc.indexOf("function samraema(text)"), kvizSrc.indexOf("function formatSkjatimi")));
+const { erSvarRett } = require("./hlada-yfirferd.js");
 
 const SLEPPT_MERKI = "__sleppt__";
 const BIL = 3;

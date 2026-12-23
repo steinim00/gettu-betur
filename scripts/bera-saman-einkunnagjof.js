@@ -15,7 +15,7 @@ function hladaErSvarRett(kodi) {
 
 const VIDMID = process.argv[2] || "9140e71"; // útgáfan áður en þessi yfirferð hófst
 const gamli = hladaErSvarRett(execSync(`git show ${VIDMID}:js/quiz.js`, { cwd: path.join(__dirname, "..") }).toString());
-const nyi = hladaErSvarRett(fs.readFileSync(path.join(__dirname, "..", "js", "quiz.js"), "utf8"));
+const nyi = require("./hlada-yfirferd.js").erSvarRett; // núverandi einkunnagjöf (js/yfirferd.js)
 const SLEPPT_MERKI = "__sleppt__";
 
 async function main() {

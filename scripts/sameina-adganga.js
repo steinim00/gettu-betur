@@ -10,10 +10,8 @@ admin.initializeApp({credential:admin.credential.cert(require(require("path").jo
 const db=admin.firestore(); const FV=admin.firestore.FieldValue;
 const [PRI,SEC,NAFN]=process.argv.slice(2,5); if(!PRI||!SEC||!NAFN){console.error("Vantar PRI, SEC og nafn");process.exit(1);}
 const einf=(s)=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[.,;:!?"'„“()]/g,"").replace(/\s+/g," ").trim();
-const vm=require("vm");const vmCtx={};vm.createContext(vmCtx);
-{const q=fs.readFileSync(require("path").join(__dirname,"..","js","quiz.js"),"utf8");const a=q.indexOf("function samraema"),b=q.indexOf("function erSvarRett");const e=q.indexOf("\n}\n",b)+3;
-vm.runInContext(q.slice(a,e)+"\nthis.erSvarRett=erSvarRett;",vmCtx);}
-function erRett(svar,rett){return vmCtx.erSvarRett(svar,rett);} // sama fall og vefsíðan notar
+const { erSvarRett }=require("./hlada-yfirferd.js");
+function erRett(svar,rett){return erSvarRett(svar,rett);} // sama fall og vefsíðan notar
 (async()=>{
  const [p,s]=await Promise.all([db.doc("users/"+PRI).get(),db.doc("users/"+SEC).get()]);
  const P=p.data(),S=s.data();

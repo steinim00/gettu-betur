@@ -8,7 +8,6 @@
 // núverandi (löguðu) erSvarRett - frekar en að reyna að gera "diff"-
 // leiðréttingu á gömlu tölunum.
 const path = require("path");
-const fs = require("fs");
 const admin = require("firebase-admin");
 
 const serviceAccountSlodi = path.join(__dirname, "serviceAccountKey.json");
@@ -16,12 +15,9 @@ admin.initializeApp({ credential: admin.credential.cert(require(serviceAccountSl
 const db = admin.firestore();
 
 // Nær nákvæmlega sömu erSvarRett (+ hjálparföllin sem hún notar) og er í
-// lifandi kóðanum núna - sneitt beint úr skránni svo engin hætta sé á að
+// lifandi kóðanum núna - lesin beint úr js/yfirferd.js svo engin hætta sé á að
 // afrit hér fari úr takti við raunverulegu einkunnagjöfina.
-const kvizSrc = fs.readFileSync(path.join(__dirname, "..", "js", "quiz.js"), "utf8");
-const start = kvizSrc.indexOf("function samraema(text)");
-const end = kvizSrc.indexOf("function formatSkjatimi");
-eval(kvizSrc.slice(start, end));
+const { erSvarRett } = require("./hlada-yfirferd.js");
 
 const SLEPPT_MERKI = "__sleppt__";
 
