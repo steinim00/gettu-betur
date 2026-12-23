@@ -69,11 +69,12 @@ test("safn sem nemandinn merkti lesið biður um spurningar, ekki meiri lestur",
   assert.equal(h[0].slug, "f"); assert.match(h[0].astaeda, /spurningar eftir/);
 });
 
-test("forsíðan er tvö söfn og Hraðapakkinn, eigin spil sjást öll og það sem er tekið af kemur ekki aftur", () => {
+test("forsíðan er eitt safn og Hraðapakkinn, eigin spil sjást öll og það sem er tekið af kemur ekki aftur", () => {
   const rod = ["a", "b", "c", "d"].map((slug) => ({ slug })), s = (x) => thrjuSpil(rod, { nu, ...x }).map((y) => y.slug);
-  assert.deepEqual(s({}), ["a", "b"]);
+  assert.deepEqual(s({}), ["a"]);
   assert.deepEqual(s({ eigin: ["b", "c", "d"] }), ["b", "c", "d"]);
-  assert.deepEqual(s({ falin: { a: nu } }), ["b"], "plássið er autt samdægurs");
-  assert.deepEqual(s({ falin: { a: nu - 2 * 86400000 } }), ["b", "c"], "næsta dag kemur annað safn, ekki það sama");
-  assert.deepEqual(s({ falin: { app: nu, hradapakki: nu } }), ["a", "b"]);
+  assert.deepEqual(s({ eigin: ["c"], fylla: [] }), ["a", "c"], "eigið val bætist við tillöguna");
+  assert.deepEqual(s({ falin: { a: nu } }), [], "plássið er autt samdægurs");
+  assert.deepEqual(s({ falin: { a: nu - 2 * 86400000 } }), ["b"], "næsta dag kemur annað safn, ekki það sama");
+  assert.deepEqual(s({ falin: { app: nu, hradapakki: nu } }), ["a"]);
 });

@@ -37,13 +37,14 @@ export function reiknaHond({ sofn, virkni = {}, valin = {}, uthlutad = [], fjold
   return [...ut.slice(0, Math.max(0, fjoldi - nytt.length)), ...nytt].filter((x) => eftirSlug.has(x.slug));
 }
 
-// Forsíðan byrjar á þremur spilum: Hraðapakkanum og tveimur söfnum. Það sem nemandinn setti sjálfur á hendi (eða þjálfarinn
+// Forsíðan byrjar á þremur spilum: Sækja appið, Hraðapakkanum og einu safni. Það sem nemandinn setti sjálfur á hendi (eða þjálfarinn
 // úthlutaði) sést alltaf, reiknuðu tillögurnar fylla bara upp í. Spil sem tekið er af kemur ekki aftur sem tillaga, og plássið
 // er autt þann daginn svo nýtt spil stökkvi ekki strax inn í staðinn.
-export const SOFN_A_FORSIDU = 2;
-export function thrjuSpil(rod, { eigin = [], falin = {}, nu = Date.now() }) {
+// eigin sést alltaf, fylla er það af því sem kemur í stað tillögunnar (t.d. það sem þjálfarinn setti)
+export const SOFN_A_FORSIDU = 1;
+export function thrjuSpil(rod, { eigin = [], fylla = eigin, falin = {}, nu = Date.now() }) {
   const sjast = rod.filter((x) => eigin.includes(x.slug) || !falin[x.slug]), mitt = sjast.filter((x) => eigin.includes(x.slug));
   const nyfalin = Object.entries(falin).filter(([s, t]) => s !== "hradapakki" && s !== "app" && nu - t < 86400000).length;
-  const laust = Math.max(0, SOFN_A_FORSIDU - mitt.length - nyfalin), fyllt = new Set(sjast.filter((x) => !eigin.includes(x.slug)).slice(0, laust));
+  const laust = Math.max(0, SOFN_A_FORSIDU - mitt.filter((x) => fylla.includes(x.slug)).length - nyfalin), fyllt = new Set(sjast.filter((x) => !eigin.includes(x.slug)).slice(0, laust));
   return sjast.filter((x) => eigin.includes(x.slug) || fyllt.has(x));
 }
