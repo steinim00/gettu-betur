@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { reiknaRunu, daglykill, MARK } from "../demo/runa.js";
+import { reiknaRunu, daglykill, MARK } from "../vefur/runa.js";
 
 const NU = Date.UTC(2026, 11, 23, 15), D = 86400000; // miðvikudagur
 const dagar = (...sidan) => Object.fromEntries(sidan.map((n) => [daglykill(NU - n * D), MARK]));

@@ -344,7 +344,7 @@ export function byggjaPostHtml(aminning, ctx, myndahamur = "lit") {
   if (myndahamur === "engin" || myndahamur === false) {
     // Einfaldur póstur án myndar og skrauts - minni líkur á ruslpósti hjá nýjum viðtakanda.
     return `<p>${htmlHreinsa(fyllaInn(aminning.texti, ctx))}</p>
-<p>Halda áfram: <a href="${SIDU_SLOD}leikur.html">${SIDU_SLOD}leikur.html</a></p>
+<p>Halda áfram: <a href="${SIDU_SLOD}">${SIDU_SLOD}</a></p>
 <p>Kveðja,<br>${htmlHreinsa(ctx.sendandi || UNDIRSKRIFT)}${ctx.sendandi ? "" : UNDIRSKRIFT_HTML_EMOJI}</p>`;
   }
   const fyrirsogn = fyllaInn(aminning.fyrirsogn, ctx);
@@ -356,7 +356,7 @@ export function byggjaPostHtml(aminning, ctx, myndahamur = "lit") {
 <p style="margin:0 0 12px;"><strong>${htmlHreinsa(fyrirsogn)}</strong></p>
 <p style="margin:0 0 14px;">${htmlHreinsa(texti)}</p>
 <p style="margin:0 0 14px;"><img src="${myndaSlod(aminning)}" alt="Bikarinn" width="240" style="display:block;border-radius:12px;"></p>
-<p style="margin:0 0 14px;">Halda áfram: <a href="${SIDU_SLOD}leikur.html">${SIDU_SLOD}leikur.html</a></p>
+<p style="margin:0 0 14px;">Halda áfram: <a href="${SIDU_SLOD}">${SIDU_SLOD}</a></p>
 <p style="margin:0;">Kveðja,<br>${htmlHreinsa(ctx.sendandi || UNDIRSKRIFT)}${ctx.sendandi ? "" : UNDIRSKRIFT_HTML_EMOJI}</p>
 </div>`;
   }
@@ -365,13 +365,13 @@ export function byggjaPostHtml(aminning, ctx, myndahamur = "lit") {
 <div style="padding:22px 26px 28px;color:#161616;">
 <h1 style="font-size:24px;margin:0 0 12px;">${htmlHreinsa(fyrirsogn)}</h1>
 <p style="font-size:16px;line-height:1.5;margin:0 0 22px;">${htmlHreinsa(texti)}</p>
-<a href="${SIDU_SLOD}leikur.html" style="display:inline-block;background:#161616;color:#d7ff3e;text-decoration:none;font-weight:bold;padding:13px 26px;border-radius:999px;">Halda áfram í Gettu Betur →</a>
+<a href="${SIDU_SLOD}" style="display:inline-block;background:#161616;color:#d7ff3e;text-decoration:none;font-weight:bold;padding:13px 26px;border-radius:999px;">Halda áfram í Gettu Betur →</a>
 <p style="font-size:14px;line-height:1.5;color:#555;margin:22px 0 0;">Kveðja,<br>${htmlHreinsa(ctx.sendandi || UNDIRSKRIFT)}${ctx.sendandi ? "" : UNDIRSKRIFT_HTML_EMOJI}<br><span style="font-size:12px;color:#888;">Þessi áminning er send beint frá mér - þú mátt svara þessum pósti.</span></p>
 </div></div>`;
 }
 
 export function byggjaPostTexta(aminning, ctx) {
-  return `${fyllaInn(aminning.fyrirsogn, ctx)}\n\n${fyllaInn(aminning.texti, ctx)}\n\nHalda áfram: ${SIDU_SLOD}leikur.html\n\nKveðja,\n${ctx.sendandi || UNDIRSKRIFT}\n(Þú mátt svara þessum pósti.)`;
+  return `${fyllaInn(aminning.fyrirsogn, ctx)}\n\n${fyllaInn(aminning.texti, ctx)}\n\nHalda áfram: ${SIDU_SLOD}\n\nKveðja,\n${ctx.sendandi || UNDIRSKRIFT}\n(Þú mátt svara þessum pósti.)`;
 }
 
 export function mailtoSlod(til, aminning, ctx) {

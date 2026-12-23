@@ -1,5 +1,6 @@
 // Appið: setja síðuna upp á síma eða tölvu, og tilkynningar.
 import { LIST } from "./teikningar.js";
+import { ROT } from "./gogn.js";
 import { PUSH_LYKILL, SENDINGARSLOD } from "./stillingar.js";
 const IKON = window.DEMO_PAKKI ? "" : new URL("ikon/", import.meta.url).href;
 const syni = !!window.DEMO_PAKKI, rammi = window.top !== window.self;
@@ -17,7 +18,7 @@ export function raesaAppid(endurteikna, fara) {
   uppfaera = endurteikna; if (syni) return;
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); bod = e; uppfaera(); });
   addEventListener("appinstalled", () => { bod = null; uppfaera(); });
-  if ("serviceWorker" in navigator) { skraning = navigator.serviceWorker.register("sw.js").catch((v) => { console.warn(v); return null; }); navigator.serviceWorker.addEventListener("message", (e) => e.data?.slod && fara(e.data.slod)); }
+  if ("serviceWorker" in navigator) { skraning = navigator.serviceWorker.register(ROT + "sw.js").catch((v) => { console.warn(v); return null; }); navigator.serviceWorker.addEventListener("message", (e) => e.data?.slod && fara(e.data.slod)); }
 }
 
 const skref = (l) => `<ol class="skref">${l.map((s) => `<li>${s}</li>`).join("")}</ol>`;
