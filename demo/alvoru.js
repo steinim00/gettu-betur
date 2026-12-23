@@ -1,0 +1,68 @@
+// Alvöru gögn í demóið, AÐEINS LESIN. Virkar bara þegar þjálfarinn er innskráður á síðunni í sama vafra (reglur
+// gagnagrunnsins hleypa engum öðrum í svörin). Hér má aldrei bæta við skrifum: engin setDoc, updateDoc, addDoc eða deleteDoc.
+import { auth, db } from "../js/firebase-config.js";
+import { samstillaSpurningasafn } from "../js/spurningaGeymsla.js";
+import { vekjaVerkefni } from "../js/verkefnayfirlit.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { erSvarRett, samraema } from "../js/yfirferd.js";
+
+const EKKI_NEMENDUR = ["dQIDb0KRNWUx0oIB4e2kgJUk7nd2"]; // prufuaðgangur, sjá SN_EKKI_NEMENDUR í js/admin.js
+const NYLEG_SVOR = 60;
+// Mynd lýsir oftast svarinu og sést þá fyrst eftir að svarað er. Undantekning: spurningar um myndina sjálfa (HVER_ER_TEXTAR í js/quiz.js).
+const HVER_ER = new Set(["Hver er þessi rithöfundur?", "Hver er þessi íslenski leikari?", "Hver er þessi tennisleikari?", "Hver er þessi kylfingur?", "Hver er þessi knattspyrnumaður?", "Hver er þessi knattspyrnukona?", "Hver er þessi ökuþór?", "Hvaða kennileiti er þetta?", "Hver gerði þetta listaverk?", "Í hvaða landi er þetta kennileiti?", "Hvað heitir þetta listaverk?"]);
+const ms = (t) => (typeof t === "number" ? t : t?.toMillis?.() || 0);
+const fornafn = (n) => (n || "?").trim().split(/\s+/)[0], lykill = (n) => fornafn(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const stort = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
+export const erHradi = (t) => /hraðaspurningar|grænadeildin/i.test(t || "");
+
+const innskradur = () => new Promise((r) => { const t = setTimeout(() => r(null), 8000); const haetta = onAuthStateChanged(auth, (u) => { clearTimeout(t); r(u); setTimeout(() => haetta?.()); }); });
+
+async function verkefnin() {
+  const y = await getDoc(doc(db, "meta", "verkefnayfirlit"));
+  if (y.exists() && Object.keys(y.data().v || {}).length) return new Map(Object.entries(y.data().v).map(([id, t]) => [id, vekjaVerkefni(t)]));
+  return new Map((await getDocs(collection(db, "verkefni"))).docs.map((d) => [d.id, d.data()]));
+}
+
+export async function saekjaAlvoru() {
+  const u = await innskradur(); if (!u) return null;
+  const eg = await getDoc(doc(db, "users", u.uid)); if (!eg.exists() || eg.data().role !== "admin") return null;
+  const [safn, verkefni, notendur, lid, aefingar, spv] = await Promise.all([samstillaSpurningasafn({ medSvorum: true }), verkefnin(), getDocs(collection(db, "users")), getDocs(collection(db, "graenadeildinLidsmenn")), getDocs(collection(db, "graenadeildinAefingar")), fetch("../data/glaerusafn/spurningaverkefni.json").then((r) => (r.ok ? r.json() : {}))]);
+  // Spurningar eftir verkefni
+  const eftirVerkefni = new Map();
+  safn.q.forEach((q, id) => { if (q.active === false || !q.verkefniId || !q.text) return; const rett = safn.a?.get(id) || []; if (!rett.length) return; const x = { id, texti: q.text, svar: stort(rett[0]), rett: rett.map(samraema), slodMynd: q.image || "", heimild: q.imageCredit || "", myndStrax: HVER_ER.has(q.text), grNr: q.grNr || null, forgangur: !!q.aefingForgangur, verkefniId: q.verkefniId }; if (!eftirVerkefni.has(q.verkefniId)) eftirVerkefni.set(q.verkefniId, []); eftirVerkefni.get(q.verkefniId).push(x); });
+  // Hvaða spil á verkefnið: glærusafnið ef spurningarnar eru úr því, annars verkefnið sjálft
+  const slugFyrir = new Map(Object.entries(spv).flatMap(([slug, ids]) => ids.map((id) => [id, slug])));
+  const hradiId = [...verkefni].find(([, v]) => erHradi(v.title))?.[0] || "";
+  const aukasofn = [...verkefni].filter(([id, v]) => !slugFyrir.has(id) && id !== hradiId && v.active && v.tegund !== "prof" && !v.profHopur && eftirVerkefni.has(id)).map(([id, v]) => ({ slug: "v:" + id, titill: v.title || "Verkefni", flokkur: "Verkefni", fjoldi: 0, mynd: "", verkefni: [id], leyfdir: v.leyfdirNotendur || [] }));
+  aukasofn.forEach((s) => slugFyrir.set(s.verkefni[0], s.slug));
+  const spurningar = (slug) => (slug.startsWith("v:") ? [slug.slice(2)] : spv[slug] || []).flatMap((id) => eftirVerkefni.get(id) || []);
+
+  const nemar = notendur.docs.map((d) => ({ id: d.id, ...d.data() })).filter((n) => n.role !== "admin" && !n.sameinadVid && n.flokkur !== "aðrir" && !EKKI_NEMENDUR.includes(n.id));
+  const nemendur = await Promise.all(nemar.map(async (n) => {
+    const virkni = {}; const v = (slug) => (virkni[slug] ??= { svarad: 0, rett: 0, pass: 0, sidast: 0, nyleg: 0 });
+    Object.entries(n.verkefnaStada || {}).forEach(([vid, s]) => { const slug = slugFyrir.get(vid); if (!slug) return; const x = v(slug); x.svarad += s.svarad || 0; x.rett += s.rett || 0; x.pass += s.pass || 0; });
+    // Nýjustu svörin segja hvað nemandinn er að taka núna
+    const svor = await getDocs(query(collection(db, "users", n.id, "attempts"), orderBy("answeredAt", "desc"), limit(NYLEG_SVOR))).catch(() => ({ docs: [] }));
+    svor.docs.forEach((d) => { const slug = slugFyrir.get(safn.q.get(d.id)?.verkefniId), t = ms(d.data().answeredAt); if (!slug || !t) return; const x = v(slug); x.sidast = Math.max(x.sidast, t); if (Date.now() - t < 14 * 86400000) x.nyleg++; });
+    // Hvaða glærur nemandinn opnaði og hve langt hann komst (users/{uid}.glaerurOpnad, skráð af js/quiz.js). Titilglæran telur ekki.
+    Object.entries(n.glaerurOpnad || {}).forEach(([vid, g]) => { const slug = vid.startsWith("glaerusafn-") ? vid.slice(11) : slugFyrir.get(vid); if (!slug) return; const x = v(slug), t = ms(g.sidast); if (t >= (x.opnad || 0)) { x.opnad = t; x.af = Math.max(0, (g.af || 0) - 1); x.lengst = Math.max(0, Math.min((g.lengst || 0) - 1, x.af)); } });
+    Object.entries(n.glaeruLesid || {}).forEach(([vid, t]) => { const slug = vid.startsWith("glaerusafn-") ? vid.slice(11) : slugFyrir.get(vid); if (slug) { v(slug).lesid = t; v(slug).opnad ||= t; } });
+    const valin = {}; ["glaeruFest", "glaeruVerkefni", "glaeruHrada"].forEach((k) => Object.entries(n[k] || {}).forEach(([slug, t]) => { valin[slug] = Math.max(valin[slug] || 1, ms(t)); }));
+    const uthlutad = [...new Set([...verkefni].filter(([, x]) => x.active && x.tegund !== "prof" && !x.profHopur && (x.leyfdirNotendur || []).includes(n.id)).map(([id]) => slugFyrir.get(id)).filter(Boolean))];
+    return { id: n.id, nafn: fornafn(n.nafn || n.email), svarad: n.fjoldiSvarad || 0, pass: n.fjoldiPass || 0, rett: n.fjoldiRett || 0, sidast: ms(n.lastActive), virkni, valin, uthlutad, hradi: Object.keys(n.glaeruHrada || {}), taeki: Object.values(n.tilkynningar || {}).map((t) => t.token).filter(Boolean) };
+  }));
+  const tvitekid = new Map(); nemendur.forEach((n) => tvitekid.set(n.nafn, (tvitekid.get(n.nafn) || 0) + 1));
+  nemendur.forEach((n) => { if (tvitekid.get(n.nafn) > 1) { const f = nemar.find((x) => x.id === n.id).nafn || ""; n.nafn = f.trim() || n.nafn; } });
+
+  const texti = (id) => safn.q.get(id)?.text, svarid = (id) => stort((safn.a?.get(id) || [])[0]);
+  const saga = aefingar.docs.filter((d) => !d.id.startsWith("_")).map((d) => ({ ...d.data() })).sort((a, b) => (a.dagsetning || "").localeCompare(b.dagsetning || "") || ms(a.createdAt) - ms(b.createdAt)).map((a) => ({ dags: a.dagsetning, maettir: a.maettir || [], spurningar: (a.spurningar || []).map((s) => ({ id: s.questionId, texti: s.texti, svar: s.svar || svarid(s.questionId), rett: s.rett })) }));
+  const lidsmenn = lid.docs.map((d) => ({ id: d.id, nafn: d.data().nafn })).sort((a, b) => a.nafn.localeCompare(b.nafn, "is"));
+  // Röng svör úr yfirförnum prófum þeirra sem mæta (sama regla og á stjórnborðinu)
+  let profin; const profVillur = async (ids) => {
+    if (!ids.length) return []; profin ??= (await getDocs(query(collection(db, "verkefni"), where("tegund", "==", "prof")))).docs.map((d) => d.data()); const ut = [];
+    for (const lm of lidsmenn.filter((l) => ids.includes(l.id))) { const uids = new Set(nemar.filter((n) => lykill(n.nafn) === lykill(lm.nafn)).map((n) => n.id)); profin.filter((p) => p.active === false && uids.has((p.leyfdirNotendur || [])[0])).forEach((p) => Object.entries(p.yfirferd || {}).forEach(([id, r]) => { if (r === false && texti(id)) ut.push({ id, texti: texti(id), svar: svarid(id) }); })); }
+    return ut;
+  };
+  return { nemendur: nemendur.sort((a, b) => b.sidast - a.sidast), aukasofn, spurningar, hradi: eftirVerkefni.get(hradiId) || [], lidsmenn, saga, profVillur, fjoldi: [...eftirVerkefni.values()].reduce((a, l) => a + l.length, 0), erRett: (s, q) => erSvarRett(samraema(s), q.rett) };
+}
