@@ -4743,6 +4743,8 @@ function birtaEinaSpurningu(fokus = false) {
 
   const { qDoc, endurtekning } = naest;
   const spurning = qDoc.data();
+  forhladaMyndir(spurning);
+  allarSpurningaskjol.filter((d) => d.id !== qDoc.id && !svaradIdSett.has(d.id)).slice(0, 4).forEach((d) => forhladaMyndir(d.data()));
   const naestaBtn = document.createElement("button");
   naestaBtn.type = "button";
   naestaBtn.className = "aðal-hnappur ein-naesta";
@@ -4930,6 +4932,7 @@ function byggjaSpurningaKort(questionId, spurning, buidSvarad, valkostir = {}) {
   // "Hver er": myndin ER spurningin, svo hún er sýnd strax (annars birtist
   // mynd bara eftir svar, sjá synaNidurstodu).
   if (erHverErSpurning(spurning)) birtaSpurningamynd(korti, spurning);
+  else korti.addEventListener("focusin", () => forhladaMyndir(spurning), { once: true }); // listar: sótt þegar byrjað er að svara
   if (valdHverErFlokkur?.adminEingongu && erKennileitaYfirferd()) byggjaKennileitaYfirferd(korti, questionId, spurning);
 
   if (!notandi) {
@@ -5294,6 +5297,25 @@ function uppfaeraSamtoluStodu(verkefniId, nidurstodur) {
   updateDoc(doc(db, "users", notandi.uid), breytingar).catch((villa) => console.error(villa));
 }
 
+// Frummyndir á Wikimedia geta verið margir MB. Kortið þarf mest 960 punkta (ein af staðalstærðum Wikimedia).
+function smamynd(s) {
+  if (/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:(FilePath|Redirect\/file)\/[^?]+$/i.test(s)) return `${s}?width=960`;
+  const m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)$/i.exec(s);
+  return m ? `https://commons.wikimedia.org/wiki/Special:FilePath/${m[1]}?width=960` : s;
+}
+// Sækir svarmyndir fyrirfram svo þær séu komnar þegar svarað er. Tilvísuninni er haldið svo vafrinn hendi þeim ekki.
+const forhladnar = new Map(); // slóð -> Image
+function forhladaMyndir(spurning) {
+  [spurning?.image, ...(Array.isArray(spurning?.aukaMyndir) ? spurning.aukaMyndir : [])].filter(Boolean).forEach((slod) => {
+    if (forhladnar.has(slod)) return;
+    const mynd = new Image();
+    mynd.onerror = () => { mynd.onerror = null; if (smamynd(slod) !== slod) mynd.src = slod; };
+    mynd.src = smamynd(slod);
+    forhladnar.set(slod, mynd);
+    if (forhladnar.size > 40) forhladnar.delete(forhladnar.keys().next().value);
+  });
+}
+
 // Birtir mynd sem lýsir svarinu við spurningunni, þegar hún er til (sjá
 // scripts/add-hrifamiklir-question-images.js) - aðeins eftir að spurningin
 // er metin (rétt/rangt), aldrei fyrirfram.
@@ -5303,9 +5325,9 @@ function birtaSpurningamynd(korti, spurning) {
   const nyMynd = (slod, alt) => {
     const mynd = document.createElement("img");
     mynd.className = "spurning-mynd";
-    mynd.src = slod;
+    mynd.onerror = () => { mynd.onerror = null; if (smamynd(slod) !== slod) mynd.src = slod; };
+    mynd.src = smamynd(slod);
     mynd.alt = alt || "";
-    mynd.loading = "lazy";
     return mynd;
   };
   // aukaMyndir: fleiri myndir hlið við hlið (t.d. kápur tveggja bóka í sömu bókaröð).
