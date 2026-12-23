@@ -101,7 +101,7 @@ $("stokka").onclick = async () => {
 };
 
 /* ---------- Spurningin ---------- */
-let rod = [], nr = 0, fyrst = 0, fjoldi = 0, heiti = "", rettNuna = false, lit = "#0b7a4c";
+let rod = [], nr = 0, fyrst = 0, fjoldi = 0, heiti = "", sed = new Set(), rettNuna = false, lit = "#0b7a4c";
 function fylla() {
   const q = rod[nr], s = safnid(q.slug), l = LIST[TEIKNING[q.slug]]; lit = litur(s); $("spurning").style.setProperty("--lit", lit);
   $("flokkur").textContent = s.titill; $("numer").textContent = `${nr + 1} af ${rod.length}`; $("spurn").textContent = q.texti;
@@ -116,7 +116,7 @@ export async function spila(slugs, nafn) {
   if (hradi) { slugs = [...new Set([...(alvoru ? ["hradapakki"] : []), ...(sem.id ? nemandi(sem.id).hradi : alvoru ? [] : stada.hradi)])]; if (!slugs.length) slugs = hondFyrir(sem.id).map((x) => x.slug); nafn = "Hraðapakki"; }
   try { allar = (await Promise.all(slugs.map(spurningar))).flat(); } catch { ham = "hond"; rada(); return skilabod("Náði ekki í spurningarnar. Athugaðu netið og reyndu aftur."); }
   if (!allar.length) { ham = "hond"; rada(); return skilabod(hradi ? "Hraðapakkinn er tómur. Settu söfn í hann í Glærum." : "Þetta safn hefur engar myndir til að spyrja um."); }
-  rod = umferd(allar, hradi ? 25 : 10); nr = 0; fyrst = 0; fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; const p = spil.find((x) => x.s.slug === spilid);
+  rod = umferd(allar, hradi ? 25 : 10); nr = 0; fyrst = 0; sed = new Set(); fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; const p = spil.find((x) => x.s.slug === spilid);
   if (p) { p.e.style.zIndex = 40; p.e.classList.add("valid"); spil.forEach((o) => { if (o !== p) o.m.y = H0 + 260; }); Object.assign(p.m, { x: B0 / 2, y: H0 * 0.42, r: 0, k: p.m.k * 1.16 }); await bida(380); }
   const s = $("spurning"), r = p ? p.e.getBoundingClientRect() : { left: innerWidth / 2 - 60, top: innerHeight * 0.6, width: 120, height: 170 }, cx = r.left + r.width / 2, cy = r.top + r.height / 2; fylla(); tolur(); s.hidden = false; const ny = blad.getBoundingClientRect();
   hreyfa(s, [{ clipPath: `circle(${r.width * 0.4}px at ${cx}px ${cy}px)` }, { clipPath: `circle(150vmax at ${cx}px ${cy}px)` }], { duration: 620, easing: "cubic-bezier(.5,0,.3,1)" });
@@ -131,9 +131,10 @@ function skraut() {
 function dama(rett, pass) {
   if ($("form").hidden) return; const q = rod[nr]; rettNuna = rett; $("svar").blur(); $("form").hidden = true; const u = $("urslit"), st = $("stimpill"); u.hidden = false; u.className = rett ? "rett" : "rangt"; $("dom").textContent = rett ? "Rétt svar" : pass ? "Rétt svar er" : "Rangt. Rétt svar er"; $("rettsvar").textContent = q.svar;
   st.hidden = false; st.textContent = rett ? "Rétt!" : pass ? "Pass" : "Rangt"; st.style.color = rett ? "#0b7a4c" : pass ? "#1d1a16" : "#c62b24"; hreyfa(st, [{ transform: "scale(3.4)", opacity: 0 }, { transform: "scale(.88)", opacity: 1, offset: 0.6 }, { transform: "scale(1)" }], { duration: 330, easing: "ease-in" });
-  if (nr < fjoldi && rett) fyrst++; skra(q, rett);
+  if (q.myndEftir && !q.mynd) { $("mynd").innerHTML = `<img src="${hrein(myndaslod(q.myndEftir))}" alt="">${q.heimild ? `<small>Mynd: ${hrein(q.heimild)}</small>` : ""}`; blad.classList.remove("an"); }
+  if (rett && !sed.has(q.id)) fyrst++; sed.add(q.id); skra(q, rett);
   if (rett) { setTimeout(skraut, 170); navigator.vibrate?.(20); hreyfa(blad, [{ transform: "none" }, { transform: "scale(.94) rotate(-1.5deg)", offset: 0.45 }, { transform: "scale(1.04) rotate(1deg)", offset: 0.7 }, { transform: "none" }], { duration: 520 }); }
-  else { rod.push(q); hreyfa(blad, [0, -12, 11, -8, 6, 0].map((x) => ({ transform: `translateX(${x}px) rotate(${x / 5}deg)` })), { duration: 420, delay: 160 }); }
+  else { rod.splice(Math.min(rod.length, nr + 16 + Math.floor(Math.random() * 6)), 0, q); hreyfa(blad, [0, -12, 11, -8, 6, 0].map((x) => ({ transform: `translateX(${x}px) rotate(${x / 5}deg)` })), { duration: 420, delay: 160 }); }
   hljod(rett ? "rett" : "rangt"); $("naesta").textContent = nr + 1 >= rod.length ? "Klára" : "Næsta"; $("naesta").focus({ preventScroll: true });
 }
 async function naesta() {

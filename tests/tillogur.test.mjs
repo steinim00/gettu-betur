@@ -47,3 +47,19 @@ test("æfing: merktar spurningar haldast þegar dregið er aftur", () => {
   const r = draga({ banki, saga: lesaSogu([]), listi: [s(9, true), s(8, null)], pakkar: 1 });
   assert.equal(r.listi[0].id, "q9"); assert.ok(r.listi.some((x) => x.id === "q8")); assert.equal(r.listi.filter((x) => x.id === "q9").length, 1);
 });
+
+import { readFileSync, readdirSync } from "node:fs";
+import { hreinarGlaerur } from "../demo/glaerur.js";
+test("glærurnar sem nemandinn er að lesa koma á forsíðuna með stöðu", () => {
+  const h = hond({ virkni: { f: { opnad: d(0), lengst: 12, af: 40 } } });
+  assert.equal(h[0].slug, "f"); assert.match(h[0].astaeda, /12 af 40/);
+});
+test("titilglæra með skóla og ári er aldrei sýnd, í neinu glærusafni", () => {
+  const mappa = new URL("../data/glaerusafn/", import.meta.url), eftir = [];
+  for (const f of readdirSync(mappa)) {
+    const g = JSON.parse(readFileSync(new URL(f, mappa))); if (!g.slides) continue; const h = hreinarGlaerur(g.slides);
+    assert.ok(h.length >= g.slides.length - 2, g.slug); if (h.length === g.slides.length) eftir.push(g.slug);
+    for (const s of h) assert.ok(!/^(gettu\s*betur|MS|FG|TS|tækniskólinn)\s*(19|20)\d\d$/i.test((s.body || "").trim()), `${g.slug}: ${s.title}`);
+  }
+  assert.ok(eftir.includes("fanar-iii-afrika"), "fyrsta glæran þar er fáni, ekki titill");
+});

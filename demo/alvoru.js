@@ -9,6 +9,8 @@ import { erSvarRett, samraema } from "../js/yfirferd.js";
 
 const EKKI_NEMENDUR = ["dQIDb0KRNWUx0oIB4e2kgJUk7nd2"]; // prufuaðgangur, sjá SN_EKKI_NEMENDUR í js/admin.js
 const NYLEG_SVOR = 60;
+// Mynd lýsir oftast svarinu og sést þá fyrst eftir að svarað er. Undantekning: spurningar um myndina sjálfa (HVER_ER_TEXTAR í js/quiz.js).
+const HVER_ER = new Set(["Hver er þessi rithöfundur?", "Hver er þessi íslenski leikari?", "Hver er þessi tennisleikari?", "Hver er þessi kylfingur?", "Hver er þessi knattspyrnumaður?", "Hver er þessi knattspyrnukona?", "Hver er þessi ökuþór?", "Hvaða kennileiti er þetta?", "Hver gerði þetta listaverk?", "Í hvaða landi er þetta kennileiti?", "Hvað heitir þetta listaverk?"]);
 const ms = (t) => (typeof t === "number" ? t : t?.toMillis?.() || 0);
 const fornafn = (n) => (n || "?").trim().split(/\s+/)[0], lykill = (n) => fornafn(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const stort = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
@@ -28,7 +30,7 @@ export async function saekjaAlvoru() {
   const [safn, verkefni, notendur, lid, aefingar, spv] = await Promise.all([samstillaSpurningasafn({ medSvorum: true }), verkefnin(), getDocs(collection(db, "users")), getDocs(collection(db, "graenadeildinLidsmenn")), getDocs(collection(db, "graenadeildinAefingar")), fetch("../data/glaerusafn/spurningaverkefni.json").then((r) => (r.ok ? r.json() : {}))]);
   // Spurningar eftir verkefni
   const eftirVerkefni = new Map();
-  safn.q.forEach((q, id) => { if (q.active === false || !q.verkefniId || !q.text) return; const rett = safn.a?.get(id) || []; if (!rett.length) return; const x = { id, texti: q.text, svar: stort(rett[0]), rett: rett.map(samraema), slodMynd: q.image || "", grNr: q.grNr || null, forgangur: !!q.aefingForgangur, verkefniId: q.verkefniId }; if (!eftirVerkefni.has(q.verkefniId)) eftirVerkefni.set(q.verkefniId, []); eftirVerkefni.get(q.verkefniId).push(x); });
+  safn.q.forEach((q, id) => { if (q.active === false || !q.verkefniId || !q.text) return; const rett = safn.a?.get(id) || []; if (!rett.length) return; const x = { id, texti: q.text, svar: stort(rett[0]), rett: rett.map(samraema), slodMynd: q.image || "", heimild: q.imageCredit || "", myndStrax: HVER_ER.has(q.text), grNr: q.grNr || null, forgangur: !!q.aefingForgangur, verkefniId: q.verkefniId }; if (!eftirVerkefni.has(q.verkefniId)) eftirVerkefni.set(q.verkefniId, []); eftirVerkefni.get(q.verkefniId).push(x); });
   // Hvaða spil á verkefnið: glærusafnið ef spurningarnar eru úr því, annars verkefnið sjálft
   const slugFyrir = new Map(Object.entries(spv).flatMap(([slug, ids]) => ids.map((id) => [id, slug])));
   const hradiId = [...verkefni].find(([, v]) => erHradi(v.title))?.[0] || "";
@@ -43,6 +45,8 @@ export async function saekjaAlvoru() {
     // Nýjustu svörin segja hvað nemandinn er að taka núna
     const svor = await getDocs(query(collection(db, "users", n.id, "attempts"), orderBy("answeredAt", "desc"), limit(NYLEG_SVOR))).catch(() => ({ docs: [] }));
     svor.docs.forEach((d) => { const slug = slugFyrir.get(safn.q.get(d.id)?.verkefniId), t = ms(d.data().answeredAt); if (!slug || !t) return; const x = v(slug); x.sidast = Math.max(x.sidast, t); if (Date.now() - t < 14 * 86400000) x.nyleg++; });
+    // Hvaða glærur nemandinn opnaði og hve langt hann komst (users/{uid}.glaerurOpnad, skráð af js/quiz.js). Titilglæran telur ekki.
+    Object.entries(n.glaerurOpnad || {}).forEach(([vid, g]) => { const slug = vid.startsWith("glaerusafn-") ? vid.slice(11) : slugFyrir.get(vid); if (!slug) return; const x = v(slug), t = ms(g.sidast); if (t >= (x.opnad || 0)) { x.opnad = t; x.af = Math.max(0, (g.af || 0) - 1); x.lengst = Math.max(0, Math.min((g.lengst || 0) - 1, x.af)); } });
     const valin = {}; ["glaeruFest", "glaeruVerkefni", "glaeruHrada"].forEach((k) => Object.entries(n[k] || {}).forEach(([slug, t]) => { valin[slug] = Math.max(valin[slug] || 1, ms(t)); }));
     const uthlutad = [...new Set([...verkefni].filter(([, x]) => x.active && x.tegund !== "prof" && !x.profHopur && (x.leyfdirNotendur || []).includes(n.id)).map(([id]) => slugFyrir.get(id)).filter(Boolean))];
     return { id: n.id, nafn: fornafn(n.nafn || n.email), svarad: n.fjoldiSvarad || 0, pass: n.fjoldiPass || 0, rett: n.fjoldiRett || 0, sidast: ms(n.lastActive), virkni, valin, uthlutad, hradi: Object.keys(n.glaeruHrada || {}) };
