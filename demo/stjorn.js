@@ -1,6 +1,6 @@
 // Stjórnborðið í demóinu. Sé þjálfarinn innskráður sýnir það alvöru nemendur (aðeins lesið), annars sýnigögn.
 // Engu er breytt í gagnagrunninum. Tilkynningar fara aðeins út ef stillingar.js er útfyllt og þjálfarinn staðfestir.
-import { stada, vista, alvoru, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, hladaYfirlit, safnid } from "./gogn.js";
+import { stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, hladaYfirlit, safnid } from "./gogn.js";
 import { framhlid, hljod, skilabod } from "./leikur.js";
 import { senda, synaHer, tilbuid } from "./app.js";
 import { aefingSida } from "./aefing.js";
@@ -45,6 +45,7 @@ const S = {
 
 export async function stjornbord(undir = "") {
   await hladaYfirlit(); const u = S[undir] ? undir : "";
+  if (tenging !== "syni" && !alvoru) return `<h1>Stjórnborð</h1>${{ saeki: '<p role="status">Sæki nemendur og spurningar …</p>', oinnskradur: '<p>Aðeins þjálfarinn sér stjórnborðið.</p><p><a class="takki tengt" href="../index.html" target="_top">Skrá mig inn</a></p>', villa: '<p>Náði ekki í gögnin. Athugaðu netsambandið og endurhlaðaðu síðuna.</p>' }[tenging]}`;
   return `<div class="sttopp"><h1>Stjórnborð</h1><span class="syni">${alvoru ? `Alvöru gögn, ${alvoru.fjoldi.toLocaleString("de-DE")} spurningar` : "Sýnigögn"}</span></div><div class="flisar stfl" role="group" aria-label="Hlutar stjórnborðsins">${FLIPAR.map(([i, n]) => `<button data-slod="stjorn${i ? "/" + i : ""}" aria-pressed="${i === u}">${n}${i === "prof" && obuin().length ? ` <span class="tala">${obuin().length}</span>` : ""}</button>`).join("")}</div>${await S[u]()}`;
 }
 export async function teiknaUthlutun(rot) {

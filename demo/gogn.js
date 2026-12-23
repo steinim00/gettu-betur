@@ -26,7 +26,13 @@ export const safnid = (slug) => slug === HRADI.slug ? HRADI : yfirlit.find((s) =
 
 /* ---------- Alvöru gögn, aðeins lesin ---------- */
 export let alvoru = null;
-export async function tengjaAlvoru() { if (pakki) return false; try { alvoru = await (await import("./alvoru.js")).saekjaAlvoru(); } catch (e) { console.warn("Alvöru gögn náðust ekki", e); } return !!alvoru; }
+// Sýninemendur sjást aðeins í sýnishorninu (pakkanum). Á síðunni sjálfri eru bara réttu nemendurnir, eða engir.
+export let tenging = pakki ? "syni" : "saeki"; // syni | saeki | tengt | oinnskradur | villa
+export async function tengjaAlvoru() {
+  if (pakki) return false;
+  try { alvoru = await (await import("./alvoru.js")).saekjaAlvoru(); tenging = alvoru ? "tengt" : "oinnskradur"; } catch (e) { console.warn("Alvöru gögn náðust ekki", e); tenging = "villa"; }
+  return true;
+}
 // Söfn sem spurningar hafa verið samdar úr (sama skrá og hakið á Glærum í leikur.html notar)
 let medSp;
 export const medSpurningum = async () => (medSp ??= new Set(Object.keys((await saekja("data/glaerusafn/spurningar.json").catch(() => null)) || {})));
