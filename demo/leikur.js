@@ -1,5 +1,6 @@
 // Leikurinn sjálfur: hönd með spilum á fjöðrum, spil sem verður að spurningu, stimpill og skraut.
 import { LIST, ros, geislar } from "./teikningar.js";
+import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
 import { stada, sem, alvoru, takaAf, hondFyrir, nemandi, tengjaAlvoru, hladaYfirlit, safnid, spurningar, umferd, blanda, erRett, skra, unninAlls, myndaslod } from "./gogn.js";
 import { stillaSidur } from "./sidur.js";
@@ -150,9 +151,10 @@ let rod = [], nr = 0, fyrst = 0, fjoldi = 0, heiti = "", sed = new Set(), rettNu
 function fylla() {
   const q = rod[nr], s = safnid(q.slug), l = LIST[TEIKNING[q.slug]]; lit = litur(s); $("spurning").style.setProperty("--lit", lit);
   $("flokkur").textContent = s.titill; $("numer").textContent = `${nr + 1} af ${rod.length}`; $("spurn").textContent = q.texti;
-  $("mynd").innerHTML = q.mynd ? `<img src="${hrein(myndaslod(q.mynd))}" alt="Mynd úr glærunum">` : l ? `<svg viewBox="-10 -14 220 236" aria-hidden="true"><g class="valid"><rect x="-10" y="30" width="220" height="188" rx="20" fill="${lit}"/><g clip-path="url(#gluggi)"><g transform="translate(-10 0) scale(1.1 1)">${l.bak}</g></g><g>${l.ut}</g><g clip-path="url(#gluggi)">${l.fram || ""}</g></g></svg>` : "";
+  const m = saekjaMynd(q.mynd); $("mynd").innerHTML = m ? "" : l ? `<svg viewBox="-10 -14 220 236" aria-hidden="true"><g class="valid"><rect x="-10" y="30" width="220" height="188" rx="20" fill="${lit}"/><g clip-path="url(#gluggi)"><g transform="translate(-10 0) scale(1.1 1)">${l.bak}</g></g><g>${l.ut}</g><g clip-path="url(#gluggi)">${l.fram || ""}</g></g></svg>` : "";
+  if (m) { m.el.alt = "Mynd með spurningunni"; $("mynd").append(m.el); }
   blad.classList.toggle("an", !$("mynd").firstChild);
-  if (rod[nr + 1]?.mynd) new Image().src = myndaslod(rod[nr + 1].mynd);
+  for (const x of rod.slice(nr, nr + 5)) saekjaMynd(x.mynd || x.myndEftir); // myndin í þessari spurningu og næstu fjórum
   $("stimpill").hidden = true; $("form").hidden = false; $("urslit").hidden = true; $("svar").value = ""; const o = ["#c62b24", "#ffcb1f", "#2350d8", "#7a2f9e"].filter((c) => c !== lit); $("spurning").style.setProperty("--l1", o[nr % o.length]); $("spurning").style.setProperty("--l2", o[(nr + 1) % o.length]);
 }
 const fokus = () => { if (matchMedia("(pointer:fine)").matches) $("svar").focus(); };
@@ -176,7 +178,8 @@ function skraut() {
 function dama(rett, pass) {
   if ($("form").hidden) return; const q = rod[nr]; rettNuna = rett; $("svar").blur(); $("form").hidden = true; const u = $("urslit"), st = $("stimpill"); u.hidden = false; u.className = rett ? "rett" : "rangt"; $("dom").textContent = rett ? "Rétt svar" : pass ? "Rétt svar er" : "Rangt. Rétt svar er"; $("rettsvar").textContent = q.svar;
   st.hidden = false; st.textContent = rett ? "Rétt!" : pass ? "Pass" : "Rangt"; st.style.color = rett ? "#0b7a4c" : pass ? "#1d1a16" : "#c62b24"; hreyfa(st, [{ transform: "scale(3.4)", opacity: 0 }, { transform: "scale(.88)", opacity: 1, offset: 0.6 }, { transform: "scale(1)" }], { duration: 330, easing: "ease-in" });
-  if (q.myndEftir && !q.mynd) { $("mynd").innerHTML = `<img src="${hrein(myndaslod(q.myndEftir))}" alt="">${q.heimild ? `<small>Mynd: ${hrein(q.heimild)}</small>` : ""}`; blad.classList.remove("an"); }
+  // Teikningin stendur þangað til myndin er komin að fullu, svo spilið verði aldrei autt
+  if (q.myndEftir && !q.mynd) saekjaMynd(q.myndEftir)?.klar.then((el) => { if (rod[nr] !== q || !$("form").hidden) return; el.alt = ""; $("mynd").innerHTML = q.heimild ? `<small>Mynd: ${hrein(q.heimild)}</small>` : ""; $("mynd").prepend(el); blad.classList.remove("an"); }, () => {});
   if (rett && !sed.has(q.id)) fyrst++; sed.add(q.id); skra(q, rett);
   if (rett) { setTimeout(skraut, 170); navigator.vibrate?.(20); hreyfa(blad, [{ transform: "none" }, { transform: "scale(.94) rotate(-1.5deg)", offset: 0.45 }, { transform: "scale(1.04) rotate(1deg)", offset: 0.7 }, { transform: "none" }], { duration: 520 }); }
   else { rod.splice(Math.min(rod.length, nr + 16 + Math.floor(Math.random() * 6)), 0, q); hreyfa(blad, [0, -12, 11, -8, 6, 0].map((x) => ({ transform: `translateX(${x}px) rotate(${x / 5}deg)` })), { duration: 420, delay: 160 }); }
