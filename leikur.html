@@ -7,8 +7,9 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261223b">
+<link rel="stylesheet" href="css/nemendur.css?v=20261223d">
 </head>
 <body>
 
@@ -105,8 +106,12 @@
     </div>
     <div id="konnunBordi" hidden></div>
     <div id="profBordiSvaedi" hidden></div>
-    <div id="serverkefniSvaedi" hidden></div>
-    <div id="vikuAherslaSvaedi" hidden></div>
+    <!-- Sviðið: kveðja, æfing nemandans og bjallan (= Hraðaspurningar). Útlit í css/nemendur.css -->
+    <section class="svid" id="heimSvid">
+      <h1 class="svid-kvedja" id="svidKvedja"></h1>
+      <div id="serverkefniSvaedi" hidden></div>
+      <div id="vikuAherslaSvaedi" hidden></div>
+    </section>
     <div class="tolu-kort-net">
       <div class="tolu-kort">
         <div class="tolu-kort-haus"><span class="tolu-kort-takn">📝</span> Svarað samtals</div>
@@ -132,19 +137,19 @@
     </div>
     <section id="festarGlaerurSvaedi" class="mitt-efni festar-glaerur" hidden>
       <div class="hluti-titill mitt-efni-haus">
-        <h3>📌 Festar glærur</h3>
+        <h3>Festar glærur</h3>
         <button type="button" class="smabtn" id="festarGlaerurAllar">Allar glærur →</button>
       </div>
       <div id="festarGlaerurListi" class="mitt-efni-net"></div>
     </section>
     <section id="mittEfniSvaedi" class="mitt-efni" hidden>
       <div class="hluti-titill mitt-efni-haus">
-        <h3>💡 Efnið sem ég tek</h3>
+        <h3>Efnið sem ég tek</h3>
         <button type="button" class="smabtn" id="mittEfniAllirBtn">Áhugavert efni →</button>
       </div>
       <div id="mittEfniListi" class="mitt-efni-net"></div>
     </section>
-    <button type="button" class="aðal-hnappur" id="rangarSpurningarBtn">🔁 Æfa rangt svaraðar spurningar</button>
+    <button type="button" class="aðal-hnappur" id="rangarSpurningarBtn">Æfa rangt svaraðar spurningar</button>
 
     <h3>Staða eftir verkefnum</h3>
     <div id="minarStodurListi"></div>
@@ -310,6 +315,6 @@
   </div>
 </div>
 
-<script type="module" src="js/quiz.js?v=20261223b"></script>
+<script type="module" src="js/quiz.js?v=20261223d"></script>
 </body>
 </html>
