@@ -1,6 +1,7 @@
 import { db } from "./firebase-config.js";
 import { vaktaInnskraningu, skraUt } from "./auth.js";
 import { samraema, erSvarRett } from "./yfirferd.js";
+import { opnunarsyning, slaBjollu, fagna } from "./hreyfing.js";
 import { anGlaera, vekjaVerkefni, fjoldiGlaera, vantarGlaerur } from "./verkefnayfirlit.js";
 import { samstillaSpurningasafn, spurningaSnap, merkjaBreyttar as _merkjaBreyttar } from "./spurningaGeymsla.js";
 import {
@@ -62,6 +63,7 @@ const betaHlid = document.getElementById("betaHlid");
 const betaValmyndTakki = document.getElementById("betaValmyndTakki");
 const betaNav = document.getElementById("betaNav");
 const betaHaus = document.getElementById("betaHaus");
+const heimSvid = document.getElementById("heimSvid");
 const betaFyrirsogn = document.getElementById("betaFyrirsogn");
 const betaUndirtitill = document.getElementById("betaUndirtitill");
 const betaNotandaNafn = document.getElementById("betaNotandaNafn");
@@ -381,6 +383,7 @@ setInterval(vistaSkjatima, 120000);
 // Óinnskráðir eru sendir á innskráningarsíðuna - gestur sá aðeins Hraðaspurningar (verkefni sem eru takmörkuð
 // við ákveðna nemendur sjást ekki) og hélt að eitthvað væri bilað.
 vaktaInnskraningu({ requireAuth: true }, async (user, gogn) => {
+  document.body.classList.remove("hledst");
   // "Sem nemandi": admin fær gögn og uid nemandans (sama aðferð og fyrir sameinaða aðganga í js/auth.js)
   if (SEM_UID) {
     if (gogn?.role === "admin") {
@@ -556,6 +559,7 @@ function uppfaeraBetaNav(svaedi) {
   if (svaedi === "minstada") {
     betaHaus.hidden = true;
     document.getElementById("svidKvedja").textContent = fyrirsogn[0];
+    opnunarsyning(heimSvid);
   }
 }
 
@@ -3119,33 +3123,6 @@ async function birtaServerkefni(verkefnaSnap, notandaGogn) {
   serverkefniSvaedi.hidden = !serverkefniSvaedi.children.length;
 }
 
-// Bjallan á Heim: hringir (WebAudio, engin hljóðskrá), hringir breiðast út og svo opnast spurningarnar.
-function slaBjollu(bordi, svo) {
-  if (bordi.classList.contains("slegin")) return;
-  bordi.classList.add("slegin");
-  try {
-    const hljod = new (window.AudioContext || window.webkitAudioContext)();
-    // Yfirtónar bjöllu: [tíðni, styrkur, lengd í sek.]
-    [[2093, 0.1, 1.4], [4210, 0.05, 0.9], [6480, 0.025, 0.5]].forEach(([tidni, styrkur, lengd]) => {
-      const tonn = hljod.createOscillator();
-      const magn = hljod.createGain();
-      tonn.frequency.value = tidni;
-      magn.gain.setValueAtTime(styrkur, hljod.currentTime);
-      magn.gain.exponentialRampToValueAtTime(0.0001, hljod.currentTime + lengd);
-      tonn.connect(magn).connect(hljod.destination);
-      tonn.start();
-      tonn.stop(hljod.currentTime + lengd);
-    });
-    setTimeout(() => hljod.close(), 1600);
-  } catch (villa) {
-    console.warn("Bjölluhljóð", villa);
-  }
-  setTimeout(() => {
-    bordi.classList.remove("slegin");
-    svo();
-  }, 380);
-}
-
 function birtaVikuAherslu(verkefnaSnap) {
   const vDoc = verkefnaSnap.docs.find((d) => (d.data().title || "").toLowerCase().includes(VIKU_AHERSLA_LEIT));
   vikuAherslaSvaedi.innerHTML = "";
@@ -3191,13 +3168,13 @@ function birtaVikuAherslu(verkefnaSnap) {
   borði.setAttribute("aria-label", `${verkefni.title} - fara í spurningar`);
   const opnaBordann = (e) => {
     if (e.target.closest("button")) return;
-    slaBjollu(borði, () => opnaSpurningarBeint(vDoc.id, verkefni));
+    slaBjollu(heimSvid, () => opnaSpurningarBeint(vDoc.id, verkefni));
   };
   borði.addEventListener("click", opnaBordann);
   borði.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target === borði) {
       e.preventDefault();
-      slaBjollu(borði, () => opnaSpurningarBeint(vDoc.id, verkefni));
+      slaBjollu(heimSvid, () => opnaSpurningarBeint(vDoc.id, verkefni));
     }
   });
   vikuAherslaSvaedi.appendChild(borði);
@@ -4810,6 +4787,7 @@ async function svaraEndurtekningu(questionId, hraSvar, form, nidurstada, spurnin
     skraEndurtekningu(questionId);
   }
   form.classList.add("svarad");
+  fagna(rett, nidurstada);
   birtaSpurningamynd(form.closest(".spurning-kort"), spurning);
   hladaMinumStodum();
   valkostir.eftirLokid?.();
@@ -5081,6 +5059,7 @@ async function svaraSpurningu(questionId, hraSvar, korti, form, nidurstada, aefi
   const nidurstodur = await synaNidurstodu(questionId, korti, nidurstada, svar, aefingaSvaedi, spurning);
   uppfaeraSamtoluStodu(spurning?.verkefniId, nidurstodur);
   hladaMinumStodum();
+  if (valkostir.einn && !nidurstodur?.handvirk) fagna(!!nidurstodur?.rett, nidurstada);
   if (valkostir.eftirSvar) valkostir.eftirSvar(nidurstodur);
 }
 
