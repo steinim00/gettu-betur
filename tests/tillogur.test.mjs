@@ -10,7 +10,7 @@ const hond = (x) => reiknaHond({ sofn, nu, ...x });
 test("það sem þjálfarinn setti kemur fyrst, svo það sem er í gangi, nýlegast fyrst", () => {
   const h = hond({ virkni: { a: { svarad: 10, rett: 9, sidast: d(1), nyleg: 10 }, b: { svarad: 10, rett: 9, sidast: d(40) } }, uthlutad: ["f"] });
   assert.deepEqual(h.slice(0, 3).map((x) => x.slug), ["f", "a", "b"]);
-  assert.match(h[0].astaeda, /þjálfara/);
+  assert.match(h[0].astaeda, /Ekki byrjað/);
 });
 test("það sem þjálfarinn setti er fremst þótt annað safn gangi illa og sé í gangi", () => {
   const h = hond({ virkni: { a: { svarad: 12, rett: 2, sidast: d(0), nyleg: 12 } }, valin: { a: nu }, uthlutad: ["f"] });

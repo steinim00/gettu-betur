@@ -18,7 +18,7 @@ export function reiknaHond({ sofn, virkni = {}, valin = {}, uthlutad = [], fjold
     const ferskt = hnignun(v.sidast, nu, 7), skodad = hnignun(v.opnad, nu, 5), buid = s.alls > 0 && svarad >= s.alls, fra = uthlutad.includes(s.slug), valid = valin[s.slug];
     let stig = 0, astaeda = "", tegund = "";
     const setja = (n, t, a) => { if (n > 0) { stig += n; if (!tegund) { tegund = t; astaeda = a; } } };
-    if (fra && !(buid && hlutfall >= 0.8)) setja(500, "uthlutad", svarad ? `Frá þjálfara, ${svarad} af ${s.alls} svarað` : "Frá þjálfara");
+    if (fra && !(buid && hlutfall >= 0.8)) setja(500, "uthlutad", svarad ? `${svarad} af ${s.alls} svarað` : "Ekki byrjað");
     if (metin >= 5 && hlutfall < 0.65) setja(35 + 45 * (0.65 - hlutfall) + 15 * ferskt + (buid ? 12 : 0), "upprifjun", `${Math.round(hlutfall * 100)}% rétt, gott að rifja upp`);
     if (svarad && !buid) setja(28 + 55 * ferskt + Math.min(12, v.nyleg || 0), "gangi", `Í gangi, ${svarad} af ${s.alls} svarað`);
     const lesid = v.lesid ? 1 : v.af ? Math.min(1, (v.lengst || 0) / v.af) : 0; // eigin merking nemandans („Búin(n) að lesa“) gildir umfram talninguna
@@ -47,4 +47,12 @@ export function thrjuSpil(rod, { eigin = [], fylla = eigin, falin = {}, nu = Dat
   const nyfalin = Object.entries(falin).filter(([s, t]) => s !== "hradapakki" && s !== "app" && nu - t < 86400000).length;
   const laust = Math.max(0, SOFN_A_FORSIDU - mitt.filter((x) => fylla.includes(x.slug)).length - nyfalin), fyllt = new Set(sjast.filter((x) => !eigin.includes(x.slug)).slice(0, laust));
   return sjast.filter((x) => eigin.includes(x.slug) || fyllt.has(x));
+}
+
+// Hve oft er búið að fara í gegnum spurningarnar? fjoldar = hve oft hverri spurningu hefur verið svarað.
+// Umferð er búin þegar öllum hefur verið svarað, nu er hve mörgum er svarað í þeirri sem er í gangi.
+export function telja(fjoldar) { const alls = fjoldar.length, umferdir = alls ? Math.min(...fjoldar) : 0; return { alls, umferdir, nu: fjoldar.filter((x) => x > umferdir).length, gert: fjoldar.filter(Boolean).length }; }
+export function framvindutexti({ alls, umferdir, nu }) {
+  if (!alls) return ""; if (!umferdir) return nu ? `${nu} af ${alls} svarað` : `${alls} spurningar, ekki byrjað`;
+  return `Farið ${umferdir === 1 ? "einu sinni" : `${umferdir} ${umferdir % 10 === 1 && umferdir % 100 !== 11 ? "sinni" : "sinnum"}`} í gegnum${nu ? `, ${nu} af ${alls} í umferð ${umferdir + 1}` : ""}`;
 }

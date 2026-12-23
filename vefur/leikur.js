@@ -2,7 +2,7 @@
 import { LIST, ros, geislar } from "./teikningar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
-import { stada, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, falid, fyrirmynd, profspil, myndaslod } from "./gogn.js";
+import { stada, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, falid, fyrirmynd, profspil, myndaslod } from "./gogn.js";
 import { stillaSidur } from "./sidur.js";
 import { synaHlid } from "./innskraning.js";
 import { MARK, AFANGAR } from "./runa.js";
@@ -57,7 +57,7 @@ export function fyllaHond() {
   if (sem.id || !falid("hradapakki")) rodin.splice(Math.min(1, rodin.length), 0, { slug: "hradapakki", astaeda: "Blandaðar spurningar" });
   if (!sem.id && !stada.falin.app && !uppsett()) rodin.unshift({ slug: "app", astaeda: "Beint á heimaskjáinn" }); // fremst, og það fyrsta sem sést í síma
   if (!sem.id) rodin.unshift(...profspil().map((s) => ({ slug: s.slug, astaeda: "Prófið er opið" }))); // opið próf er á undan öllu
-  spil = rodin.map((x) => ({ ...x, s: safnid(x.slug) })).filter((x) => x.s).map(({ s, astaeda }, i) => { const e = document.createElement("button"); e.className = "spil " + (TEIKNING[s.slug] || ""); e.setAttribute("aria-label", s.titill); e.innerHTML = `<div class="i"><div class="h">${framhlid(s)}</div><div class="h b">${bakhlid}</div></div>`; hond.append(e);
+  spil = rodin.map((x) => ({ ...x, s: safnid(x.slug) })).filter((x) => x.s).map(({ s, astaeda: a }, i) => { const astaeda = s.slug === "app" || erProf(s) ? a : framvindaISafni(s.slug, sem.id) || (s.fjoldi ? "Lesefni" : a), e = document.createElement("button"); e.className = "spil " + (TEIKNING[s.slug] || ""); e.setAttribute("aria-label", s.titill); e.innerHTML = `<div class="i"><div class="h">${framhlid(s)}</div><div class="h b">${bakhlid}</div></div>`; hond.append(e);
     return { s, astaeda, e, i: e.firstChild, x: B0 / 2, y: H0 + 300 + i * 90, r: 0, k: 0.9, f: 180, hx: 0, hy: 0, v: { x: 0, y: 0, r: 0, k: 0, f: 0, hx: 0, hy: 0 }, m: { x: 0, y: 0, r: 0, k: 1, f: 0, hx: 0, hy: 0 } }; });
   // Í fyrsta sinn: í síma er „Sækja appið“ í miðjunni, annars Hraðapakkinn
   if (valid < 0) { const a = spil.findIndex((p) => p.s.slug === "app"), hr = spil.findIndex((p) => p.s.slug === "hradapakki"); valid = flot = spil[0] && erProf(spil[0].s) ? 0 : Math.max(0, a >= 0 && innerWidth < 760 ? a : hr); }
@@ -85,11 +85,11 @@ const merkja = () => { spil.forEach((p, i) => p.e.classList.toggle("valid", i ==
 const velja = (i, hljott) => { i = Math.max(0, Math.min(spil.length - 1, i)); if (i !== valid && !hljott) hljod("spil"); valid = flot = i; merkja(); rada(); };
 const tolur = () => { const t = tolurnar(); $("unnin").textContent = $("unninq").textContent = t.unnin; $("prosent").textContent = t.metin ? Math.min(100, Math.round(((t.rett ?? t.unnin) / t.metin) * 100)) + "%" : "–"; synaRunu(); };
 
-/* ---------- Runan: dagar í röð með tíu svöruðum spurningum ---------- */
+/* ---------- Runan: dagar í röð ---------- */
 const LOGI = (r) => `<svg class="logi" viewBox="0 0 28 34" aria-hidden="true"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/>${r.buid ? '<path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/>' : ""}</svg>`;
-function synaRunu() { const r = runan(), b = $("runa"); if (!b) return; b.hidden = !r || !!sem.id; if (!r) return; b.className = `runa ${r.buid ? "logar" : ""} a${r.afangi}`; b.innerHTML = `${LOGI(r)}<b>${r.lengd}</b>`; b.setAttribute("aria-label", runutexti(r)); b.title = `${Math.min(r.idag, MARK)} af ${MARK} í dag`; }
+function synaRunu() { const r = runan(), b = $("runa"); if (!b) return; b.hidden = !r || !!sem.id; if (!r) return; b.className = `runa ${r.buid ? "logar" : ""} a${r.afangi}`; b.innerHTML = `${LOGI(r)}<b>${r.lengd}</b>`; b.setAttribute("aria-label", runutexti(r)); b.title = runutexti(r); }
 const dagafj = (n) => (n % 10 === 1 && n % 100 !== 11 ? `${n} dagur` : `${n} dagar`);
-export const runutexti = (r = runan()) => (r.buid ? `${dagafj(r.lengd)} í röð. Dagurinn í dag er kominn.` : `${r.lengd ? `${dagafj(r.lengd)} í röð. ` : ""}${r.idag} af ${MARK} spurningum í dag${r.lengd ? "" : ". Svaraðu tíu til að kveikja á loganum"}`);
+export const runutexti = (r = runan()) => `${r.lengd ? `${dagafj(r.lengd)} í röð. ` : ""}${!r.svorTelja ? "Frá og með morgundeginum þarf 10 svör á dag." : r.buid ? "Dagurinn í dag er kominn." : `${r.idag} af ${MARK} svörum í dag.`}`;
 
 let sidast = performance.now();
 function lykkja(nu) {
@@ -218,7 +218,7 @@ export function haldaAfram() {
 function heimAftur(buid) {
   tolur(); $("svar").blur(); $("spurning").hidden = true; ham = "hond"; velja(valid, true); titill(fyrirsogn());
   if (history.state?.spurning) history.back();
-  const ru = runan(), nad = ru?.buid && !adurBuid, runa = nad ? ` ${AFANGAR.includes(ru.lengd) ? `${ru.lengd} dagar í röð! Loginn fær nýjan lit.` : `${dagafj(ru.lengd)} í röð!`}` : "";
+  const ru = runan(), runa = ru?.buid && !adurBuid ? ` ${AFANGAR.includes(ru.lengd) ? `${ru.lengd} dagar í röð! Loginn fær nýjan lit.` : `${dagafj(ru.lengd)} í röð!`}` : "";
   if (buid) skilabod(`${heiti}: ${fyrst} af ${fjoldi} rétt í fyrstu tilraun.${runa}`); else if (sed.size) skilabod(`${heiti}: svörin þín eru geymd.${runa}`);
 }
 addEventListener("popstate", () => { if (ham === "spurning" && !history.state?.spurning) heimAftur(); });
