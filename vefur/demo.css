@@ -365,3 +365,11 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 /* Hver er á síðunni núna */
 .virk{font-size:16px}.virk.inni{display:inline-flex;align-items:center;gap:7px;font-weight:800;white-space:nowrap}.virk.inni::before,.innimerki::before{content:"";flex:none;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#17a34a;box-shadow:0 0 0 1px var(--blek)}
 .toflan .virk.inni{color:#0b6b3f}#innilisti{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 0}.innimerki{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:12px;background:#fff;color:var(--blek);font-weight:800}
+/* ===== Notkun ===== */
+#notkun{margin-top:22px}.notyfir{font-size:19px;margin:18px 0 0}.abend{padding:4px 18px}.abend ul,.notsp ul,.heims ol{margin:0;padding:0;list-style:none}
+.abend li{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:12px 0;border-bottom:2px solid #e6e2d8}.abend li:last-child{border:0}.abend .sul{grid-template-columns:1fr auto;align-items:center}.sul .maelir{grid-column:1/-1;grid-row:2;width:100%;margin:0}
+.nottvo,.notnet{display:grid;gap:0 26px}.heims{margin-top:14px;padding:0 18px}.heims summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;min-height:56px;cursor:pointer}.heims summary .L{font-size:21px}.heims ol{padding-bottom:14px}
+.heims li{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:7px 0;border-top:1px solid #e6e2d8}.heims time{font-variant-numeric:tabular-nums;color:#5d574c}.heims small{font-size:15px;color:#5d574c}.ekki1{color:#a51d17}
+.notnet{gap:18px;margin-top:14px}.notsp{padding:16px 18px}.notsp .L{font-size:22px}.notsp p{margin-top:8px}.notsp li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #e6e2d8}.notsp li span:last-child{white-space:nowrap}
+.fotur p{max-width:62ch}
+@media(min-width:760px){.nottvo,.notnet{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}@media(max-width:759px){.abend li{grid-template-columns:1fr}}

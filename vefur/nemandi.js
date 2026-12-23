@@ -3,9 +3,10 @@
 import { db } from "../js/firebase-config.js";
 import { anGlaera } from "../js/verkefnayfirlit.js";
 import { samraema, erSvarRett } from "../js/yfirferd.js";
-import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, query, where, orderBy, limit, increment, deleteField, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, query, where, orderBy, limit, increment, arrayUnion, deleteField, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { HVER_ER, ms, stort, erHradi, erProfid, erYfirfarid, aukasafn, glaeruslug, verkefnidUrSlug, yfirlitVerkefna, glaerurVerkefnis } from "./reglur.js";
 import { daglykill, eldriHeimsoknir, SVOR_FRA } from "./runa.js";
+import { lina, gamlirDagar } from "./ferill.js";
 import { telja as teljaUmferdir } from "./tillogur.js";
 
 const SLEPPT = "__sleppt__", HALFTIMI = 30 * 60 * 1000, DAGUR = 86400000;
@@ -141,10 +142,10 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   let opid = null; const vistaLengst = () => { if (!opid) return; const s = ((gogn.glaerurOpnad ??= {})[opid.vid] ??= {}); if (opid.nr > (s.lengst || 0)) { s.lengst = opid.nr; skrifa({ [`glaerurOpnad.${opid.vid}.lengst`]: opid.nr }); } };
   // nr og af eru án titilglærunnar, alls er fjöldinn með henni eins og gagnagrunnurinn telur
   function skodadi(slug, nr, fjoldi, alls = fjoldi) {
-    const vid = verkefnidUrSlug(slug); if (opid?.vid !== vid) { vistaLengst(); opid = { vid, nr: 0 }; const s = ((gogn.glaerurOpnad ??= {})[vid] ??= {}); s.af = alls; s.sidast = nu(); skrifa({ [`glaerurOpnad.${vid}.fjoldi`]: increment(1), [`glaerurOpnad.${vid}.sidast`]: serverTimestamp(), [`glaerurOpnad.${vid}.af`]: alls }); }
-    opid.nr = Math.max(opid.nr, nr >= fjoldi ? alls : Math.min(alls, nr + (alls > fjoldi ? 1 : 0)));
+    const vid = verkefnidUrSlug(slug); if (opid?.vid !== vid) { if (opid) haettiAdLesa(); opid = { vid, nr: 0 }; const s = ((gogn.glaerurOpnad ??= {})[vid] ??= {}); s.af = alls; s.sidast = nu(); skrifa({ [`glaerurOpnad.${vid}.fjoldi`]: increment(1), [`glaerurOpnad.${vid}.sidast`]: serverTimestamp(), [`glaerurOpnad.${vid}.af`]: alls }); }
+    opid.sidast = Math.max(opid.sidast || 0, nr); opid.alls = fjoldi; opid.nr = Math.max(opid.nr, nr >= fjoldi ? alls : Math.min(alls, nr + (alls > fjoldi ? 1 : 0)));
   }
-  const haettiAdLesa = () => { vistaLengst(); opid = null; };
+  const haettiAdLesa = () => { vistaLengst(); if (opid) ferill("l", opid.vid.replace(/^glaerusafn-/, ""), opid.sidast, opid.alls); opid = null; };
   setInterval(vistaLengst, 120000);
 
   /* ---------- Minnisblaðið: users/{uid}/glosur/notepad ---------- */
@@ -201,11 +202,23 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   const FLIPAR = { heim: "heim", verkefni: "verkefni", glaerur: "glaerusafn", glosur: "glosur", ahugavert: "ahugavert", bio: "biolisti", hverer: "hverer" };
   const flipi = (sida) => FLIPAR[sida] && telja(`flipar.${FLIPAR[sida]}`), opnadi = (slug) => (slug === "hradapakki" ? hradaverk.slice(0, 1) : verkefnin_(slug)).forEach((id) => telja(`verkefniOpnud.${id}`)), smellur = (id) => skrifa({ [`ahugavertSmellir.${id}`]: increment(1) });
 
+  /* ---------- Ferillinn: hvað er gert á síðunni (sjá ferill.js). Safnað saman og vistað í einu, 14 dagar geymdir. ---------- */
+  let linur = [], ferilTimi = 0; const HAMARK = 600, talid = {}; let hreinsad = false;
+  function vistaFeril() {
+    clearTimeout(ferilTimi); ferilTimi = 0; if (!linur.length) return; const l = linur, b = {}; linur = [];
+    l.forEach(([d, x]) => (b[d] ??= []).push(x)); const u = Object.fromEntries(Object.entries(b).map(([d, x]) => [`ferill.${d}`, arrayUnion(...x)])); if (!hreinsad) { hreinsad = true; gamlirDagar(gogn.ferill).forEach((d) => (u[`ferill.${d}`] = deleteField())); }
+    updateDoc(eg, u).catch((e) => { console.warn("Ferill", e); if (linur.length < 200) linur = [...l, ...linur]; });
+  }
+  function ferill(k, ...a) { const d = daglykill(); talid[d] ??= (gogn.ferill?.[d] || []).length; if (++talid[d] > HAMARK) return; linur.push([d, lina(k, a)]); if (linur.length >= 25) vistaFeril(); else ferilTimi ||= setTimeout(vistaFeril, 15000); }
+  ferill("inn", simi, matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "app" : "vafri", Math.round(performance.now()));
+  document.addEventListener("visibilitychange", () => { ferill(document.visibilityState === "hidden" ? "ut" : "aftur"); if (document.visibilityState === "hidden") vistaFeril(); });
+  for (const a of ["error", "unhandledrejection"]) addEventListener(a, (e) => { const t = e.message || e.reason?.message; if (t && !/ResizeObserver|Script error/.test(t)) ferill("v", `Kóðavilla: ${t}`); });
+
   let hlekkir; const ahugavert = async () => (hlekkir ??= (await getDocs(collection(db, "ahugavert"))).docs.map((d) => ({ id: d.id, ...d.data() })));
   const uthlutad = () => [...new Set([...eftirTima(gogn.fraThjalfara), ...[...verkefni].filter(([id, v]) => v.active && !erProfid(v) && minn(v) && slugFyrir.has(id)).map(([id]) => slugFyrir.get(id))])];
   return {
     uid, nafn: (gogn.nafn || "").trim().split(/\s+/)[0], aukasofn, virkni, uthlutad, valin: () => { const v = {}; for (const k of ["glaeruFest", "glaeruVerkefni", "glaeruHrada", "forsida"]) Object.entries(gogn[k] || {}).forEach(([s, t]) => (v[s] = Math.max(v[s] || 1, ms(t)))); return v; }, fraThjalfara: () => gogn.fraThjalfara || {},
-    alls: (s) => spurningaIds(s).length, framvinda: (s) => teljaUmferdir([...new Set(spurningaIds(s))].map(sinnum)), spurningar, umferd, svara, rangar, stadan, samstilla, skodadi, haettiAdLesa, glaerur: glaerurVerkefnis, glosur, vistaGlosur, prof, opnaProf, skrifaDrog, skilaProfi, flipi, opnadi, smellur, ahugavert,
+    alls: (s) => spurningaIds(s).length, framvinda: (s) => teljaUmferdir([...new Set(spurningaIds(s))].map(sinnum)), spurningar, umferd, svara, rangar, stadan, samstilla, skodadi, haettiAdLesa, glaerur: glaerurVerkefnis, glosur, vistaGlosur, prof, opnaProf, skrifaDrog, skilaProfi, flipi, opnadi, smellur, ferill, ahugavert,
     tolur: () => ({ unnin: gogn.fjoldiRett || 0, metin: Math.max(0, (gogn.fjoldiSvarad || 0) - (gogn.fjoldiPass || 0)) }), dagar: () => ({ heimsoknir: gogn.heimsoknir, svor: gogn.svarDagar })
   };
 }

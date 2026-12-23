@@ -6,6 +6,7 @@ import { reiknaHond, thrjuSpil, telja, framvindutexti } from "./tillogur.js";
 import { FJOLDI, FAERRI } from "./fjoldi.js";
 import { hreinarGlaerur } from "./glaerur.js";
 import { daglykill, reiknaRunu } from "./runa.js";
+import { lina } from "./ferill.js";
 
 const pakki = window.DEMO_PAKKI; // aðeins til í sýnishorni utan síðunnar
 export const ROT = pakki ? "" : new URL("../", import.meta.url).href; // rót vefsins, hvar sem þessi mappa er
@@ -53,6 +54,7 @@ export async function tengja({ breytt, endurnyja, villa }) {
   } catch (e) { console.error(e); clearTimeout(bid); setja("villa"); }
 }
 export const skraUt = async () => { await (await import("../js/auth.js")).skraUt(); location.hash = ""; location.reload(); };
+export const ferill = (k, ...a) => eg?.ferill(k, ...a); // hvað er gert á síðunni, aðeins skráð hjá nemendum
 export const profspil = () => (eg?.prof() || []).filter((p) => p.opid && !p.skilad).map((p) => ({ slug: "p:" + p.id, titill: p.titill, flokkur: "Próf", fjoldi: 0, mynd: "" }));
 // Söfn sem spurningar hafa verið samdar úr (sama skrá og hakið á Glærum í leikur.html notar)
 let medSp;
@@ -129,6 +131,9 @@ const SYNINEM = [
   { id: "Birkir", nafn: "Birkir", svarad: 187, rett: 131, pass: 0, sidast: fyrir(6), virkni: { "borgir-a-nordurlondum": { svarad: 12, rett: 5, sidast: fyrir(6), nyleg: 4 }, "fraegir-bilar": { svarad: 9, rett: 8, sidast: fyrir(6), nyleg: 9 } }, valin: { "borgir-evropa": fyrir(8) }, hradi: [] },
   { id: "Sunna", nafn: "Sunna", svarad: 298, rett: 251, pass: 0, sidast: fyrir(1), virkni: { "hljodfaeri-sinfo": { svarad: 12, rett: 11, sidast: fyrir(1), nyleg: 12 }, "mannvirki-i": { svarad: 10, rett: 8, sidast: fyrir(3), nyleg: 10 }, "fraegar-bryr": { opnad: fyrir(1), lengst: 12, af: 26 } }, valin: { avextir: fyrir(4) }, hradi: [] }
 ];
+// Tilbúinn ferill svo Notkun sjáist í sýnishorninu
+const synaFeril = (n, m) => { const a = Date.now() - m * 60000, L = (s, k, ...x) => [daglykill(a + s * 1000), lina(k, x, a + s * 1000)], l = [L(0, "inn", n % 2 ? "simi" : "tolva", "vafri", 1400 + n * 300), L(0, "s", "heim"), L(14, "b", "eldfjoll"), ...(n === 2 ? [L(70, "h", "eldfjoll", 3, 10)] : [L(210, "k", "eldfjoll", 8, 10)]), L(215, "s", "heim"), L(222, "s", "glaerur"), L(236, "f", n === 2 ? "fótbolti" : "ostar", n === 2 ? 0 : 1), L(240, "s", "glaerur/ostar"), L(300, "l", "ostar", 6, 12), L(302, "s", "bio"), L(340, "ut")], o = {}; l.forEach(([d, x]) => (o[d] ??= []).push(x)); return o; };
+SYNINEM.forEach((n, i) => (n.ferill = { ...synaFeril(i + 1, 60 * 26), ...synaFeril(i + 1, 12 + i * 95) }));
 export const sem = { id: "" };
 export const nemendur = () => alvoru?.nemendur || SYNINEM.map((n) => ({ ...n, uthlutad: stada.nem[n.id] }));
 export const nemandi = (id) => nemendur().find((n) => n.id === id);
