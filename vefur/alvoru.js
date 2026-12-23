@@ -25,7 +25,7 @@ export async function saekjaAlvoru() {
   // Hvaða spil á verkefnið: glærusafnið ef spurningarnar eru úr því, annars verkefnið sjálft
   const slugFyrir = new Map(Object.entries(spv).flatMap(([slug, ids]) => ids.map((id) => [id, slug])));
   const hradiId = [...verkefni].find(([, v]) => erHradi(v.title))?.[0] || "";
-  const aukasofn = [...verkefni].filter(([id, v]) => !slugFyrir.has(id) && id !== hradiId && v.active && v.tegund !== "prof" && !v.profHopur && eftirVerkefni.has(id)).map(([id, v]) => aukasafn(id, { ...v, fjoldiGlaera: v.slides ? v.slides.length : v.fjoldiGlaera }));
+  const aukasofn = [...verkefni].filter(([id, v]) => !slugFyrir.has(id) && id !== hradiId && v.active && v.tegund !== "prof" && !v.profHopur && eftirVerkefni.has(id)).map(([id, v]) => ({ ...aukasafn(id, { ...v, fjoldiGlaera: v.slides ? v.slides.length : v.fjoldiGlaera }), leyfdir: v.leyfdirNotendur || [] }));
   aukasofn.forEach((s) => slugFyrir.set(s.slug.slice(2), s.slug));
   const spurningar = (slug) => (slug.startsWith("v:") ? [slug.slice(2)] : spv[slug] || []).flatMap((id) => eftirVerkefni.get(id) || []);
 

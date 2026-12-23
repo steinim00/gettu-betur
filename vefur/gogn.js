@@ -18,7 +18,8 @@ const nytt = () => ({ hond: [...UPPHAF], hradi: [...GAMLAR], falin: {}, nem: { A
 export let stada = nytt();
 try { stada = { ...stada, ...JSON.parse(localStorage.getItem(LYKILL) || "{}") }; } catch { /* byrjað upp á nýtt */ }
 if (JSON.stringify(stada.hond) === JSON.stringify(GAMLAR)) stada.hond = [...UPPHAF]; // höndin byrjaði áður á átta spilum
-export const vista = () => { if (eg) eg.samstilla(stada); try { localStorage.setItem(eg ? EIGID(eg.uid) : LYKILL, JSON.stringify(eg ? { lestur: stada.lestur, adeinsSp: stada.adeinsSp } : stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };
+export const vista = () => { if (eg) eg.samstilla(stada); try { localStorage.setItem(eg ? EIGID(eg.uid) : alvoru ? THJALFARI : LYKILL, JSON.stringify(eg ? { lestur: stada.lestur, adeinsSp: stada.adeinsSp } : stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };
+const THJALFARI = "gb-thjalfari"; // það sem þjálfarinn geymir á þessu tæki, t.d. hálfkláruð æfing
 const EIGID = (uid) => "gb-stillingar-" + uid; // stillingar nemandans á þessu tæki, allt annað er í gagnagrunninum
 export const nullstilla = () => { stada = nytt(); vista(); };
 
@@ -41,7 +42,10 @@ export async function tengja({ breytt, endurnyja, villa }) {
       alvoru = eg = null;
       try {
         if (!u) return setja("oinnskradur"); setja("saeki");
-        if (gogn.role === "admin") alvoru = await (await import("./alvoru.js")).saekjaAlvoru();
+        if (gogn.role === "admin") {
+          const a = await (await import("./alvoru.js")).saekjaAlvoru(); let s = null; try { s = JSON.parse(localStorage.getItem(THJALFARI) || "null"); } catch { /* byrjað upp á nýtt */ }
+          stada = { ...nytt(), hond: [], hradi: [], ...(s || { aef: stada.aef, aefSaga: stada.aefSaga, lestur: stada.lestur }) }; alvoru = a;
+        }
         else { const n = await (await import("./nemandi.js")).saekjaNemanda(u.uid, gogn, { breytt: endurnyja, villa }); let s = {}; try { s = JSON.parse(localStorage.getItem(EIGID(u.uid)) || "{}"); } catch { /* sjálfgefið */ } stada = n.stadan({ ...nytt(), ...s }); eg = n; }
         setja("tengt");
       } catch (e) { console.error(e); setja("villa"); } finally { clearTimeout(bid); }
@@ -90,8 +94,13 @@ export const blanda = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0
 export const umferd = (l, n = 10) => { if (eg) return eg.umferd(l, n); const u = (q) => (stada.unnid[q.slug] || []).includes(q.id); return [...blanda(l.filter((q) => !u(q))), ...blanda(l.filter(u))].slice(0, n); };
 // hratt = null er pass. Skilar null ef ekkert stendur í svarinu.
 export async function svara(q, hratt) { if (eg) return eg.svara(q, hratt); const rett = hratt !== null && erRett(hratt, q); skra(q, rett, hratt === null); return { rett, svar: q.svar }; }
-export const tolurnar = () => eg?.tolur() || { unnin: unninAlls(), metin: stada.svorud, rett: stada.rett };
-export const runan = () => (alvoru ? null : reiknaRunu(eg ? eg.dagar() : stada.dagar));
+// Þjálfarinn sér síðuna eins og þessi nemandi: sama forsíða, verkefni og tölur. Ekkert sem hann gerir skrifast á nemandann.
+const FYRIRMYND = "julia", einfalt = (t) => t.split(" ")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+export const fyrirmynd = () => alvoru?.nemendur.find((n) => einfalt(n.nafn) === FYRIRMYND) || null;
+export const falid = (slug) => !!(stada.falin[slug] || fyrirmynd()?.falin[slug]);
+const medFyrirmynd = (m) => ({ rett: m.rett + stada.rett, unnin: m.rett + stada.rett, metin: Math.max(0, m.svarad - (m.pass || 0)) + stada.svorud });
+export const tolurnar = () => eg?.tolur() || (fyrirmynd() && medFyrirmynd(fyrirmynd())) || { unnin: unninAlls(), metin: stada.svorud, rett: stada.rett };
+export const runan = () => (alvoru && !fyrirmynd() ? null : reiknaRunu(eg ? eg.dagar() : fyrirmynd()?.dagar || stada.dagar));
 function skra(q, rett, pass) {
   if (!pass) { const d = daglykill(); stada.dagar[d] = (stada.dagar[d] || 0) + 1; }
   stada.svorud++; if (rett) { stada.rett++; const l = (stada.unnid[q.slug] ??= []); if (!l.includes(q.id)) l.push(q.id); stada.missti = stada.missti.filter((m) => m.id !== q.id); }
@@ -136,6 +145,7 @@ function forsida({ virkni, valin, uthlutad, eigin, falin }) {
 }
 export function hondFyrir(id = "") {
   if (id) { const n = nemandi(id); if (!n) return []; return alvoru ? forsida(n) : thrjuSpil(reiknaHond({ sofn: oll(), virkni: n.virkni, valin: n.valin, uthlutad: n.uthlutad }), { eigin: n.uthlutad }); }
+  const m = fyrirmynd(); if (m) return forsida({ ...m, eigin: [...new Set([...m.eigin.filter((s) => !stada.falin[s]), ...stada.hond])], falin: { ...m.falin, ...stada.falin } });
   if (eg) return forsida({ virkni: eg.virkni(), valin: eg.valin(), uthlutad: eg.uthlutad(), eigin: stada.hond, falin: stada.falin });
   const virkni = Object.fromEntries(Object.entries(stada.virkni).map(([s, v]) => { const l = Object.values(v.svor || {}); return [s, { svarad: l.length, rett: l.filter(Boolean).length, sidast: v.sidast, opnad: v.opnad, lengst: v.lengst, af: v.af, lesid: v.lesid, nyleg: l.length }]; }));
   const h = reiknaHond({ sofn: oll().map((s) => ({ ...s, alls: s.alls })), virkni, valin: Object.fromEntries(stada.hond.map((s) => [s, true])), fjoldi: stada.hond.length + 3, ny: Object.keys(stada.virkni).length ? 2 : 0 });
@@ -145,5 +155,10 @@ export function hondFyrir(id = "") {
 // Taka efni af forsíðunni og setja það aftur á
 export function takaAf(slug) { const i = stada.hond.indexOf(slug), adur = [...stada.hond]; if (i >= 0) stada.hond.splice(i, 1); stada.falin[slug] = Date.now(); vista(); return () => { stada.hond = adur; delete stada.falin[slug]; vista(); }; }
 export function setjaAftur(slug) { delete stada.falin[slug]; vista(); }
+// Verkefnin á Verkefni: það sem þjálfarinn setti, það sem nemandinn valdi og önnur opin verkefni
+export function verkefnin() {
+  const m = fyrirmynd(), einu = (l) => [...new Set(l)]; if (eg) return { listi: einu([...eg.uthlutad(), ...stada.hond, ...eg.aukasofn.filter((s) => !s.eldri).map((s) => s.slug)]), fra: eg.uthlutad() };
+  return m ? { listi: einu([...m.uthlutad, ...m.eigin, ...stada.hond, ...alvoru.aukasofn.filter((s) => !s.leyfdir.length || s.leyfdir.includes(m.id)).map((s) => s.slug)]), fra: m.uthlutad } : { listi: stada.hond, fra: [] };
+}
 // Framvinda í safni eins og hún sést á Verkefni
-export async function framvinda(slug) { if (eg) return { gert: eg.svarad(slug), alls: eg.alls(slug), ord: "svarað" }; const l = await spurningar(slug).catch(() => []); return { gert: Math.min(l.length, (stada.unnid[slug] || []).length), alls: l.length, ord: "rétt" }; }
+export async function framvinda(slug) { if (eg) return { gert: eg.svarad(slug), alls: eg.alls(slug), ord: "svarað" }; if (fyrirmynd()) { const alls = fjoldiSp(slug); return { gert: Math.min(alls, fyrirmynd().virkni[slug]?.svarad || 0), alls, ord: "svarað" }; } const l = await spurningar(slug).catch(() => []); return { gert: Math.min(l.length, (stada.unnid[slug] || []).length), alls: l.length, ord: "rétt" }; }
