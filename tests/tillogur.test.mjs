@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { reiknaHond } from "../demo/tillogur.js";
+import { draga, lesaSogu, FYRSTU } from "../demo/aefingaval.js";
+
+const nu = Date.UTC(2026, 11, 23), d = (n) => nu - n * 86400000;
+const sofn = [["a", "Saga"], ["b", "Saga"], ["c", "Saga"], ["d", "Tónlist"], ["e", "Tónlist"], ["f", "Matur"]].map(([slug, flokkur]) => ({ slug, titill: slug.toUpperCase(), flokkur, alls: 20 }));
+const hond = (x) => reiknaHond({ sofn, nu, ...x });
+
+test("það sem þjálfarinn setti kemur fyrst, svo það sem er í gangi, nýlegast fyrst", () => {
+  const h = hond({ virkni: { a: { svarad: 10, rett: 9, sidast: d(1), nyleg: 10 }, b: { svarad: 10, rett: 9, sidast: d(40) } }, uthlutad: ["f"] });
+  assert.deepEqual(h.slice(0, 3).map((x) => x.slug), ["f", "a", "b"]);
+  assert.match(h[0].astaeda, /þjálfara/);
+});
+test("það sem þjálfarinn setti er fremst þótt annað safn gangi illa og sé í gangi", () => {
+  const h = hond({ virkni: { a: { svarad: 12, rett: 2, sidast: d(0), nyleg: 12 } }, valin: { a: nu }, uthlutad: ["f"] });
+  assert.equal(h[0].slug, "f");
+});
+test("klárað safn með góðum árangri dettur út en slakt safn kemur í upprifjun", () => {
+  const h = hond({ virkni: { a: { svarad: 20, rett: 19, sidast: d(1) }, d: { svarad: 20, rett: 8, sidast: d(3) } } });
+  assert.ok(!h.some((x) => x.slug === "a"));
+  assert.equal(h.find((x) => x.slug === "d").tegund, "upprifjun");
+});
+test("ný söfn koma úr flokkum sem nemandinn er í", () => {
+  const h = hond({ virkni: { d: { svarad: 5, rett: 5, sidast: d(0), nyleg: 5 } } });
+  assert.deepEqual(h.map((x) => [x.slug, x.tegund]), [["d", "gangi"], ["e", "nytt"]]);
+});
+test("tveir nemendur með ólíka virkni fá ólíka hönd og nýr nemandi fær enga", () => {
+  const x = hond({ virkni: { a: { svarad: 3, rett: 3, sidast: d(0) } } }).map((s) => s.slug), y = hond({ virkni: { d: { svarad: 3, rett: 3, sidast: d(0) } } }).map((s) => s.slug);
+  assert.notDeepEqual(x, y);
+  assert.deepEqual(hond({}), []);
+});
+
+const banki = Array.from({ length: 400 }, (_, i) => ({ id: "q" + i, texti: "s" + i, svar: "v" + i }));
+const s = (i, rett) => ({ ...banki[i], rett });
+test("æfing: missir frá síðast kemur frá 6. spurningu, tvisvar misst fer í pásu, ónotaðar ganga fyrir", () => {
+  const saga = lesaSogu([{ spurningar: [s(0, false), s(1, false), s(2, true)] }, { spurningar: [s(0, false), s(1, true), s(3, false)] }]);
+  assert.deepEqual([...saga.pasa], ["q0"]);
+  assert.deepEqual(saga.missir.map((x) => x.id), ["q3"]);
+  for (let k = 0; k < 50; k++) {
+    const r = draga({ banki, saga, pakkar: 4 }), ids = r.listi.map((x) => x.id);
+    assert.equal(ids.length, 100); assert.equal(new Set(ids).size, 100);
+    assert.ok(ids.indexOf("q3") >= FYRSTU); assert.ok(!ids.includes("q0")); assert.ok(!ids.includes("q1") && !ids.includes("q2"));
+  }
+});
+test("æfing: merktar spurningar haldast þegar dregið er aftur", () => {
+  const r = draga({ banki, saga: lesaSogu([]), listi: [s(9, true), s(8, null)], pakkar: 1 });
+  assert.equal(r.listi[0].id, "q9"); assert.ok(r.listi.some((x) => x.id === "q8")); assert.equal(r.listi.filter((x) => x.id === "q9").length, 1);
+});

@@ -1,8 +1,9 @@
 // Síðurnar: Verkefni, Glærur, Glósur, Áhugavert, Bíólisti og Hver er. Slóðin (#glaerur/eldfjoll) ræður hvað sést,
 // svo til baka-hnappurinn og hlekkir virka.
-import { stada, vista, nullstilla, hladaYfirlit, safnid, hladaStokk, spurningar, biolisti, hverEr, myndaslod } from "./gogn.js";
+import { stada, sem, skodadi, vista, nullstilla, hladaYfirlit, safnid, hladaStokk, spurningar, biolisti, hverEr, myndaslod } from "./gogn.js";
 import { ros } from "./teikningar.js";
 import { stjornbord, stjornsmellur, stjornleit, teiknaUthlutun } from "./stjorn.js";
+import { aefingSmellur, aefingInntak, nyttMinnis, lokaUpplestri } from "./aefing.js";
 import { hljod, rolegt, litur, framhlid, spila, synaHeim, skilabod, laus, lokaSpurningu } from "./leikur.js";
 
 const TAKN = {
@@ -82,7 +83,7 @@ export function stillaSidur(app) {
   /* ---------- Glæruskoðarinn: ein glæra í einu, eins og spil úr bunka ---------- */
   let gl = null;
   async function skodari(slug) {
-    const g = await hladaStokk(slug); gl = { g, i: 0, slug };
+    const g = await hladaStokk(slug); gl = { g, i: 0, slug }; skodadi(slug);
     return `<div class="skodari"><div class="adgerdir"><button class="lina-takki" data-slod="glaerur">Öll glærusöfn</button>${`<button class="lina-takki" data-hond="${h(slug)}" aria-pressed="${stada.hond.includes(slug)}">${stada.hond.includes(slug) ? "Á hendi" : "Setja á hendi"}</button>`}</div><h1>${h(g.titill)}</h1><div id="glaeran"></div><div class="stikan"><button class="takki" data-fletta="-1">Fyrri</button><span id="glnr" aria-live="polite"></span><button class="takki" data-fletta="1">Næsta</button></div></div>`;
   }
   function synaGlaeru(att) {
@@ -98,7 +99,7 @@ export function stillaSidur(app) {
   let beidni = 0;
   async function leid(kyrr) {
     kyrr = kyrr === true; const skrun = sida.scrollTop;
-    const [n, undir] = decodeURIComponent(location.hash.slice(1) || "heim").split("/"), v = S[n] ? n : "heim", min = ++beidni; valm.hidden = true; app.dataset.sida = v; gl = null; lokaSpurningu();
+    const [n, undir] = decodeURIComponent(location.hash.slice(1) || "heim").split("/"), v = S[n] ? n : "heim", min = ++beidni; valm.hidden = true; app.dataset.sida = v; gl = null; lokaSpurningu(); if (!kyrr) lokaUpplestri();
     heim.hidden = v !== "heim"; sida.hidden = v === "heim"; if (v === "heim") { document.title = "Spilin – Gettu betur demó"; return synaHeim(); }
     document.title = `${SIDUR.find((s) => s[0] === v)[1]} – Gettu betur demó`; if (!kyrr) { sida.innerHTML = `<div class="haus">${haus(v)}</div><main class="efni s-${v}"></main>`; sida.scrollTop = 0; } let t;
     try { t = await S[v](undir); } catch (e) { console.error(e); t = `<h1>Náði ekki í síðuna</h1><p>Athugaðu netsambandið og reyndu aftur.</p><button class="takki" data-slod="heim">Heim</button>`; }
@@ -112,7 +113,9 @@ export function stillaSidur(app) {
   app.addEventListener("click", async (ev) => {
     const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
     if (d.slod) return fara(d.slod);
-    if (d.hattasem) { stada.sem = ""; vista(); return fara("stjorn"); }
+    if (d.hattasem) { sem.id = ""; return fara("stjorn"); }
+    if (b.closest("#upplestur")) return;
+    if (d.ae) return aefingSmellur(b, { app, endurteikna: () => leid(true) });
     if (stjornsmellur(b, { fara, rot: sida, endurteikna: () => leid(true) })) return;
     if (b.classList.contains("valbtn")) { const o = valm.hidden; if (o) valm.innerHTML = `<button class="valbtn loka">Loka</button><div class="valnet">${SIDUR.map(([i, n], j) => `<button data-slod="${i}" style="--c:${lit(j)};--r:${j % 2 ? 1.5 : -1.5}deg" ${app.dataset.sida === i ? 'aria-current="page"' : ""}>${takn(i)}<span class="L">${n}</span></button>`).join("")}</div>`; valm.hidden = !o; if (o) { hljod("spil"); q("[data-slod]", valm).focus(); if (!rolegt.matches) valm.querySelectorAll("[data-slod]").forEach((e, i) => e.animate([{ transform: "translateY(110vh) rotate(20deg)" }, { transform: "rotate(var(--r))" }], { duration: 420, delay: i * 35, fill: "backwards", easing: "cubic-bezier(.2,1.2,.4,1)" })); } return; }
     if (d.spila) { location.hash = "heim"; await new Promise((r) => setTimeout(r, 60)); if (laus()) spila([d.spila]); return; }
@@ -130,7 +133,9 @@ export function stillaSidur(app) {
     }
     for (const [k, ja, nei] of [["tek", "Tek þetta", "Ætla að taka"], ["sed", "Búin(n) að sjá", "Merkja séða"]]) if (d[k]) { const a = vixla(stada[k], d[k]); b.setAttribute("aria-pressed", a); b.textContent = a ? ja : nei; hljod(a ? "rett" : "spil"); if (k === "sed") { b.closest(".sp").classList.toggle("sed", a); q("#sedtala").textContent = stada.sed.length; } }
   });
-  app.addEventListener("input", (e) => { if (e.target.id === "leit") { siad.leit = e.target.value; siad.fjoldi = 24; teiknaGlaerur(); } if (e.target.id === "stleit") stjornleit(e.target.value, sida); if (e.target.id === "blokk") { stada.glosur = e.target.value; vista(); } });
+  app.addEventListener("submit", (e) => { if (e.target.id === "aeminnis") { e.preventDefault(); nyttMinnis(q("#aenytt").value, () => leid(true)); } });
+  app.addEventListener("input", (e) => { if (e.target.id.startsWith("ae")) aefingInntak(e, sida); if (e.target.id === "leit") { siad.leit = e.target.value; siad.fjoldi = 24; teiknaGlaerur(); } if (e.target.id === "stleit") stjornleit(e.target.value, sida); if (e.target.id === "blokk") { stada.glosur = e.target.value; vista(); } });
   addEventListener("keydown", (e) => { if (e.key === "Escape") valm.hidden = true; if (gl && !e.target.matches("input,textarea")) { if (e.key === "ArrowRight") fletta(1); if (e.key === "ArrowLeft") fletta(-1); } });
   leid();
+  return () => leid();
 }
