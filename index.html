@@ -1,109 +1,44 @@
 <!DOCTYPE html>
 <html lang="is">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gettu Betur</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<title>Gettu betur</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#12823f">
+<link rel="icon" type="image/svg+xml" href="vefur/ikon/ikon.svg">
+<link rel="apple-touch-icon" href="vefur/ikon/ikon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="GB">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="vefur/demo.css">
 </head>
 <body>
-
-<main>
-  <div class="innskraning-box" id="innskraningBox" hidden>
-    <div class="innskraning-merki">
-      <img src="favicon.svg" alt="">
-      <h1 class="merki-fyrirsogn">Gettu Betur</h1>
-    </div>
-    <p class="undirtitill">Skráðu þig inn til að taka þátt</p>
-
-    <form id="innskraningForm">
-      <label for="innEmail">Netfang</label>
-      <input type="email" id="innEmail" required autocomplete="email">
-      <label for="innPassword">Lykilorð</label>
-      <input type="password" id="innPassword" required autocomplete="current-password">
-      <button type="submit" class="aðal-hnappur">Skrá inn</button>
-    </form>
-
-    <div class="eda-skil"><span>eða</span></div>
-    <button type="button" class="google-hnappur" id="googleBtn">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.56 2.7-3.87 2.7-6.62Z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.98v2.33A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.95 10.7A5.4 5.4 0 0 1 3.67 9c0-.59.1-1.17.28-1.7V4.97H.98A9 9 0 0 0 0 9c0 1.45.35 2.83.98 4.03l2.97-2.33Z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .98 4.97l2.97 2.33C4.66 5.17 6.65 3.58 9 3.58Z"/></svg>
-      Skrá inn með Google
-    </button>
-
-    <p class="villuskilabod" id="villuskilabod"></p>
-  </div>
-</main>
-
-<script type="module">
-  import { skraInn, skraInnMedGoogle, vaktaInnskraningu, upphafssida } from "./js/auth.js";
-
-  const innskraningBox = document.getElementById("innskraningBox");
-
-  // true á meðan innskráning er í gangi. Án þessa getur vaktaInnskraningu
-  // endurvísað um leið og Firebase Auth skráir notandann inn, áður en
-  // setDoc-ið í skraInnMedGoogle() í js/auth.js nær að klára að skrifa
-  // notandaskjalið (fyrsta innskráning með Google) - sem skildi notandann
-  // eftir "ósýnilegan" í stjórnborðinu þó hann gæti svarað spurningum eðlilega.
-  let formAfgreidsla = false;
-
-  vaktaInnskraningu({ requireAuth: false }, (user, gogn) => {
-    if (user) {
-      if (!formAfgreidsla) {
-        // Vísa strax áfram - innskraningBox er falið fram að þessu svo
-        // innskráðir notendur sjái aldrei innskráningarformið leiftra á skjánum.
-        window.location.href = upphafssida(user, gogn);
-      }
-    } else {
-      innskraningBox.hidden = false;
-    }
-  });
-
-  const innskraningForm = document.getElementById("innskraningForm");
-  const villuskilabod = document.getElementById("villuskilabod");
-
-  innskraningForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    villuskilabod.textContent = "";
-    formAfgreidsla = true;
-    try {
-      const user = await skraInn(
-        document.getElementById("innEmail").value,
-        document.getElementById("innPassword").value
-      );
-      window.location.href = upphafssida(user);
-    } catch (villa) {
-      formAfgreidsla = false;
-      villuskilabod.textContent = thydaVillu(villa.code);
-    }
-  });
-
-  document.getElementById("googleBtn").addEventListener("click", async () => {
-    villuskilabod.textContent = "";
-    formAfgreidsla = true;
-    try {
-      const user = await skraInnMedGoogle();
-      window.location.href = upphafssida(user);
-    } catch (villa) {
-      formAfgreidsla = false;
-      villuskilabod.textContent = thydaVillu(villa.code);
-    }
-  });
-
-  function thydaVillu(code) {
-    const skilabod = {
-      "auth/email-already-in-use": "Netfangið er nú þegar skráð.",
-      "auth/invalid-email": "Ógilt netfang.",
-      "auth/weak-password": "Lykilorð þarf að vera minnst 6 stafir.",
-      "auth/invalid-credential": "Rangt netfang eða lykilorð.",
-      "auth/user-not-found": "Enginn notandi með þetta netfang.",
-      "auth/wrong-password": "Rangt lykilorð."
-    };
-    return skilabod[code] || `Eitthvað fór úrskeiðis (${code || "óþekkt villa"}). Reyndu aftur.`;
-  }
-</script>
+<div id="app">
+<section id="heim">
+<svg id="geislar" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+<div class="haus"></div>
+<div id="sembordi" hidden>Þú sérð síðuna eins og <b id="semnafn"></b><button data-hattasem="1">Aftur á stjórnborð</button></div>
+<h1 id="fyrirsogn">Veldu efni</h1>
+<p id="astaeda"></p>
+<div id="hond" role="group" aria-label="Efnið á forsíðunni þinni"></div>
+<div class="barinn">
+<div class="tolur"><div><b id="unnin">0</b> rétt svör</div><div><b id="prosent">–</b> rétt</div></div>
+<div class="val"><button class="takki" id="opna">Spurningar</button><button class="takki ljos" id="lesa">Lesefni</button></div>
+<div class="aukaval"><button class="textatakki" id="stokka">Velja fyrir mig</button><button class="textatakki" id="oll">Skoða allt</button></div>
+</div>
+</section>
+<section id="spurning" hidden>
+<svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 390 844" id="grunnur"></svg>
+<div class="uppi"><button id="aftur"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Hætta</button><button id="lesaur">Lesefni</button><span><span id="unninq" style="display:inline-block">0</span> rétt</span></div>
+<div class="stokkur"><i></i><i></i><div id="blad"><div class="efst"><span id="flokkur"></span><span id="numer"></span></div><div id="mynd"></div><h2 id="spurn" aria-live="polite"></h2><div id="stimpill" hidden></div></div></div>
+<div class="svarreitur">
+<form id="form" autocomplete="off"><label for="svar">Svarið þitt</label><input id="svar" enterkeyhint="send" autocapitalize="off"><button class="takki">Svara</button><button type="button" class="lina-takki" id="pass">Pass</button></form>
+<div id="urslit" hidden><div aria-live="polite"><span id="dom"></span><div class="L" id="rettsvar"></div></div><button class="takki" id="naesta">Næsta</button></div>
+</div>
+</section>
+<section id="sida" hidden></section>
+<div id="skilabod" role="status" hidden></div>
+</div>
+<script type="module" src="vefur/leikur.js"></script>
 </body>
 </html>

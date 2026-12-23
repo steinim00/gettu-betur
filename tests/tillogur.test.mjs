@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { reiknaHond, thrjuSpil } from "../demo/tillogur.js";
-import { draga, lesaSogu, FYRSTU } from "../demo/aefingaval.js";
+import { reiknaHond, thrjuSpil } from "../vefur/tillogur.js";
+import { draga, lesaSogu, FYRSTU } from "../vefur/aefingaval.js";
 
 const nu = Date.UTC(2026, 11, 23), d = (n) => nu - n * 86400000;
 const sofn = [["a", "Saga"], ["b", "Saga"], ["c", "Saga"], ["d", "Tónlist"], ["e", "Tónlist"], ["f", "Matur"]].map(([slug, flokkur]) => ({ slug, titill: slug.toUpperCase(), flokkur, alls: 20 }));
@@ -49,7 +49,7 @@ test("æfing: merktar spurningar haldast þegar dregið er aftur", () => {
 });
 
 import { readFileSync, readdirSync } from "node:fs";
-import { hreinarGlaerur } from "../demo/glaerur.js";
+import { hreinarGlaerur } from "../vefur/glaerur.js";
 test("glærurnar sem nemandinn er að lesa koma á forsíðuna með stöðu", () => {
   const h = hond({ virkni: { f: { opnad: d(0), lengst: 12, af: 40 } } });
   assert.equal(h[0].slug, "f"); assert.match(h[0].astaeda, /12 af 40/);

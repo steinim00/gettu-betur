@@ -1,7 +1,7 @@
 // Þjónustuvinna appsins: tilkynningar, og síðan opnast án nets með því sem var skoðað síðast.
-const GEYMSLA = "gb-app-3", MYNDIR = "gb-myndir-2", HAMARK_MYNDA = 400;
+const GEYMSLA = "gb-app-4", MYNDIR = "gb-myndir-2", HAMARK_MYNDA = 400;
 
-self.addEventListener("install", (e) => e.waitUntil(caches.open(GEYMSLA).then((c) => c.addAll(["./", "demo.css", "leikur.js", "sidur.js", "gogn.js", "stjorn.js", "aefing.js", "aefingaval.js", "tillogur.js", "teikningar.js", "glaerur.js", "fjoldi.js", "app.js", "myndir.js", "nemspil.js", "stillingar.js", "runa.js", "innskraning.js", "profid.js", "ikon/merki.svg", "../data/glaerusafn/index.json"])).then(() => self.skipWaiting())));
+self.addEventListener("install", (e) => e.waitUntil(caches.open(GEYMSLA).then((c) => c.addAll(["./", "vefur/demo.css", "vefur/leikur.js", "vefur/sidur.js", "vefur/gogn.js", "vefur/stjorn.js", "vefur/aefing.js", "vefur/aefingaval.js", "vefur/tillogur.js", "vefur/teikningar.js", "vefur/glaerur.js", "vefur/fjoldi.js", "vefur/app.js", "vefur/myndir.js", "vefur/nemspil.js", "vefur/stillingar.js", "vefur/runa.js", "vefur/innskraning.js", "vefur/profid.js", "vefur/ikon/merki.svg", "data/glaerusafn/index.json", "js/yfirferd.js", "manifest.webmanifest"])).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((n) => n.startsWith("gb-") && n !== GEYMSLA && n !== MYNDIR).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 
 self.addEventListener("fetch", (e) => {
@@ -23,9 +23,10 @@ async function nytt(e) {
 // iPhone krefst þess að hver sending sýni tilkynningu, annars er leyfið tekið af.
 self.addEventListener("push", (e) => {
   let d = {}; try { const g = e.data.json(); d = g.data || g; } catch { d = { texti: e.data?.text() }; }
-  e.waitUntil(self.registration.showNotification(d.titill || "Gettu betur", { body: d.texti || "", icon: "ikon/ikon-192.png", badge: "ikon/takn-96.png", lang: "is", data: { slod: d.slod || "" } }));
+  e.waitUntil(self.registration.showNotification(d.titill || "Gettu betur", { body: d.texti || "", icon: "vefur/ikon/ikon-192.png", badge: "vefur/ikon/takn-96.png", lang: "is", data: { slod: d.slod || "" } }));
 });
+// Opin síða er notuð aftur, en ekki gamli vefurinn sem er undir sömu slóð
 self.addEventListener("notificationclick", (e) => {
   e.notification.close(); const slod = String(e.notification.data?.slod || "").replace(/[^a-z0-9/-]/gi, ""), til = new URL("./" + (slod ? "#" + slod : ""), self.registration.scope).href;
-  e.waitUntil(self.clients.matchAll({ type: "window" }).then(async (l) => { const g = l.find((c) => c.url.startsWith(self.registration.scope)); if (!g) return self.clients.openWindow(til); await g.focus(); if (slod) g.postMessage({ slod }); }));
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then(async (l) => { const rot = new URL(self.registration.scope).pathname, g = l.find((c) => [rot, rot + "index.html"].includes(new URL(c.url).pathname)); if (!g) return self.clients.openWindow(til); await g.focus(); if (slod) g.postMessage({ slod }); }));
 });

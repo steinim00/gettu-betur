@@ -36,7 +36,7 @@
       <button type="button" data-malsvaedi="keppni"><span class="takn">🏆</span><span class="texti">Keppni</span></button>
       <!-- Könnun falin eftir að henni lauk 25. nóv - svörin eru geymd (konnun/{id}/svor). Til að sýna aftur:
       <button type="button" data-malsvaedi="konnun"><span class="takn">📋</span><span class="texti">Könnun</span></button> -->
-      <button type="button" data-malsvaedi="demo"><span class="takn">✨</span><span class="texti">Demó</span></button>
+      <button type="button" data-malsvaedi="demo"><span class="takn">✨</span><span class="texti">Nýi vefurinn</span></button>
       <button type="button" data-malsvaedi="stillingar"><span class="takn">⚙️</span><span class="texti">Stillingar</span></button>
     </nav>
 
@@ -266,17 +266,17 @@
       </div>
     </div>
 
-    <!-- Demó: nýja útlitið (demo/) í ramma. Hleðst fyrst þegar síðan er opnuð; vistar úthlutun og æfingar -->
+    <!-- Nýi vefurinn (index.html) í ramma. Hleðst fyrst þegar síðan er opnuð; vistar úthlutun og æfingar -->
     <div class="stjorn-sida" id="sida-demo">
       <div class="sn-stjorn">
         <div class="vk-flipar" id="demoTaeki" role="group" aria-label="Skjástærð">
           <button type="button" class="virkur" data-taeki="tolva">💻 Tölva</button>
           <button type="button" data-taeki="simi">📱 Sími</button>
         </div>
-        <a class="smabtn" href="demo/" target="_blank" rel="noopener">Opna í nýjum flipa ↗</a>
+        <a class="smabtn" href="./" target="_blank" rel="noopener">Opna í nýjum flipa ↗</a>
       </div>
       <div class="sn-rammi-vefja" id="demoVefja">
-        <iframe id="demoRammi" class="sn-rammi" title="Demó af nýju útliti"></iframe>
+        <iframe id="demoRammi" class="sn-rammi" title="Nýi vefurinn"></iframe>
       </div>
     </div>
     <div class="stjorn-sida" id="sida-verkefni">
@@ -667,7 +667,7 @@
       ahugavert: ["Áhugavert efni", ""],
       keppni: ["Keppni", ""],
       konnun: ["Könnun", ""],
-      demo: ["Demó", "Nýja útlitið. Úthlutun og æfingar sem þú vistar hér gilda"],
+      demo: ["Nýi vefurinn", "Úthlutun og æfingar sem þú vistar hér gilda"],
       stillingar: ["Stillingar", ""]
     };
 
@@ -696,7 +696,7 @@
         fyrirsognEl.textContent = upplysingar[0];
         undirtitillEl.textContent = upplysingar[1];
       }
-      if (nafn === "demo" && !demoRammi.getAttribute("src")) demoRammi.src = "demo/";
+      if (nafn === "demo" && !demoRammi.getAttribute("src")) demoRammi.src = "./";
       // Munum síðuna í slóðinni svo endurhleðsla (F5) haldist á sömu síðu.
       if (history.replaceState) history.replaceState(null, "", "#" + nafn);
       else location.hash = nafn;
