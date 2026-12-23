@@ -2,7 +2,7 @@
 import { LIST, ros, geislar } from "./teikningar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
-import { stada, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, profspil, myndaslod } from "./gogn.js";
+import { stada, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, falid, fyrirmynd, profspil, myndaslod } from "./gogn.js";
 import { stillaSidur } from "./sidur.js";
 import { synaHlid } from "./innskraning.js";
 import { MARK, AFANGAR } from "./runa.js";
@@ -54,7 +54,7 @@ export function fyllaHond() {
   hond.innerHTML = ""; if (!opin()) return (spil = []); $("sembordi").hidden = !sem.id; $("semnafn").textContent = nemandi(sem.id)?.nafn || "";
   B0 = hond.clientWidth; H0 = hond.clientHeight;
   if (sem.id && !nemandi(sem.id)) sem.id = ""; const rodin = hondFyrir(sem.id);
-  if (sem.id || !stada.falin.hradapakki) rodin.splice(Math.min(1, rodin.length), 0, { slug: "hradapakki", astaeda: "Blandaðar spurningar" });
+  if (sem.id || !falid("hradapakki")) rodin.splice(Math.min(1, rodin.length), 0, { slug: "hradapakki", astaeda: "Blandaðar spurningar" });
   if (!sem.id && !stada.falin.app && !uppsett()) rodin.unshift({ slug: "app", astaeda: "Beint á heimaskjáinn" }); // fremst, og það fyrsta sem sést í síma
   if (!sem.id) rodin.unshift(...profspil().map((s) => ({ slug: s.slug, astaeda: "Prófið er opið" }))); // opið próf er á undan öllu
   spil = rodin.map((x) => ({ ...x, s: safnid(x.slug) })).filter((x) => x.s).map(({ s, astaeda }, i) => { const e = document.createElement("button"); e.className = "spil " + (TEIKNING[s.slug] || ""); e.setAttribute("aria-label", s.titill); e.innerHTML = `<div class="i"><div class="h">${framhlid(s)}</div><div class="h b">${bakhlid}</div></div>`; hond.append(e);
@@ -65,29 +65,23 @@ export function fyllaHond() {
   valid = Math.min(valid, Math.max(0, spil.length - 1)); velja(valid, true);
 }
 const spilanleg = () => spil.map((p, i) => i).filter((i) => spil[i].s.slug !== "app" && !erProf(spil[i].s) && !barLesefni(spil[i].s));
-const FAUM = 4; // með svona fá spil þarf ekki að „skoða öll“, þá býðst að bæta við í staðinn
-const ollTexti = () => (spil.length > FAUM ? "Skoða allt" : "Bæta við efni");
 function eftirBreytingu() {
-  $("stokka").disabled = !spilanleg().length; $("oll").textContent = ollTexti(); hond.querySelector(".tomur")?.remove();
+  $("stokka").disabled = !spilanleg().length; hond.querySelector(".tomur")?.remove();
   if (!spil.length) hond.insertAdjacentHTML("beforeend", '<div class="tomur"><p>Ekkert á forsíðunni.</p></div>');
 }
 // Í tölvu sjást öll spilin í einu ef þau komast fyrir, annars er flett eins og í síma
 const ollSjast = () => innerWidth >= 760 && spil.length <= 9;
 function rada() {
   B0 = hond.clientWidth; H0 = hond.clientHeight; if (!spil.length || !B0) return; const breitt = innerWidth >= 760, n = spil.length;
-  if (ham === "oll") {
-    const d = breitt ? Math.max(4, Math.min(8, Math.ceil(n / 2))) : n > 6 ? 3 : 2, radir = Math.ceil(n / d), k = Math.min(1.2, (B0 - 40 - (d - 1) * 14) / d / 200, (H0 - 34 - (radir - 1) * 14) / radir / 292), w = 200 * k + 14, h = 292 * k + 14;
-    spil.forEach((p, i) => { const r = Math.floor(i / d), iRod = Math.min(d, n - r * d); Object.assign(p.m, { x: B0 / 2 + ((i % d) - (iRod - 1) / 2) * w, y: H0 / 2 + 4 + (r - (radir - 1) / 2) * h, r: 0, k, f: 0 }); p.e.style.zIndex = 5; }); return;
-  }
   const oll = ollSjast(), m = (n - 1) / 2, k = Math.min((H0 - (breitt ? 74 : 92)) / 292 / 1.12, breitt ? 1.12 : (B0 / 390) * 1.02), bil = oll ? Math.min(188 * k, (B0 - 310 * k) / Math.max(1, n - 1)) : breitt ? 150 * k : 100 * k;
   spil.forEach((p, i) => { const d = i - flot, a = Math.abs(d), naer = Math.max(0, 1 - a), t = m ? (i - m) / m : 0, til = Math.sign(d) * Math.min(1, a) * 16; Object.assign(p.m, { x: B0 / 2 + (oll ? (i - m) * bil : d * bil) + til, y: H0 * 0.555 + (oll ? t * t * 42 : Math.min(9, a * a) * 13) - naer * (oll ? 18 : 8), r: (oll ? t * 13 : Math.max(-26, Math.min(26, d * 8.5))) * (1 - naer * (oll ? 0.75 : 1)), k: k * (0.9 + 0.22 * naer), f: 0 }); p.e.style.zIndex = Math.round(40 - a * 3); });
 }
 const fyrirsogn = () => (sem.id ? `Forsíða: ${nemandi(sem.id)?.nafn}` : "Veldu efni");
 const titill = (t) => ($("fyrirsogn").textContent = t);
 // Takkarnir neðst eiga við spilið sem er valið: svara spurningum eða lesa glærurnar
-const barval = () => { const s = spil[valid]?.s; $("heim").querySelector(".val").hidden = ham === "oll" || !s; if (!s) return; $("opna").textContent = s.slug === "app" ? "Sækja appið" : erProf(s) ? "Byrja prófið" : "Spurningar"; $("opna").hidden = barLesefni(s); $("lesa").hidden = !s.fjoldi; $("lesa").classList.toggle("ljos", !barLesefni(s)); };
+const barval = () => { const s = spil[valid]?.s; $("heim").querySelector(".val").hidden = !s; if (!s) return; $("opna").textContent = s.slug === "app" ? "Sækja appið" : erProf(s) ? "Byrja prófið" : "Spurningar"; $("opna").hidden = barLesefni(s); $("lesa").hidden = !s.fjoldi; $("lesa").classList.toggle("ljos", !barLesefni(s)); };
 const lesaSpil = (p) => { hljod("spil"); location.hash = "glaerur/" + p.s.slug; };
-const merkja = () => { spil.forEach((p, i) => p.e.classList.toggle("valid", i === valid && ham === "hond")); app.classList.toggle("oll", ham === "oll"); $("astaeda").textContent = (ham === "hond" && spil[valid]?.astaeda) || "\u00a0"; barval(); };
+const merkja = () => { spil.forEach((p, i) => p.e.classList.toggle("valid", i === valid && ham === "hond")); $("astaeda").textContent = (ham === "hond" && spil[valid]?.astaeda) || "\u00a0"; barval(); };
 const velja = (i, hljott) => { i = Math.max(0, Math.min(spil.length - 1, i)); if (i !== valid && !hljott) hljod("spil"); valid = flot = i; merkja(); rada(); };
 const tolur = () => { const t = tolurnar(); $("unnin").textContent = $("unninq").textContent = t.unnin; $("prosent").textContent = t.metin ? Math.min(100, Math.round(((t.rett ?? t.unnin) / t.metin) * 100)) + "%" : "–"; synaRunu(); };
 
@@ -119,7 +113,7 @@ addEventListener("pointermove", (e) => {
 const sleppa = () => { if (!haldid) return; const f = haldid.faert; haldid = null; if (f) { velja(valid, true); hond.dataset.faert = 1; setTimeout(() => delete hond.dataset.faert, 60); } };
 addEventListener("pointerup", sleppa); addEventListener("pointercancel", sleppa);
 let hjolad = 0; hond.addEventListener("wheel", (e) => { if (ham !== "hond" || e.timeStamp - hjolad < 90 || Math.abs(e.deltaX + e.deltaY) < 4) return; hjolad = e.timeStamp; velja(valid + Math.sign(e.deltaX + e.deltaY)); }, { passive: true });
-hond.addEventListener("click", (e) => { if (hond.dataset.faert) return; const i = spil.findIndex((p) => p.e === e.target.closest(".spil")); if (i < 0) return; if (ham === "oll") { valid = i; spila([spil[i].s.slug]); } else if (ham === "hond") i === valid ? spila([spil[i].s.slug]) : velja(i); });
+hond.addEventListener("click", (e) => { if (hond.dataset.faert) return; const i = spil.findIndex((p) => p.e === e.target.closest(".spil")); if (i < 0) return; if (ham === "hond") i === valid ? spila([spil[i].s.slug]) : velja(i); });
 hond.addEventListener("focusin", (e) => { if (ham !== "hond" || !e.target.matches(".spil:focus-visible")) return; velja(spil.findIndex((p) => p.e === e.target), true); });
 
 /* ---------- Hægrismellur á spil (eða haldið inni á síma): taka það af forsíðunni ---------- */
@@ -127,7 +121,7 @@ const spilval = document.createElement("div"); spilval.id = "spilval"; spilval.h
 let halda = 0, valspil = null;
 const lokaVali = () => { spilval.hidden = true; valspil = null; };
 function opnaVal(p, x, y) {
-  if (ham !== "hond" && ham !== "oll") return; if (sem.id) return skilabod("Nemandinn ræður sinni forsíðu. Þú festir og tekur af í Úthluta.");
+  if (ham !== "hond") return; if (sem.id) return skilabod("Nemandinn ræður sinni forsíðu. Þú festir og tekur af í Úthluta.");
   if (erProf(p.s)) return skilabod("Prófið hverfur af forsíðunni þegar þú hefur skilað því."); clearTimeout(halda); if (haldid) hond.dataset.faert = 1; haldid = null; if (ham === "hond") velja(spil.indexOf(p), true); valspil = p;
   spilval.innerHTML = `${barLesefni(p.s) ? "" : `<button role="menuitem" data-val="opna">${p.s.slug === "app" ? "Sækja appið" : "Spurningar"}</button>`}${!p.s.fjoldi ? "" : '<button role="menuitem" data-val="lesa">Lesefni</button>'}<button role="menuitem" data-val="af">Taka af forsíðunni</button>`; spilval.hidden = false; hljod("spil");
   const r = app.getBoundingClientRect(), b = spilval.getBoundingClientRect(); spilval.style.left = Math.max(10, Math.min(r.width - b.width - 10, x - r.left)) + "px"; spilval.style.top = Math.max(10, Math.min(r.height - b.height - 10, y - r.top)) + "px"; spilval.querySelector("[data-val=af]").focus({ preventScroll: true });
@@ -149,15 +143,16 @@ addEventListener("keydown", (e) => {
   if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && ham === "hond" && !$("heim").hidden && $("valmynd")?.hidden !== false) { velja(valid + (e.key === "ArrowLeft" ? -1 : 1)); if (document.activeElement?.matches(".spil")) spil[valid]?.e.focus({ preventScroll: true }); return; }
   if (e.key === "Delete" && !sem.id && laus() && e.target.matches?.(".spil")) { const p = spil.find((x) => x.e === e.target); if (p && !erProf(p.s)) takaSpilAf(p); }
 });
-const lokaOllum = () => { if (ham === "oll") ham = "hond"; $("oll").textContent = ollTexti(); titill(fyrirsogn()); };
-$("oll").onclick = () => { if (ham === "hond" && spil.length <= FAUM) { location.hash = "glaerur"; return; } if (ham === "oll") lokaOllum(); else if (ham === "hond") { ham = "oll"; $("oll").textContent = "Loka"; titill("Allt á forsíðunni"); } else return; hljod("spil"); merkja(); rada(); };
+// Öll glærusöfnin: ný síða sem rennur upp að neðan, eins og flett sé niður forsíðuna (sjá leid í sidur.js)
+export const rennsli = { nidur: false };
+$("oll").onclick = () => { if (ham !== "hond") return; rennsli.nidur = true; hljod("spil"); location.hash = "glaerur"; };
 
 const bida = (ms) => new Promise((r) => setTimeout(r, rolegt.matches ? 0 : ms));
 const hreyfa = (e, rammar, o) => (rolegt.matches ? Promise.resolve() : e.animate(rammar, { easing: "cubic-bezier(.2,.9,.3,1)", ...o }).finished);
 $("opna").onclick = () => ham === "hond" && spil[valid] && spila([spil[valid].s.slug]);
 $("lesa").onclick = () => ham === "hond" && spil[valid] && lesaSpil(spil[valid]);
 $("stokka").onclick = async () => {
-  if (ham !== "hond" && ham !== "oll") return; lokaOllum(); ham = "stokka"; merkja(); titill("Vel fyrir þig …");
+  if (ham !== "hond") return; ham = "stokka"; merkja(); titill("Vel fyrir þig …");
   spil.forEach((p) => Object.assign(p.m, { x: B0 / 2, y: H0 * 0.45, r: (Math.random() - 0.5) * 9, f: 180, k: 1 })); hljod("spil"); await bida(480);
   for (let u = 0; u < 3; u++) { spil.forEach((p, i) => { p.m.x = B0 / 2 + (i % 2 ? 1 : -1) * Math.min(105, B0 * 0.25); p.m.r = (i % 2 ? 1 : -1) * 9; }); hljod("spil"); await bida(170); blanda([...spil.keys()]).forEach((j, i) => { const p = spil[j]; p.e.style.zIndex = 5 + i; p.m.x = B0 / 2; p.m.r = (Math.random() - 0.5) * 6; }); hljod("spil"); await bida(170); }
   ham = "hond"; titill(fyrirsogn()); { const s = spilanleg(), l = s.length > 1 ? s.filter((i) => spil[i].s.slug !== "hradapakki") : s; velja(l[Math.floor(Math.random() * l.length)], true); } await bida(800); if (ham === "hond") spila([spil[valid].s.slug]);
@@ -178,8 +173,8 @@ function fylla() {
 }
 const fokus = () => { if (matchMedia("(pointer:fine)").matches) $("svar").focus(); };
 export async function spila(slugs, nafn) {
-  if (ham !== "hond" && ham !== "oll") return; if (slugs[0] === "app") return saekjaApp((s) => (location.hash = s)); if (slugs[0].startsWith("p:")) return (location.hash = "prof/" + slugs[0].slice(2)); if (slugs.length === 1 && slugs[0] !== "hradapakki" && barLesefni(safnid(slugs[0]))) return (location.hash = "glaerur/" + slugs[0]); lokaOllum(); ham = "flug"; hljod("spil"); let allar; const hradi = slugs[0] === "hradapakki";
-  if (hradi && eg) nafn = "Hraðapakki"; else if (hradi) { slugs = [...new Set([...(alvoru ? ["hradapakki"] : []), ...(sem.id ? nemandi(sem.id).hradi : alvoru ? [] : stada.hradi)])]; if (!slugs.length) slugs = hondFyrir(sem.id).map((x) => x.slug); nafn = "Hraðapakki"; }
+  if (ham !== "hond") return; if (slugs[0] === "app") return saekjaApp((s) => (location.hash = s)); if (slugs[0].startsWith("p:")) return (location.hash = "prof/" + slugs[0].slice(2)); if (slugs.length === 1 && slugs[0] !== "hradapakki" && barLesefni(safnid(slugs[0]))) return (location.hash = "glaerur/" + slugs[0]); ham = "flug"; hljod("spil"); let allar; const hradi = slugs[0] === "hradapakki";
+  if (hradi && eg) nafn = "Hraðapakki"; else if (hradi) { slugs = [...new Set([...(alvoru ? ["hradapakki"] : []), ...(sem.id ? nemandi(sem.id).hradi : [...(fyrirmynd()?.hradi || []), ...stada.hradi])])]; if (!slugs.length) slugs = hondFyrir(sem.id).map((x) => x.slug); nafn = "Hraðapakki"; }
   try { allar = (await Promise.all(slugs.map(spurningar))).flat(); } catch { ham = "hond"; rada(); return skilabod("Náði ekki í spurningarnar. Athugaðu netið og reyndu aftur."); }
   if (!allar.length) { ham = "hond"; rada(); return skilabod(hradi ? "Hraðapakkinn er tómur. Settu söfn í hann í Glærum." : "Engar spurningar eru til úr þessu efni."); }
   rod = umferd(allar, hradi ? 25 : 10); nr = 0; fyrst = 0; sed = new Set(); fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; bidur = false; fylla(); tolur(); $("spurning").hidden = false; ham = "spurning";
@@ -235,7 +230,7 @@ let skilaTimi; export function skilabod(t, hnappur, gera) { const s = $("skilabo
 const staerd = () => { const v = window.visualViewport; document.documentElement.style.setProperty("--h", Math.round(v ? v.height : innerHeight) + "px"); rada(); };
 addEventListener("resize", staerd); window.visualViewport?.addEventListener("resize", staerd);
 export function synaHeim() { lokaVali(); fyllaHond(); titill(fyrirsogn()); staerd(); tolur(); }
-export const laus = () => ham === "hond" || ham === "oll";
+export const laus = () => ham === "hond";
 export const lokaSpurningu = () => { if (!$("spurning").hidden) { $("spurning").hidden = true; ham = "hond"; } };
 
 staerd();

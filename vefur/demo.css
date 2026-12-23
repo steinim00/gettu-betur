@@ -358,3 +358,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 @media(max-width:339px){.aukaval{flex-wrap:wrap;justify-content:center;gap:0 14px}}
 @media(max-height:568px) and (min-width:600px){.aukaval .gamli{display:none}}
 .fotur a{display:inline-flex;align-items:center;min-height:44px}
+/* Lógóið er takki á forsíðuna */
+.haus .merki{min-height:44px;padding:0;border:0;background:none;color:inherit;text-align:left}
+/* Stimpillinn situr á efri brún spjaldsins svo myndin sjáist öll */
+#stimpill{top:0;padding:5px 18px 4px;border-width:5px;border-radius:13px;font-size:34px;rotate:-4deg;z-index:2;white-space:nowrap}
