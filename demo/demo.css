@@ -290,3 +290,5 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 @media(min-width:760px){.tilkgrind{grid-template-columns:1.4fr 1fr}.appnet{grid-template-columns:1fr 1fr;max-width:none}}
 @media(min-width:760px) and (max-width:1180px){.haus nav button{padding:0 7px!important;font-size:15px!important}.haus .merki{font-size:0}}
 @supports(padding:env(safe-area-inset-top)){.haus{box-sizing:content-box;padding-top:env(safe-area-inset-top)}}
+@media(min-width:760px){.nemnet{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.nemi{min-width:0}}
+.hak{min-height:44px}

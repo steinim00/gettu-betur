@@ -4,7 +4,9 @@ const syni = !!window.DEMO_PAKKI, rammi = window.top !== window.self;
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 export const uppsett = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 export const tilbuid = !!(PUSH_LYKILL && SENDINGARSLOD);
-const kveikt = () => { try { return localStorage.getItem("gb-tilkynningar") === "1"; } catch { return false; } }, muna = (a) => { try { a ? localStorage.setItem("gb-tilkynningar", "1") : localStorage.removeItem("gb-tilkynningar"); } catch { /* skiptir ekki máli */ } };
+// Geymt með lyklinum: hafi verið kveikt áður en sendingar voru tengdar þarf að kveikja aftur, annars væri tækið óskráð.
+const merkid = "1" + PUSH_LYKILL;
+const kveikt = () => { try { return localStorage.getItem("gb-tilkynningar") === merkid; } catch { return false; } }, muna = (a) => { try { a ? localStorage.setItem("gb-tilkynningar", merkid) : localStorage.removeItem("gb-tilkynningar"); } catch { /* skiptir ekki máli */ } };
 
 let bod = null, uppfaera = () => {}, skraning = null;
 export function raesaAppid(endurteikna, fara) {
