@@ -114,21 +114,21 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   /* ---------- Það sem nemandinn velur sjálfur ---------- */
   const af = deleteField, nu = () => Date.now(), lyklar = (o) => Object.keys(o || {}), eftirTima = (o) => Object.entries(o || {}).sort((a, b) => ms(b[1]) - ms(a[1])).map(([k]) => k);
   const LISTAR = {
-    hond: (s, a) => (a ? { [`glaeruFest.${s}`]: nu() } : { [`glaeruFest.${s}`]: af(), [`glaeruVerkefni.${s}`]: af() }), hradi: (s, a) => ({ [`glaeruHrada.${s}`]: a ? nu() : af() }),
-    tek: (s, a) => ({ [`ahugavertTek.${s}`]: a ? true : af() }), falin: (s, a) => ({ [`forsidaFalin.${s}`]: a ? nu() : af() }), lesid: (s, a) => ({ [`glaeruLesid.${verkefnidUrSlug(s)}`]: a ? nu() : af() })
+    hond: (s, a) => ({ [`forsida.${s}`]: a ? nu() : af() }), valin: (s, a) => (a ? { [`glaeruFest.${s}`]: nu() } : { [`glaeruFest.${s}`]: af(), [`glaeruVerkefni.${s}`]: af() }), hradi: (s, a) => ({ [`glaeruHrada.${s}`]: a ? nu() : af() }),
+    tek: (s, a) => ({ [`ahugavertTek.${s}`]: a ? true : af() }), falin: (s, a) => ({ [`forsidaFalin.${s}`]: a || af() }), lesid: (s, a) => ({ [`glaeruLesid.${verkefnidUrSlug(s)}`]: a ? nu() : af() })
   };
-  const listar = (st) => ({ hond: st.hond, hradi: st.hradi, tek: st.tek, falin: lyklar(st.falin), lesid: lyklar(st.virkni).filter((s) => st.virkni[s].lesid) });
+  const listar = (st) => ({ hond: st.hond, valin: st.valin, hradi: st.hradi, tek: st.tek, falin: lyklar(st.falin), lesid: lyklar(st.virkni).filter((s) => st.virkni[s].lesid) });
   const myndir = (st) => Object.fromEntries(st.sed.map((id) => [id, st.stjornur[id] || 0]));
   let sidasta = null;
   // Upphafsstaðan á þessu tæki, og svo er aðeins það skrifað sem breyttist
   function stadan(st) {
-    st.hond = eftirTima({ ...gogn.glaeruVerkefni, ...gogn.glaeruFest }); st.hradi = eftirTima(gogn.glaeruHrada); st.tek = lyklar(gogn.ahugavertTek); st.falin = { ...gogn.forsidaFalin }; st.virkni = virkni();
+    st.hond = eftirTima(gogn.forsida); st.valin = eftirTima({ ...gogn.glaeruVerkefni, ...gogn.glaeruFest }); st.hradi = eftirTima(gogn.glaeruHrada); st.tek = lyklar(gogn.ahugavertTek); st.falin = { ...gogn.forsidaFalin }; st.virkni = virkni();
     st.sed = lyklar(gogn.biolistiSed); st.stjornur = Object.fromEntries(st.sed.map((id) => [id, gogn.biolistiSed[id]?.stjornur || 0])); st.missti = []; st.glosur = "";
     sidasta = { listar: structuredClone(listar(st)), myndir: myndir(st) }; return st;
   }
   function samstilla(st) {
-    const l = listar(st), m = myndir(st), b = {}, G = { hond: "glaeruFest", hradi: "glaeruHrada", tek: "ahugavertTek", falin: "forsidaFalin", lesid: "glaeruLesid" };
-    for (const k in LISTAR) { const adur = sidasta.listar[k]; for (const s of l[k]) if (!adur.includes(s)) { Object.assign(b, LISTAR[k](s, true)); setja(gogn, `${G[k]}.${k === "lesid" ? verkefnidUrSlug(s) : s}`, nu()); } for (const s of adur) if (!l[k].includes(s)) { Object.assign(b, LISTAR[k](s, false)); setja(gogn, `${G[k]}.${k === "lesid" ? verkefnidUrSlug(s) : s}`); } }
+    const l = listar(st), m = myndir(st), b = {}, G = { hond: "forsida", valin: "glaeruFest", hradi: "glaeruHrada", tek: "ahugavertTek", falin: "forsidaFalin", lesid: "glaeruLesid" };
+    for (const k in LISTAR) { const adur = sidasta.listar[k]; for (const s of l[k]) if (!adur.includes(s)) { Object.assign(b, LISTAR[k](s, k === "falin" ? st.falin[s] : true)); setja(gogn, `${G[k]}.${k === "lesid" ? verkefnidUrSlug(s) : s}`, nu()); } for (const s of adur) if (!l[k].includes(s)) { Object.assign(b, LISTAR[k](s, false)); setja(gogn, `${G[k]}.${k === "lesid" ? verkefnidUrSlug(s) : s}`); } }
     for (const id in m) if (sidasta.myndir[id] !== m[id]) b[`biolistiSed.${id}`] = { stjornur: m[id] || null }; for (const id in sidasta.myndir) if (!(id in m)) b[`biolistiSed.${id}`] = af();
     sidasta = { listar: structuredClone(l), myndir: m }; if (Object.keys(b).length) skrifa(b);
   }
@@ -200,7 +200,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   let hlekkir; const ahugavert = async () => (hlekkir ??= (await getDocs(collection(db, "ahugavert"))).docs.map((d) => ({ id: d.id, ...d.data() })));
   const uthlutad = () => [...new Set([...eftirTima(gogn.fraThjalfara), ...[...verkefni].filter(([id, v]) => v.active && !erProfid(v) && minn(v) && slugFyrir.has(id)).map(([id]) => slugFyrir.get(id))])];
   return {
-    uid, nafn: (gogn.nafn || "").trim().split(/\s+/)[0], aukasofn, virkni, uthlutad, valin: () => { const v = {}; for (const k of ["glaeruFest", "glaeruVerkefni", "glaeruHrada"]) Object.entries(gogn[k] || {}).forEach(([s, t]) => (v[s] = Math.max(v[s] || 1, ms(t)))); return v; }, fraThjalfara: () => gogn.fraThjalfara || {},
+    uid, nafn: (gogn.nafn || "").trim().split(/\s+/)[0], aukasofn, virkni, uthlutad, valin: () => { const v = {}; for (const k of ["glaeruFest", "glaeruVerkefni", "glaeruHrada", "forsida"]) Object.entries(gogn[k] || {}).forEach(([s, t]) => (v[s] = Math.max(v[s] || 1, ms(t)))); return v; }, fraThjalfara: () => gogn.fraThjalfara || {},
     alls: (s) => spurningaIds(s).length, svarad: (s) => spurningaIds(s).filter((q) => ids.has(q)).length, spurningar, umferd, svara, rangar, stadan, samstilla, skodadi, haettiAdLesa, glaerur: glaerurVerkefnis, glosur, vistaGlosur, prof, opnaProf, skrifaDrog, skilaProfi, flipi, opnadi, smellur, ahugavert,
     tolur: () => ({ unnin: gogn.fjoldiRett || 0, metin: Math.max(0, (gogn.fjoldiSvarad || 0) - (gogn.fjoldiPass || 0)) }), dagar: () => gogn.svarDagar
   };
