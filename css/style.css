@@ -537,6 +537,11 @@ button.aðal-hnappur:active {
   opacity: 0.5;
 }
 
+/* Búið að svara: takkarnir gera ekkert lengur og ýttu bara "Næsta" neðar (sérstaklega í síma). */
+.svar-form.svarad button {
+  display: none;
+}
+
 .svar-form button.sleppa-btn {
   flex: 0 0 auto;
   background: transparent;

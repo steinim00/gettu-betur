@@ -5,7 +5,7 @@
 // meta/spurningaBreytingar = { breytt: { spurningaID: tími }, uppfaert: tími, alltFra: tími }:
 //   - Hver skrifaðgerð admin á questions/answers (sjá merkjaBreyttar) skráir ID-in þar.
 //   - Við samstillingu er lesið 1 skjal (meta) + talning (~3 lestrar) + aðeins breyttu spurningarnar.
-//   - Skriftur (scripts/) sem breyta mörgum spurningum setja alltFra (sjá scripts/ogilda-spurningasafn.js)
+//   - Skriftur (scripts/) sem breyta mörgum spurningum setja alltFra (sjá scripts/samstilla-spurningayfirlit.js)
 //     og þá er allt sótt upp á nýtt. Ef fjöldi spurninga stemmir ekki er líka allt sótt.
 // Virkar á milli tækja (sími/tölva) því breytingaskráin er í gagnagrunninum.
 import { db } from "./firebase-config.js";

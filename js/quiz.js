@@ -1,6 +1,7 @@
 import { db } from "./firebase-config.js";
 import { vaktaInnskraningu, skraUt } from "./auth.js";
 import { samraema, erSvarRett } from "./yfirferd.js";
+import { anGlaera, vekjaVerkefni, fjoldiGlaera, vantarGlaerur } from "./verkefnayfirlit.js";
 import { samstillaSpurningasafn, spurningaSnap, merkjaBreyttar as _merkjaBreyttar } from "./spurningaGeymsla.js";
 import {
   collection,
@@ -174,7 +175,7 @@ let spurningaSida = 0;
 // í minni bútum, líkt og próf, í stað glæruflæðisins.
 function erProfVerkefni(verkefni) {
   if (verkefni.tegund === "prof") return true;
-  return !verkefni.pptxUrl && (verkefni.slides || []).length <= 1;
+  return !verkefni.pptxUrl && fjoldiGlaera(verkefni) <= 1;
 }
 
 // Verkefni geta verið takmörkuð við ákveðna notendur (leyfdirNotendur í
@@ -2618,7 +2619,7 @@ async function hladaMinaStodu() {
   minarStodurSkjatimi.textContent = "—";
 
   const [verkefnaSnap, notandiSnap] = await Promise.all([
-    getDocs(collection(db, "verkefni")),
+    saekjaVerkefnayfirlit(),
     getDoc(doc(db, "users", notandi.uid))
   ]);
 
@@ -2836,7 +2837,7 @@ function vsTakki(texti, flokkur, smella) {
   return b;
 }
 function vsMeta(verkefni, spurningaIds) {
-  const g = (verkefni.slides || []).length;
+  const g = fjoldiGlaera(verkefni);
   return `${g} ${g === 1 ? "glæra" : "glærur"} · ${spurningaIds.length} ${spurningaIds.length === 1 ? "spurning" : "spurningar"}`;
 }
 function byggjaVerkefniKort(vDoc, verkefni, spurningaIds, svaradIds) {
@@ -2864,7 +2865,7 @@ function byggjaVerkefniKort(vDoc, verkefni, spurningaIds, svaradIds) {
   const takkar = document.createElement("div");
   takkar.className = "vs-takkar";
   if (spurningaIds.length > 0) takkar.appendChild(vsTakki("Spurningar →", "vs-adal", () => opnaSpurningarBeint(vDoc.id, verkefni)));
-  takkar.appendChild(vsTakki("📖 Glærur", "vs-auka", () => opnaVerkefni(vDoc.id, verkefni)));
+  takkar.appendChild(vsTakki("📖 Glærur", "vs-auka", () => opnaVerkefniMedGlaerum(vDoc.id, verkefni)));
   kort.appendChild(takkar);
   return kort;
 }
@@ -2884,7 +2885,7 @@ function byggjaEldraVerkefni(vDoc, verkefni, spurningaIds, svaradIds) {
   const takkar = document.createElement("div");
   takkar.className = "vs-takkar";
   if (spurningaIds.length > 0) takkar.appendChild(vsTakki("Spurningar →", "vs-auka", () => opnaSpurningarBeint(vDoc.id, verkefni)));
-  takkar.appendChild(vsTakki("📖 Glærur", "vs-auka", () => opnaVerkefni(vDoc.id, verkefni)));
+  takkar.appendChild(vsTakki("📖 Glærur", "vs-auka", () => opnaVerkefniMedGlaerum(vDoc.id, verkefni)));
   rod.append(texti, takkar);
   return rod;
 }
@@ -3079,14 +3080,14 @@ async function birtaServerkefni(verkefnaSnap, notandaGogn) {
     titill.textContent = verkefni.title;
     const lysing = document.createElement("p");
     const buid = svarad >= alls;
-    lysing.textContent = `${(verkefni.slides || []).length} glærur · ${alls} æfingaspurningar${buid ? " · Allar svaraðar ✓" : svarad ? ` · ${svarad} af ${alls} svarað` : ""}`;
+    lysing.textContent = `${fjoldiGlaera(verkefni)} glærur · ${alls} æfingaspurningar${buid ? " · Allar svaraðar ✓" : svarad ? ` · ${svarad} af ${alls} svarað` : ""}`;
     const hnappar = document.createElement("div");
     hnappar.className = "serverkefni-hnappar";
     const glaerur = document.createElement("button");
     glaerur.type = "button";
     glaerur.className = "serverkefni-takki hvitur";
     glaerur.textContent = "📖 Lesefni";
-    glaerur.addEventListener("click", () => opnaVerkefni(vDoc.id, verkefni));
+    glaerur.addEventListener("click", () => opnaVerkefniMedGlaerum(vDoc.id, verkefni));
     const spurningar = document.createElement("button");
     spurningar.type = "button";
     spurningar.className = "serverkefni-takki";
@@ -3130,7 +3131,7 @@ function birtaVikuAherslu(verkefnaSnap) {
   glaeruBtn.type = "button";
   glaeruBtn.className = "hvitur";
   glaeruBtn.textContent = "Fara í glærur";
-  glaeruBtn.addEventListener("click", () => opnaVerkefni(vDoc.id, verkefni));
+  glaeruBtn.addEventListener("click", () => opnaVerkefniMedGlaerum(vDoc.id, verkefni));
 
   hnappar.appendChild(spurningaBtn);
   // Hraðaspurningar eru bara spurningar - "Fara í glærur" er aðeins sýnt ef
@@ -3191,7 +3192,7 @@ function byggjaHradaspurningarKort(vDoc, verkefni, spurningaIds, svaradIds) {
       window.open(`leikur.html?prof=${encodeURIComponent(vDoc.id)}`, "gettu-betur-prof");
     } else {
       // Venjulegir spurningabankar (Hraðaspurningar, Höfuðborgir heimsins o.fl.) opnast í sama flipa.
-      opnaVerkefni(vDoc.id, verkefni);
+      opnaVerkefniMedGlaerum(vDoc.id, verkefni);
     }
   });
   takkar.appendChild(hnappur);
@@ -3236,9 +3237,8 @@ async function hladaVerkefnaListi() {
   // Admin sér öll verkefni (forskoðun). Nemendur: virk verkefni + óvirk (eldri verkefni þeirra).
   // Nemendur lesa lítið yfirlitsskjal (meta/virkarSpurningar) í stað allra spurninganna - ódýrara og fljótara.
   // (glærusafnayfirlitið þarf að vera komið áður en hraðapakkinn er reiknaður - sjá uthlutadVerkefniFyrirNotanda)
-  const [snap, eldriSnap, yfirlit, svaradIds] = await Promise.all([
-    getDocs(erAdminNotandi ? collection(db, "verkefni") : query(collection(db, "verkefni"), where("active", "==", true))),
-    erAdminNotandi ? Promise.resolve({ docs: [] }) : getDocs(query(collection(db, "verkefni"), where("active", "==", false))).catch(() => ({ docs: [] })),
+  const [snap, yfirlit, svaradIds] = await Promise.all([
+    saekjaVerkefnayfirlit(),
     saekjaSpurningaYfirlit().then(Object.entries),
     saekjaSvaradIds(),
     saekjaGlaerusafnYfirlit().catch(() => null)
@@ -3254,7 +3254,7 @@ async function hladaVerkefnaListi() {
   const virk = [];
   const bankar = [];
   const eldri = [];
-  [...snap.docs, ...eldriSnap.docs].forEach((vDoc) => {
+  snap.docs.forEach((vDoc) => {
     const verkefni = vDoc.data();
     if (!synilegtNotanda(verkefni)) return;
     // Spurningar úr glærusöfnum (gs-<slug>) birtast aðeins ef nemandinn velur þær (Glærur sem ég valdi / hraðapakki)
@@ -3301,6 +3301,60 @@ async function hladaVerkefnaListi() {
 }
 
 let pptxIframe = null;
+
+// Öll verkefni án glærutexta, í einu litlu skjali (sjá js/verkefnayfirlit.js). Skilar { docs: [{ id, data() }] } svo
+// kóðinn sem notar það sé eins og fyrir getDocs. Verkefni sem skriftur bjuggu til eftir síðustu heildarsamstillingu eru
+// sótt sérstaklega. Köll innan 20 sek. (Heim og Verkefni hlaðast samtímis) deila einum lestri.
+const VERKEFNAYFIRLIT_MS = 20 * 1000;
+let verkefnayfirlitMinni = null;
+function saekjaVerkefnayfirlit() {
+  if (verkefnayfirlitMinni && Date.now() - verkefnayfirlitMinni.t < VERKEFNAYFIRLIT_MS) return verkefnayfirlitMinni.lofordi;
+  const lofordi = lesaVerkefnayfirlit();
+  verkefnayfirlitMinni = { t: Date.now(), lofordi };
+  lofordi.catch(() => (verkefnayfirlitMinni = null));
+  return lofordi;
+}
+async function lesaVerkefnayfirlit() {
+  const skjol = new Map();
+  try {
+    const snap = await getDoc(doc(db, "meta", "verkefnayfirlit"));
+    if (snap.exists()) {
+      const { v, alltAt } = snap.data();
+      Object.entries(v || {}).forEach(([id, texti]) => skjol.set(id, vekjaVerkefni(texti)));
+      const fra = Timestamp.fromMillis((alltAt?.toMillis?.() || 0) - 10 * 60 * 1000);
+      const ny = await getDocs(query(collection(db, "verkefni"), where("createdAt", ">", fra)));
+      ny.forEach((d) => skjol.set(d.id, anGlaera(d.data())));
+    }
+  } catch (villa) {
+    console.warn("Verkefnayfirlit", villa);
+    skjol.clear();
+  }
+  // Yfirlitið er ekki til ennþá (eða óinnskráður gestur, sem má ekki lesa meta) - lesa verkefnin sjálf.
+  if (!skjol.size) (await getDocs(collection(db, "verkefni"))).forEach((d) => skjol.set(d.id, anGlaera(d.data())));
+  // Sama röð og getDocs skilar (eftir ID).
+  const docs = [...skjol].sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, gogn]) => ({ id, data: () => gogn }));
+  return { docs };
+}
+
+// Verkefni úr yfirlitinu hafa ekki glærutextann - hann er sóttur þegar verkefnið er opnað.
+let saekiGlaerur = false;
+async function opnaVerkefniMedGlaerum(verkefniId, verkefni) {
+  if (erProfVerkefni(verkefni) || !vantarGlaerur(verkefni)) return opnaVerkefni(verkefniId, verkefni);
+  if (saekiGlaerur) return;
+  saekiGlaerur = true;
+  document.body.style.cursor = "progress";
+  try {
+    const snap = await getDoc(doc(db, "verkefni", verkefniId));
+    if (!snap.exists()) throw new Error("Verkefni fannst ekki");
+    opnaVerkefni(verkefniId, snap.data());
+  } catch (villa) {
+    console.error(villa);
+    alert("Tókst ekki að sækja glærurnar. Reyndu aftur.");
+  } finally {
+    saekiGlaerur = false;
+    document.body.style.cursor = "";
+  }
+}
 
 function opnaVerkefni(verkefniId, verkefni) {
   glaerusafnOpid = null;
@@ -4274,7 +4328,7 @@ async function hladaSpurningum(hoppaIOsvaradar = false) {
   }
   if (valdVerkefniErHrada && notandi && !erAdminNotandi) {
     await saekjaGlaerusafnYfirlit().catch(() => null);
-    const verkefnaSnap = await getDocs(query(collection(db, "verkefni"), where("active", "==", true)));
+    const verkefnaSnap = await saekjaVerkefnayfirlit();
     const aukaVerkefniIds = uthlutadVerkefniFyrirNotanda(verkefnaSnap.docs).map((d) => d.id);
     if (aukaVerkefniIds.length > 0) {
       const aukaSpurningar = await Promise.all(aukaVerkefniIds.map((vid) => saekjaVirkarVerkefnis(vid)));
@@ -4713,6 +4767,7 @@ async function svaraEndurtekningu(questionId, hraSvar, form, nidurstada, spurnin
     nidurstada.classList.add("rangt");
     skraEndurtekningu(questionId);
   }
+  form.classList.add("svarad");
   birtaSpurningamynd(form.closest(".spurning-kort"), spurning);
   hladaMinumStodum();
   valkostir.eftirLokid?.();
@@ -4820,11 +4875,12 @@ function byggjaSpurningaKort(questionId, spurning, buidSvarad, valkostir = {}) {
   }
 
   const form = document.createElement("form");
-  form.className = "svar-form";
+  form.className = "svar-form" + (buidSvarad ? " svarad" : "");
 
   const innslattur = document.createElement("input");
   innslattur.type = "text";
   innslattur.placeholder = "Svarið þitt…";
+  innslattur.setAttribute("aria-label", "Svarið þitt");
   innslattur.autocomplete = "off";
   innslattur.disabled = buidSvarad;
   innslattur.required = true;
@@ -4971,6 +5027,7 @@ async function svaraSpurningu(questionId, hraSvar, korti, form, nidurstada, aefi
   }
 
   korti.classList.add("svarad");
+  form.classList.add("svarad"); // felur "Svara"/"Pass" (sjá css) svo "Næsta" færist ofar
   svaradIdSett.add(questionId);
 
   // Allar spurningar prófsins svaraðar - viðvörunin í beforeunload á ekki

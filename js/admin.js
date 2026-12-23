@@ -1,6 +1,7 @@
 import { db } from "./firebase-config.js";
 import { vaktaInnskraningu, skraUt } from "./auth.js";
 import { samraema, erSvarRett } from "./yfirferd.js";
+import { pakkaVerkefni } from "./verkefnayfirlit.js";
 import { samstillaSpurningasafn, spurningaSnap, svaraSnap, merkjaBreyttar, spurningaIdUrSlod, hreinsaSpurningasafn } from "./spurningaGeymsla.js";
 import {
   collection,
@@ -20,6 +21,7 @@ import {
   arrayUnion,
   arrayRemove,
   deleteField,
+  FieldPath,
   increment,
   serverTimestamp,
   Timestamp,
@@ -30,9 +32,52 @@ import {
 // Skrifhjúpar: hver skrifaðgerð á questions/ID eða answers/ID er skráð í meta/spurningaBreytingar svo
 // allir vafrar admin (líka á öðrum tækjum) sæki þá spurningu aftur - og ekkert annað.
 function merkjaEf(ref) {
+  merkjaVerkefniBreytt(ref);
   const id = spurningaIdUrSlod(ref?.path);
   return id ? merkjaBreyttar([id]) : undefined;
 }
+
+// --- Verkefnayfirlit nemenda (meta/verkefnayfirlit, sjá js/verkefnayfirlit.js) ---
+// Hver skrifaðgerð á verkefni/ID uppfærir það verkefni í yfirlitinu. Skrifað er með _updateDoc beint.
+const verkefnayfirlitRef = () => doc(db, "meta", "verkefnayfirlit");
+const breyttVerkefni = new Set();
+let verkefnayfirlitTimi = null;
+function merkjaVerkefniBreytt(ref) {
+  const m = /^verkefni\/([^/]+)$/.exec(ref?.path || "");
+  if (!m) return;
+  breyttVerkefni.add(m[1]);
+  clearTimeout(verkefnayfirlitTimi);
+  verkefnayfirlitTimi = setTimeout(uppfaeraVerkefnayfirlit, 300);
+}
+async function uppfaeraVerkefnayfirlit() {
+  const ids = [...breyttVerkefni];
+  breyttVerkefni.clear();
+  try {
+    const skjol = await Promise.all(ids.map((id) => getDoc(doc(db, "verkefni", id))));
+    const reitir = skjol.flatMap((d, i) => [new FieldPath("v", ids[i]), d.exists() ? pakkaVerkefni(d.data()) : deleteField()]);
+    if (reitir.length) await _updateDoc(verkefnayfirlitRef(), ...reitir);
+  } catch (villa) {
+    // Skjalið er ekki til ennþá, eða netvilla - samstillaVerkefnayfirlit lagar það við næstu hleðslu.
+    console.warn("Verkefnayfirlit", villa);
+  }
+}
+// Við hleðslu stjórnborðsins: ber yfirlitið saman við raunverulegu verkefnin og endurskrifar það ef eitthvað vantar.
+async function samstillaVerkefnayfirlit() {
+  try {
+    const [snap, yfirlitSnap] = await Promise.all([lesaSafn("verkefni"), getDoc(verkefnayfirlitRef())]);
+    const v = Object.fromEntries(snap.docs.map((d) => [d.id, pakkaVerkefni(d.data())]));
+    const gamalt = yfirlitSnap.exists() ? yfirlitSnap.data().v || {} : null;
+    const ids = Object.keys(v);
+    const eins = gamalt && ids.length === Object.keys(gamalt).length && ids.every((id) => gamalt[id] === v[id]);
+    // alltAt er endurnýjað daglega svo nemendur sæki ekki sífellt fleiri "ný" verkefni aukalega (sjá lesaVerkefnayfirlit).
+    const aldur = Date.now() - (yfirlitSnap.data()?.alltAt?.toMillis?.() || 0);
+    if (eins && aldur < 24 * 3600 * 1000) return;
+    await _setDoc(verkefnayfirlitRef(), { v, alltAt: serverTimestamp() });
+  } catch (villa) {
+    console.error("Tókst ekki að samstilla verkefnayfirlit", villa);
+  }
+}
+
 const setDoc = async (ref, ...r) => {
   const x = await _setDoc(ref, ...r);
   await merkjaEf(ref);
@@ -56,11 +101,13 @@ const addDoc = async (safn, ...r) => {
 function writeBatch(...a) {
   const b = _writeBatch(...a);
   const ids = [];
+  const verkefni = [];
   ["set", "update", "delete"].forEach((adferd) => {
     const upphafleg = b[adferd].bind(b);
     b[adferd] = (ref, ...r) => {
       const id = spurningaIdUrSlod(ref?.path);
       if (id) ids.push(id);
+      if (/^verkefni\/[^/]+$/.test(ref?.path || "")) verkefni.push(ref);
       upphafleg(ref, ...r);
       return b;
     };
@@ -68,6 +115,7 @@ function writeBatch(...a) {
   const commit = b.commit.bind(b);
   b.commit = async () => {
     const x = await commit();
+    verkefni.forEach(merkjaVerkefniBreytt);
     await merkjaBreyttar(ids);
     return x;
   };
@@ -280,7 +328,8 @@ async function hladaAllt(sjalfvirkt = false) {
       sidaVerkefniOpin() || spurningayfirlitHladid ? hladaSpurningayfirlit() : Promise.resolve(),
       hladaGraenadeildarAefingar(),
       hladaSerflokkar(),
-      samstillaSpurningayfirlit()
+      samstillaSpurningayfirlit(),
+      samstillaVerkefnayfirlit()
     ]);
   } finally {
     deiltLestur = null;
