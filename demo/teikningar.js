@@ -6,6 +6,10 @@ export const geislar = (cx, cy, r, n, lit) => { let s = ""; for (let i = 0; i < 
 const alda = (y, h, lit, fasi = 0) => { let d = `M-60 ${y + 60}V${y}`; for (let x = -60; x < 280; x += 40) d += `q10 ${-h} 20 0t20 0`; return `<path d="${d}V${y + 60}z" fill="${lit}" class="alda" style="animation-delay:${fasi}s"/>`; };
 
 export const LIST = {
+  app: {
+    bak: `<g class="sol">${geislar(100, 112, 240, 16, "#0c6470")}</g>${rasti(8, 146, 184, 70, "#0b4f59")}`,
+    ut: `<g class="siminn"><rect x="54" y="12" width="92" height="186" rx="19" fill="${B}" stroke="${V}" stroke-width="7"/><rect x="64" y="28" width="72" height="146" rx="6" fill="#12823f"/><path d="M88 20h24" stroke="${V}" stroke-width="4" stroke-linecap="round"/><g transform="translate(47 38) scale(1.65)"><g fill="${G}"><path d="M24 16h16v14a8 8 0 0 1-16 0z"/><path d="M24 18h-6a2 2 0 0 0-2 2v2c0 4 3 7 7 7.600v-3.100c-2-.5-3.500-2.300-3.500-4.500v-1h4.500z"/><path d="M40 18h6a2 2 0 0 1 2 2v2c0 4-3 7-7 7.600v-3.100c2-.5 3.500-2.300 3.500-4.500v-1h-4.500z"/><path d="M29 38h6v6h-6zM23 46h18v4H23z"/></g></g><rect x="74" y="136" width="52" height="24" rx="8" fill="${G}"/><path d="M100 141v11m-6-5 6 6 6-6" fill="none" stroke="${B}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`
+  },
   hradi: {
     bak: `<g class="sol">${geislar(100, 108, 240, 16, "#3a3222")}</g>${rasti(8, 140, 184, 76, "#4d4022")}`,
     ut: `<g class="elding"><path d="M122-2 40 116h50L66 212 168 82h-56z" fill="${V}" stroke="${V}" stroke-width="13" stroke-linejoin="round"/><path d="M122-2 40 116h50L66 212 168 82h-56z" fill="${G}"/><path d="M122-2 40 116h22L122-2z" fill="#ffe58a"/><path d="M168 82 66 212l16-66z" fill="#e79a00"/></g>`

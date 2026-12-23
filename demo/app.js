@@ -1,4 +1,5 @@
 // Appið: setja síðuna upp á síma eða tölvu, og tilkynningar.
+import { LIST } from "./teikningar.js";
 import { PUSH_LYKILL, SENDINGARSLOD } from "./stillingar.js";
 const syni = !!window.DEMO_PAKKI, rammi = window.top !== window.self;
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -9,6 +10,8 @@ const merkid = "1" + PUSH_LYKILL;
 const kveikt = () => { try { return localStorage.getItem("gb-tilkynningar") === merkid; } catch { return false; } }, muna = (a) => { try { a ? localStorage.setItem("gb-tilkynningar", merkid) : localStorage.removeItem("gb-tilkynningar"); } catch { /* skiptir ekki máli */ } };
 
 let bod = null, uppfaera = () => {}, skraning = null;
+// Spilið á forsíðunni: sést þangað til appið er sett upp eða spilið er tekið af
+export async function saekjaApp(fara) { if (!bod) return fara("app"); bod.prompt(); await bod.userChoice; bod = null; uppfaera(); }
 export function raesaAppid(endurteikna, fara) {
   uppfaera = endurteikna; if (syni) return;
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); bod = e; uppfaera(); });
@@ -32,7 +35,8 @@ function tilkynningar() {
   if (Notification.permission === "granted" && kveikt()) return `<p>Kveikt er á tilkynningum í þessu tæki.</p><div class="tvo"><button class="gera" data-app="profa">Prófa</button><button class="gera" data-app="slokkva">Slökkva</button></div>${tilbuid ? "" : '<p class="smaletur">Sendingar frá þjálfaranum eru ekki tengdar enn.</p>'}`;
   return `<p>Fáðu að vita þegar þjálfarinn sendir skilaboð.</p><button class="takki" data-app="kveikja">Kveikja á tilkynningum</button>`;
 }
-export const appsida = () => `<h1>Appið</h1><div class="appnet"><article class="spj appkort"><img src="${syni ? window.DEMO_PAKKI.myndir["ikon"] || "" : "ikon/ikon.svg"}" alt="" width="96" height="96"><div><h2>Sækja appið</h2>${uppsetning()}</div></article><article class="spj appkort"><div><h2>Tilkynningar</h2>${tilkynningar()}</div></article></div>`;
+const SIMI = '<svg viewBox="40 0 120 210" aria-hidden="true">' + LIST.app.ut + "</svg>", BJALLA = '<svg viewBox="0 0 120 120" aria-hidden="true"><g class="bjallan"><path d="M60 8a9 9 0 0 1 9 9c15 4 24 17 24 33v22l11 15H16l11-15V50c0-16 9-29 24-33a9 9 0 0 1 9-9z" fill="#ffcb1f" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M46 96a14 14 0 0 0 28 0z" fill="#fff"/></g></svg>';
+export const appsida = () => `<h1>Appið</h1><div class="appnet"><article class="sp appspil" style="--c:#0a7280"><div class="fr">${SIMI}<h2 class="L">Sækja appið</h2>${uppsetning()}</div></article><article class="sp appspil" style="--c:#7a2f9e"><div class="fr">${BJALLA}<h2 class="L">Tilkynningar</h2>${tilkynningar()}</div></article></div>`;
 
 /* ---------- Tækið skráð svo þjálfarinn geti sent ---------- */
 // Einu skrifin: tækið sett á eigið notandaskjal, users/{uid}.tilkynningar.{lykill} = { token, timi }.

@@ -2,7 +2,7 @@
 // aldrei gagnagrunninn nema þjálfarinn sé innskráður, og þá er aðeins lesið (sjá alvoru.js). Framvinda, höndin og
 // glósur eru geymd í vafranum.
 import { samraema, erSvarRett } from "../js/yfirferd.js";
-import { reiknaHond } from "./tillogur.js";
+import { reiknaHond, thrjuSpil } from "./tillogur.js";
 import { FJOLDI, FAERRI } from "./fjoldi.js";
 import { hreinarGlaerur } from "./glaerur.js";
 
@@ -11,10 +11,11 @@ export const myndaslod = (s) => (!s ? "" : /^https?:/.test(s) ? s : pakki ? pakk
 const saekja = async (slod) => { if (pakki) return pakki.skrar[slod]; const s = await fetch("../" + slod); if (!s.ok) throw new Error(s.status); return slod.endsWith(".html") ? s.text() : s.json(); };
 
 /* ---------- Geymsla í vafranum ---------- */
-const LYKILL = "gb-demo-spilin2", UPPHAF = ["eldfjoll", "borgir-a-nordurlondum", "fraeg-skip", "fraegar-bryr", "fraegir-bilar", "hvalir-vid-island", "ostar", "hljodfaeri-sinfo"];
-const nytt = () => ({ hond: [...UPPHAF], hradi: [...UPPHAF], nem: { Anna: ["fraeg-skip"], Birkir: ["hvalir-vid-island"], Sunna: [] }, ytt: [], prof: {}, profBuin: [], virkni: {}, aef: null, aefSaga: [], unnid: {}, svorud: 0, rett: 0, missti: [], glosur: "", sed: [], stjornur: {}, tek: [], lestur: "glaerur" });
+const LYKILL = "gb-demo-spilin2", GAMLAR = ["eldfjoll", "borgir-a-nordurlondum", "fraeg-skip", "fraegar-bryr", "fraegir-bilar", "hvalir-vid-island", "ostar", "hljodfaeri-sinfo"], UPPHAF = GAMLAR.slice(0, 2);
+const nytt = () => ({ hond: [...UPPHAF], hradi: [...GAMLAR], falin: {}, nem: { Anna: ["fraeg-skip"], Birkir: ["hvalir-vid-island"], Sunna: [] }, ytt: [], prof: {}, profBuin: [], virkni: {}, aef: null, aefSaga: [], unnid: {}, svorud: 0, rett: 0, missti: [], glosur: "", sed: [], stjornur: {}, tek: [], lestur: "glaerur" });
 export let stada = nytt();
 try { stada = { ...stada, ...JSON.parse(localStorage.getItem(LYKILL) || "{}") }; } catch { /* byrjað upp á nýtt */ }
+if (JSON.stringify(stada.hond) === JSON.stringify(GAMLAR)) stada.hond = [...UPPHAF]; // höndin byrjaði áður á átta spilum
 export const vista = () => { try { localStorage.setItem(LYKILL, JSON.stringify(stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };
 export const nullstilla = () => { stada = nytt(); vista(); };
 
@@ -22,7 +23,8 @@ export const nullstilla = () => { stada = nytt(); vista(); };
 let yfirlit; const stokkar = new Map();
 export const hladaYfirlit = async () => (yfirlit ??= (await saekja("data/glaerusafn/index.json")).stokkar);
 export const HRADI = { slug: "hradapakki", titill: "Hraðapakki", flokkur: "Hraðapakki" };
-export const safnid = (slug) => slug === HRADI.slug ? HRADI : yfirlit.find((s) => s.slug === slug) || alvoru?.aukasofn.find((s) => s.slug === slug);
+export const APPSPIL = { slug: "app", titill: "Sækja appið", flokkur: "Appið" };
+export const safnid = (slug) => slug === HRADI.slug ? HRADI : slug === "app" ? APPSPIL : yfirlit.find((s) => s.slug === slug) || alvoru?.aukasofn.find((s) => s.slug === slug);
 
 /* ---------- Alvöru gögn, aðeins lesin ---------- */
 export let alvoru = null;
@@ -101,8 +103,12 @@ export const nemandi = (id) => nemendur().find((n) => n.id === id);
 export const setjaUthlutun = (id, l) => { if (alvoru) nemandi(id).uthlutad = l; else { stada.nem[id] = l; vista(); } };
 const oll = () => [...yfirlit, ...(alvoru?.aukasofn || [])].map((s) => ({ ...s, alls: alvoru?.spurningar(s.slug).length || (alvoru ? 0 : FJOLDI[s.slug] || 0) }));
 export function hondFyrir(id = "") {
-  if (id) { const n = nemandi(id); return n ? reiknaHond({ sofn: oll(), virkni: n.virkni, valin: n.valin, uthlutad: n.uthlutad }) : []; }
+  if (id) { const n = nemandi(id); return n ? thrjuSpil(reiknaHond({ sofn: oll(), virkni: n.virkni, valin: n.valin, uthlutad: n.uthlutad }), { eigin: n.uthlutad }) : []; }
   const virkni = Object.fromEntries(Object.entries(stada.virkni).map(([s, v]) => { const l = Object.values(v.svor || {}); return [s, { svarad: l.length, rett: l.filter(Boolean).length, sidast: v.sidast, opnad: v.opnad, lengst: v.lengst, af: v.af, lesid: v.lesid, nyleg: l.length }]; }));
   const sofn = oll().map((s) => ({ ...s, alls: s.alls || FJOLDI[s.slug] || 0 })), h = reiknaHond({ sofn, virkni, valin: Object.fromEntries(stada.hond.map((s) => [s, true])), fjoldi: stada.hond.length + 3, ny: Object.keys(stada.virkni).length ? 2 : 0 });
-  return Object.keys(stada.virkni).length ? h : stada.hond.map((slug) => ({ slug, tegund: "valid", astaeda: "" }));
+  return thrjuSpil(Object.keys(stada.virkni).length ? h : stada.hond.map((slug) => ({ slug, tegund: "valid", astaeda: "" })), { eigin: stada.hond, falin: stada.falin });
 }
+
+// Taka spil af forsíðunni og setja það aftur á
+export function takaAf(slug) { const i = stada.hond.indexOf(slug), adur = [...stada.hond]; if (i >= 0) stada.hond.splice(i, 1); stada.falin[slug] = Date.now(); vista(); return () => { stada.hond = adur; delete stada.falin[slug]; vista(); }; }
+export function setjaAftur(slug) { delete stada.falin[slug]; vista(); }
