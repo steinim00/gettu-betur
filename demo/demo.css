@@ -96,8 +96,6 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 #urslit .L{font-size:33px;margin-top:2px}
 #urslit.rett>div{background:var(--gult)}
 #urslit .takki{background:var(--blek);color:#fff;box-shadow:0 6px 0 rgb(0 0 0/.35)}
-#skraut{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden}
-#skraut svg{position:absolute;left:0;top:0;width:26px;height:26px}
 #spurning :focus-visible{outline-color:var(--gult)}#spurning .takki:focus-visible{outline-color:#fff}
 @media (max-height:568px) and (min-width:600px){
  #heim .haus{display:none}#heim h1{position:absolute;margin:14px 24px;font-size:30px;text-align:left}
@@ -329,3 +327,15 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .muta .kross,.muta[aria-pressed=true] .bylgjur{display:none}.muta[aria-pressed=true] .kross{display:inline}@media(hover:hover){.muta:hover{background:rgb(0 0 0/.18)}}
 .haus .merki{margin-right:auto}.haus .muta{margin-left:6px}.uppi #aftur{margin-right:auto}.uppi .muta{margin-right:10px}
 @media(max-width:759px){.leit{grid-template-columns:minmax(0,1fr)}.hak{white-space:normal}}
+
+/* ===== Forsíðustikan: spurningar eða lesefni úr spilinu sem er valið ===== */
+.val{display:flex;gap:12px}.val .takki{flex:1 1 0;padding:0 14px;white-space:nowrap}.takki.ljos{background:#fff;box-shadow:0 6px 0 #a9a49a}.takki.ljos:active{box-shadow:0 1px 0 #a9a49a}
+.aukaval{display:flex;justify-content:center;gap:28px;font-size:17px}.aukaval .textatakki{min-height:44px}.barinn{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.barinn{grid-template-columns:1fr minmax(0,500px) 1fr;gap:6px 24px;padding:20px 60px 10px}.tolur>:first-child{grid-column:1;grid-row:1/3;align-self:center}.val{grid-column:2;grid-row:1}.aukaval{grid-column:2;grid-row:2}.tolur>:last-child{grid-column:3;grid-row:1/3;align-self:center}}
+@media(max-height:568px) and (min-width:600px){.barinn{grid-template-columns:auto minmax(0,1fr) auto auto;padding:8px 24px;gap:0 20px}.tolur>:first-child{grid-column:1;grid-row:1}.aukaval{grid-column:3;grid-row:1;gap:16px}.tolur>:last-child{grid-column:4;grid-row:1}}
+/* ===== Engar hreyfingar í spurningum ===== */
+#spurning,#spurning *{animation:none!important;transition:none!important}
+#aftur{display:flex;align-items:center;gap:9px;padding:0 16px!important;border:2px solid #fff!important;border-radius:12px;font-weight:800}
+.tilbaka{display:flex;align-items:center;gap:9px}.takki.litill{min-height:46px;padding:0 20px;font-size:20px;box-shadow:0 4px 0 #b98700}
+#app[data-sida=heim] #skilabod{bottom:210px}@media(min-width:760px){#app[data-sida=heim] #skilabod{bottom:156px}}@media(max-height:568px) and (min-width:600px){#app[data-sida=heim] #skilabod{bottom:84px}}
+.aukaval .textatakki{white-space:nowrap}@media(max-width:759px){.aukaval{gap:20px;font-size:16px}.adgerdir{gap:8px}.adgerdir .lina-takki,.adgerdir .takki.litill{padding:0 14px;font-size:16px}.adgerdir .takki.litill{font-size:18px}}

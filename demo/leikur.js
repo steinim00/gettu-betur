@@ -1,4 +1,4 @@
-// Leikurinn sjálfur: hönd með spilum á fjöðrum, spil sem verður að spurningu, stimpill og skraut.
+// Leikurinn sjálfur: hönd með spilum á fjöðrum, og spurningar. Forsíðan hreyfist, en engar hreyfingar eru á meðan spurningum er svarað.
 import { LIST, ros, geislar } from "./teikningar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
@@ -78,7 +78,10 @@ function rada() {
 }
 const fyrirsogn = () => (sem.id ? `Dragðu spil, ${nemandi(sem.id)?.nafn}` : "Dragðu spil");
 const titill = (t) => ($("fyrirsogn").textContent = t);
-const merkja = () => { spil.forEach((p, i) => p.e.classList.toggle("valid", i === valid && ham === "hond")); app.classList.toggle("oll", ham === "oll"); $("astaeda").textContent = (ham === "hond" && spil[valid]?.astaeda) || "\u00a0"; };
+// Takkarnir neðst eiga við spilið sem er valið: svara spurningum eða lesa glærurnar
+const barval = () => { const s = spil[valid]?.s; $("heim").querySelector(".val").hidden = ham === "oll" || !s; if (!s) return; $("opna").textContent = s.slug === "app" ? "Sækja appið" : "Spurningar"; $("lesa").hidden = s.slug === "app" || s.slug === "hradapakki"; };
+const lesaSpil = (p) => { hljod("spil"); location.hash = "glaerur/" + p.s.slug; };
+const merkja = () => { spil.forEach((p, i) => p.e.classList.toggle("valid", i === valid && ham === "hond")); app.classList.toggle("oll", ham === "oll"); $("astaeda").textContent = (ham === "hond" && spil[valid]?.astaeda) || "\u00a0"; barval(); };
 const velja = (i, hljott) => { i = Math.max(0, Math.min(spil.length - 1, i)); if (i !== valid && !hljott) hljod("spil"); valid = flot = i; merkja(); rada(); };
 const tolur = () => { $("unnin").textContent = $("unninq").textContent = unninAlls(); $("prosent").textContent = stada.svorud ? Math.round((stada.rett / stada.svorud) * 100) + "%" : "–"; };
 
@@ -114,7 +117,7 @@ const lokaVali = () => { spilval.hidden = true; valspil = null; };
 function opnaVal(p, x, y) {
   if (ham !== "hond" && ham !== "oll") return; if (sem.id) return skilabod("Nemandinn ræður sinni forsíðu. Þú festir og tekur af í Úthluta.");
   clearTimeout(halda); if (haldid) hond.dataset.faert = 1; haldid = null; if (ham === "hond") velja(spil.indexOf(p), true); valspil = p;
-  spilval.innerHTML = `<button role="menuitem" data-val="opna">${p.s.slug === "app" ? "Sækja appið" : "Spila"}</button><button role="menuitem" data-val="af">Taka af forsíðunni</button>`; spilval.hidden = false; hljod("spil");
+  spilval.innerHTML = `<button role="menuitem" data-val="opna">${p.s.slug === "app" ? "Sækja appið" : "Spurningar"}</button>${["app", "hradapakki"].includes(p.s.slug) ? "" : '<button role="menuitem" data-val="lesa">Lesefni</button>'}<button role="menuitem" data-val="af">Taka af forsíðunni</button>`; spilval.hidden = false; hljod("spil");
   const r = app.getBoundingClientRect(), b = spilval.getBoundingClientRect(); spilval.style.left = Math.max(10, Math.min(r.width - b.width - 10, x - r.left)) + "px"; spilval.style.top = Math.max(10, Math.min(r.height - b.height - 10, y - r.top)) + "px"; spilval.querySelector("[data-val=af]").focus({ preventScroll: true });
 }
 async function takaSpilAf(p) {
@@ -123,7 +126,7 @@ async function takaSpilAf(p) {
   skilabod(`Tekið af: ${p.s.titill}`, "Hætta við", () => { aftur(); if (!$("heim").hidden && laus()) fyllaHond(); });
   await hreyfa(p.e, [{ transform: p.e.style.transform, opacity: 1 }, { transform: `translate(${p.x + 60}px,${H0 + 380}px) rotate(38deg) scale(${p.k})`, opacity: 1 }], { duration: 420, easing: "cubic-bezier(.5,-.3,.8,.6)", fill: "forwards" }); p.e.remove();
 }
-spilval.addEventListener("click", (e) => { const v = e.target.dataset.val, p = valspil; if (!v || !p) return; e.stopPropagation(); lokaVali(); v === "af" ? takaSpilAf(p) : spila([p.s.slug]); });
+spilval.addEventListener("click", (e) => { const v = e.target.dataset.val, p = valspil; if (!v || !p) return; e.stopPropagation(); lokaVali(); v === "af" ? takaSpilAf(p) : v === "lesa" ? lesaSpil(p) : spila([p.s.slug]); });
 hond.addEventListener("contextmenu", (e) => { const p = spil.find((x) => x.e === e.target.closest(".spil")); if (!p) return; e.preventDefault(); if (!spilval.hidden) return; const r = p.e.getBoundingClientRect(); opnaVal(p, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); });
 // iPhone sendir engan „contextmenu“ atburð, svo þar er talið hve lengi er haldið inni
 hond.addEventListener("pointerdown", (e) => { clearTimeout(halda); if (e.pointerType === "mouse") return; const p = spil.find((x) => x.e === e.target.closest(".spil")), { clientX: x, clientY: y } = e; if (p) halda = setTimeout(() => { if (haldid && !haldid.faert && spilval.hidden) opnaVal(p, x, y); }, 480); });
@@ -138,6 +141,8 @@ $("oll").onclick = () => { if (ham === "hond" && spil.length <= FAUM) { location
 
 const bida = (ms) => new Promise((r) => setTimeout(r, rolegt.matches ? 0 : ms));
 const hreyfa = (e, rammar, o) => (rolegt.matches ? Promise.resolve() : e.animate(rammar, { easing: "cubic-bezier(.2,.9,.3,1)", ...o }).finished);
+$("opna").onclick = () => ham === "hond" && spil[valid] && spila([spil[valid].s.slug]);
+$("lesa").onclick = () => ham === "hond" && spil[valid] && lesaSpil(spil[valid]);
 $("stokka").onclick = async () => {
   if (ham !== "hond" && ham !== "oll") return; lokaOllum(); ham = "stokka"; merkja(); titill("Stokka …");
   spil.forEach((p) => Object.assign(p.m, { x: B0 / 2, y: H0 * 0.45, r: (Math.random() - 0.5) * 9, f: 180, k: 1 })); hljod("spil"); await bida(480);
@@ -159,43 +164,35 @@ function fylla() {
 }
 const fokus = () => { if (matchMedia("(pointer:fine)").matches) $("svar").focus(); };
 export async function spila(slugs, nafn) {
-  if (ham !== "hond" && ham !== "oll") return; if (slugs[0] === "app") return saekjaApp((s) => (location.hash = s)); lokaOllum(); ham = "flug"; hljod("spil"); let allar; const hradi = slugs[0] === "hradapakki", spilid = slugs[0];
+  if (ham !== "hond" && ham !== "oll") return; if (slugs[0] === "app") return saekjaApp((s) => (location.hash = s)); lokaOllum(); ham = "flug"; hljod("spil"); let allar; const hradi = slugs[0] === "hradapakki";
   if (hradi) { slugs = [...new Set([...(alvoru ? ["hradapakki"] : []), ...(sem.id ? nemandi(sem.id).hradi : alvoru ? [] : stada.hradi)])]; if (!slugs.length) slugs = hondFyrir(sem.id).map((x) => x.slug); nafn = "Hraðapakki"; }
   try { allar = (await Promise.all(slugs.map(spurningar))).flat(); } catch { ham = "hond"; rada(); return skilabod("Náði ekki í spurningarnar. Athugaðu netið og reyndu aftur."); }
   if (!allar.length) { ham = "hond"; rada(); return skilabod(hradi ? "Hraðapakkinn er tómur. Settu söfn í hann í Glærum." : "Þetta safn hefur engar myndir til að spyrja um."); }
-  rod = umferd(allar, hradi ? 25 : 10); nr = 0; fyrst = 0; sed = new Set(); fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; const p = spil.find((x) => x.s.slug === spilid);
-  if (p) { p.e.style.zIndex = 40; p.e.classList.add("valid"); spil.forEach((o) => { if (o !== p) o.m.y = H0 + 260; }); Object.assign(p.m, { x: B0 / 2, y: H0 * 0.42, r: 0, k: p.m.k * 1.16 }); await bida(380); }
-  const s = $("spurning"), r = p ? p.e.getBoundingClientRect() : { left: innerWidth / 2 - 60, top: innerHeight * 0.6, width: 120, height: 170 }, cx = r.left + r.width / 2, cy = r.top + r.height / 2; fylla(); tolur(); s.hidden = false; const ny = blad.getBoundingClientRect();
-  hreyfa(s, [{ clipPath: `circle(${r.width * 0.4}px at ${cx}px ${cy}px)` }, { clipPath: `circle(150vmax at ${cx}px ${cy}px)` }], { duration: 620, easing: "cubic-bezier(.5,0,.3,1)" });
-  hreyfa(blad, [{ transform: `translate(${cx - ny.left - ny.width / 2}px,${cy - ny.top - ny.height / 2}px) scale(${r.width / ny.width},${r.height / ny.height}) rotateY(-90deg)` }, { transform: "rotateY(12deg) scale(1.03)", offset: 0.7 }, { transform: "none" }], { duration: 680 });
-  ham = "spurning"; await bida(640); fokus();
-}
-function skraut() {
-  if (rolegt.matches) return; const r = blad.getBoundingClientRect(), L = (["#ffcb1f", "#fff", "#f04a23", "#2350d8", "#19b37a", "#e5407f"]).filter((c) => c !== lit), form = [(c) => ros(13, 13, 13, c), (c) => `<rect x="5" y="2" width="16" height="22" rx="4" fill="${c}"/>`, (c) => `<circle cx="13" cy="13" r="9" fill="${c}"/>`];
-  for (let i = 0; i < 46; i++) { const e = document.createElementNS("http://www.w3.org/2000/svg", "svg"); e.setAttribute("viewBox", "0 0 26 26"); e.innerHTML = form[i % 3](L[i % L.length]); $("skraut").append(e); const a = Math.random() * 6.283, d = 130 + Math.random() * 230, x = r.left + r.width / 2, y = r.top + r.height * 0.42, dx = Math.cos(a) * d, dy = Math.sin(a) * d - 80, sn = (Math.random() - 0.5) * 900, k = 0.7 + Math.random() * 0.9;
-    e.animate([{ transform: `translate(${x}px,${y}px) scale(0)` }, { transform: `translate(${x + dx}px,${y + dy}px) rotate(${sn * 0.6}deg) scale(${k})`, offset: 0.35, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: `translate(${x + dx * 1.25}px,${innerHeight + 60}px) rotate(${sn}deg) scale(${k})` }], { duration: 1500 + Math.random() * 700, easing: "cubic-bezier(.1,.8,.3,1)" }).onfinish = () => e.remove(); }
+  rod = umferd(allar, hradi ? 25 : 10); nr = 0; fyrst = 0; sed = new Set(); fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; fylla(); tolur(); $("spurning").hidden = false; ham = "spurning";
+  try { history.pushState({ spurning: 1 }, ""); } catch { /* þá virkar bara Hætta-takkinn */ } // svo „til baka“ í símanum loki spurningunum en ekki síðunni
+  fokus();
 }
 function dama(rett, pass) {
   if ($("form").hidden) return; const q = rod[nr]; rettNuna = rett; $("svar").blur(); $("form").hidden = true; const u = $("urslit"), st = $("stimpill"); u.hidden = false; u.className = rett ? "rett" : "rangt"; $("dom").textContent = rett ? "Rétt svar" : pass ? "Rétt svar er" : "Rangt. Rétt svar er"; $("rettsvar").textContent = q.svar;
-  st.hidden = false; st.textContent = rett ? "Rétt!" : pass ? "Pass" : "Rangt"; st.style.color = rett ? "#0b7a4c" : pass ? "#1d1a16" : "#c62b24"; hreyfa(st, [{ transform: "scale(3.4)", opacity: 0 }, { transform: "scale(.88)", opacity: 1, offset: 0.6 }, { transform: "scale(1)" }], { duration: 330, easing: "ease-in" });
+  st.hidden = false; st.textContent = rett ? "Rétt!" : pass ? "Pass" : "Rangt"; st.style.color = rett ? "#0b7a4c" : pass ? "#1d1a16" : "#c62b24";
   // Teikningin stendur þangað til myndin er komin að fullu, svo spilið verði aldrei autt
   if (q.myndEftir && !q.mynd) saekjaMynd(q.myndEftir)?.klar.then((el) => { if (rod[nr] !== q || !$("form").hidden) return; el.alt = ""; $("mynd").innerHTML = q.heimild ? `<small>Mynd: ${hrein(q.heimild)}</small>` : ""; $("mynd").prepend(el); blad.classList.remove("an"); }, () => {});
   if (rett && !sed.has(q.id)) fyrst++; sed.add(q.id); skra(q, rett);
-  if (rett) { setTimeout(skraut, 170); navigator.vibrate?.(20); hreyfa(blad, [{ transform: "none" }, { transform: "scale(.94) rotate(-1.5deg)", offset: 0.45 }, { transform: "scale(1.04) rotate(1deg)", offset: 0.7 }, { transform: "none" }], { duration: 520 }); }
-  else { rod.splice(Math.min(rod.length, nr + 16 + Math.floor(Math.random() * 6)), 0, q); hreyfa(blad, [0, -12, 11, -8, 6, 0].map((x) => ({ transform: `translateX(${x}px) rotate(${x / 5}deg)` })), { duration: 420, delay: 160 }); }
+  if (!rett) rod.splice(Math.min(rod.length, nr + 16 + Math.floor(Math.random() * 6)), 0, q);
   hljod(rett ? "rett" : "rangt"); $("naesta").textContent = nr + 1 >= rod.length ? "Klára" : "Næsta"; $("naesta").focus({ preventScroll: true });
 }
-async function naesta() {
-  if (ham !== "spurning") return; ham = "milli"; hljod("spil");
-  if (rettNuna) { const r = blad.getBoundingClientRect(), t = $("unninq").getBoundingClientRect(); await hreyfa(blad, [{ transform: "none" }, { transform: "translateY(24px) scale(.96) rotate(-3deg)", offset: 0.25 }, { transform: `translate(${t.left + t.width / 2 - r.left - r.width / 2}px,${t.top + t.height / 2 - r.top - r.height / 2}px) scale(.05) rotate(40deg)` }], { duration: 520, easing: "cubic-bezier(.5,0,.6,1)" }); tolur(); hreyfa($("unninq"), [{ transform: "scale(1)" }, { transform: "scale(1.7)" }, { transform: "scale(1)" }], { duration: 380 }); }
-  else { await hreyfa(blad, [{ transform: "none" }, { transform: "translateX(96%) rotate(12deg)" }], { duration: 300 }); blad.style.zIndex = -1; await hreyfa(blad, [{ transform: "translateX(96%) rotate(12deg)" }, { transform: "rotate(4deg) scale(.97)" }], { duration: 280 }); blad.style.zIndex = ""; }
+function naesta() {
+  if (ham !== "spurning") return; hljod("spil"); tolur();
   if (++nr >= rod.length) return heimAftur(true);
-  fylla(); hreyfa(blad, [{ transform: "rotate(-4deg) rotateY(-88deg)" }, { transform: "rotateY(10deg) scale(1.03)", offset: 0.65 }, { transform: "none" }], { duration: 480 }); ham = "spurning"; fokus();
+  fylla(); fokus();
 }
-async function heimAftur(buid) {
-  ham = "milli"; tolur(); spil.forEach((p) => Object.assign(p, { x: B0 / 2, y: H0 + 260, f: 180 })); await hreyfa($("spurning"), [{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 380, easing: "cubic-bezier(.6,0,.8,.4)" }); $("spurning").hidden = true; ham = "hond"; velja(valid, true); titill(fyrirsogn());
-  if (buid) skilabod(`${heiti}: ${fyrst} af ${fjoldi} rétt í fyrstu tilraun`);
+function heimAftur(buid) {
+  tolur(); $("svar").blur(); $("spurning").hidden = true; ham = "hond"; velja(valid, true); titill(fyrirsogn());
+  if (history.state?.spurning) history.back();
+  if (buid) skilabod(`${heiti}: ${fyrst} af ${fjoldi} rétt í fyrstu tilraun`); else if (sed.size) skilabod(`${heiti}: svörin þín eru geymd`);
 }
+addEventListener("popstate", () => { if (ham === "spurning" && !history.state?.spurning) heimAftur(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && ham === "spurning") heimAftur(); });
 $("form").onsubmit = (e) => { e.preventDefault(); const s = $("svar").value; if (s.trim()) dama(erRett(s, rod[nr])); };
 $("pass").onclick = () => dama(false, true); $("naesta").onclick = naesta; $("aftur").onclick = () => ham === "spurning" && heimAftur();
 
