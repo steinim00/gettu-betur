@@ -1,5 +1,5 @@
 // Gögn demósins. Les sömu opnu skrár og síðan sjálf (glærusöfn, bíólisti, hver-er.html) og snertir
-// aldrei Firebase: framvinda, kassinn og glósur eru aðeins geymd í vafranum.
+// aldrei Firebase: framvinda, höndin og glósur eru aðeins geymd í vafranum.
 import { samraema, erSvarRett } from "../js/yfirferd.js";
 
 const pakki = window.DEMO_PAKKI; // aðeins til í sýnishorni utan síðunnar
@@ -7,8 +7,8 @@ export const myndaslod = (s) => (pakki ? pakki.myndir[s] || "" : "../" + s.split
 const saekja = async (slod) => { if (pakki) return pakki.skrar[slod]; const s = await fetch("../" + slod); if (!s.ok) throw new Error(s.status); return slod.endsWith(".html") ? s.text() : s.json(); };
 
 /* ---------- Geymsla í vafranum ---------- */
-const LYKILL = "gb-demo-kassinn", UPPHAF = ["eldfjoll", "borgir-a-nordurlondum", "fraeg-skip", "fraegar-bryr", "fraegir-bilar", "hvalir-vid-island", "ostar", "hljodfaeri-sinfo"];
-const nytt = () => ({ kassi: [...UPPHAF], unnid: {}, svorud: 0, rett: 0, missti: [], glosur: "", sed: [], tek: [] });
+const LYKILL = "gb-demo-spilin", UPPHAF = ["eldfjoll", "borgir-a-nordurlondum", "fraeg-skip", "fraegar-bryr", "fraegir-bilar", "hvalir-vid-island", "ostar", "hljodfaeri-sinfo"];
+const nytt = () => ({ hond: [...UPPHAF], unnid: {}, svorud: 0, rett: 0, missti: [], glosur: "", sed: [], tek: [] });
 export let stada = nytt();
 try { stada = { ...stada, ...JSON.parse(localStorage.getItem(LYKILL) || "{}") }; } catch { /* byrjað upp á nýtt */ }
 export const vista = () => { try { localStorage.setItem(LYKILL, JSON.stringify(stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };
