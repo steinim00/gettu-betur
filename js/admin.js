@@ -2280,6 +2280,7 @@ async function hladaNotendayfirlit() {
       aminningFelld: notandi.aminningFelld || null,
       ahugavertSmellir: notandi.ahugavertSmellir || {},
       glaerurOpnad: notandi.glaerurOpnad || {},
+      glaeruLesid: notandi.glaeruLesid || {},
       flipar: notandi.flipar || {},
       verkefniOpnud: notandi.verkefniOpnud || {},
       spurningaOskir: notandi.spurningaOskir || {}
@@ -2454,7 +2455,7 @@ function byggjaVerkefnaOpnunYfirlit(verkefniOpnud) {
 
 // Glærur sem nemandinn hefur opnað (users/{uid}.glaerurOpnad, skráð í js/quiz.js): hve oft, hvenær síðast
 // og hve langt hann komst (lengsta glæra sem sást).
-function byggjaGlaeruYfirlit(glaerurOpnad) {
+function byggjaGlaeruYfirlit(glaerurOpnad, lesid = {}) {
   const kassi = document.createElement("div");
   kassi.className = "biolisti-admin";
   kassi.innerHTML = `<h4>📽 Glærur opnaðar</h4><div class="biolisti-admin-listi"></div>`;
@@ -2466,7 +2467,7 @@ function byggjaGlaeruYfirlit(glaerurOpnad) {
       el.className = "biolisti-admin-flis";
       const titill = notendaVerkefnaTitlar?.get?.(vid) || vid;
       const langt = g?.af ? ` · komst á glæru ${g.lengst || 0}/${g.af}` : "";
-      el.textContent = `${titill}: ×${g?.fjoldi || 0}${langt} · síðast ${formatDagsStutt(g?.sidast?.toMillis?.() ?? null)}`;
+      el.textContent = `${titill}: ×${g?.fjoldi || 0}${langt} · síðast ${formatDagsStutt(g?.sidast?.toMillis?.() ?? null)}${lesid[vid] ? " · ✓ merkt lesið" : ""}`;
       listi.appendChild(el);
     });
   return kassi;
@@ -2759,7 +2760,7 @@ function birtaNotendaRadir() {
     }
     if (Object.keys(r.flipar || {}).length > 0) sundurlidunTd.appendChild(byggjaFlipaYfirlit(r.flipar));
     if (Object.keys(r.verkefniOpnud || {}).length > 0) sundurlidunTd.appendChild(byggjaVerkefnaOpnunYfirlit(r.verkefniOpnud));
-    if (Object.keys(r.glaerurOpnad || {}).length > 0) sundurlidunTd.appendChild(byggjaGlaeruYfirlit(r.glaerurOpnad));
+    if (Object.keys(r.glaerurOpnad || {}).length > 0) sundurlidunTd.appendChild(byggjaGlaeruYfirlit(r.glaerurOpnad, r.glaeruLesid));
 
     const nyjustuSvor = byggjaNyjustuSvor(r.uid);
     sundurlidunTd.appendChild(nyjustuSvor.vefja);

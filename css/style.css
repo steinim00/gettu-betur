@@ -7395,3 +7395,11 @@ body.leshamur .glaerusafn-val-takki {
 .glaerusafn-val-takki.hrada {
   grid-column: 1 / -1;
 }
+
+/* Búin(n) að lesa: merking á lesefni (sjá .lesid-takki í js/quiz.js) */
+.smabtn.lesid-takki.lesid { background: #eef6e3; color: var(--litur-rett); border-color: currentColor; font-weight: 700; }
+.lesid-nedst { display: block; width: 100%; min-height: 48px; margin: 18px 0 12px; font-size: 1rem; }
+.lesid-nedst[hidden] { display: none; }
+.lesid-merki { align-self: flex-start; margin-top: 4px; }
+.vs-kort-haus .lesid-merki { margin-top: 0; }
+body.leshamur .lesid-takki { pointer-events: none; }
