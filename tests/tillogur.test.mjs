@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { reiknaHond } from "../demo/tillogur.js";
+import { reiknaHond, thrjuSpil } from "../demo/tillogur.js";
 import { draga, lesaSogu, FYRSTU } from "../demo/aefingaval.js";
 
 const nu = Date.UTC(2026, 11, 23), d = (n) => nu - n * 86400000;
@@ -67,4 +67,13 @@ test("titilglæra með skóla og ári er aldrei sýnd, í neinu glærusafni", ()
 test("safn sem nemandinn merkti lesið biður um spurningar, ekki meiri lestur", () => {
   const h = hond({ virkni: { f: { opnad: d(0), lengst: 12, af: 40, lesid: d(0) } } });
   assert.equal(h[0].slug, "f"); assert.match(h[0].astaeda, /spurningar eftir/);
+});
+
+test("forsíðan er tvö söfn og Hraðapakkinn, eigin spil sjást öll og það sem er tekið af kemur ekki aftur", () => {
+  const rod = ["a", "b", "c", "d"].map((slug) => ({ slug })), s = (x) => thrjuSpil(rod, { nu, ...x }).map((y) => y.slug);
+  assert.deepEqual(s({}), ["a", "b"]);
+  assert.deepEqual(s({ eigin: ["b", "c", "d"] }), ["b", "c", "d"]);
+  assert.deepEqual(s({ falin: { a: nu } }), ["b"], "plássið er autt samdægurs");
+  assert.deepEqual(s({ falin: { a: nu - 2 * 86400000 } }), ["b", "c"], "næsta dag kemur annað safn, ekki það sama");
+  assert.deepEqual(s({ falin: { app: nu, hradapakki: nu } }), ["a", "b"]);
 });

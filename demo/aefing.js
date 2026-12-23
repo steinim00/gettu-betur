@@ -1,5 +1,6 @@
 // Æfing, eins og á stjórnborðinu: draga hraðapakka, lesa langan lista upp, ýta á „Síðasta“ og fara svo yfir.
 import { stada, vista, alvoru, SYNI, biolisti, hverEr } from "./gogn.js";
+import { nemspil } from "./nemspil.js";
 import { hljod, skilabod } from "./leikur.js";
 import { draga, lesaSogu, PAKKI, SEK } from "./aefingaval.js";
 
@@ -17,18 +18,18 @@ export async function banki() {
 }
 const omerktar = () => ae().listi.filter((s) => s.rett === null).length;
 
+// Stafli af hraðapakkaspilum, eitt á hvern pakka
+const stafli = (n) => Array.from({ length: n }, (_, i) => `<i style="--i:${i - (n - 1) / 2};--n:${n}"><svg viewBox="0 0 24 24"><path d="M14 0 3 14h7l-2 10L21 9h-8z"/></svg></i>`).join("");
 export async function aefingSida() {
   const a = ae(), b = await banki(), sg = lesaSogu(saga()), merkt = a.listi.length - omerktar();
-  return `<div class="aefgrind"><article class="spj aefform"><h2>Ný æfing</h2>
-    <label for="aedags">Dagsetning</label><input type="date" id="aedags" value="${h(a.dags)}">
-    <span class="merkim">Hverjir mættu</span><div class="maettu">${lidid().map((l) => `<button data-ae="maett" data-id="${h(l.id)}" aria-pressed="${a.maettir.includes(l.id)}">${h(l.nafn)}</button>`).join("")}</div>
-    <label for="aepakkar">Hraðapakkar, ${PAKKI} spurningar í hverjum</label><div class="drogin"><input type="number" id="aepakkar" min="1" max="20" value="${a.pakkar}"><button class="takki" data-ae="draga">Draga hraðapakka</button></div>
-    <div class="drogin"><button class="gera" data-ae="missir">Bæta við þeim sem náðust ekki áður</button><button class="gera" data-ae="hreinsa" ${a.listi.length ? "" : "disabled"}>Hreinsa</button></div>
-    <p class="aestada" role="status">${h(stadan) || `${b.length} spurningar í bankanum. ${sg.missir.length ? `${sg.missir.length} náðust ekki síðast og koma sjálfkrafa með.` : "Þær sem nást ekki koma sjálfkrafa með næst."}`}</p>
-    <div class="aebyrja"><button class="takki" data-ae="byrja" ${omerktar() ? "" : "disabled"}>${merkt && omerktar() ? "Halda áfram að lesa" : "Byrja æfingu"}</button><button class="takki dokk" data-ae="vista" ${merkt ? "" : "disabled"}>Vista æfingu</button></div></article>
-    <article class="spj aefform"><h2>Minnisblað</h2><form id="aeminnis" class="drogin"><label class="sr" for="aenytt">Nýtt atriði</label><input id="aenytt" placeholder="T.d. taka 50 hraðaspurningar" autocomplete="off"><button class="gera">Bæta við</button></form><ul class="minnisl">${a.minnis.map((m, i) => `<li><button data-ae="minnis" data-id="${i}" aria-pressed="${m.b}">${h(m.t)}</button></li>`).join("")}</ul></article></div>
+  return `<section class="aefbord"><div class="aefefst"><h2>Hverjir mættu?</h2><label class="aedagur"><span class="sr">Dagsetning</span><b class="L" id="aedagur">${h(dagur(a.dags))}</b><input type="date" id="aedags" value="${h(a.dags)}"></label></div>
+      <div class="nemrod">${lidid().map((l) => nemspil(l.nafn, a.maettir.includes(l.id), `data-ae="maett" data-id="${h(l.id)}"`, "Mætt")).join("")}</div>
+      <h2>Hvað marga hraðapakka?</h2>
+      <div class="pakkaval"><button class="hringur" data-ae="pakkar" data-d="-1" aria-label="Einum færri">–</button><div class="pakkar" id="pakkastafli" aria-hidden="true">${stafli(a.pakkar)}</div><button class="hringur" data-ae="pakkar" data-d="1" aria-label="Einum fleiri">+</button><p><b class="L" id="aepakkar" aria-live="polite">${a.pakkar}</b><span id="aefjoldi">${a.pakkar * PAKKI} spurningar</span></p></div></section>
+    <div class="aefbar"><p role="status">${h(stadan) || `${b.length} spurningar í bankanum.${sg.missir.length ? ` ${sg.missir.length} náðust ekki síðast og koma sjálfkrafa með.` : ""}`}</p><div>${omerktar() ? `<button class="takki" data-ae="byrja">${merkt ? "Halda áfram að lesa" : "Byrja æfingu"}</button>` : ""}<button class="${omerktar() ? "lina-takki" : "takki"}" data-ae="draga">${a.listi.length ? "Sækja fleiri" : "Sækja pakka"}</button>${merkt ? '<button class="lina-takki" data-ae="vista">Vista æfingu</button>' : ""}<button class="textatakki" data-ae="missir">Bæta við þeim sem náðust ekki</button>${a.listi.length ? '<button class="textatakki" data-ae="hreinsa">Hreinsa</button>' : ""}</div></div>
+    <h2>Minnisblað</h2><article class="gulmidi"><ul class="minnisl">${a.minnis.map((m, i) => `<li><button data-ae="minnis" data-id="${i}" aria-pressed="${m.b}">${h(m.t)}</button></li>`).join("")}</ul><form id="aeminnis"><label class="sr" for="aenytt">Nýtt atriði</label><input id="aenytt" placeholder="Skrifaðu og ýttu á Enter" autocomplete="off" enterkeyhint="done"></form></article>
     <h2>Spurningar á æfingunni${a.listi.length ? `, ${a.listi.length}` : ""}</h2><label class="sr" for="aeleit">Leita að spurningu</label><input id="aeleit" class="leitin" type="search" placeholder="Leita að spurningu til að bæta við" value="${h(leit)}"><div id="aefundid"></div>
-    ${a.listi.length ? `<article class="spj aelisti"><ol>${a.listi.slice(0, 30).map((s, i) => `<li class="${s.rett === null ? "" : s.rett ? "ja" : "nei"}"><span>${h(s.texti)} <b>${h(s.svar)}</b></span><button data-ae="taka" data-id="${i}" aria-label="Taka spurninguna af listanum">Taka af</button></li>`).join("")}</ol>${a.listi.length > 30 ? `<p>og ${a.listi.length - 30} í viðbót</p>` : ""}</article>` : "<p>Engar enn. Dragðu hraðapakka.</p>"}
+    ${a.listi.length ? `<article class="spj aelisti"><ol>${a.listi.slice(0, 30).map((s, i) => `<li class="${s.rett === null ? "" : s.rett ? "ja" : "nei"}"><span>${h(s.texti)} <b>${h(s.svar)}</b></span><button data-ae="taka" data-id="${i}" aria-label="Taka spurninguna af listanum">Taka af</button></li>`).join("")}</ol>${a.listi.length > 30 ? `<p>og ${a.listi.length - 30} í viðbót</p>` : ""}</article>` : "<p>Engar enn. Sæktu hraðapakka.</p>"}
     <h2>Fyrri æfingar</h2>${saga().length ? `<div class="spj toflan"><table><thead><tr><th>Dagur</th><th>Mættu</th><th>Spurningar</th><th>Réttar</th></tr></thead><tbody>${saga().slice(-12).reverse().map((x) => { const r = x.spurningar.filter((s) => s.rett).length; return `<tr><th scope="row" class="L">${h(dagur(x.dags))}</th><td data-h="Mættu">${h(x.maettir.map((id) => lidid().find((l) => l.id === id)?.nafn).filter(Boolean).join(", ")) || "–"}</td><td data-h="Spurningar">${x.spurningar.length}</td><td data-h="Réttar">${r} (${Math.round((r / Math.max(1, x.spurningar.length)) * 100)}%)</td></tr>`; }).join("")}</tbody></table></div>` : "<p>Æfingar sem þú vistar hér birtast á þessum lista.</p>"}`;
 }
 
@@ -67,13 +68,14 @@ export const lokaUpplestri = () => { if (el) { stodva(); el.remove(); el = null;
 
 export async function aefingSmellur(b, { app, endurteikna }) {
   endur = endurteikna; const d = b.dataset, a = ae();
-  if (d.ae === "maett") { a.maettir = a.maettir.includes(d.id) ? a.maettir.filter((x) => x !== d.id) : [...a.maettir, d.id]; b.setAttribute("aria-pressed", a.maettir.includes(d.id)); vista(); return; }
+  if (d.ae === "maett") { a.maettir = a.maettir.includes(d.id) ? a.maettir.filter((x) => x !== d.id) : [...a.maettir, d.id]; b.setAttribute("aria-pressed", a.maettir.includes(d.id)); hljod(a.maettir.includes(d.id) ? "rett" : "spil"); vista(); return; }
+  if (d.ae === "pakkar") { a.pakkar = Math.max(1, Math.min(20, a.pakkar + +d.d)); vista(); hljod("spil"); const q = (i) => app.querySelector("#" + i); q("pakkastafli").innerHTML = stafli(a.pakkar); q("aepakkar").textContent = a.pakkar; q("aefjoldi").textContent = `${a.pakkar * PAKKI} spurningar`; return; }
   if (d.ae === "byrja") return opnaLestur(app);
   if (d.ae === "minnis") { a.minnis[+d.id].b = !a.minnis[+d.id].b; b.setAttribute("aria-pressed", a.minnis[+d.id].b); vista(); return; }
   if (d.ae === "draga") {
     b.disabled = true; let prof = []; try { prof = (await alvoru?.profVillur(a.maettir)) || []; } catch (e) { console.error(e); }
     const s = lesaSogu(saga()), r = draga({ banki: await banki(), listi: a.listi, saga: s, prof: prof.filter((x) => s.sidast.get(x.id)?.rett !== true), pakkar: a.pakkar }); a.listi = r.listi; hljod("spil");
-    stadan = `${r.dregnar} spurningar dregnar. ${r.missir ? `${r.missir} náðust ekki áður og koma frá 6. spurningu. ` : ""}${r.nyjar} hafa aldrei komið á æfingu.${s.pasa.size ? ` ${s.pasa.size} í pásu.` : ""}`;
+    stadan = `${r.dregnar} spurningar sóttar. ${r.missir ? `${r.missir} náðust ekki áður og koma frá 6. spurningu. ` : ""}${r.nyjar} hafa aldrei komið á æfingu.${s.pasa.size ? ` ${s.pasa.size} í pásu.` : ""}`;
   }
   if (d.ae === "missir") { const m = lesaSogu(saga()).nadustEkki.filter((x) => !a.listi.some((y) => y.id === x.id)); a.listi.push(...m.map((x) => ({ id: x.id, texti: x.texti, svar: x.svar, rett: null }))); stadan = m.length ? `${m.length} spurningum bætt við sem náðust ekki áður.` : "Engar nýjar spurningar sem náðust ekki áður."; }
   if (d.ae === "hreinsa") { if (!d.viss) { d.viss = 1; b.textContent = "Ýttu aftur til að hreinsa"; return; } a.listi = []; stadan = ""; }
@@ -87,7 +89,7 @@ export async function aefingSmellur(b, { app, endurteikna }) {
 }
 export async function aefingInntak(e, rot) {
   const a = ae(), t = e.target;
-  if (t.id === "aedags") { a.dags = t.value; vista(); } if (t.id === "aepakkar") { a.pakkar = Math.max(1, Math.min(20, parseInt(t.value, 10) || 10)); vista(); }
+  if (t.id === "aedags") { a.dags = t.value || idag(); rot.querySelector("#aedagur").textContent = dagur(a.dags); vista(); }
   if (t.id === "aeleit") { leit = t.value; const l = leit.trim().toLowerCase(), v = l.length < 2 ? [] : (await banki()).filter((s) => s.texti.toLowerCase().includes(l) && !a.listi.some((x) => x.id === s.id)).slice(0, 8); rot.querySelector("#aefundid").innerHTML = v.map((s) => `<button data-ae="baeta" data-id="${h(s.id)}">${h(s.texti)}</button>`).join("") || (l.length < 2 ? "" : "<p>Engin spurning fannst.</p>"); }
 }
 export function nyttMinnis(t, endurteikna) { if (!t.trim()) return; ae().minnis.push({ t: t.trim(), b: false }); vista(); endurteikna(); }
