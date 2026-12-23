@@ -1,22 +1,25 @@
-// Gögn demósins. Les sömu opnu skrár og síðan sjálf (glærusöfn, bíólisti, hver-er.html) og snertir
-// aldrei gagnagrunninn nema þjálfarinn sé innskráður, og þá er aðeins lesið (sjá alvoru.js). Framvinda, höndin og
-// glósur eru geymd í vafranum.
+// Gögn síðunnar. Glærusöfn, bíólisti og Hver er eru opnar skrár. Spurningar og svör koma úr gagnagrunninum eftir innskráningu:
+// nemandinn í nemandi.js (les og vistar sitt), þjálfarinn í alvoru.js (les) og thjalfari.js (vistar). Í sýnishorni utan
+// síðunnar (DEMO_PAKKI) er enginn gagnagrunnur, þá geymist allt í vafranum og spurningarnar eru búnar til úr glærunum.
 import { samraema, erSvarRett } from "../js/yfirferd.js";
 import { reiknaHond, thrjuSpil } from "./tillogur.js";
 import { FJOLDI, FAERRI } from "./fjoldi.js";
 import { hreinarGlaerur } from "./glaerur.js";
+import { daglykill, reiknaRunu } from "./runa.js";
 
 const pakki = window.DEMO_PAKKI; // aðeins til í sýnishorni utan síðunnar
-export const myndaslod = (s) => (!s ? "" : /^https?:/.test(s) ? s : pakki ? pakki.myndir[s] || "" : "../" + s.split("/").map(encodeURIComponent).join("/"));
-const saekja = async (slod) => { if (pakki) return pakki.skrar[slod]; const s = await fetch("../" + slod); if (!s.ok) throw new Error(s.status); return slod.endsWith(".html") ? s.text() : s.json(); };
+export const ROT = pakki ? "" : new URL("../", import.meta.url).href; // rót vefsins, hvar sem þessi mappa er
+export const myndaslod = (s) => (!s ? "" : /^https?:/.test(s) ? s : pakki ? pakki.myndir[s] || "" : ROT + s.split("/").map(encodeURIComponent).join("/"));
+const saekja = async (slod) => { if (pakki) return pakki.skrar[slod]; const s = await fetch(ROT + slod); if (!s.ok) throw new Error(s.status); return slod.endsWith(".html") ? s.text() : s.json(); };
 
 /* ---------- Geymsla í vafranum ---------- */
 const LYKILL = "gb-demo-spilin2", GAMLAR = ["eldfjoll", "borgir-a-nordurlondum", "fraeg-skip", "fraegar-bryr", "fraegir-bilar", "hvalir-vid-island", "ostar", "hljodfaeri-sinfo"], UPPHAF = GAMLAR.slice(0, 2);
-const nytt = () => ({ hond: [...UPPHAF], hradi: [...GAMLAR], falin: {}, nem: { Anna: ["fraeg-skip"], Birkir: ["hvalir-vid-island"], Sunna: [] }, ytt: [], prof: {}, profBuin: [], virkni: {}, aef: null, aefSaga: [], unnid: {}, svorud: 0, rett: 0, missti: [], glosur: "", sed: [], stjornur: {}, tek: [], lestur: "glaerur" });
+const nytt = () => ({ hond: [...UPPHAF], hradi: [...GAMLAR], falin: {}, nem: { Anna: ["fraeg-skip"], Birkir: ["hvalir-vid-island"], Sunna: [] }, ytt: [], prof: {}, profBuin: [], virkni: {}, aef: null, aefSaga: [], unnid: {}, svorud: 0, rett: 0, missti: [], dagar: {}, glosur: "", sed: [], stjornur: {}, tek: [], lestur: "glaerur" });
 export let stada = nytt();
 try { stada = { ...stada, ...JSON.parse(localStorage.getItem(LYKILL) || "{}") }; } catch { /* byrjað upp á nýtt */ }
 if (JSON.stringify(stada.hond) === JSON.stringify(GAMLAR)) stada.hond = [...UPPHAF]; // höndin byrjaði áður á átta spilum
-export const vista = () => { try { localStorage.setItem(LYKILL, JSON.stringify(stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };
+export const vista = () => { if (eg) eg.samstilla(stada); try { localStorage.setItem(eg ? EIGID(eg.uid) : LYKILL, JSON.stringify(eg ? { lestur: stada.lestur, adeinsSp: stada.adeinsSp } : stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };
+const EIGID = (uid) => "gb-stillingar-" + uid; // stillingar nemandans á þessu tæki, allt annað er í gagnagrunninum
 export const nullstilla = () => { stada = nytt(); vista(); };
 
 /* ---------- Glærusöfn ---------- */
@@ -24,26 +27,39 @@ let yfirlit; const stokkar = new Map();
 export const hladaYfirlit = async () => (yfirlit ??= (await saekja("data/glaerusafn/index.json")).stokkar);
 export const HRADI = { slug: "hradapakki", titill: "Hraðapakki", flokkur: "Hraðapakki" };
 export const APPSPIL = { slug: "app", titill: "Sækja appið", flokkur: "Appið" };
-export const safnid = (slug) => slug === HRADI.slug ? HRADI : slug === "app" ? APPSPIL : yfirlit.find((s) => s.slug === slug) || alvoru?.aukasofn.find((s) => s.slug === slug);
+export const safnid = (slug) => slug === HRADI.slug ? HRADI : slug === "app" ? APPSPIL : slug.startsWith("p:") ? profspil().find((s) => s.slug === slug) : yfirlit.find((s) => s.slug === slug) || (eg || alvoru)?.aukasofn.find((s) => s.slug === slug);
 
-/* ---------- Alvöru gögn, aðeins lesin ---------- */
-export let alvoru = null;
-// Sýninemendur sjást aðeins í sýnishorninu (pakkanum). Á síðunni sjálfri eru bara réttu nemendurnir, eða engir.
+/* ---------- Innskráning ---------- */
+export let alvoru = null, eg = null; // þjálfarinn eða nemandinn, aldrei bæði
 export let tenging = pakki ? "syni" : "saeki"; // syni | saeki | tengt | oinnskradur | villa
-export async function tengjaAlvoru() {
-  if (pakki) return false;
-  try { alvoru = await (await import("./alvoru.js")).saekjaAlvoru(); tenging = alvoru ? "tengt" : "oinnskradur"; } catch (e) { console.warn("Alvöru gögn náðust ekki", e); tenging = "villa"; }
-  return true;
+export const opin = () => tenging === "syni" || tenging === "tengt";
+export async function tengja({ breytt, endurnyja, villa }) {
+  if (pakki) return; const setja = (t) => { tenging = t; breytt(); }, bid = setTimeout(() => tenging === "saeki" && setja("villa"), 20000);
+  try {
+    const { vaktaInnskraningu } = await import("../js/auth.js");
+    vaktaInnskraningu({ requireAuth: false }, async (u, gogn) => {
+      alvoru = eg = null;
+      try {
+        if (!u) return setja("oinnskradur"); setja("saeki");
+        if (gogn.role === "admin") alvoru = await (await import("./alvoru.js")).saekjaAlvoru();
+        else { const n = await (await import("./nemandi.js")).saekjaNemanda(u.uid, gogn, { breytt: endurnyja, villa }); let s = {}; try { s = JSON.parse(localStorage.getItem(EIGID(u.uid)) || "{}"); } catch { /* sjálfgefið */ } stada = n.stadan({ ...nytt(), ...s }); eg = n; }
+        setja("tengt");
+      } catch (e) { console.error(e); setja("villa"); } finally { clearTimeout(bid); }
+    });
+  } catch (e) { console.error(e); clearTimeout(bid); setja("villa"); }
 }
+export const skraUt = async () => { await (await import("../js/auth.js")).skraUt(); location.hash = ""; location.reload(); };
+export const profspil = () => (eg?.prof() || []).filter((p) => p.opid && !p.skilad).map((p) => ({ slug: "p:" + p.id, titill: p.titill, flokkur: "Próf", fjoldi: 0, mynd: "" }));
 // Söfn sem spurningar hafa verið samdar úr (sama skrá og hakið á Glærum í leikur.html notar)
 let medSp;
-export const medSpurningum = async () => (medSp ??= new Set(Object.keys((await saekja("data/glaerusafn/spurningar.json").catch(() => null)) || {})));
-export async function hladaStokk(slug) { if (!stokkar.has(slug)) { const g = await saekja(`data/glaerusafn/${slug}.json`); stokkar.set(slug, { ...g, slides: hreinarGlaerur(g.slides) }); } return stokkar.get(slug); }
-export const fjoldiGlaera = (s) => s.fjoldi - (FAERRI[s.slug] ?? 1); // titilglæran telur ekki
+export const medSpurningum = async () => (eg || alvoru) ? new Set(yfirlit.filter((s) => fjoldiSp(s.slug)).map((s) => s.slug)) : (medSp ??= new Set(Object.keys((await saekja("data/glaerusafn/spurningar.json").catch(() => null)) || {})));
+// Hve margar spurningar eru til úr safninu
+export const fjoldiSp = (slug) => (eg ? eg.alls(slug) : alvoru ? (slug === HRADI.slug ? alvoru.hradi : alvoru.spurningar(slug)).length : FJOLDI[slug] || 0);
+export async function hladaStokk(slug) { if (slug.startsWith("v:") && !stokkar.has(slug)) stokkar.set(slug, await (eg || alvoru).glaerur(slug.slice(2))); if (!stokkar.has(slug)) { const g = await saekja(`data/glaerusafn/${slug}.json`); stokkar.set(slug, { ...g, slides: hreinarGlaerur(g.slides) }); } return stokkar.get(slug); }
+export const fjoldiGlaera = (s) => s.slug.startsWith("v:") ? s.fjoldi : s.fjoldi - (FAERRI[s.slug] ?? 1); // titilglæran telur ekki
 
 /* ---------- Spurningar ---------- */
-// Spurningabankarnir eru bak við innskráningu og eiga ekki heima í opnu demói. Hér eru myndaspurningar
-// búnar til úr glærunum sjálfum, og fáeinar sýnispurningar fyrir teiknuðu spilin.
+// Aðeins fyrir sýnishornið: myndaspurningar búnar til úr glærunum sjálfum og fáeinar sýnispurningar.
 export const SYNI = {
   eldfjoll: [["Hvaða eldfjall gróf borgina Pompeii árið 79?", "Vesúvíus"], ["Á hvaða eyju er eldfjallið Etna?", "Sikiley"], ["Hvaða gos stöðvaði flugumferð í Evrópu árið 2010?", "Eyjafjallajökull"], ["Í hvaða landi er eldfjallið Fuji?", "Japan"], ["Hvaða eyja myndaðist í gosi sem hófst árið 1963?", "Surtsey"]],
   "borgir-a-nordurlondum": [["Hver er höfuðborg Finnlands?", "Helsinki"], ["Í hvaða borg situr Litla hafmeyjan?", "Kaupmannahöfn"], ["Hver er höfuðborg Færeyja?", "Þórshöfn"], ["Í hvaða landi er borgin Tampere?", "Finnland"], ["Hver er höfuðborg Svíþjóðar?", "Stokkhólmur"]],
@@ -59,9 +75,10 @@ function svorUrTitli(titill) {
   return [...new Set([titill, an, hreint(an), an.replace(/-/g, " "), an.replace(/\s*\d{4}\s*/g, " "), ...hlutar, ...innan].map(samraema).filter(Boolean))];
 }
 export async function spurningar(slug) {
+  if (eg) return eg.spurningar(slug);
   const banki = slug === HRADI.slug ? alvoru?.hradi : alvoru?.spurningar(slug);
   if (banki?.length) return banki.map((q) => ({ slug, id: q.id, texti: q.texti, svar: q.svar, rett: q.rett, mynd: q.myndStrax ? q.slodMynd : "", myndEftir: q.slodMynd, heimild: q.heimild }));
-  if (slug === HRADI.slug || slug.startsWith("v:")) return [];
+  if (alvoru || slug === HRADI.slug || slug.startsWith("v:")) return [];
   const g = await hladaStokk(slug), s = safnid(slug), sed = new Set([g.titill.toLowerCase()]), folk = /^(Saga|Menning|Íþróttir|Hver er)/.test(s.flokkur);
   const ur = g.slides.filter((x) => { const t = x.title.trim(), l = t.toLowerCase(); if (!x.image || (pakki && !myndaslod(x.image)) || t.length < 3 || t.length > 42 || EKKI.test(t) || sed.has(l)) return false; sed.add(l); return true; })
     .map((x) => ({ slug, id: x.title, texti: folk ? "Hver eða hvað er þetta?" : "Hvað er þetta?", mynd: x.image, svar: hreint(x.title), rett: svorUrTitli(x.title) }));
@@ -70,8 +87,13 @@ export async function spurningar(slug) {
 export const erRett = (svar, q) => erSvarRett(samraema(svar), q.rett);
 export const blanda = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 // Tíu spil í umferð, og þau sem ekki hafa unnist ganga fyrir
-export const umferd = (l, n = 10) => { const u = (q) => (stada.unnid[q.slug] || []).includes(q.id); return [...blanda(l.filter((q) => !u(q))), ...blanda(l.filter(u))].slice(0, n); };
-export function skra(q, rett) {
+export const umferd = (l, n = 10) => { if (eg) return eg.umferd(l, n); const u = (q) => (stada.unnid[q.slug] || []).includes(q.id); return [...blanda(l.filter((q) => !u(q))), ...blanda(l.filter(u))].slice(0, n); };
+// hratt = null er pass. Skilar null ef ekkert stendur í svarinu.
+export async function svara(q, hratt) { if (eg) return eg.svara(q, hratt); const rett = hratt !== null && erRett(hratt, q); skra(q, rett, hratt === null); return { rett, svar: q.svar }; }
+export const tolurnar = () => eg?.tolur() || { unnin: unninAlls(), metin: stada.svorud, rett: stada.rett };
+export const runan = () => (alvoru ? null : reiknaRunu(eg ? eg.dagar() : stada.dagar));
+function skra(q, rett, pass) {
+  if (!pass) { const d = daglykill(); stada.dagar[d] = (stada.dagar[d] || 0) + 1; }
   stada.svorud++; if (rett) { stada.rett++; const l = (stada.unnid[q.slug] ??= []); if (!l.includes(q.id)) l.push(q.id); stada.missti = stada.missti.filter((m) => m.id !== q.id); }
   else if (!stada.missti.some((m) => m.id === q.id)) stada.missti = [{ slug: q.slug, id: q.id, texti: q.texti, svar: q.svar, mynd: q.mynd, myndEftir: q.myndEftir }, ...stada.missti].slice(0, 24);
  const v = (stada.virkni[q.slug] ??= {}); v.svor = { ...v.svor, [q.id]: rett || v.svor?.[q.id] ? 1 : 0 }; v.sidast = Date.now();
@@ -79,8 +101,8 @@ export function skra(q, rett) {
 }
 export const erLesid = (slug) => !!stada.virkni[slug]?.lesid;
 export const merkjaLesid = (slug) => { const v = (stada.virkni[slug] ??= {}); v.lesid = v.lesid ? 0 : Date.now(); vista(); return !!v.lesid; };
-export const skodadi = (slug, nr, af) => { const v = (stada.virkni[slug] ??= {}); v.opnad = Date.now(); v.af = af; v.lengst = Math.max(v.lengst || 0, nr); vista(); };
-export const unninAlls = () => Object.values(stada.unnid).reduce((a, l) => a + l.length, 0);
+export const skodadi = (slug, nr, af) => { if (eg) eg.skodadi(slug, nr, af, slug.startsWith("v:") ? af : safnid(slug)?.fjoldi || af); const v = (stada.virkni[slug] ??= {}); v.opnad = Date.now(); v.af = af; v.lengst = Math.max(v.lengst || 0, nr); if (!eg) vista(); };
+const unninAlls = () => Object.values(stada.unnid).reduce((a, l) => a + l.length, 0);
 
 /* ---------- Bíólisti og Hver er ---------- */
 export async function biolisti() { const d = await saekja("data/biolisti.json"), ut = []; // Sé mynd í báðum flokkum gildir textinn úr Sögufrægustu
@@ -100,15 +122,28 @@ const SYNINEM = [
 export const sem = { id: "" };
 export const nemendur = () => alvoru?.nemendur || SYNINEM.map((n) => ({ ...n, uthlutad: stada.nem[n.id] }));
 export const nemandi = (id) => nemendur().find((n) => n.id === id);
-export const setjaUthlutun = (id, l) => { if (alvoru) nemandi(id).uthlutad = l; else { stada.nem[id] = l; vista(); } };
-const oll = () => [...yfirlit, ...(alvoru?.aukasofn || [])].map((s) => ({ ...s, alls: alvoru?.spurningar(s.slug).length || (alvoru ? 0 : FJOLDI[s.slug] || 0) }));
+export async function setjaUthlutun(id, slug, inn) {
+  if (!alvoru) { const l = stada.nem[id]; stada.nem[id] = inn ? [...new Set([...l, slug])] : l.filter((s) => s !== slug); return vista(); }
+  const n = nemandi(id); if (inn === !!n.fraThjalfara[slug]) return; await (await import("./thjalfari.js")).uthluta(id, slug, inn);
+  inn ? (n.fraThjalfara[slug] = Date.now()) : delete n.fraThjalfara[slug]; if (inn) delete n.falin[slug]; n.uthlutad = [...new Set([...Object.keys(n.fraThjalfara), ...n.urVerkefni])];
+}
+const oll = () => [...yfirlit, ...((eg || alvoru)?.aukasofn || []).filter((s) => !s.eldri)].map((s) => ({ ...s, alls: fjoldiSp(s.slug) }));
+const BYRJUN = ["eldfjoll", "borgir-a-nordurlondum", "fraeg-skip", "hvalir-vid-island", "ostar"];
+// Nákvæmlega sami reikningur hvort sem nemandinn horfir sjálfur eða þjálfarinn skoðar síðuna sem hann
+function forsida({ virkni, valin, uthlutad, eigin, falin }) {
+  const sofn = oll(), rod = reiknaHond({ sofn, virkni, valin, uthlutad }), ut = thrjuSpil(rod, { eigin: [...eigin, ...uthlutad.filter((s) => !falin[s])], falin }); if (ut.length || Object.keys(falin).length) return ut;
+  const til = sofn.filter((s) => s.alls >= 4 && !s.slug.startsWith("v:")); return [...new Set([...BYRJUN.map((b) => til.find((s) => s.slug === b)).filter(Boolean), ...til])].slice(0, 2).map((s) => ({ slug: s.slug, tegund: "nytt", astaeda: "Gott til að byrja á" }));
+}
 export function hondFyrir(id = "") {
-  if (id) { const n = nemandi(id); return n ? thrjuSpil(reiknaHond({ sofn: oll(), virkni: n.virkni, valin: n.valin, uthlutad: n.uthlutad }), { eigin: n.uthlutad }) : []; }
+  if (id) { const n = nemandi(id); if (!n) return []; return alvoru ? forsida(n) : thrjuSpil(reiknaHond({ sofn: oll(), virkni: n.virkni, valin: n.valin, uthlutad: n.uthlutad }), { eigin: n.uthlutad }); }
+  if (eg) return forsida({ virkni: eg.virkni(), valin: eg.valin(), uthlutad: eg.uthlutad(), eigin: stada.hond, falin: stada.falin });
   const virkni = Object.fromEntries(Object.entries(stada.virkni).map(([s, v]) => { const l = Object.values(v.svor || {}); return [s, { svarad: l.length, rett: l.filter(Boolean).length, sidast: v.sidast, opnad: v.opnad, lengst: v.lengst, af: v.af, lesid: v.lesid, nyleg: l.length }]; }));
-  const sofn = oll().map((s) => ({ ...s, alls: s.alls || FJOLDI[s.slug] || 0 })), h = reiknaHond({ sofn, virkni, valin: Object.fromEntries(stada.hond.map((s) => [s, true])), fjoldi: stada.hond.length + 3, ny: Object.keys(stada.virkni).length ? 2 : 0 });
+  const h = reiknaHond({ sofn: oll().map((s) => ({ ...s, alls: s.alls })), virkni, valin: Object.fromEntries(stada.hond.map((s) => [s, true])), fjoldi: stada.hond.length + 3, ny: Object.keys(stada.virkni).length ? 2 : 0 });
   return thrjuSpil(Object.keys(stada.virkni).length ? h : stada.hond.map((slug) => ({ slug, tegund: "valid", astaeda: "" })), { eigin: stada.hond, falin: stada.falin });
 }
 
-// Taka spil af forsíðunni og setja það aftur á
+// Taka efni af forsíðunni og setja það aftur á
 export function takaAf(slug) { const i = stada.hond.indexOf(slug), adur = [...stada.hond]; if (i >= 0) stada.hond.splice(i, 1); stada.falin[slug] = Date.now(); vista(); return () => { stada.hond = adur; delete stada.falin[slug]; vista(); }; }
 export function setjaAftur(slug) { delete stada.falin[slug]; vista(); }
+// Framvinda í safni eins og hún sést á Verkefni
+export async function framvinda(slug) { if (eg) return { gert: eg.svarad(slug), alls: eg.alls(slug), ord: "svarað" }; const l = await spurningar(slug).catch(() => []); return { gert: Math.min(l.length, (stada.unnid[slug] || []).length), alls: l.length, ord: "rétt" }; }

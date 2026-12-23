@@ -341,3 +341,20 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .aukaval .textatakki{white-space:nowrap}@media(max-width:759px){.aukaval{gap:20px;font-size:16px}.adgerdir{gap:8px}.adgerdir .lina-takki,.adgerdir .takki.litill{padding:0 14px;font-size:16px}.adgerdir .takki.litill{font-size:18px}}
 #lesaur{min-height:44px;margin-left:10px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:var(--blek);font-weight:800}.uppi #aftur{margin-right:0}.uppi .muta{margin-left:auto}@media(max-width:379px){#aftur,#lesaur{padding:0 11px!important}#lesaur{margin-left:7px}.uppi{padding:0 14px}.uppi .muta{margin-right:2px}}
 .uppi>span{white-space:nowrap}@media(max-width:379px){.uppi>span{font-size:0}.uppi #unninq{font-size:28px}}
+
+/* ===== Innskráning, próf og runan ===== */
+#hlid{position:absolute;inset:0;z-index:90;display:grid;overflow:auto;padding:24px 20px;background:var(--graent) var(--geisli) center/cover}
+.hlidin{display:grid;gap:14px;justify-items:stretch;width:min(100%,380px);margin:auto}.hlidin>img{justify-self:center;width:92px;height:92px}.hlidin h1{margin-bottom:10px;font-size:52px;text-align:center}.hlidin>p{margin:0;text-align:center}
+#innform{display:grid;gap:8px;margin-top:10px}#innform input{height:56px;margin-bottom:6px;padding:0 16px;border:0;border-radius:14px;background:#fff;color:var(--blek);font-size:18px;width:100%}#innform .takki{margin-top:6px}
+.googletakki{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;border:0;border-radius:16px;background:#fff;color:var(--blek);font-weight:800;font-size:18px;box-shadow:0 6px 0 rgb(0 0 0/.3)}.googletakki:disabled,.takki:disabled{opacity:.6}.hlidvilla:empty{display:none}.hlidvilla{padding:10px 14px;border-radius:12px;background:#fff;color:#a51d17}
+#hlid :focus-visible{outline-color:var(--gult)}
+.runa{display:flex;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:0 8px;border:0;border-radius:12px;background:none;color:#fff}.runa b{font:400 26px/1 var(--f)}.logi{width:24px;height:30px}.logi .ytri{fill:none;stroke:#fff;stroke-width:2.500;stroke-linejoin:round}
+.runa.logar .ytri{fill:var(--gult);stroke:none}.runa .innri{fill:#fff}.runa.logar.a7 .ytri{fill:#ff7a1a}.runa.logar.a30 .ytri{fill:#e23a7f}.runa.logar.a100 .ytri{fill:#6fd3ff}
+.gamli{display:inline-flex;align-items:center;color:inherit;font-size:15px}.valfotur{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;padding:22px 0 6px}.valfotur a{display:inline-flex;align-items:center;color:inherit}
+@media(max-width:759px){.aukaval{justify-content:space-between;gap:10px}.gamli{font-size:14px}}
+.profblad{max-width:720px;padding:8px 20px 22px}.profblad ol{margin:0;padding:0 0 0 26px}.profblad li{padding:16px 0 14px 6px;border-bottom:2px solid #e6e2d8}.profblad label{display:block;margin-bottom:8px}.profblad input{width:100%;height:50px;padding:0 14px;border:2px solid #8d877b;border-radius:12px;background:#fff;color:var(--blek);font-size:17px}.profblad input:disabled{background:#f3f0e8;opacity:1;-webkit-text-fill-color:var(--blek)}.profblad .takki{margin-top:20px}.profblad li p{margin:8px 0 0;font-weight:800}.profblad .vel p{color:#0b6b3f}.profblad .illa p{color:#a51d17}.profblad+.takki{margin-top:24px}
+.profl1{margin:18px 0 26px}.eldri{margin-top:34px}.eldri summary{min-height:44px;font:400 24px var(--f);cursor:pointer}.eldri .net{margin-top:16px}
+@media(max-width:759px){.barinn{grid-template-columns:minmax(0,1fr)}}@media(max-width:379px){.aukaval,.aukaval .gamli{font-size:14px;gap:4px}.aukaval .textatakki{padding:0 2px}}
+@media(max-width:339px){.aukaval{flex-wrap:wrap;justify-content:center;gap:0 14px}}
+@media(max-height:568px) and (min-width:600px){.aukaval .gamli{display:none}}
+.fotur a{display:inline-flex;align-items:center;min-height:44px}
