@@ -2,7 +2,7 @@
   "id": "/gettu-betur/",
   "name": "Gettu betur",
   "short_name": "Gettu betur",
-  "description": "Spurningaspil og glærur fyrir Gettu betur lið MS",
+  "description": "Spurningar og glærur fyrir Gettu betur lið MS",
   "lang": "is",
   "start_url": "./",
   "scope": "./",
