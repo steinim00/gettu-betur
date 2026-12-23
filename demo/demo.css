@@ -277,3 +277,4 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .logo{display:flex;align-items:center;gap:10px}.logo img,.logo svg{height:28px;width:auto;flex:none}
 .logo img{background:#fff;border-radius:50%;padding:3px;height:34px}
 @media (max-width:600px){.snuanlegt .ba p{font-size:14px;hyphens:auto;overflow-wrap:anywhere}}
+.lesidtakki{display:block;width:100%;margin:14px 0 18px}.lesidtakki[aria-pressed=true]{background:#fff;box-shadow:0 5px 0 #c9d6cc;color:#0b6b35}

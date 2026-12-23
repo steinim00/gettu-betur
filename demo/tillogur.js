@@ -9,7 +9,7 @@ const hnignun = (t, nu, dagar) => (t ? Math.exp(-Math.max(0, nu - t) / DAGUR / d
 
 // sofn: [{ slug, titill, flokkur, alls }]   alls = fjöldi spurninga (0 = ekki hægt að spila)
 // virkni: { slug: { svarad, rett, pass, sidast, nyleg, opnad, lengst, af } }   nyleg = svör síðustu 14 daga,
-//   opnad = hvenær glærurnar voru síðast opnaðar, lengst/af = hve langt í þær nemandinn komst
+//   lesid = nemandinn merkti sjálfur sem lesið, opnad = hvenær glærurnar voru síðast opnaðar, lengst/af = hve langt í þær nemandinn komst
 // valin: { slug: tími }   uthlutad: [slug]
 export function reiknaHond({ sofn, virkni = {}, valin = {}, uthlutad = [], fjoldi = 8, ny = 2, nu = Date.now() }) {
   const eftirSlug = new Map(sofn.map((s) => [s.slug, s])), ut = [], ahugi = new Map(), fyrirmynd = new Map();
@@ -21,8 +21,8 @@ export function reiknaHond({ sofn, virkni = {}, valin = {}, uthlutad = [], fjold
     if (fra && !(buid && hlutfall >= 0.8)) setja(500, "uthlutad", svarad ? `Frá þjálfara, ${svarad} af ${s.alls} svarað` : "Frá þjálfara");
     if (metin >= 5 && hlutfall < 0.65) setja(35 + 45 * (0.65 - hlutfall) + 15 * ferskt + (buid ? 12 : 0), "upprifjun", `${Math.round(hlutfall * 100)}% rétt, gott að rifja upp`);
     if (svarad && !buid) setja(28 + 55 * ferskt + Math.min(12, v.nyleg || 0), "gangi", `Í gangi, ${svarad} af ${s.alls} svarað`);
-    const lesid = v.af ? Math.min(1, (v.lengst || 0) / v.af) : 0;
-    if (skodad > 0.05 && !buid) setja(20 + 45 * skodad + 10 * (lesid > 0 && lesid < 1), "skodad", !v.lengst ? "Glærurnar opnaðar nýlega" : lesid >= 0.95 ? "Glærurnar lesnar, spurningar eftir" : `Les glærurnar, komst á ${v.lengst} af ${v.af}`);
+    const lesid = v.lesid ? 1 : v.af ? Math.min(1, (v.lengst || 0) / v.af) : 0; // eigin merking nemandans („Búin(n) að lesa“) gildir umfram talninguna
+    if (skodad > 0.05 && !buid) setja(20 + 45 * skodad + 10 * (lesid > 0 && lesid < 1), "skodad", !v.lengst && !v.lesid ? "Glærurnar opnaðar nýlega" : lesid >= 0.95 ? "Glærurnar lesnar, spurningar eftir" : `Les glærurnar, komst á ${v.lengst} af ${v.af}`);
     if (valid && !(buid && hlutfall >= 0.8)) setja(30 + 20 * hnignun(valid === true ? 0 : valid, nu, 21), "valid", "Valið í Glærum");
     // Áhugi á flokknum: allt sem er nýlegt telur, líka það sem er búið
     const a = 3 * ferskt + Math.min(3, (v.nyleg || 0) / 5) + 2 * skodad + (valid ? 1 : 0) + (fra ? 0.5 : 0);

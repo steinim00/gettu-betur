@@ -69,6 +69,8 @@ export function skra(q, rett) {
  const v = (stada.virkni[q.slug] ??= {}); v.svor = { ...v.svor, [q.id]: rett || v.svor?.[q.id] ? 1 : 0 }; v.sidast = Date.now();
   vista();
 }
+export const erLesid = (slug) => !!stada.virkni[slug]?.lesid;
+export const merkjaLesid = (slug) => { const v = (stada.virkni[slug] ??= {}); v.lesid = v.lesid ? 0 : Date.now(); vista(); return !!v.lesid; };
 export const skodadi = (slug, nr, af) => { const v = (stada.virkni[slug] ??= {}); v.opnad = Date.now(); v.af = af; v.lengst = Math.max(v.lengst || 0, nr); vista(); };
 export const unninAlls = () => Object.values(stada.unnid).reduce((a, l) => a + l.length, 0);
 
@@ -94,7 +96,7 @@ export const setjaUthlutun = (id, l) => { if (alvoru) nemandi(id).uthlutad = l; 
 const oll = () => [...yfirlit, ...(alvoru?.aukasofn || [])].map((s) => ({ ...s, alls: alvoru?.spurningar(s.slug).length || (alvoru ? 0 : FJOLDI[s.slug] || 0) }));
 export function hondFyrir(id = "") {
   if (id) { const n = nemandi(id); return n ? reiknaHond({ sofn: oll(), virkni: n.virkni, valin: n.valin, uthlutad: n.uthlutad }) : []; }
-  const virkni = Object.fromEntries(Object.entries(stada.virkni).map(([s, v]) => { const l = Object.values(v.svor || {}); return [s, { svarad: l.length, rett: l.filter(Boolean).length, sidast: v.sidast, opnad: v.opnad, lengst: v.lengst, af: v.af, nyleg: l.length }]; }));
+  const virkni = Object.fromEntries(Object.entries(stada.virkni).map(([s, v]) => { const l = Object.values(v.svor || {}); return [s, { svarad: l.length, rett: l.filter(Boolean).length, sidast: v.sidast, opnad: v.opnad, lengst: v.lengst, af: v.af, lesid: v.lesid, nyleg: l.length }]; }));
   const sofn = oll().map((s) => ({ ...s, alls: s.alls || FJOLDI[s.slug] || 0 })), h = reiknaHond({ sofn, virkni, valin: Object.fromEntries(stada.hond.map((s) => [s, true])), fjoldi: stada.hond.length + 3, ny: Object.keys(stada.virkni).length ? 2 : 0 });
   return Object.keys(stada.virkni).length ? h : stada.hond.map((slug) => ({ slug, tegund: "valid", astaeda: "" }));
 }

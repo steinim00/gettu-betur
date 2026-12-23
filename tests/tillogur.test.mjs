@@ -63,3 +63,8 @@ test("titilglæra með skóla og ári er aldrei sýnd, í neinu glærusafni", ()
   }
   assert.ok(eftir.includes("fanar-iii-afrika"), "fyrsta glæran þar er fáni, ekki titill");
 });
+
+test("safn sem nemandinn merkti lesið biður um spurningar, ekki meiri lestur", () => {
+  const h = hond({ virkni: { f: { opnad: d(0), lengst: 12, af: 40, lesid: d(0) } } });
+  assert.equal(h[0].slug, "f"); assert.match(h[0].astaeda, /spurningar eftir/);
+});
