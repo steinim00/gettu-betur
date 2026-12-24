@@ -1,6 +1,7 @@
 // Leikurinn sjálfur: hönd með spilum á fjöðrum, og spurningar. Forsíðan hreyfist, en engar hreyfingar eru á meðan spurningum er svarað.
 import { LIST, ros, geislar } from "./teikningar.js";
 import { FLOKKAR, flokksmynd } from "./flokkateikningar.js";
+import { SAFNAMYNDIR, SOFN } from "./safnateikningar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
 import { stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, falid, fyrirmynd, profspil, myndaslod } from "./gogn.js";
@@ -32,8 +33,8 @@ export const hljod = (teg) => { if (hljodlaust) return; try { hl = hl || new (wi
 document.body.insertAdjacentHTML("beforeend", `<svg class="sr" aria-hidden="true"><defs><clipPath id="inni"><rect x="9" y="9" width="182" height="268" rx="16"/></clipPath><clipPath id="hnottur"><circle cx="100" cy="96" r="64"/></clipPath><clipPath id="gluggi"><rect x="-10" y="30" width="220" height="188" rx="20"/></clipPath></defs></svg>`);
 $("geislar").innerHTML = geislar(0, 0, 140, 22, "#0f7437");
 document.documentElement.style.setProperty("--geisli", `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><path d="M0 0h1000v1000H0z" fill="#12823f"/>${geislar(500, 300, 1400, 22, "#107a3b")}</svg>`)}")`);
-const TEIKNING = { hradapakki: "hradi", app: "app", eldfjoll: "eld", "borgir-a-nordurlondum": "nor", "fraeg-skip": "ski", "fraegar-bryr": "bry", "fraegir-bilar": "bil", "forsetar-bandarikjanna": "bna", "forsaetisradherrar-bretlands": "bre", "20-oldin-i-myndum": "old", "20-old-i-mali-og-myndum-9-aratugurinn": "old", "islandssaga-20-old": "old" };
-const MYNDIR = { ...LIST, ...FLOKKAR };
+const TEIKNING = { ...SOFN, hradapakki: "hradi", app: "app", eldfjoll: "eld", "borgir-a-nordurlondum": "nor", "fraeg-skip": "ski", "fraegar-bryr": "bry", "fraegir-bilar": "bil", "forsetar-bandarikjanna": "bna", "forsaetisradherrar-bretlands": "bre", "20-oldin-i-myndum": "old", "20-old-i-mali-og-myndum-9-aratugurinn": "old", "islandssaga-20-old": "old" };
+const MYNDIR = { ...LIST, ...FLOKKAR, ...SAFNAMYNDIR };
 const FLOKKALITIR = { "Raunvísindi og Náttúrufræði": "#0b7a4c", "Landafræði": "#2350d8", "Saga": "#c62b24", "Menning": "#7a2f9e", "Íþróttir": "#c4500a", "Ýmislegt": "#d22f6c", "Hver er": "#0a7280", "Annað": "#4a5560", "Verkefni": "#8a3b12", "Próf": "#c62b24" };
 const EIGIN = { hradapakki: "#1d1a16", app: "#0a7280", "fraeg-skip": "#c62b24", "fraegar-bryr": "#7a2f9e", "fraegir-bilar": "#e5407f" };
 export const litur = (s) => EIGIN[s.slug] || FLOKKALITIR[s.flokkur.split("/")[0]] || "#4a5560";
