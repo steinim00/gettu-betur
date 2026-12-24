@@ -2,7 +2,7 @@
 // svo til baka-hnappurinn og hlekkir virka.
 import { tenging, varThjalfari, stada, ferill, sem, eg, alvoru, opin, ROT, skraUt, fjoldiSp, framvinda, framvindaISafni, verkefnin, falid, fyrirmynd, skodadi, setjaAftur, erLesid, merkjaLesid, vista, nullstilla, hladaYfirlit, medSpurningum, fjoldiGlaera, safnid, hladaStokk, spurningar, biolisti, hverEr, myndaslod } from "./gogn.js";
 import { ros } from "./teikningar.js";
-import { vaktaVirkni, stjorninntak, stjornbord, stjornsmellur, stjornleit, teiknaUthlutun } from "./stjorn.js";
+import { vaktaVirkni, synaSkref, stjorninntak, stjornbord, stjornsmellur, stjornleit, teiknaUthlutun } from "./stjorn.js";
 import { aefingSmellur, aefingInntak, nyttMinnis, lokaUpplestri } from "./aefing.js";
 import { stillaHlid, synaHlid } from "./innskraning.js";
 import { profsida, profInntak, profSkil, profTakki } from "./profid.js";
@@ -166,7 +166,7 @@ export function stillaSidur(app) {
     heim.hidden = v !== "heim"; sida.hidden = v === "heim" && !upp; if (v === "heim") { document.title = "Gettu betur"; synaHeim(); return haldaAfram(); }
     document.title = `${SIDUR.find((s) => s[0] === v)?.[1] || (v === "prof" ? "Próf" : "Appið")} – Gettu betur`; if (!kyrr) { sida.innerHTML = `<div class="haus">${haus(v)}</div><main class="efni s-${v}">${beinagrind}</main>`; sida.scrollTop = 0; } if (nidur) renna(true); let t;
     try { t = await S[v](undir); } catch (e) { console.error(e); t = `<h1>Náði ekki í síðuna</h1><p>Athugaðu netsambandið og reyndu aftur.</p><button class="takki" data-slod="heim">Heim</button>`; }
-    if (min !== beidni) return; q("main").innerHTML = t; if (v === "glaerur" && !undir) await teiknaGlaerur(); if (gl) synaGlaeru(0); if (q("#nemhond")) teiknaUthlutun(sida); { const f = q(".stfl"), v2 = f && q('[aria-pressed="true"]', f); if (v2) f.scrollLeft = v2.offsetLeft - f.offsetLeft - 60; } if (v === "glosur") q("#blokk").value = stada.glosur; if (v === "glaerur" && !undir) fylgjast(); kyrr ? (sida.scrollTop = skrun) : nidur || gefa();
+    if (min !== beidni) return; q("main").innerHTML = t; if (v === "glaerur" && !undir) await teiknaGlaerur(); if (gl) synaGlaeru(0); if (q("#nemhond")) teiknaUthlutun(sida); synaSkref(sida); { const f = q(".stfl"), v2 = f && q('[aria-pressed="true"]', f); if (v2) f.scrollLeft = v2.offsetLeft - f.offsetLeft - 60; } if (v === "glosur") q("#blokk").value = stada.glosur; if (v === "glaerur" && !undir) fylgjast(); kyrr ? (sida.scrollTop = skrun) : nidur || gefa();
   }
   addEventListener("hashchange", leid);
   const fara = (s) => { if (decodeURIComponent(location.hash.slice(1) || "heim") === s) leid(); else location.hash = s; };
@@ -209,7 +209,7 @@ export function stillaSidur(app) {
   app.addEventListener("submit", (e) => { if (e.target.id === "profblad") { e.preventDefault(); profSkil(e.target, skilabod, () => leid()); } if (e.target.id === "aeminnis") { e.preventDefault(); nyttMinnis(q("#aenytt").value, () => leid(true)); } });
   app.addEventListener("input", (e) => { profInntak(e.target); if (e.target.id.startsWith("ae")) aefingInntak(e, sida); if (e.target.id === "leit") { siad.leit = e.target.value; siad.fjoldi = 24; teiknaGlaerur(); clearTimeout(leitTimi); if (siad.leit.trim().length > 1) leitTimi = setTimeout(() => ferill("f", siad.leit.trim(), parseInt(q("#fundust")?.textContent) || 0), 1500); } if (e.target.id === "adeinssp") { stada.adeinsSp = e.target.checked; vista(); siad.fjoldi = 24; teiknaGlaerur(); clearTimeout(leitTimi); if (siad.leit.trim().length > 1) leitTimi = setTimeout(() => ferill("f", siad.leit.trim(), parseInt(q("#fundust")?.textContent) || 0), 1500); } if (e.target.closest(".tilkform")) stjorninntak(e.target); if (e.target.id === "stleit") stjornleit(e.target.value, sida); if (e.target.id === "blokk") { stada.glosur = e.target.value; eg ? eg.vistaGlosur(stada.glosur) : vista(); } });
   addEventListener("keydown", (e) => { if (e.key === "Escape") valm.hidden = true; if (gl && !e.target.matches("input,textarea")) { if (e.key === "ArrowRight") fletta(1); if (e.key === "ArrowLeft") fletta(-1); } });
-  raesaAppid(() => { if (["app", "heim"].includes(app.dataset.sida) && laus()) leid(true); }, fara);
+  raesaAppid(() => { if (["app", "heim"].includes(app.dataset.sida) && laus()) leid(true); }, fara, () => laus() && !(sida.contains(document.activeElement) && document.activeElement.matches("input,textarea")) && !(app.dataset.sida === "prof" || document.getElementById("upplestur") || /^#stjorn\/(aefing|tilkynning)/.test(location.hash)));
   leid();
   return () => leid();
 }

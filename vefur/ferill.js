@@ -39,3 +39,11 @@ export function samantekt(nemendur, fra = 0) {
 export function appid({ appOpnad = {}, ferill = {} }) { const ut = { simi: appOpnad.simi || 0, tolva: appOpnad.tolva || 0 }; lesaFeril(ferill).forEach((x) => { if (x.k === "inn" && x.a[1] === "app" && x.a[0] in ut) ut[x.a[0]] = Math.max(ut[x.a[0]], x.t); }); return ut; }
 // Er heimsóknin sem stendur yfir í appinu? Hafi nemandinn farið þaðan og verið virkur annars staðar síðan (t.d. á gamla vefnum) er svarið nei.
 export function iAppinu({ ferill = {}, sidast = 0 }) { const l = lesaFeril(ferill), inn = l.findLast((x) => x.k === "inn"), sein = l.at(-1); return inn?.a[1] === "app" && !(sein.k === "ut" && sidast - sein.t > 60000); }
+// Hvað er nemandinn að gera (eða gerði síðast)? opnun: [{ t, k, a }] er það sem gamli vefurinn skráir líka: opnaðar síður, glærur og spurningar.
+// slitrott = skrefin vantar, þ.e. nemandinn er á gamla vefnum eða með síðu opna sem var sótt áður en skráningin byrjaði.
+export function sidastGert({ ferill = {}, opnun = [], sidast = 0 }, nu = Date.now()) {
+  const l = lesaFeril(ferill), sein = l.at(-1), op = opnun.reduce((a, x) => (x.t > (a?.t || 0) ? x : a), null), her = l.findLast((x) => "sbkhl".includes(x.k));
+  const vantar = sidast > 0 && nu - sidast < DAGUR && (!sein || (op && op.t > sein.t + 60000 && nu - op.t > 30000) || (sein.k === "ut" && sidast - sein.t > 60000 && nu - sidast > 30000));
+  if (vantar) return op ? { ...op, slitrott: true } : { t: 0, k: "", a: [], slitrott: true };
+  return her ? { ...her, slitrott: false } : null;
+}
