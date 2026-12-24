@@ -1,21 +1,22 @@
 // Hreyfimyndir fyrir einstök söfn. Sama snið og flokkateikningar.js: ut stekkur út úr rammanum, fram er fremst inni í honum.
 // SOFN neðst segir hvaða safn fær hvaða mynd. Safn sem er ekki þar fær mynd flokksins.
 import { bak, st, stjarna, logi, alda, nota } from "./flokkateikningar.js";
-const B = "#1d1a16", G = "#ffcb1f", V = "#fff", R = "#f04a23", BL = "#2350d8", GR = "#19b37a", L = "#8fd4ff", BR = "#8a5a2b", GA = "#e79a00", K = "#ece6d8", GT = "#8d95a3", DG = "#0c7d55", BD = "#5f3b17", LG = "#cfd6e2", SK = "#f3bd90", SD = "#dc9865";
-const P = (d, f, a = "") => `<path d="${d}" fill="${f}" ${a}/>`, C = (x, y, r, f, a = "") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`, E = (x, y, a, b, f, t = "") => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`;
-const X = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`, S = (d, c, w = 5, a = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${a}/>`;
-const H = (k, o, i) => `<g class="a-${k}" ${st(o)}>${i}</g>`, M = (i) => i + `<g transform="matrix(-1 0 0 1 200 0)">${i}</g>`, T = (x, y, s, t, f, a = "") => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" font-family="Lilita One,sans-serif" fill="${f}" ${a}>${t}</text>`;
-const auga = (x, y, r = 6, f = B) => H("depl", { m: `${x}px ${y}px` }, C(x, y, r, f) + C(x + r * 0.35, y - r * 0.35, r * 0.32, V));
-const u = (ut, fram = "", aukabak = "") => ({ bak: bak(aukabak), ut, fram });
-const sjor = (y = 176) => alda(y, 7, BL) + alda(y + 16, 6, "#1b3ca8", -1.2);
-const gras = (f = GR, y = 200) => P(`M0 ${y}q26-8 52 0t48 2 48-2 52 0v26H0z`, f);
+export { stjarna, logi, nota };
+export const B = "#1d1a16", G = "#ffcb1f", V = "#fff", R = "#f04a23", BL = "#2350d8", GR = "#19b37a", L = "#8fd4ff", BR = "#8a5a2b", GA = "#e79a00", K = "#ece6d8", GT = "#8d95a3", DG = "#0c7d55", BD = "#5f3b17", LG = "#cfd6e2", SK = "#f3bd90", SD = "#dc9865";
+export const P = (d, f, a = "") => `<path d="${d}" fill="${f}" ${a}/>`, C = (x, y, r, f, a = "") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`, E = (x, y, a, b, f, t = "") => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`;
+export const X = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`, S = (d, c, w = 5, a = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${a}/>`;
+export const H = (k, o, i) => `<g class="a-${k}" ${st(o)}>${i}</g>`, M = (i) => i + `<g transform="matrix(-1 0 0 1 200 0)">${i}</g>`, T = (x, y, s, t, f, a = "") => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" font-family="Lilita One,sans-serif" fill="${f}" ${a}>${t}</text>`;
+export const auga = (x, y, r = 6, f = B) => H("depl", { m: `${x}px ${y}px` }, C(x, y, r, f) + C(x + r * 0.35, y - r * 0.35, r * 0.32, V));
+export const u = (ut, fram = "", aukabak = "") => ({ bak: bak(aukabak), ut, fram });
+export const sjor = (y = 176) => alda(y, 7, BL) + alda(y + 16, 6, "#1b3ca8", -1.2);
+export const gras = (f = GR, y = 200) => P(`M0 ${y}q26-8 52 0t48 2 48-2 52 0v26H0z`, f);
 const tannhjol = (x, y, r, f, t, n = 10) => H("snu", { m: `${x}px ${y}px`, t }, Array.from({ length: n }, (_, i) => `<rect x="${x - r * 0.17}" y="${y - r * 1.22}" width="${r * 0.34}" height="${r * 0.5}" rx="3" fill="${f}" transform="rotate(${(i * 360) / n} ${x} ${y})"/>`).join("") + C(x, y, r, f) + C(x, y, r * 0.55, B) + C(x, y, r * 0.25, f));
-const flagg = (x, y, w, h, i, t = 0.8, b = 0) => H("segl", { m: `${x}px ${y + h / 2}px`, t, b }, `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 36 24" preserveAspectRatio="none">${i}</svg>`);
-const FI = X(0, 0, 36, 24, BL) + P("M0 9h36v6H0zM10 0h6v24h-6z", V) + P("M0 10.500h36v3H0zM11.500 0h3v24h-3z", R);
+export const flagg = (x, y, w, h, i, t = 0.8, b = 0) => H("segl", { m: `${x}px ${y + h / 2}px`, t, b }, `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 36 24" preserveAspectRatio="none">${i}</svg>`);
+export const FI = X(0, 0, 36, 24, BL) + P("M0 9h36v6H0zM10 0h6v24h-6z", V) + P("M0 10.500h36v3H0zM11.500 0h3v24h-3z", R);
 const rond = (a, b, c) => X(0, 0, 12, 24, a) + X(12, 0, 12, 24, b) + X(24, 0, 12, 24, c);
-const sulur = (xs, y, h, b = 14, f = V) => xs.map((x) => X(x, y, b, h, f) + X(x + b - 4, y, 4, h, "#d8d2c4") + X(x - 3, y - 5, b + 6, 6, f)).join("");
-const gluggar = (xs, ys, w, h, f = G) => ys.map((y, j) => xs.map((x, i) => `<rect class="${(i * 3 + j * 5) % 4 ? "" : "a-blik"}" ${st({ b: -((i + j) % 3) * 0.6 })} x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`).join("")).join("");
-const elding = (d) => H("blik", { t: 0.5 }, P(d, G));
+export const sulur = (xs, y, h, b = 14, f = V) => xs.map((x) => X(x, y, b, h, f) + X(x + b - 4, y, 4, h, "#d8d2c4") + X(x - 3, y - 5, b + 6, 6, f)).join("");
+export const gluggar = (xs, ys, w, h, f = G) => ys.map((y, j) => xs.map((x, i) => `<rect class="${(i * 3 + j * 5) % 4 ? "" : "a-blik"}" ${st({ b: -((i + j) % 3) * 0.6 })} x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`).join("")).join("");
+export const elding = (d) => H("blik", { t: 0.5 }, P(d, G));
 const medalia = (y, i, f = G) => H("rugg", { m: "100px -10px", h: "7deg", t: 1.1 }, P(`M66 -14h30l10 ${y - 46}-22 8z`, R) + P(`M134 -14h-30l-10 ${y - 46} 22 8z`, BL) + C(100, y, 56, GA) + C(100, y, 48, f) + i);
 
 export const SAFNAMYNDIR = {
