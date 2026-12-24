@@ -20,8 +20,13 @@ async function verkefnin() {
   return new Map((await getDocs(collection(db, "verkefni"))).docs.map((d) => [d.id, d.data()]));
 }
 
+const saekjaSvor = (id) => getDocs(query(collection(db, "users", id, "attempts"), orderBy("answeredAt", "desc"), limit(NYLEG_SVOR))).catch(() => ({ docs: [] }));
+const erNemi = (n) => n.role !== "admin" && !n.sameinadVid && n.flokkur !== "aðrir" && !EKKI_NEMENDUR.includes(n.id);
+// Svör nemendanna eru sótt um leið og nemendalistinn er kominn
+let fyrirfram = null; export const undirbua = () => {
+  if (!fyrirfram) { const svor = new Map(); fyrirfram = Promise.all([samstillaSpurningasafn({ medSvorum: true }), verkefnin(), getDocs(collection(db, "users")).then((s) => { s.docs.forEach((d) => erNemi({ id: d.id, ...d.data() }) && svor.set(d.id, saekjaSvor(d.id))); return s; }), getDocs(collection(db, "graenadeildinLidsmenn")), getDocs(collection(db, "graenadeildinAefingar")), svor]); fyrirfram.catch(() => (fyrirfram = null)); } return fyrirfram; };
 export async function saekjaAlvoru() {
-  const [safn, verkefni, notendur, lid, aefingar, spv] = await Promise.all([samstillaSpurningasafn({ medSvorum: true }), verkefnin(), getDocs(collection(db, "users")), getDocs(collection(db, "graenadeildinLidsmenn")), getDocs(collection(db, "graenadeildinAefingar")), fetch(new URL("../data/glaerusafn/spurningaverkefni.json", import.meta.url)).then((r) => (r.ok ? r.json() : {}))]);
+  const [[safn, verkefni, notendur, lid, aefingar, svorin], spv] = await Promise.all([undirbua(), fetch(new URL("../data/glaerusafn/spurningaverkefni.json", import.meta.url)).then((r) => (r.ok ? r.json() : {}))]);
   // Spurningar eftir verkefni
   const eftirVerkefni = new Map();
   safn.q.forEach((q, id) => { if (q.active === false || !q.verkefniId || !q.text) return; const rett = safn.a?.get(id) || []; if (!rett.length) return; const x = { id, texti: q.text, svar: stort(rett[0]), rett: rett.map(samraema), slodMynd: q.image || "", heimild: q.imageCredit || "", myndStrax: HVER_ER.has(q.text), grNr: q.grNr || null, forgangur: !!q.aefingForgangur, verkefniId: q.verkefniId }; if (!eftirVerkefni.has(q.verkefniId)) eftirVerkefni.set(q.verkefniId, []); eftirVerkefni.get(q.verkefniId).push(x); });
@@ -32,12 +37,12 @@ export async function saekjaAlvoru() {
   aukasofn.forEach((s) => slugFyrir.set(s.slug.slice(2), s.slug));
   const spurningar = (slug) => (slug.startsWith("v:") ? [slug.slice(2)] : spv[slug] || []).flatMap((id) => eftirVerkefni.get(id) || []);
 
-  const nemar = notendur.docs.map((d) => ({ id: d.id, ...d.data() })).filter((n) => n.role !== "admin" && !n.sameinadVid && n.flokkur !== "aðrir" && !EKKI_NEMENDUR.includes(n.id));
+  const nemar = notendur.docs.map((d) => ({ id: d.id, ...d.data() })).filter(erNemi); fyrirfram = null;
   const nemendur = await Promise.all(nemar.map(async (n) => {
     const virkni = {}; const v = (slug) => (virkni[slug] ??= { svarad: 0, rett: 0, pass: 0, sidast: 0, nyleg: 0 });
     Object.entries(n.verkefnaStada || {}).forEach(([vid, s]) => { const slug = slugFyrir.get(vid); if (!slug) return; const x = v(slug); x.svarad += s.svarad || 0; x.rett += s.rett || 0; x.pass += s.pass || 0; });
     // Nýjustu svörin segja hvað nemandinn er að taka núna
-    const svor = await getDocs(query(collection(db, "users", n.id, "attempts"), orderBy("answeredAt", "desc"), limit(NYLEG_SVOR))).catch(() => ({ docs: [] }));
+    const svor = await svorin.get(n.id);
     svor.docs.forEach((d) => { const slug = slugFyrir.get(safn.q.get(d.id)?.verkefniId), t = ms(d.data().answeredAt); if (!slug || !t) return; const x = v(slug); x.sidast = Math.max(x.sidast, t); if (Date.now() - t < 14 * 86400000) x.nyleg++; });
     // Hvaða glærur nemandinn opnaði og hve langt hann komst (users/{uid}.glaerurOpnad, skráð af js/quiz.js). Titilglæran telur ekki.
     Object.entries(n.glaerurOpnad || {}).forEach(([vid, g]) => { const slug = vid.startsWith("glaerusafn-") ? vid.slice(11) : slugFyrir.get(vid); if (!slug) return; const x = v(slug), t = ms(g.sidast); if (t >= (x.opnad || 0)) { x.opnad = t; x.af = Math.max(0, (g.af || 0) - 1); x.lengst = Math.max(0, Math.min((g.lengst || 0) - 1, x.af)); } });

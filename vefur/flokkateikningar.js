@@ -113,4 +113,5 @@ Object.assign(FLOKKAR, {
 });
 const UNDIR = { "Menning/Bókmenntir": "bok", "Menning/Hönnun og fleira": "hon", "Menning/Kvikmyndir og sjónvarp": "kvi", "Menning/Listir": "lis", "Menning/Tónlist": "ton", "Landafræði/Erlend landafræði": "erl", "Landafræði/Íslensk landafræði": "isl", "Saga/Mannkynssaga": "man", "Saga/Trúarbrögð": "tru", "Saga/Íslensk saga": "iss", "Raunvísindi og Náttúrufræði/Náttúrufræði": "nat", "Raunvísindi og Náttúrufræði/Stjörnufræði og geimurinn": "stj", "Ýmislegt/Matur": "mat", "Ýmislegt/Þjóðlegur fróðleikur": "tjo" };
 const YFIR = { "Menning": "ton", "Landafræði": "erl", "Saga": "man", "Raunvísindi og Náttúrufræði": "rau", "Ýmislegt": "yml", "Íþróttir": "ith", "Hver er": "hve", "Annað": "ann", "Verkefni": "ver", "Próf": "pro" };
-export const flokksmynd = (flokkur) => FLOKKAR[UNDIR[flokkur] || YFIR[flokkur.split("/")[0]] || "ann"];
+// Verkefni sem þjálfarinn bjó til eiga sér ekki flokk, en bókaverkefni þekkjast af heitinu
+export const flokksmynd = (flokkur, titill = "") => FLOKKAR[flokkur === "Verkefni" && /b[óo]kalist|b[æa]kur|sk[áa]lds[öo]g/i.test(titill) ? "bok" : UNDIR[flokkur] || YFIR[flokkur.split("/")[0]] || "ann"];

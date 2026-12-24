@@ -9,18 +9,57 @@
 <link rel="apple-touch-icon" href="vefur/ikon/ikon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="GB">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="vefur/demo.css">
+<!-- Allt sótt samhliða, annars finnur vafrinn hverja skrá ekki fyrr en sú á undan er komin -->
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preload" as="fetch" href="data/glaerusafn/index.json" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js">
+<link rel="modulepreload" href="vefur/leikur.js">
+<link rel="modulepreload" href="vefur/sidur.js">
+<link rel="modulepreload" href="vefur/gogn.js">
+<link rel="modulepreload" href="vefur/teikningar.js">
+<link rel="modulepreload" href="vefur/flokkateikningar.js">
+<link rel="modulepreload" href="vefur/safnateikningar.js">
+<link rel="modulepreload" href="vefur/myndir.js">
+<link rel="modulepreload" href="vefur/app.js">
+<link rel="modulepreload" href="vefur/stillingar.js">
+<link rel="modulepreload" href="vefur/innskraning.js">
+<link rel="modulepreload" href="vefur/runa.js">
+<link rel="modulepreload" href="vefur/ferill.js">
+<link rel="modulepreload" href="vefur/tillogur.js">
+<link rel="modulepreload" href="vefur/fjoldi.js">
+<link rel="modulepreload" href="vefur/glaerur.js">
+<link rel="modulepreload" href="vefur/stjorn.js">
+<link rel="modulepreload" href="vefur/virkni.js">
+<link rel="modulepreload" href="vefur/nemspil.js">
+<link rel="modulepreload" href="vefur/notkun.js">
+<link rel="modulepreload" href="vefur/aefing.js">
+<link rel="modulepreload" href="vefur/aefingaval.js">
+<link rel="modulepreload" href="vefur/profid.js">
+<link rel="modulepreload" href="vefur/nemandi.js">
+<link rel="modulepreload" href="vefur/reglur.js">
+<link rel="modulepreload" href="js/yfirferd.js">
+<link rel="modulepreload" href="js/auth.js">
+<link rel="modulepreload" href="js/firebase-config.js">
+<link rel="modulepreload" href="js/verkefnayfirlit.js">
 </head>
 <body>
+<script>
+// Beinagrindin sést strax ef einhver er innskráður á þessu tæki, annars bíður síðan eftir innskráningunni
+try { document.documentElement.dataset.bid = !Object.keys(localStorage).some((k) => k.startsWith("firebase:authUser:")) ? "inn" : /^#?(heim)?$/.test(location.hash) ? "heim" : "sida"; } catch (e) { document.documentElement.dataset.bid = "inn"; }
+</script>
 <div id="app">
 <section id="heim">
 <svg id="geislar" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
-<div class="haus"></div>
+<div class="haus"><span class="merki"><img src="vefur/ikon/merki.svg" alt="" width="40" height="40">Gettu betur</span></div>
 <div id="sembordi" hidden>Þú sérð síðuna eins og <b id="semnafn"></b><button data-hattasem="1">Aftur á stjórnborð</button></div>
 <h1 id="fyrirsogn">Veldu efni</h1>
 <p id="astaeda"></p>
-<div id="hond" role="group" aria-label="Efnið á forsíðunni þinni"></div>
+<div id="hond" role="group" aria-label="Efnið á forsíðunni þinni"><div class="beinspil" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <div class="barinn">
 <div class="tolur"><div><b id="unnin">0</b> rétt svör</div><div><b id="prosent">–</b> rétt</div></div>
 <div class="val"><button class="takki" id="opna">Spurningar</button><button class="takki ljos" id="lesa">Lesefni</button></div>
@@ -36,7 +75,7 @@
 <div id="urslit" hidden><div aria-live="polite"><span id="dom"></span><div class="L" id="rettsvar"></div></div><button class="takki" id="naesta">Næsta</button></div>
 </div>
 </section>
-<section id="sida" hidden></section>
+<section id="sida" hidden><div class="haus"><span class="merki"><img src="vefur/ikon/merki.svg" alt="" width="40" height="40">Gettu betur</span></div></section>
 <div id="skilabod" role="status" hidden></div>
 </div>
 <script type="module" src="vefur/leikur.js"></script>
