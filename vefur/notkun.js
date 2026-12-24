@@ -1,6 +1,6 @@
 // Notkun á stjórnborðinu: hvað nemendur gera á síðunni og hvar þeir detta út, svo hægt sé að bæta hana. Reikningurinn er í ferill.js.
 import { nemendur, nemandi, safnid } from "./gogn.js";
-import { lesaFeril, heimsoknir, samantekt, DAGUR } from "./ferill.js";
+import { lesaFeril, heimsoknir, samantekt, appid, DAGUR } from "./ferill.js";
 import { iLidinu } from "./nemspil.js";
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const HEITI = { heim: "Forsíða", verkefni: "Verkefni", glaerur: "Glærur", glosur: "Glósur", ahugavert: "Áhugavert", bio: "Bíó", hverer: "Hver er?", app: "Appið", prof: "Próf" };
@@ -34,6 +34,10 @@ function einn(n) {
   ${t ? `<h2>Frá upphafi, ${h(n.nafn)}</h2><div class="notnet"><article class="spj notsp"><b class="L">Tími á síðunni</b><p>${lengd(t.sek)}</p><p>Sími ${lengd(t.simi)}, tölva ${lengd(t.tolva)}</p></article><article class="spj notsp"><b class="L">Síður</b>${listi(t.sidur.map((x) => [x.nafn, `${x.fjoldi} sinnum`]))}</article><article class="spj notsp"><b class="L">Nýjustu glærur</b>${listi(t.glaerur.slice(0, 8).map((x) => [x.slug ? safn(x.slug) : x.titill, x.af ? `glæra ${x.lengst} af ${x.af}` : ""]))}</article><article class="spj notsp"><b class="L">Spurningar opnaðar</b>${listi(t.verkefni.slice(0, 8).map((x) => [x.nafn, `${x.fjoldi} sinnum`]))}</article></div>` : ""}`;
 }
 const listi = (l) => { const v = l.filter(([a]) => a); return v.length ? `<ul>${v.map(([a, b]) => `<li><span>${h(a)}</span><span>${h(b).replace(/^1 sinnum/, "1 sinni")}</span></li>`).join("")}</ul>` : "<p>Ekkert skráð</p>"; };
+function appidHjaHverjum(l) {
+  const x = l.map((n) => [n, appid(n)]), med = x.filter(([, a]) => a.simi || a.tolva), an = x.filter(([, a]) => !a.simi && !a.tolva);
+  return `<h2>Hver er með appið?</h2><div class="spj abend"><ul>${med.map(([n, a]) => `<li><b>${h(n.nafn)}</b><span>${[["Sími", a.simi], ["Tölva", a.tolva]].filter(([, t]) => t).map(([d, t]) => `${d}, síðast opnað ${dags(t).toLowerCase()} kl. ${kl(t)}`).join(". ")}</span></li>`).join("") || "<li><b>Enginn enn</b><span>Nafn birtist hér þegar nemandi opnar appið.</span></li>"}${med.length && an.length ? `<li><b>Ekki enn</b><span>${h(an.map(([n]) => n.nafn).join(", "))}</span></li>` : ""}</ul></div>`;
+}
 function innihald() {
   const allir = nemendur(), lid = allir.filter((n) => iLidinu(n.nafn)), l = lid.length ? [...lid, ...allir.filter((n) => !lid.includes(n))] : allir, s = samantekt(l, Date.now() - val.dagar * DAGUR), a = abendingar(s); if (!nemandi(val.nem)) val.nem = l[0]?.id || ""; const n = nemandi(val.nem), mest = Math.max(1, ...Object.values(s.sidur).map((x) => x.sek));
   const spurt = Object.entries(s.sofn).filter(([, x]) => x.byrjad).sort((x, y) => y[1].byrjad - x[1].byrjad).slice(0, 12);
@@ -42,6 +46,7 @@ function innihald() {
   <h2>Hvað má skoða</h2>${a.length ? `<div class="spj abend"><ul>${a.map(([t, x]) => `<li><b>${t}</b><span>${h(x)}</span></li>`).join("")}</ul></div>` : "<p>Ekkert sem sker sig úr á þessu tímabili.</p>"}
   <div class="nottvo"><section><h2>Síðurnar</h2><div class="spj abend"><ul>${Object.entries(s.sidur).sort((x, y) => y[1].sek - x[1].sek).map(([k, x]) => `<li class="sul"><b>${HEITI[k]}</b><span class="maelir"><i style="width:${(x.sek / mest) * 100}%"></i></span><span>${x.fjoldi ? `${sinnum(x.fjoldi)}, ${lengd(x.sek)}` : "ekki opnuð"}</span></li>`).join("")}</ul></div></section>
   <section><h2>Spurningarnar</h2><div class="spj abend"><ul>${spurt.length ? spurt.map(([k, x]) => `<li class="sul"><b>${h(safn(k))}</b><span>${x.klarad} af ${x.byrjad} klárað</span></li>`).join("") : "<li>Engar lotur á tímabilinu</li>"}</ul></div></section></div>` : `<p class="notyfir">Engin notkun skráð á þessu tímabili. Skráningin byrjaði 23. des. og fyllist um leið og nemendur opna síðuna.</p>`}
+  ${appidHjaHverjum(l)}
   <h2>Skref fyrir skref</h2><div class="flisar" role="group" aria-label="Nemandi">${l.map((x) => `<button data-notnem="${h(x.id)}" aria-pressed="${x.id === val.nem}">${h(x.nafn)}</button>`).join("")}</div>${n ? einn(n) : ""}`;
 }
 export const notkunSida = () => `<div id="notkun">${innihald()}</div>`;

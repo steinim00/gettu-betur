@@ -35,3 +35,5 @@ export function samantekt(nemendur, fra = 0) {
   }
   hle.sort((a, b) => a - b); return { sidur, sofn, leit, villur, takkar, taeki, heims, sek, bid: hle.length ? hle[Math.floor(hle.length / 2)] : 0 };
 }
+// Hvenær var síðan síðast opnuð sem app, í síma og í tölvu? Appið sést fyrst þegar það er opnað, ekki þegar það er sótt.
+export function appid({ appOpnad = {}, ferill = {} }) { const ut = { simi: appOpnad.simi || 0, tolva: appOpnad.tolva || 0 }; lesaFeril(ferill).forEach((x) => { if (x.k === "inn" && x.a[1] === "app" && x.a[0] in ut) ut[x.a[0]] = Math.max(ut[x.a[0]], x.t); }); return ut; }
