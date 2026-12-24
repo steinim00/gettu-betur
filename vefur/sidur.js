@@ -7,7 +7,7 @@ import { aefingSmellur, aefingInntak, nyttMinnis, lokaUpplestri } from "./aefing
 import { stillaHlid, synaHlid } from "./innskraning.js";
 import { profsida, profInntak, profSkil, profTakki } from "./profid.js";
 import { appsida, appsmellur, raesaAppid } from "./app.js";
-import { hljod, mutatakki, vixlaHljodi, rolegt, litur, framhlid, flokkspjald, spila, synaHeim, runutexti, rennsli, skilabod, laus, lokaSpurningu, pakkiBidur, afturISpurningar, haldaAfram, takaGlaeruUmSvar } from "./leikur.js";
+import { hljod, mutatakki, vixlaHljodi, rolegt, litur, framhlid, grafik, flokkspjald, spila, synaHeim, runutexti, rennsli, skilabod, laus, lokaSpurningu, pakkiBidur, afturISpurningar, haldaAfram, takaGlaeruUmSvar } from "./leikur.js";
 
 const TAKN = {
   heim: '<path d="M12 2 1 12h3v10h6v-6h4v6h6V12h3z"/>', verkefni: '<path d="M3 5l9-3 2 5H9a2 2 0 0 0-2 2v9l-2 .7zM9 8h11a1.500 1.500 0 0 1 1.500 1.500v11A1.500 1.500 0 0 1 20 22H9z"/>', glaerur: '<path fill-rule="evenodd" d="M2 4h20v16H2zM5 17h14l-5-7-3 4-2-2zM8 7a1.800 1.800 0 1 0 .01 0z"/>',
@@ -67,10 +67,16 @@ export function stillaSidur(app) {
   let siad = { leit: "", flokkur: "Allt", fjoldi: 24, bio: "Allar" };
 
   let samdar = new Set();
-  const glaeruspil = (s) => tvihlida(litur(s), `${samdar.has(s.slug) ? '<span class="spmerki">Spurningar</span>' : ""}<span class="nafn L">${h(s.titill)}</span>${s.mynd && myndaslod(s.mynd) ? `<img src="${h(myndaslod(s.mynd))}" alt="" loading="lazy">` : `<span class="stafur"><svg viewBox="0 0 100 100" aria-hidden="true">${ros(50, 50, 46, "#ffcb1f")}</svg></span>`}<span class="smatt">${fjoldiGlaera(s)} glærur${erLesid(s.slug) ? ", lesið ✓" : ""}</span>`, `<span class="L nafn">${h(s.titill)}</span><p>${h(s.flokkur.replace("/", ", "))}</p><button class="gera" data-slod="glaerur/${h(s.slug)}">Skoða glærur</button>${merki("hond", s.slug, stada.hond.includes(s.slug), "Á forsíðu", "Setja á forsíðu")}${fjoldiSp(s.slug) ? merki("hradi", s.slug, stada.hradi.includes(s.slug), "Í hraðapakka", "Setja í hraðapakka") : ""}`);
-  async function teiknaGlaerur() {
+  const glaeruspil = (s) => tvihlida(litur(s), `${samdar.has(s.slug) ? '<span class="spmerki">Spurningar</span>' : ""}<span class="nafn L">${h(s.titill)}</span>${!stada.ljosmyndir ? grafik(s) : s.mynd && myndaslod(s.mynd) ? `<img src="${h(myndaslod(s.mynd))}" alt="" loading="lazy">` : `<span class="stafur"><svg viewBox="0 0 100 100" aria-hidden="true">${ros(50, 50, 46, "#ffcb1f")}</svg></span>`}<span class="smatt">${fjoldiGlaera(s)} glærur${erLesid(s.slug) ? ", lesið ✓" : ""}</span>`, `<span class="L nafn">${h(s.titill)}</span><p>${h(s.flokkur.replace("/", ", "))}</p><button class="gera" data-slod="glaerur/${h(s.slug)}">Skoða glærur</button>${merki("hond", s.slug, stada.hond.includes(s.slug), "Á forsíðu", "Setja á forsíðu")}${fjoldiSp(s.slug) ? merki("hradi", s.slug, stada.hradi.includes(s.slug), "Í hraðapakka", "Setja í hraðapakka") : ""}`);
+  // Grafíkin í listanum hreyfist undir músinni, en á snertiskjá þegar spjaldið er um miðjan skjá
+  let lif = null; function lifna() {
+    lif?.disconnect(); lif = null; if (stada.ljosmyndir || !matchMedia("(hover:none)").matches) return;
+    lif = new IntersectionObserver((l) => l.forEach((x) => x.target.classList.toggle("valid", x.isIntersecting)), { root: sida, rootMargin: "-22% 0px -30% 0px", threshold: 0.6 }); sida.querySelectorAll("#glnet .graf").forEach((e) => lif.observe(e));
+  }
+  if (matchMedia("(hover:hover)").matches) for (const [a, inn] of [["pointerover", true], ["pointerout", false]]) sida.addEventListener(a, (e) => { const s = e.target.closest?.("#glnet .sp"); if (s && !s.contains(e.relatedTarget)) s.querySelector(".graf")?.classList.toggle("valid", inn); });
+  async function teiknaGlaerur(vidbot) { // vidbot: aðeins nýju spjöldin bætast aftan við
     samdar = await medSpurningum(); const l = stadla(siad.leit.trim()), v = (await hladaYfirlit()).filter((s) => (!stada.adeinsSp || samdar.has(s.slug)) && (siad.flokkur === "Allt" || s.flokkur.split("/")[0] === siad.flokkur) && (!l || stadla(s.titill + " " + s.flokkur).includes(l)));
-    q("#glnet").innerHTML = v.slice(0, siad.fjoldi).map(glaeruspil).join(""); q("#fundust").textContent = v.length ? `${v.length} glærusöfn` : "Ekkert glærusafn fannst. Prófaðu styttra orð eða annan flokk."; q(".fleiri").hidden = v.length <= siad.fjoldi;
+    const net = q("#glnet"); if (!net) return; if (vidbot === true) net.insertAdjacentHTML("beforeend", v.slice(net.childElementCount, siad.fjoldi).map(glaeruspil).join("")); else net.innerHTML = v.slice(0, siad.fjoldi).map(glaeruspil).join(""); lifna(); q("#fundust").textContent = v.length ? `${v.length} ${v.length % 10 === 1 && v.length % 100 !== 11 ? "glærusafn" : "glærusöfn"}` : "Ekkert glærusafn fannst. Prófaðu styttra orð eða annan flokk."; q(".fleiri").hidden = v.length <= siad.fjoldi;
   }
   const S = {
     prof: (id) => profsida(id),
@@ -87,7 +93,7 @@ export function stillaSidur(app) {
     async glaerur(slug) {
       if (slug) return skodari(slug);
       const sofn = await hladaYfirlit(), sp = await medSpurningum(), fj = sofn.filter((s) => sp.has(s.slug)).length, fl = ["Allt", ...new Set((await hladaYfirlit()).map((s) => s.flokkur.split("/")[0]))];
-      return `<h1>Glærur</h1><div class="leit"><label class="sr" for="leit">Leita í glærum</label><input id="leit" type="search" placeholder="Leita, t.d. eldfjöll" value="${h(siad.leit)}"><div class="flokkar" role="group" aria-label="Flokkar">${fl.map((f) => `<button aria-pressed="${f === siad.flokkur}" data-flokkur="${h(f)}" aria-label="${h(f)}">${flokkspjald(f)}</button>`).join("")}</div><label class="hak"><input type="checkbox" id="adeinssp" ${stada.adeinsSp ? "checked" : ""}><span>Aðeins með spurningum (${fj})</span></label></div><p class="undir" id="fundust" aria-live="polite"></p><div class="net" id="glnet"></div><button class="takki fleiri">Sýna fleiri</button>`;
+      return `<h1>Glærur</h1><div class="leit"><label class="sr" for="leit">Leita í glærum</label><input id="leit" type="search" placeholder="Leita, t.d. eldfjöll" value="${h(siad.leit)}"><div class="flokkar" role="group" aria-label="Flokkar">${fl.map((f) => `<button aria-pressed="${f === siad.flokkur}" data-flokkur="${h(f)}" aria-label="${h(f)}">${flokkspjald(f)}</button>`).join("")}</div><div class="utlit" role="group" aria-label="Útlit spjaldanna">${[["", "Grafík"], ["1", "Myndir"]].map(([i, n]) => `<button data-utlit="${i}" aria-pressed="${!!stada.ljosmyndir === !!i}">${n}</button>`).join("")}</div><label class="hak"><input type="checkbox" id="adeinssp" ${stada.adeinsSp ? "checked" : ""}><span>Aðeins með spurningum (${fj})</span></label></div><p class="undir" id="fundust" aria-live="polite"></p><div class="net" id="glnet"></div><button class="takki fleiri">Sýna fleiri</button>`;
     },
     app: () => appsida(),
     stjorn: (undir) => stjornbord(undir),
@@ -148,7 +154,7 @@ export function stillaSidur(app) {
     await Promise.allSettled([h1.finished, s1.finished]); heim.inert = sida.inert = false; if (min !== rennur) return; const a = app.dataset.sida === "heim"; heim.hidden = !a; sida.hidden = a; if (a) delete sida.dataset.renndi;
   }
   // Fleiri söfn birtast jafnóðum og flett er niður
-  let botn = null; function fylgjast() { botn?.disconnect(); const b = q(".fleiri"); if (!b) return; botn = new IntersectionObserver((f) => { if (f[0].isIntersecting && !b.hidden) { siad.fjoldi += 24; teiknaGlaerur().then(fylgjast); } }, { root: sida, rootMargin: "0px 0px 600px 0px" }); botn.observe(b); }
+  let botn = null; function fylgjast() { botn?.disconnect(); const b = q(".fleiri"); if (!b) return; botn = new IntersectionObserver((f) => { if (f[0].isIntersecting && !b.hidden) { siad.fjoldi += 24; teiknaGlaerur(true).then(fylgjast); } }, { root: sida, rootMargin: "0px 0px 600px 0px" }); botn.observe(b); }
   let beidni = 0, sidastiFerill = "", leitTimi = 0;
   let fyrri = "glaerur", nuna = ""; // síðan sem opnað var af, fyrir „Til baka“ í glærum
   const beinagrind = `<div class="beina" aria-hidden="true"><i class="t"></i><i class="l"></i><div class="net">${'<i class="k"></i>'.repeat(10)}</div></div>`;
@@ -191,9 +197,10 @@ export function stillaSidur(app) {
     if (d.lestur) return skiptaLestri(d.lestur);
     if (d.app) return appsmellur(d.app, skilabod);
     if (d.lesid) { const a = merkjaLesid(d.lesid); b.setAttribute("aria-pressed", a); b.textContent = lesTexti(d.lesid); return hljod(a ? "rett" : "spil"); }
+    if ("utlit" in d) { stada.ljosmyndir = !!d.utlit; vista(); ferill("t", d.utlit ? "Myndir í Glærum" : "Grafík í Glærum"); b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); return teiknaGlaerur(); }
     if (d.flokkur) { siad.flokkur = d.flokkur; siad.fjoldi = 24; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); return teiknaGlaerur(); }
     if (d.bio) { siad.bio = d.bio; return leid(); }
-    if (b.classList.contains("fleiri")) { siad.fjoldi += 24; return teiknaGlaerur(); }
+    if (b.classList.contains("fleiri")) { siad.fjoldi += 24; return teiknaGlaerur(true); }
     if (b.id === "hreinsa") { if (!d.viss) { d.viss = 1; b.textContent = "Ýttu aftur til að eyða framvindunni"; return; } nullstilla(); skilabod("Sýnishornið er eins og nýtt"); return leid(); }
     if (d.hradi) { if (!stada.hradi.includes(d.hradi)) { if (!fjoldiSp(d.hradi)) return skilabod("Engar spurningar eru til úr þessu efni."); } const inn = vixla(stada.hradi, d.hradi); hljod(inn ? "rett" : "spil"); b.setAttribute("aria-pressed", inn); b.textContent = inn ? "Í hraðapakka" : "Setja í hraðapakka"; return; }
     if (d.aftur) { setjaAftur(d.aftur); hljod("rett"); skilabod("Komið aftur á forsíðuna"); return leid(true); }

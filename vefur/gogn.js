@@ -19,7 +19,7 @@ const nytt = () => ({ hond: [...UPPHAF], valin: [], hradi: [...GAMLAR], falin: {
 export let stada = nytt();
 try { stada = { ...stada, ...JSON.parse(localStorage.getItem(LYKILL) || "{}") }; } catch { /* byrjað upp á nýtt */ }
 if ([GAMLAR, GAMLAR.slice(0, 2)].some((g) => JSON.stringify(stada.hond) === JSON.stringify(g))) stada.hond = [...UPPHAF]; // byrjaði áður á fleiri söfnum
-export const vista = () => { if (eg) eg.samstilla(stada); try { localStorage.setItem(eg ? EIGID(eg.uid) : alvoru ? THJALFARI : LYKILL, JSON.stringify(eg ? { lestur: stada.lestur, adeinsSp: stada.adeinsSp } : stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };
+export const vista = () => { if (eg) eg.samstilla(stada); try { localStorage.setItem(eg ? EIGID(eg.uid) : alvoru ? THJALFARI : LYKILL, JSON.stringify(eg ? { lestur: stada.lestur, adeinsSp: stada.adeinsSp, ljosmyndir: stada.ljosmyndir } : stada)); } catch { /* geymist þá bara á meðan síðan er opin */ } };
 const THJALFARI = "gb-thjalfari"; // það sem þjálfarinn geymir á þessu tæki, t.d. hálfkláruð æfing
 const EIGID = (uid) => "gb-stillingar-" + uid; // stillingar nemandans á þessu tæki, allt annað er í gagnagrunninum
 export const nullstilla = () => { stada = nytt(); vista(); };
