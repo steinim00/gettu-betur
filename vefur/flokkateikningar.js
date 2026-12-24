@@ -2,12 +2,12 @@
 // fram er fremst inni í rammanum. Hreyfingarnar eru klasarnir a-… í demo.css og virka aðeins þegar spilið er valið (eða í flokkaröðinni).
 import { geislar, rasti } from "./teikningar.js";
 const B = "#1d1a16", G = "#ffcb1f", V = "#fff", R = "#f04a23", BL = "#2350d8", GR = "#19b37a", L = "#8fd4ff", BR = "#8a5a2b";
-const bak = (m = "", y = 108) => `<g class="sol" style="transform-origin:100px ${y}px">${geislar(100, y, 250, 16, "rgb(0 0 0/.15)")}</g>${rasti(8, 146, 184, 72, "rgb(0 0 0/.2)")}${m}`;
-const st = (o = {}) => `style="${Object.entries(o).map(([k, v]) => ({ t: `animation-duration:${v}s`, b: `animation-delay:${v}s`, m: `transform-box:view-box;transform-origin:${v}`, h: `--h:${v}` })[k]).join(";")}"`;
-const nota = (x, y, b) => `<g class="a-svif" ${st({ b, t: 2.6 })}><path d="M${x} ${y}v-30l20-5v28" fill="none" stroke="${G}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="${x - 6}" cy="${y}" rx="8" ry="6" fill="${G}"/><ellipse cx="${x + 14}" cy="${y - 6}" rx="8" ry="6" fill="${G}"/></g>`;
-const stjarna = (x, y, r, b = 0) => `<path class="a-blik" ${st({ b })} fill="${V}" d="M${x} ${y - r}L${x + r * 0.28} ${y - r * 0.28}L${x + r} ${y}L${x + r * 0.28} ${y + r * 0.28}L${x} ${y + r}L${x - r * 0.28} ${y + r * 0.28}L${x - r} ${y}L${x - r * 0.28} ${y - r * 0.28}z"/>`;
-const logi = (x, y, b) => `<g class="a-logi" ${st({ m: `${x}px ${y}px`, b })}><path d="M${x} ${y - 46}C${x + 20} ${y - 22} ${x + 17} ${y} ${x} ${y}S${x - 20} ${y - 22} ${x} ${y - 46}z" fill="${R}"/><path d="M${x} ${y - 27}C${x + 10} ${y - 12} ${x + 9} ${y} ${x} ${y}S${x - 10} ${y - 12} ${x} ${y - 27}z" fill="${G}"/></g>`;
-const alda = (y, h, lit, b = 0) => { let d = `M-60 ${y + 60}V${y}`; for (let x = -60; x < 280; x += 40) d += `q10 ${-h} 20 0t20 0`; return `<path d="${d}V${y + 60}z" fill="${lit}" class="alda" style="animation-delay:${b}s"/>`; };
+export const bak = (m = "", y = 108) => `<g class="sol" style="transform-origin:100px ${y}px">${geislar(100, y, 250, 16, "rgb(0 0 0/.15)")}</g>${rasti(8, 146, 184, 72, "rgb(0 0 0/.2)")}${m}`;
+export const st = (o = {}) => `style="${Object.entries(o).map(([k, v]) => ({ t: `animation-duration:${v}s`, b: `animation-delay:${v}s`, m: `transform-box:view-box;transform-origin:${v}`, h: `--h:${v}` })[k]).join(";")}"`;
+export const nota = (x, y, b) => `<g class="a-svif" ${st({ b, t: 2.6 })}><path d="M${x} ${y}v-30l20-5v28" fill="none" stroke="${G}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="${x - 6}" cy="${y}" rx="8" ry="6" fill="${G}"/><ellipse cx="${x + 14}" cy="${y - 6}" rx="8" ry="6" fill="${G}"/></g>`;
+export const stjarna = (x, y, r, b = 0) => `<path class="a-blik" ${st({ b })} fill="${V}" d="M${x} ${y - r}L${x + r * 0.28} ${y - r * 0.28}L${x + r} ${y}L${x + r * 0.28} ${y + r * 0.28}L${x} ${y + r}L${x - r * 0.28} ${y + r * 0.28}L${x - r} ${y}L${x - r * 0.28} ${y - r * 0.28}z"/>`;
+export const logi = (x, y, b) => `<g class="a-logi" ${st({ m: `${x}px ${y}px`, b })}><path d="M${x} ${y - 46}C${x + 20} ${y - 22} ${x + 17} ${y} ${x} ${y}S${x - 20} ${y - 22} ${x} ${y - 46}z" fill="${R}"/><path d="M${x} ${y - 27}C${x + 10} ${y - 12} ${x + 9} ${y} ${x} ${y}S${x - 10} ${y - 12} ${x} ${y - 27}z" fill="${G}"/></g>`;
+export const alda = (y, h, lit, b = 0) => { let d = `M-60 ${y + 60}V${y}`; for (let x = -60; x < 280; x += 40) d += `q10 ${-h} 20 0t20 0`; return `<path d="${d}V${y + 60}z" fill="${lit}" class="alda" style="animation-delay:${b}s"/>`; };
 
 export const FLOKKAR = {
   bok: { bak: bak(), ut:
