@@ -26,28 +26,37 @@ export const nullstilla = () => { stada = nytt(); vista(); };
 
 /* ---------- Glærusöfn ---------- */
 let yfirlit; const stokkar = new Map();
-export const hladaYfirlit = async () => (yfirlit ??= (await saekja("data/glaerusafn/index.json")).stokkar);
+let yBid; export const hladaYfirlit = async () => yfirlit || (yBid ??= saekja("data/glaerusafn/index.json").then((j) => (yfirlit = j.stokkar)).finally(() => (yBid = null)));
 export const HRADI = { slug: "hradapakki", titill: "Hraðapakki", flokkur: "Hraðapakki" };
 export const APPSPIL = { slug: "app", titill: "Sækja appið", flokkur: "Appið" };
 export const safnid = (slug) => slug === HRADI.slug ? HRADI : slug === "app" ? APPSPIL : slug.startsWith("p:") ? profspil().find((s) => s.slug === slug) : yfirlit.find((s) => s.slug === slug) || (eg || alvoru)?.aukasofn.find((s) => s.slug === slug);
 
 /* ---------- Innskráning ---------- */
 export let alvoru = null, eg = null; // þjálfarinn eða nemandinn, aldrei bæði
-export let tenging = pakki ? "syni" : "saeki"; // syni | saeki | tengt | oinnskradur | villa
+// Er innskráning geymd í vafranum? Ef ekki sést innskráningin strax, annars beinagrind síðunnar á meðan gögnin eru sótt.
+const minnug = () => { try { return Object.keys(localStorage).some((k) => k.startsWith("firebase:authUser:")); } catch { return false; } }, varInni = !pakki && minnug();
+const HLUTVERK = "gb-hlutverk"; export const varThjalfari = () => { try { return localStorage.getItem(HLUTVERK) === "thjalfari"; } catch { return false; } };
+export let tenging = pakki ? "syni" : varInni ? "saeki" : "oinnskradur"; // syni | saeki | tengt | oinnskradur | villa
 export const opin = () => tenging === "syni" || tenging === "tengt";
+// Það sem þarf ekki notandaskjalið er sótt um leið og innskráningin er staðfest, ekki á eftir skjalinu
+async function flyta() {
+  const [m, { auth }] = await Promise.all([varThjalfari() ? import("./alvoru.js") : import("./nemandi.js"), import("../js/firebase-config.js")]);
+  await auth.authStateReady?.(); if (auth.currentUser) m.undirbua();
+}
 export async function tengja({ breytt, endurnyja, villa }) {
   if (pakki) return; const setja = (t) => { tenging = t; breytt(); }, bid = setTimeout(() => tenging === "saeki" && setja("villa"), 20000);
   try {
-    const { vaktaInnskraningu } = await import("../js/auth.js");
+    if (varInni) flyta().catch(() => {}); const { vaktaInnskraningu } = await import("../js/auth.js");
     vaktaInnskraningu({ requireAuth: false }, async (u, gogn) => {
       alvoru = eg = null;
       try {
-        if (!u) return setja("oinnskradur"); setja("saeki");
+        if (!u) { if (varInni && !minnug()) return location.reload(); return setja("oinnskradur"); } setja("saeki"); // útrunnin innskráning: byrjað upp á nýtt svo Google-glugginn sé tilbúinn
         if (gogn.role === "admin") {
           const a = await (await import("./alvoru.js")).saekjaAlvoru(); let s = null; try { s = JSON.parse(localStorage.getItem(THJALFARI) || "null"); } catch { /* byrjað upp á nýtt */ }
           stada = { ...nytt(), hond: [], hradi: [], ...(s || { aef: stada.aef, aefSaga: stada.aefSaga, lestur: stada.lestur }) }; alvoru = a;
         }
         else { const n = await (await import("./nemandi.js")).saekjaNemanda(u.uid, gogn, { breytt: endurnyja, villa }); let s = {}; try { s = JSON.parse(localStorage.getItem(EIGID(u.uid)) || "{}"); } catch { /* sjálfgefið */ } stada = n.stadan({ ...nytt(), ...s }); eg = n; }
+        await hladaYfirlit(); try { localStorage.setItem(HLUTVERK, alvoru ? "thjalfari" : "nemandi"); } catch { /* aðeins til flýtis */ }
         setja("tengt");
       } catch (e) { console.error(e); setja("villa"); } finally { clearTimeout(bid); }
     });

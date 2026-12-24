@@ -51,7 +51,7 @@ function spjald(titill, c, mynd) {
 }
 // Efni á sér eigin teikningu, annars teikningu flokksins. Með ljosmynd = true er mynd úr glærunum notuð þar sem mörg söfn úr sama flokki standa saman.
 export function framhlid(s, ljosmynd = false) {
-  const eigin = MYNDIR[TEIKNING[s.slug]]; return spjald(s.titill, litur(s), eigin || !ljosmynd || !s.mynd ? teiknad(eigin || flokksmynd(s.flokkur)) : `<g clip-path="url(#inni)"><image class="ljosm" href="${hrein(myndaslod(s.mynd))}" x="9" y="9" width="182" height="207" preserveAspectRatio="xMidYMid slice"/></g>`);
+  const eigin = MYNDIR[TEIKNING[s.slug]]; return spjald(s.titill, litur(s), eigin || !ljosmynd || !s.mynd ? teiknad(eigin || flokksmynd(s.flokkur, s.titill)) : `<g clip-path="url(#inni)"><image class="ljosm" href="${hrein(myndaslod(s.mynd))}" x="9" y="9" width="182" height="207" preserveAspectRatio="xMidYMid slice"/></g>`);
 }
 export const flokkspjald = (f) => (f === "Allt" ? spjald(f, "#1d1a16", `<g class="ut"><g class="sol" style="transform-origin:100px 108px">${ros(100, 108, 92, "#ffcb1f")}</g></g>`) : spjald(f, FLOKKALITIR[f] || "#4a5560", teiknad(flokksmynd(f))));
 const bakhlid = (() => { let s = ""; for (let r = 0; r < 8; r++) for (let d = 0; d < 5; d++) s += ros(24 + d * 38 + (r % 2 ? 19 : 0), 22 + r * 35, 16, r % 2 ? "#ffcb1f" : "#fff"); return `<svg viewBox="0 0 200 286" aria-hidden="true">${ramminn}<rect x="9" y="9" width="182" height="268" rx="16" fill="#c62b24"/><g clip-path="url(#inni)">${s}</g><circle cx="100" cy="143" r="44" fill="#1d1a16"/>${ros(100, 143, 36, "#ffcb1f")}</svg>`; })();
@@ -60,7 +60,7 @@ const bakhlid = (() => { let s = ""; for (let r = 0; r < 8; r++) for (let d = 0;
 const erProf = (s) => s.slug.startsWith("p:"), barLesefni = (s) => s.fjoldi > 0 && !fjoldiSp(s.slug); // glærur sem engar spurningar eru til úr
 let spil = [], valid = -1, flot = 0, ham = "hond", B0 = 0, H0 = 0, haldid = null, bendill = { x: 0, y: 0 };
 export function fyllaHond() {
-  hond.innerHTML = ""; if (!opin()) return (spil = []); $("sembordi").hidden = !sem.id; $("semnafn").textContent = nemandi(sem.id)?.nafn || "";
+  if (!opin()) return (spil = []); hond.innerHTML = ""; $("sembordi").hidden = !sem.id; $("semnafn").textContent = nemandi(sem.id)?.nafn || "";
   B0 = hond.clientWidth; H0 = hond.clientHeight;
   if (sem.id && !nemandi(sem.id)) sem.id = ""; const rodin = hondFyrir(sem.id);
   if (sem.id || !falid("hradapakki")) rodin.splice(Math.min(1, rodin.length), 0, { slug: "hradapakki", astaeda: "Blandaðar spurningar" });
@@ -248,6 +248,6 @@ export const lokaSpurningu = () => { if (!$("spurning").hidden) { $("spurning").
 
 staerd();
 try {
-  await hladaYfirlit(); const endurhlada = stillaSidur(app); requestAnimationFrame(lykkja);
+  const efni = hladaYfirlit(); efni.catch(() => {}); if (opin()) await efni; const endurhlada = stillaSidur(app); requestAnimationFrame(lykkja);
   tengja({ breytt: () => { synaHlid(); if (laus() && !$("upplestur")) endurhlada(); if (eg) latavita(); }, endurnyja: () => { if (laus() && !$("heim").hidden) synaHeim(); }, villa: (t) => skilabod(t) });
 } catch (e) { console.error(e); titill("Náði ekki í efnið"); hond.innerHTML = '<div class="tomur"><p>Athugaðu netsambandið og endurhlaðaðu síðuna.</p></div>'; }

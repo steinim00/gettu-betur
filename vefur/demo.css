@@ -421,3 +421,13 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 @keyframes a-pott{0%,20%{transform:none;opacity:1}65%{transform:translate(118px,2px);opacity:1}72%,96%{transform:translate(122px,22px) scale(.6);opacity:0}100%{transform:none;opacity:1}}@keyframes a-kikja{0%,20%,100%{transform:translateY(46px)}45%,80%{transform:none}}
 :is(.valid,.flokkar) .a-rafx{animation:a-rafx .8s ease-in-out infinite alternate}:is(.valid,.flokkar) .a-rafy{animation:a-rafy .8s ease-in-out infinite alternate}
 @keyframes a-rafx{to{transform:translateX(-192px)}}@keyframes a-rafy{from{transform:translateY(34px)}to{transform:translateY(-34px)}}
+/* ===== Beinagrind á meðan gögnin eru sótt (html[data-bid], sett í index.html og sidur.js) ===== */
+@keyframes beina{50%{opacity:.45}}
+.beinspil{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.beinspil i{grid-area:1/1;height:min(74%,400px);aspect-ratio:200/286;border:9px solid rgb(255 255 255/.55);border-radius:24px;background:linear-gradient(rgb(255 255 255/.16) 74%,rgb(255 255 255/.55) 74% 76%,rgb(255 255 255/.26) 76%);background-color:#1c8a48;animation:beina 1.3s ease-in-out infinite}
+.beinspil i:nth-child(1){transform:translate(-62%,7%) rotate(-9deg) scale(.86);animation-delay:-.25s}.beinspil i:nth-child(2){transform:translate(62%,7%) rotate(9deg) scale(.86);animation-delay:-.5s}
+[data-bid] .barinn .tolur b{width:46px;border-radius:9px;background:rgb(255 255 255/.22);color:transparent}[data-bid] .barinn .takki{background:rgb(255 255 255/.2);box-shadow:none;color:transparent}[data-bid] #lesa{display:none}[data-bid] .aukaval{opacity:.35}[data-bid] .barinn .tolur b,[data-bid] .barinn .takki{animation:beina 1.3s ease-in-out infinite}
+[data-bid=inn] #heim{visibility:hidden}[data-bid=sida] #heim{display:none}[data-bid=sida] #sida{display:block!important}
+.beina{animation:beinainn .2s .12s both}.beina i{display:block;border-radius:12px;background:rgb(255 255 255/.2);animation:beina 1.3s ease-in-out infinite}.beina .t{width:min(60%,260px);height:46px;margin:8px 0 18px}.beina .l{width:min(100%,340px);height:50px;margin-bottom:26px}.beina .k{aspect-ratio:200/286;border-radius:18px}.beina .k:nth-child(3n+1){animation-delay:-.3s}.beina .k:nth-child(3n+2){animation-delay:-.6s}
+@keyframes beinainn{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.beinspil i,.beina i,[data-bid] .barinn *{animation:none!important}}
+:is(.valid,.flokkar) .a-hnykla{animation:a-hnykla .8s ease-in-out infinite alternate}@keyframes a-hnykla{from{transform:rotate(7deg)}to{transform:rotate(-7deg) scale(1.05)}}

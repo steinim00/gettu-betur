@@ -47,9 +47,11 @@ async function svorin(uid, teljari, meiraEnIds) {
   nyleg = nyleg.sort((a, b) => b[1] - a[1]).slice(0, 60); geyma(k, { ids: [...ids], sidast, fravik }); geyma(kn, nyleg); return { ids, nyleg, allt };
 }
 
+let fyrirfram = null; export const undirbua = () => { if (!fyrirfram) { fyrirfram = Promise.all([verkefnin(), virkar()]); fyrirfram.catch(() => (fyrirfram = null)); } return fyrirfram; };
 export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () => {} } = {}) {
   const eg = doc(db, "users", uid), skrifa = (b) => updateDoc(eg, b).catch((e) => { console.error(e); villa("Náði ekki að vista. Athugaðu netið og reyndu aftur."); });
-  const [verkefni, yfirlit, spv, svor] = await Promise.all([verkefnin(), virkar(), fetch(new URL("../data/glaerusafn/spurningaverkefni.json", import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})), svorin(uid, gogn.fjoldiSvarad || 0, !gogn.heimsoknir)]);
+  const [[verkefni, yfirlit], spv, svor] = await Promise.all([undirbua(), fetch(new URL("../data/glaerusafn/spurningaverkefni.json", import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})), svorin(uid, gogn.fjoldiSvarad || 0, !gogn.heimsoknir)]);
+  fyrirfram = null;
   // Runan (reglan er í runa.js). Í fyrsta sinn eru eldri dagar lesnir úr því sem er þegar skráð. Heimsóknir telja til og með 23. des.
   gogn.svarDagar ??= {}; const d0 = daglykill(), telst = d0 < SVOR_FRA ? { [d0]: 1 } : {};
   if (!gogn.heimsoknir) { gogn.heimsoknir = { ...eldriHeimsoknir(gogn, svor.allt.map((d) => d.data().answeredAt)), ...telst }; skrifa({ heimsoknir: gogn.heimsoknir }); } else if (telst[d0] && !gogn.heimsoknir[d0]) { gogn.heimsoknir[d0] = 1; skrifa({ [`heimsoknir.${d0}`]: 1 }); }

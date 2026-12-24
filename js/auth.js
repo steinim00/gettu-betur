@@ -2,6 +2,7 @@ import { auth, db } from "./firebase-config.js";
 import {
   signInWithEmailAndPassword,
   signInWithPopup,
+  browserPopupRedirectResolver,
   GoogleAuthProvider,
   signOut,
   onAuthStateChanged
@@ -28,7 +29,7 @@ export async function skraInn(email, password) {
 }
 
 export async function skraInnMedGoogle() {
-  const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+  const cred = await signInWithPopup(auth, new GoogleAuthProvider(), browserPopupRedirectResolver);
   const notandaRef = doc(db, "users", cred.user.uid);
   const snap = await getDoc(notandaRef);
 
