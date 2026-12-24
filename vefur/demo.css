@@ -440,3 +440,9 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .innispj{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;width:100%;padding:12px 14px;border:0;border-radius:16px;background:#fff;color:var(--blek);font-weight:700;text-align:left;transition:transform .15s}.innispj .innimerki{padding:0}.innihvad{flex:1 1 220px}.innisja{text-decoration:underline;text-underline-offset:3px;font-weight:800}@media(hover:hover){.innispj:hover{transform:translateY(-2px)}}
 .nemi .nuna{margin:12px 0 0}.nemi .nuna:empty{display:none}.skrefhn{width:100%;margin-top:10px}.abend>p{margin:0 0 10px}
 #notkun .abend+.abend{margin-top:16px}
+:is(.valid,.flokkar) .a-hnykla2{animation:a-hnykla2 1s ease-in-out infinite alternate}:is(.valid,.flokkar) .a-puls2{animation:a-puls2 1.2s ease-in-out infinite alternate}@keyframes a-hnykla2{from{transform:rotate(-3deg)}to{transform:rotate(4deg) scale(1.03)}}@keyframes a-puls2{to{transform:scale(1.04)}}
+/* Glærur: grafík eða myndir */
+.graf{order:-1;align-self:stretch;display:block;width:calc(100% + 20px);margin:0 -10px 4px}.graf svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}#glnet .fr{justify-content:flex-start}
+.utlit{display:inline-flex;gap:4px;width:max-content;padding:4px;border:2px solid #fff;border-radius:14px}.utlit button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:#fff;font-weight:800;font-size:18px;transition:background-color .15s}.utlit [aria-pressed=true]{background:#fff;color:var(--blek)}@media(hover:hover){.utlit button:not([aria-pressed=true]):hover{background:rgb(255 255 255/.2)}}
+@media(min-width:760px){.leit .utlit{grid-column:1}.leit .hak{grid-column:2}}
+.graf.valid .ut{transform:translateY(-2px) scale(1.03)}

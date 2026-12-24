@@ -30,7 +30,7 @@ export const hljod = (teg) => { if (hljodlaust) return; try { hl = hl || new (wi
 
 
 /* ---------- Útlit spilanna ---------- */
-document.body.insertAdjacentHTML("beforeend", `<svg class="sr" aria-hidden="true"><defs><clipPath id="inni"><rect x="9" y="9" width="182" height="268" rx="16"/></clipPath><clipPath id="hnottur"><circle cx="100" cy="96" r="64"/></clipPath><clipPath id="gluggi"><rect x="-10" y="30" width="220" height="188" rx="20"/></clipPath></defs></svg>`);
+document.body.insertAdjacentHTML("beforeend", `<svg class="sr" aria-hidden="true"><defs><clipPath id="inni"><rect x="9" y="9" width="182" height="268" rx="16"/></clipPath><clipPath id="grafn"><path d="M-30-60h260v274H-30z"/></clipPath><clipPath id="hnottur"><circle cx="100" cy="96" r="64"/></clipPath><clipPath id="gluggi"><rect x="-10" y="30" width="220" height="188" rx="20"/></clipPath></defs></svg>`);
 $("geislar").innerHTML = geislar(0, 0, 140, 22, "#0f7437");
 document.documentElement.style.setProperty("--geisli", `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><path d="M0 0h1000v1000H0z" fill="#12823f"/>${geislar(500, 300, 1400, 22, "#107a3b")}</svg>`)}")`);
 const TEIKNING = { ...SOFN, hradapakki: "hradi", app: "app", eldfjoll: "eld", "borgir-a-nordurlondum": "nor", "fraeg-skip": "ski", "fraegar-bryr": "bry", "fraegir-bilar": "bil", "forsetar-bandarikjanna": "bna", "forsaetisradherrar-bretlands": "bre", "20-oldin-i-myndum": "old", "20-old-i-mali-og-myndum-9-aratugurinn": "old", "islandssaga-20-old": "old" };
@@ -53,6 +53,8 @@ function spjald(titill, c, mynd) {
 export function framhlid(s, ljosmynd = false) {
   const eigin = MYNDIR[TEIKNING[s.slug]]; return spjald(s.titill, litur(s), eigin || !ljosmynd || !s.mynd ? teiknad(eigin || flokksmynd(s.flokkur, s.titill)) : `<g clip-path="url(#inni)"><image class="ljosm" href="${hrein(myndaslod(s.mynd))}" x="9" y="9" width="182" height="207" preserveAspectRatio="xMidYMid slice"/></g>`);
 }
+// Teikningin ein og sér, án rammans, fyrir listann í Glærum
+export const grafik = (s) => `<span class="graf"><svg viewBox="9 9 182 205" aria-hidden="true"><g clip-path="url(#grafn)">${teiknad(MYNDIR[TEIKNING[s.slug]] || flokksmynd(s.flokkur, s.titill))}</g></svg></span>`;
 export const flokkspjald = (f) => (f === "Allt" ? spjald(f, "#1d1a16", `<g class="ut"><g class="sol" style="transform-origin:100px 108px">${ros(100, 108, 92, "#ffcb1f")}</g></g>`) : spjald(f, FLOKKALITIR[f] || "#4a5560", teiknad(flokksmynd(f))));
 const bakhlid = (() => { let s = ""; for (let r = 0; r < 8; r++) for (let d = 0; d < 5; d++) s += ros(24 + d * 38 + (r % 2 ? 19 : 0), 22 + r * 35, 16, r % 2 ? "#ffcb1f" : "#fff"); return `<svg viewBox="0 0 200 286" aria-hidden="true">${ramminn}<rect x="9" y="9" width="182" height="268" rx="16" fill="#c62b24"/><g clip-path="url(#inni)">${s}</g><circle cx="100" cy="143" r="44" fill="#1d1a16"/>${ros(100, 143, 36, "#ffcb1f")}</svg>`; })();
 
