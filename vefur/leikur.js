@@ -192,9 +192,9 @@ const fokus = () => { if (matchMedia("(pointer:fine)").matches) $("svar").focus(
 export async function spila(slugs, nafn) {
   if (ham !== "hond") return; if (slugs[0] === "app") return saekjaApp((s) => (location.hash = s)); if (slugs[0].startsWith("p:")) return (location.hash = "prof/" + slugs[0].slice(2)); if (slugs.length === 1 && slugs[0] !== "hradapakki" && barLesefni(safnid(slugs[0]))) return (location.hash = "glaerur/" + slugs[0]); ham = "flug"; hljod("spil"); let allar; const hradi = slugs[0] === "hradapakki";
   if (hradi && eg) nafn = "Hraðapakki"; else if (hradi) { slugs = [...new Set([...(alvoru ? ["hradapakki"] : []), ...(sem.id ? nemandi(sem.id).hradi : stada.hradi)])]; if (!slugs.length) slugs = hondFyrir(sem.id).map((x) => x.slug); nafn = "Hraðapakki"; }
-  try { allar = (await Promise.all(slugs.map(spurningar))).flat(); } catch { ham = "hond"; rada(); return skilabod("Náði ekki í spurningarnar. Athugaðu netið og reyndu aftur."); }
-  if (!allar.length) { ham = "hond"; rada(); return skilabod(hradi ? "Hraðapakkinn er tómur. Settu söfn í hann í Glærum." : "Engar spurningar eru til úr þessu efni."); }
-  rod = umferd(allar, hradi ? 25 : 10); nr = 0; fyrst = 0; sed = new Set(); fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; bidur = false; fylla(); tolur(); $("spurning").hidden = false; ham = "spurning";
+  let valdar = []; try { allar = (await Promise.all(slugs.map(spurningar))).flat(); if (allar.length) valdar = await umferd(allar, hradi ? 25 : 10); } catch { ham = "hond"; rada(); return skilabod("Náði ekki í spurningarnar. Athugaðu netið og reyndu aftur."); }
+  if (!valdar.length) { ham = "hond"; rada(); return skilabod(hradi ? "Hraðapakkinn er tómur. Settu söfn í hann í Glærum." : "Engar spurningar eru til úr þessu efni."); }
+  rod = valdar; nr = 0; fyrst = 0; sed = new Set(); fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; bidur = false; fylla(); tolur(); $("spurning").hidden = false; ham = "spurning";
   ferill("b", slugs[0]); lotan = slugs[0]; eg?.opnadi(slugs[0]); adurBuid = runan()?.buid;
   try { history.pushState({ spurning: 1 }, ""); } catch { /* þá virkar bara Hætta-takkinn */ } // svo „til baka“ í símanum loki spurningunum en ekki síðunni
   fokus();
