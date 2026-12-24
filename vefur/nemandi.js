@@ -210,7 +210,9 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
     updateDoc(eg, u).catch((e) => { console.warn("Ferill", e); if (linur.length < 200) linur = [...l, ...linur]; });
   }
   function ferill(k, ...a) { const d = daglykill(); talid[d] ??= (gogn.ferill?.[d] || []).length; if (++talid[d] > HAMARK) return; linur.push([d, lina(k, a)]); if (linur.length >= 25) vistaFeril(); else ferilTimi ||= setTimeout(vistaFeril, 15000); }
-  ferill("inn", simi, matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "app" : "vafri", Math.round(performance.now()));
+  const semApp = matchMedia("(display-mode: standalone)").matches || !!navigator.standalone;
+  ferill("inn", simi, semApp ? "app" : "vafri", Math.round(performance.now())); if (semApp) skrifa({ [`appOpnad.${simi}`]: serverTimestamp() }); // geymist lengur en ferillinn
+  addEventListener("appinstalled", () => ferill("t", "Sótti appið"));
   document.addEventListener("visibilitychange", () => { ferill(document.visibilityState === "hidden" ? "ut" : "aftur"); if (document.visibilityState === "hidden") vistaFeril(); });
   for (const a of ["error", "unhandledrejection"]) addEventListener(a, (e) => { const t = e.message || e.reason?.message; if (t && !/ResizeObserver|Script error/.test(t)) ferill("v", `Kóðavilla: ${t}`); });
 
