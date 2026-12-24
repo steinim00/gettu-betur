@@ -407,3 +407,5 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 @keyframes a-bola{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translateY(-44px);opacity:0}}@keyframes a-foss{to{stroke-dashoffset:-26}}@keyframes a-segl{to{transform:scale(1.05,1.03) skewX(2deg)}}
 @keyframes a-hak{0%{stroke-dashoffset:100}14%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}@keyframes a-leita{0%,100%{transform:none}25%{transform:translate(-44px,-52px)}50%{transform:translate(8px,-78px)}75%{transform:translate(-52px,-6px)}}
 @keyframes a-bolti{from{transform:translateY(6px) scale(1.05,.93)}to{transform:translateY(-52px)}}@keyframes a-skuggi{to{transform:scale(.6);opacity:.18}}@keyframes a-alfur{to{transform:translateX(-200px)}}
+:is(.valid,.flokkar) .a-hurd{animation:a-hurd 5s ease-in-out infinite}:is(.valid,.flokkar) .a-rod{animation:a-rod 8s linear infinite}
+@keyframes a-hurd{0%,25%,95%,100%{transform:none}45%,75%{transform:scaleX(.16) skewY(6deg)}}@keyframes a-rod{0%{opacity:1}24.9%{opacity:1}25%,100%{opacity:0}}
