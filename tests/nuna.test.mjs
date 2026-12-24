@@ -1,0 +1,7 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { sidastGert, lina } from "../vefur/ferill.js"; import { daglykill } from "../vefur/runa.js";
+const nu = Date.UTC(2026, 11, 24, 12), M = 60000, fer = (...l) => ({ [daglykill(nu)]: l.map(([m, k, ...a]) => lina(k, a, nu - m * M)) });
+test("skrefin ráða þegar þau eru til", () => { const x = sidastGert({ ferill: fer([9, "inn", "simi"], [8, "s", "heim"], [6, "b", "eldfjoll"]), opnun: [{ t: nu - 6 * M + 900, k: "b", a: ["eldfjoll"] }], sidast: nu - M }, nu); assert.equal(x.k, "b"); assert.equal(x.slitrott, false); });
+test("gamli vefurinn: engin skref, en opnuð síða sést", () => { const x = sidastGert({ opnun: [{ t: nu - 20 * M, k: "s", a: ["heim"] }, { t: nu - 4 * M, k: "s", a: ["glaerur/ostar"] }], sidast: nu - M }, nu); assert.deepEqual([x.a[0], x.slitrott], ["glaerur/ostar", true]); });
+test("fór af nýja vefnum en er virk annars staðar", () => assert.equal(sidastGert({ ferill: fer([30, "s", "heim"], [25, "ut"]), opnun: [{ t: nu - 30 * M, k: "s", a: ["heim"] }], sidast: nu - M }, nu).slitrott, true));
+test("les lengi án þess að skipta um síðu", () => assert.equal(sidastGert({ ferill: fer([40, "inn", "tolva"], [39, "s", "glaerur/ostar"]), opnun: [{ t: nu - 39 * M, k: "s", a: ["glaerur/ostar"] }], sidast: nu - M }, nu).slitrott, false));
+test("ekkert skráð", () => assert.equal(sidastGert({}, nu), null));

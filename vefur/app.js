@@ -1,7 +1,7 @@
 // Appið: setja síðuna upp á síma eða tölvu, og tilkynningar.
 import { LIST } from "./teikningar.js";
 import { ROT } from "./gogn.js";
-import { PUSH_LYKILL, SENDINGARSLOD } from "./stillingar.js";
+import { PUSH_LYKILL, SENDINGARSLOD, UTGAFA } from "./stillingar.js";
 const IKON = window.DEMO_PAKKI ? "" : new URL("ikon/", import.meta.url).href;
 const syni = !!window.DEMO_PAKKI, rammi = window.top !== window.self;
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -14,8 +14,14 @@ const kveikt = () => { try { return localStorage.getItem("gb-tilkynningar") === 
 let bod = null, uppfaera = () => {}, skraning = null;
 // Spilið á forsíðunni: sést þangað til appið er sett upp eða spilið er tekið af
 export async function saekjaApp(fara) { if (!bod) return fara("app"); bod.prompt(); await bod.userChoice; bod = null; uppfaera(); }
-export function raesaAppid(endurteikna, fara) {
-  uppfaera = endurteikna; if (syni) return;
+// Síða sem er opin dögum saman (t.d. appið) sækir nýja útgáfu sjálf, en aldrei á meðan verið er að svara, skrifa eða taka próf
+function vaktaUtgafu(ma) {
+  let sidast = Date.now();
+  const ga = async () => { if (Date.now() - sidast < 300000) return; sidast = Date.now(); try { const t = await (await fetch(ROT + "sw.js", { cache: "no-store" })).text(), ny = t.match(/gb-app-\d+/)?.[0]; if (ny && ny !== UTGAFA && ma()) location.reload(); } catch { /* reynt aftur næst */ } };
+  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && ga()); setInterval(ga, 600000);
+}
+export function raesaAppid(endurteikna, fara, ma) {
+  uppfaera = endurteikna; if (syni) return; vaktaUtgafu(ma);
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); bod = e; uppfaera(); });
   addEventListener("appinstalled", () => { bod = null; uppfaera(); });
   if ("serviceWorker" in navigator) { skraning = navigator.serviceWorker.register(ROT + "sw.js").catch((v) => { console.warn(v); return null; }); navigator.serviceWorker.addEventListener("message", (e) => e.data?.slod && fara(e.data.slod)); }
