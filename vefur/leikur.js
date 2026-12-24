@@ -4,7 +4,7 @@ import { FLOKKAR, flokksmynd } from "./flokkateikningar.js";
 import { SAFNAMYNDIR, SOFN } from "./safnateikningar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
-import { stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, falid, fyrirmynd, profspil, myndaslod } from "./gogn.js";
+import { stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, falid, profspil, myndaslod } from "./gogn.js";
 import { stillaSidur } from "./sidur.js";
 import { synaHlid } from "./innskraning.js";
 import { MARK, AFANGAR } from "./runa.js";
@@ -188,7 +188,7 @@ function fylla() {
 const fokus = () => { if (matchMedia("(pointer:fine)").matches) $("svar").focus(); };
 export async function spila(slugs, nafn) {
   if (ham !== "hond") return; if (slugs[0] === "app") return saekjaApp((s) => (location.hash = s)); if (slugs[0].startsWith("p:")) return (location.hash = "prof/" + slugs[0].slice(2)); if (slugs.length === 1 && slugs[0] !== "hradapakki" && barLesefni(safnid(slugs[0]))) return (location.hash = "glaerur/" + slugs[0]); ham = "flug"; hljod("spil"); let allar; const hradi = slugs[0] === "hradapakki";
-  if (hradi && eg) nafn = "Hraðapakki"; else if (hradi) { slugs = [...new Set([...(alvoru ? ["hradapakki"] : []), ...(sem.id ? nemandi(sem.id).hradi : [...(fyrirmynd()?.hradi || []), ...stada.hradi])])]; if (!slugs.length) slugs = hondFyrir(sem.id).map((x) => x.slug); nafn = "Hraðapakki"; }
+  if (hradi && eg) nafn = "Hraðapakki"; else if (hradi) { slugs = [...new Set([...(alvoru ? ["hradapakki"] : []), ...(sem.id ? nemandi(sem.id).hradi : stada.hradi)])]; if (!slugs.length) slugs = hondFyrir(sem.id).map((x) => x.slug); nafn = "Hraðapakki"; }
   try { allar = (await Promise.all(slugs.map(spurningar))).flat(); } catch { ham = "hond"; rada(); return skilabod("Náði ekki í spurningarnar. Athugaðu netið og reyndu aftur."); }
   if (!allar.length) { ham = "hond"; rada(); return skilabod(hradi ? "Hraðapakkinn er tómur. Settu söfn í hann í Glærum." : "Engar spurningar eru til úr þessu efni."); }
   rod = umferd(allar, hradi ? 25 : 10); nr = 0; fyrst = 0; sed = new Set(); fjoldi = rod.length; heiti = nafn || safnid(slugs[0]).titill; bidur = false; fylla(); tolur(); $("spurning").hidden = false; ham = "spurning";

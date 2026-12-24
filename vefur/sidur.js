@@ -1,6 +1,6 @@
 // Síðurnar: Verkefni, Glærur, Glósur, Áhugavert, Bíólisti og Hver er. Slóðin (#glaerur/eldfjoll) ræður hvað sést,
 // svo til baka-hnappurinn og hlekkir virka.
-import { tenging, varThjalfari, stada, ferill, sem, eg, alvoru, opin, ROT, skraUt, fjoldiSp, framvinda, framvindaISafni, verkefnin, falid, fyrirmynd, skodadi, setjaAftur, erLesid, merkjaLesid, vista, nullstilla, hladaYfirlit, medSpurningum, fjoldiGlaera, safnid, hladaStokk, spurningar, biolisti, hverEr, myndaslod } from "./gogn.js";
+import { tenging, varThjalfari, stada, ferill, sem, eg, alvoru, opin, ROT, skraUt, fjoldiSp, framvinda, framvindaISafni, verkefnin, falid, skodadi, setjaAftur, erLesid, merkjaLesid, vista, nullstilla, hladaYfirlit, medSpurningum, fjoldiGlaera, safnid, hladaStokk, spurningar, biolisti, hverEr, myndaslod } from "./gogn.js";
 import { ros } from "./teikningar.js";
 import { vaktaVirkni, synaSkref, stjorninntak, stjornbord, stjornsmellur, stjornleit, teiknaUthlutun } from "./stjorn.js";
 import { aefingSmellur, aefingInntak, nyttMinnis, lokaUpplestri } from "./aefing.js";
