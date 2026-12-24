@@ -5,6 +5,7 @@ import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlut
 import { framhlid, hljod, skilabod } from "./leikur.js";
 import { senda, synaHer, tilbuid } from "./app.js";
 import { erInni, virknitexti } from "./virkni.js";
+import { iAppinu } from "./ferill.js";
 import { iLidinu, nemlitur, nemspil } from "./nemspil.js";
 import { aefingSida } from "./aefing.js";
 import { notkunSida, teiknaNotkun, val as notval } from "./notkun.js";
@@ -14,13 +15,14 @@ const stadla = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLower
 const litur = (n) => nemlitur(n.nafn);
 const lidid = () => { const l = nemendur().filter((n) => iLidinu(n.nafn)); return l.length ? l : nemendur(); }, adrir = () => { const l = new Set(lidid().map((n) => n.id)); return nemendur().filter((n) => !l.has(n.id)); };
 const dagar = (n) => (n.sidast ? Math.floor((Date.now() - n.sidast) / 86400000) : Infinity);
-const virkni = (n) => `<span class="virk ${erInni(n) ? "inni" : ""}" data-virk="${h(n.id)}">${virknitexti(n)}</span>`;
-const inni = () => { const l = nemendur().filter((n) => erInni(n)); return l.length ? `<b>Á síðunni núna:</b> ${l.map((n) => `<span class="innimerki">${h(n.nafn)}</span>`).join(" ")}` : "Enginn nemandi er á síðunni núna."; };
+const virktexti = (n) => (erInni(n) && iAppinu(n) ? "Í appinu núna" : virknitexti(n));
+const virkni = (n) => `<span class="virk ${erInni(n) ? "inni" : ""}" data-virk="${h(n.id)}">${virktexti(n)}</span>`;
+const inni = () => { const l = nemendur().filter((n) => erInni(n)); return l.length ? `<b>Á síðunni núna:</b> ${l.map((n) => `<span class="innimerki">${h(n.nafn)}${iAppinu(n) ? " í appinu" : ""}</span>`).join(" ")}` : "Enginn nemandi er á síðunni núna."; };
 // Tímarnir og merkin uppfærast á staðnum, án þess að síðan teiknist aftur (það myndi trufla það sem er verið að gera)
 let haetta = null, klukka = 0;
 export function vaktaVirkni(rot, a) {
   if (!a) { haetta?.(); haetta = null; clearInterval(klukka); klukka = 0; return; } if (klukka) return;
-  const syna = () => { rot.querySelectorAll("[data-virk]").forEach((e) => { const n = nemandi(e.dataset.virk); if (!n) return; e.textContent = virknitexti(n); e.classList.toggle("inni", erInni(n)); }); const l = rot.querySelector("#innilisti"), t = inni(); if (l && l.dataset.t !== t) { l.dataset.t = t; l.innerHTML = t; } teiknaNotkun(rot); };
+  const syna = () => { rot.querySelectorAll("[data-virk]").forEach((e) => { const n = nemandi(e.dataset.virk); if (!n) return; e.textContent = virktexti(n); e.classList.toggle("inni", erInni(n)); }); const l = rot.querySelector("#innilisti"), t = inni(); if (l && l.dataset.t !== t) { l.dataset.t = t; l.innerHTML = t; } teiknaNotkun(rot); };
   klukka = setInterval(syna, 20000); haetta = alvoru?.vaktaVirkni(syna) || null;
 }
 const nakv = (n) => { const m = n.svarad - (n.pass || 0); return m > 0 ? Math.min(100, Math.round((n.rett / m) * 100)) : 0; };
