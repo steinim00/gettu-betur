@@ -95,7 +95,9 @@ const velja = (i, hljott) => { i = Math.max(0, Math.min(spil.length - 1, i)); if
 const tolur = () => { const t = tolurnar(); $("unnin").textContent = $("unninq").textContent = t.unnin; $("prosent").textContent = t.metin ? Math.min(100, Math.round(((t.rett ?? t.unnin) / t.metin) * 100)) + "%" : "–"; synaRunu(); };
 
 /* ---------- Runan: dagar í röð ---------- */
-const LOGI = (r) => `<svg class="logi" viewBox="0 0 28 34" aria-hidden="true"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/>${r.buid ? '<path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/>' : ""}</svg>`;
+const LOGAFORM = "M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z";
+// Alltaf fylltur. Áður en dagurinn er kominn er hann dekkri og fyllist neðan frá eftir því sem svörunum fjölgar.
+const LOGI = (r) => { const y = r.buid ? 0 : (33 - 32 * Math.min(1, r.idag / MARK)).toFixed(1); return `<svg class="logi" viewBox="0 0 28 34" aria-hidden="true"><clipPath id="logaform"><path d="${LOGAFORM}"/></clipPath><path class="grunnlogi" d="${LOGAFORM}"/><rect class="ytri" clip-path="url(#logaform)" y="${y}" width="28" height="34"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></svg>`; };
 function synaRunu() { const r = runan(), b = $("runa"); if (!b) return; b.hidden = !r || !!sem.id; if (!r) return; b.className = `runa ${r.buid ? "logar" : ""} a${r.afangi}`; b.innerHTML = `${LOGI(r)}<b>${r.lengd}</b>`; b.setAttribute("aria-label", runutexti(r)); b.title = runutexti(r); }
 const dagafj = (n) => (n % 10 === 1 && n % 100 !== 11 ? `${n} dagur` : `${n} dagar`);
 export const runutexti = (r = runan()) => `${r.lengd ? `${dagafj(r.lengd)} í röð. ` : ""}${!r.svorTelja ? "Frá og með morgundeginum þarf 10 svör á dag." : r.buid ? "Dagurinn í dag er kominn." : `${r.idag} af ${MARK} svörum í dag.`}`;
