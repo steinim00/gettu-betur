@@ -1,5 +1,6 @@
 // Leikurinn sjálfur: hönd með spilum á fjöðrum, og spurningar. Forsíðan hreyfist, en engar hreyfingar eru á meðan spurningum er svarað.
 import { LIST, ros, geislar } from "./teikningar.js";
+import { flokksmynd } from "./flokkateikningar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
 import { stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, falid, fyrirmynd, profspil, myndaslod } from "./gogn.js";
@@ -28,7 +29,7 @@ export const hljod = (teg) => { if (hljodlaust) return; try { hl = hl || new (wi
 
 
 /* ---------- Útlit spilanna ---------- */
-document.body.insertAdjacentHTML("beforeend", `<svg class="sr" aria-hidden="true"><defs><clipPath id="inni"><rect x="9" y="9" width="182" height="268" rx="16"/></clipPath><clipPath id="gluggi"><rect x="-10" y="30" width="220" height="188" rx="20"/></clipPath></defs></svg>`);
+document.body.insertAdjacentHTML("beforeend", `<svg class="sr" aria-hidden="true"><defs><clipPath id="inni"><rect x="9" y="9" width="182" height="268" rx="16"/></clipPath><clipPath id="hnottur"><circle cx="100" cy="96" r="64"/></clipPath><clipPath id="gluggi"><rect x="-10" y="30" width="220" height="188" rx="20"/></clipPath></defs></svg>`);
 $("geislar").innerHTML = geislar(0, 0, 140, 22, "#0f7437");
 document.documentElement.style.setProperty("--geisli", `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><path d="M0 0h1000v1000H0z" fill="#12823f"/>${geislar(500, 300, 1400, 22, "#107a3b")}</svg>`)}")`);
 const TEIKNING = { hradapakki: "hradi", app: "app", eldfjoll: "eld", "borgir-a-nordurlondum": "nor", "fraeg-skip": "ski", "fraegar-bryr": "bry", "fraegir-bilar": "bil" };
@@ -41,10 +42,16 @@ function nafnlinur(t) {
   if (t.length <= 12) return [t]; const o = t.split(" "); let best = [t], b = t.length;
   for (let i = 1; i < o.length; i++) { const x = [o.slice(0, i).join(" "), o.slice(i).join(" ")], l = Math.max(...x.map((y) => y.length)); if (l < b) { b = l; best = x; } } return best;
 }
-export function framhlid(s) {
-  const c = litur(s), l = LIST[TEIKNING[s.slug]], n = nafnlinur(s.titill), st = Math.min(n.length > 1 ? 24 : 34, 290 / Math.max(...n.map((x) => x.length))), mynd = l ? `<g clip-path="url(#inni)">${l.bak}</g><g class="ut">${l.ut}</g><g clip-path="url(#inni)">${l.fram || ""}</g>` : !s.mynd ? `<g clip-path="url(#inni)">${geislar(100, 112, 240, 16, "rgb(0 0 0/.16)")}</g>${ros(100, 112, 74, "#ffcb1f")}` : `<g clip-path="url(#inni)"><image class="ljosm" href="${hrein(myndaslod(s.mynd))}" x="9" y="9" width="182" height="207" preserveAspectRatio="xMidYMid slice"/></g>`;
+const teiknad = (l) => `<g clip-path="url(#inni)">${l.bak}</g><g class="ut">${l.ut}</g><g clip-path="url(#inni)">${l.fram || ""}</g>`;
+function spjald(titill, c, mynd) {
+  const n = nafnlinur(titill), st = Math.min(n.length > 1 ? 24 : 34, 290 / Math.max(...n.map((x) => x.length)));
   return `<svg viewBox="0 0 200 286" aria-hidden="true">${ramminn}<rect x="9" y="9" width="182" height="268" rx="16" fill="${c}"/>${mynd}<g clip-path="url(#inni)"><path d="M9 214h182v70H9z" fill="${c}"/><path d="M9 214h182v5H9z" fill="#fff"/></g>${n.map((x, i) => `<text class="heiti" x="100" y="${(248 + (i - (n.length - 1) / 2) * st * 1.04 + st * 0.34).toFixed(1)}" text-anchor="middle" fill="#fff" style="font-size:${st.toFixed(1)}px">${hrein(x)}</text>`).join("")}</svg>`;
 }
+// Efni á sér eigin teikningu, annars teikningu flokksins. Með ljosmynd = true er mynd úr glærunum notuð þar sem mörg söfn úr sama flokki standa saman.
+export function framhlid(s, ljosmynd = false) {
+  const eigin = LIST[TEIKNING[s.slug]]; return spjald(s.titill, litur(s), eigin || !ljosmynd || !s.mynd ? teiknad(eigin || flokksmynd(s.flokkur)) : `<g clip-path="url(#inni)"><image class="ljosm" href="${hrein(myndaslod(s.mynd))}" x="9" y="9" width="182" height="207" preserveAspectRatio="xMidYMid slice"/></g>`);
+}
+export const flokkspjald = (f) => (f === "Allt" ? spjald(f, "#1d1a16", `<g class="ut"><g class="sol" style="transform-origin:100px 108px">${ros(100, 108, 92, "#ffcb1f")}</g></g>`) : spjald(f, FLOKKALITIR[f] || "#4a5560", teiknad(flokksmynd(f))));
 const bakhlid = (() => { let s = ""; for (let r = 0; r < 8; r++) for (let d = 0; d < 5; d++) s += ros(24 + d * 38 + (r % 2 ? 19 : 0), 22 + r * 35, 16, r % 2 ? "#ffcb1f" : "#fff"); return `<svg viewBox="0 0 200 286" aria-hidden="true">${ramminn}<rect x="9" y="9" width="182" height="268" rx="16" fill="#c62b24"/><g clip-path="url(#inni)">${s}</g><circle cx="100" cy="143" r="44" fill="#1d1a16"/>${ros(100, 143, 36, "#ffcb1f")}</svg>`; })();
 
 /* ---------- Höndin ---------- */
