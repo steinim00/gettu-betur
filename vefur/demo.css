@@ -373,3 +373,37 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .notnet{gap:18px;margin-top:14px}.notsp{padding:16px 18px}.notsp .L{font-size:22px}.notsp p{margin-top:8px}.notsp li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #e6e2d8}.notsp li span:last-child{white-space:nowrap}
 .fotur p{max-width:62ch}
 @media(min-width:760px){.nottvo,.notnet{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}@media(max-width:759px){.abend li{grid-template-columns:1fr}}
+/* ===== Flokkarnir: hreyfimynd fyrir hvern (flokkateikningar.js) ===== */
+.flokkar{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:14px 20px 16px;scrollbar-width:none}.flokkar button{flex:none;width:112px;padding:0;border:0;background:none;border-radius:14px;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}.flokkar svg{display:block;width:100%;height:auto;overflow:visible}
+.flokkar [aria-pressed=true]{transform:translateY(-6px) scale(1.06)}.flokkar [aria-pressed=true] svg>rect:nth-of-type(2){fill:var(--gult)}@media(hover:hover){.flokkar button:not([aria-pressed=true]):hover{transform:translateY(-5px) rotate(-2deg)}}
+.flokkar .sol{animation:snua 26s linear infinite}
+@media(min-width:760px){.leit .flokkar{grid-column:1/-1;flex-wrap:nowrap;justify-content:space-between;margin:0;padding:14px 4px 16px}.flokkar button{flex:1 1 0;min-width:0;max-width:128px}}
+
+:is(.valid,.flokkar) .a-snu{animation:snua 4s linear infinite}
+:is(.valid,.flokkar) .a-rugg{animation:a-rugg 2s ease-in-out infinite alternate}
+:is(.valid,.flokkar) .a-hopp{animation:a-hopp 1s ease-in-out infinite alternate}
+:is(.valid,.flokkar) .a-puls{animation:a-puls 1.2s ease-in-out infinite alternate}
+:is(.valid,.flokkar) .a-svif{animation:a-svif 2.6s ease-in-out infinite}
+:is(.valid,.flokkar) .a-logi{animation:a-logi .4s ease-in-out infinite alternate}
+:is(.valid,.flokkar) .a-blik{animation:a-blik 1.4s ease-in-out infinite alternate}
+:is(.valid,.flokkar) .a-fletta{animation:a-fletta 2.6s ease-in-out infinite}
+:is(.valid,.flokkar) .a-klapp{animation:a-klapp 1.6s ease-in infinite}
+:is(.valid,.flokkar) .a-teikna{stroke-dasharray:100;animation:a-teikna 2.8s ease-in-out infinite}
+:is(.valid,.flokkar) .a-vangur{animation:a-vangur .5s ease-in-out infinite alternate}
+:is(.valid,.flokkar) .a-lok{animation:a-lok .7s ease-in-out infinite}
+:is(.valid,.flokkar) .a-bola{animation:a-bola 1.5s ease-in infinite}
+:is(.valid,.flokkar) .a-foss{animation:a-foss .5s linear infinite}
+:is(.valid,.flokkar) .a-segl{animation:a-segl 1.6s ease-in-out infinite alternate}
+:is(.valid,.flokkar) .a-tikk{animation:snua 6s steps(12) infinite}
+:is(.valid,.flokkar) .a-hak{stroke-dasharray:100;animation:a-hak 3.4s ease-out infinite both}
+:is(.valid,.flokkar) .a-leita{animation:a-leita 3.4s ease-in-out infinite}
+:is(.valid,.flokkar) .a-bolti{animation:a-bolti .55s cubic-bezier(.2,.6,.4,1) infinite alternate}
+:is(.valid,.flokkar) .a-skuggi{animation:a-skuggi .55s cubic-bezier(.2,.6,.4,1) infinite alternate}
+:is(.valid,.flokkar) .a-alfur{animation:a-alfur 7s linear infinite}
+@keyframes a-rugg{from{transform:rotate(calc(-1*var(--h,6deg)))}to{transform:rotate(var(--h,6deg))}}@keyframes a-hopp{to{transform:translateY(var(--h,-9px))}}@keyframes a-puls{to{transform:scale(1.16)}}
+@keyframes a-svif{0%{transform:translateY(16px);opacity:0}25%,65%{opacity:1}100%{transform:translateY(-22px);opacity:0}}@keyframes a-logi{to{transform:scale(1.12,1.22) skewX(4deg)}}@keyframes a-blik{to{opacity:.3}}
+@keyframes a-fletta{0%,18%{transform:scaleX(1)}50%{transform:scaleX(0) skewY(-7deg)}82%,100%{transform:scaleX(-1)}}@keyframes a-klapp{0%,45%{transform:rotate(-24deg)}55%,62%{transform:none}68%{transform:rotate(-4deg)}74%,80%{transform:none}100%{transform:rotate(-24deg)}}
+@keyframes a-teikna{0%{stroke-dashoffset:100}60%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}@keyframes a-vangur{to{transform:scaleX(.45)}}@keyframes a-lok{0%,100%{transform:none}30%{transform:translateY(-8px) rotate(-3deg)}65%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes a-bola{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translateY(-44px);opacity:0}}@keyframes a-foss{to{stroke-dashoffset:-26}}@keyframes a-segl{to{transform:scale(1.05,1.03) skewX(2deg)}}
+@keyframes a-hak{0%{stroke-dashoffset:100}14%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}@keyframes a-leita{0%,100%{transform:none}25%{transform:translate(-44px,-52px)}50%{transform:translate(8px,-78px)}75%{transform:translate(-52px,-6px)}}
+@keyframes a-bolti{from{transform:translateY(6px) scale(1.05,.93)}to{transform:translateY(-52px)}}@keyframes a-skuggi{to{transform:scale(.6);opacity:.18}}@keyframes a-alfur{to{transform:translateX(-200px)}}
