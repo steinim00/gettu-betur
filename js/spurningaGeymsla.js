@@ -54,10 +54,28 @@ let minni = null; // { t (vatnsborð, ms netþjóns), hladid (ms), q: Map, a: Ma
 const ohreint = new Set(); // breytt í þessum flipa - sótt aftur við næstu samstillingu
 let sidastaMeta = null;
 
-function lesaGeymslu() {
+// localStorage rúmar um 5 MB. Komist safnið ekki fyrir þar fer það í IndexedDB, annars væri það sótt allt í hvert sinn (þúsundir lestra).
+function idb(hamur, f) {
+  return new Promise((r) => {
+    try {
+      const o = indexedDB.open("gb-spurningasafn", 1);
+      o.onupgradeneeded = () => o.result.createObjectStore("g");
+      o.onerror = () => r(null);
+      o.onsuccess = () => {
+        const t = o.result.transaction("g", hamur), b = f(t.objectStore("g"));
+        t.oncomplete = () => { o.result.close(); r(b.result ?? null); };
+        t.onerror = t.onabort = () => { o.result.close(); r(null); };
+      };
+    } catch (villa) {
+      r(null);
+    }
+  });
+}
+
+async function lesaGeymslu() {
   if (minni) return minni;
   try {
-    const c = JSON.parse(localStorage.getItem(LYKILL) || "null");
+    const c = JSON.parse(localStorage.getItem(LYKILL) || (await idb("readonly", (g) => g.get(LYKILL))) || "null");
     if (!c) return null;
     minni = {
       t: c.t || 0,
@@ -72,21 +90,19 @@ function lesaGeymslu() {
   }
 }
 
-function vistaGeymslu() {
+async function vistaGeymslu() {
   if (!minni) return;
-  try {
-    localStorage.setItem(
-      LYKILL,
-      JSON.stringify({
+  const texti = JSON.stringify({
         t: minni.t,
         hladid: minni.hladid,
         q: [...minni.q].map(([id, g]) => [id, ut(g)]),
         a: minni.a ? [...minni.a] : null
-      })
-    );
+      });
+  try {
+    localStorage.setItem(LYKILL, texti);
   } catch (villa) {
-    // T.d. localStorage fullt - þá virkar þetta bara innan flipans.
-    console.warn("Gat ekki vistað spurningasafnið í vafranum", villa);
+    try { localStorage.removeItem(LYKILL); } catch (v) { /* lokað fyrir geymslu */ }
+    await idb("readwrite", (g) => g.put(texti, LYKILL));
   }
 }
 
@@ -112,7 +128,7 @@ export function samstillaSpurningasafn({ medSvorum = false, alltFerskt = false }
     const meta = metaSnap.exists() ? metaSnap.data() : {};
     sidastaMeta = meta;
     const vatnsbord = meta.uppfaert?.toMillis?.() || 0;
-    const c = alltFerskt ? null : lesaGeymslu();
+    const c = alltFerskt ? null : await lesaGeymslu();
     const fjoldi = talning.data().count;
     let allt = !c || Date.now() - c.hladid > HAMARKSALDUR_MS || (meta.alltFra?.toMillis?.() || 0) > c.t;
 
@@ -150,14 +166,14 @@ export function samstillaSpurningasafn({ medSvorum = false, alltFerskt = false }
         medSvorum ? getDocs(collection(db, "answers")) : Promise.resolve(null)
       ]);
       minni = {
-        t: vatnsbord,
+        t: Math.max(vatnsbord, meta.alltFra?.toMillis?.() || 0),
         hladid: Date.now(),
         q: new Map(qs.docs.map((d) => [d.id, d.data()])),
         a: as ? new Map(as.docs.map((d) => [d.id, d.data().correctAnswers || []])) : null
       };
       ohreint.clear();
     }
-    vistaGeymslu();
+    await vistaGeymslu();
     return minni;
   })();
   samstillingIGangi = { lofordi, medSvorum };
@@ -212,4 +228,5 @@ export function hreinsaSpurningasafn() {
   } catch (villa) {
     console.warn(villa);
   }
+  idb("readwrite", (g) => g.delete(LYKILL));
 }

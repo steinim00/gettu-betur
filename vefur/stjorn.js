@@ -23,8 +23,11 @@ let haetta = null, klukka = 0;
 export function vaktaVirkni(rot, a) {
   if (!a) { haetta?.(); haetta = null; clearInterval(klukka); klukka = 0; return; } if (klukka) return;
   const syna = () => { rot.querySelectorAll("[data-virk]").forEach((e) => { const n = nemandi(e.dataset.virk); if (!n) return; e.textContent = virktexti(n); e.classList.toggle("inni", erInni(n)); }); rot.querySelectorAll("[data-nuna]").forEach((e) => { const n = nemandi(e.dataset.nuna), t = n && nutexti(n); if (t && e.textContent !== t) e.textContent = t; }); const l = rot.querySelector("#innilisti"), t = inni(); if (l && l.dataset.t !== t) { l.dataset.t = t; l.innerHTML = t; } teiknaNotkun(rot); };
-  klukka = setInterval(syna, 20000); haetta = alvoru?.vaktaVirkni(syna) || null;
+  klukka = setInterval(syna, 20000); hlusta(syna);
 }
+// Hver breyting hjá nemanda kostar lestur, svo hlustunin hættir þegar stjórnborðið hefur verið í bakgrunni í tvær mínútur og byrjar aftur þegar það sést
+let sofna = 0; const hlusta = (syna) => { haetta ||= alvoru?.vaktaVirkni(syna) || null; hlusta.syna = syna; };
+document.addEventListener("visibilitychange", () => { clearTimeout(sofna); if (!klukka) return; if (document.visibilityState === "hidden") sofna = setTimeout(() => { haetta?.(); haetta = null; }, 120000); else hlusta(hlusta.syna); });
 const nakv = (n) => { const m = n.svarad - (n.pass || 0); return m > 0 ? Math.min(100, Math.round((n.rett / m) * 100)) : 0; };
 const PROF = [
   { id: "p1", nem: "Sunna", heiti: "Fræg skip", svor: [["Hvaða skip rakst á ísjaka árið 1912?", "Titanic", "Titanic"], ["Hvaða sænska herskip sökk 1628?", "Vasa", "Vaasa"], ["Á hvaða skipi sigldi Darwin?", "Beagle", "Bounty"], ["Hvaða skip flutti pílagrímana 1620?", "Mayflower", "Mayflower"]] },

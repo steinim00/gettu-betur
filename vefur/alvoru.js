@@ -3,7 +3,7 @@
 import { db } from "../js/firebase-config.js";
 import { samstillaSpurningasafn } from "../js/spurningaGeymsla.js";
 import { vekjaVerkefni } from "../js/verkefnayfirlit.js";
-import { collection, doc, getDoc, getDocs, query, where, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, query, where, orderBy, limit, onSnapshot, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { erSvarRett, samraema } from "../js/yfirferd.js";
 import { telja } from "./tillogur.js";
 import { daglykill, eldriHeimsoknir } from "./runa.js";
@@ -20,11 +20,21 @@ async function verkefnin() {
   return new Map((await getDocs(collection(db, "verkefni"))).docs.map((d) => [d.id, d.data()]));
 }
 
-const saekjaSvor = (id) => getDocs(query(collection(db, "users", id, "attempts"), orderBy("answeredAt", "desc"), limit(NYLEG_SVOR))).catch(() => ({ docs: [] }));
+// Nýjustu svör hvers nemanda, geymd í vafra þjálfarans. Aðeins ný svör eru sótt, og engin ef teljarar nemandans standa í stað (kvóti).
+const SVK = "gb-thj-svor-v1"; let svg = null, svt = 0; const svgeymsla = () => { if (!svg) { try { svg = JSON.parse(localStorage.getItem(SVK)) || {}; } catch { svg = {}; } } return svg; };
+const vistaSvg = () => { clearTimeout(svt); svt = setTimeout(() => { try { localStorage.setItem(SVK, JSON.stringify(svg)); } catch { /* sótt aftur næst */ } }, 800); };
+async function saekjaSvor(n) {
+  const g = svgeymsla()[n.id], merki = `${n.fjoldiSvarad || 0}/${ms(n.sidastSvaradAt)}/${n.fjoldiRett || 0}`; let l = g?.l || [];
+  if (g?.merki !== merki) {
+    const c = collection(db, "users", n.id, "attempts"), nyjast = l[0]?.[1] || 0;
+    try { const ny = (await getDocs(nyjast ? query(c, where("answeredAt", ">", Timestamp.fromMillis(nyjast)), orderBy("answeredAt", "desc"), limit(NYLEG_SVOR)) : query(c, orderBy("answeredAt", "desc"), limit(NYLEG_SVOR)))).docs.map((d) => [d.id, ms(d.data().answeredAt)]), til = new Set(ny.map((x) => x[0])); l = [...ny, ...l.filter((x) => !til.has(x[0]))].slice(0, NYLEG_SVOR); svgeymsla()[n.id] = { merki, l }; vistaSvg(); } catch (e) { console.warn("Svör", e); }
+  }
+  return { docs: l.map(([id, t]) => ({ id, data: () => ({ answeredAt: t }) })) };
+}
 const erNemi = (n) => n.role !== "admin" && !n.sameinadVid && n.flokkur !== "aðrir" && !EKKI_NEMENDUR.includes(n.id);
 // Svör nemendanna eru sótt um leið og nemendalistinn er kominn
 let fyrirfram = null; export const undirbua = () => {
-  if (!fyrirfram) { const svor = new Map(); fyrirfram = Promise.all([samstillaSpurningasafn({ medSvorum: true }), verkefnin(), getDocs(collection(db, "users")).then((s) => { s.docs.forEach((d) => erNemi({ id: d.id, ...d.data() }) && svor.set(d.id, saekjaSvor(d.id))); return s; }), getDocs(collection(db, "graenadeildinLidsmenn")), getDocs(collection(db, "graenadeildinAefingar")), svor]); fyrirfram.catch(() => (fyrirfram = null)); } return fyrirfram; };
+  if (!fyrirfram) { const svor = new Map(); fyrirfram = Promise.all([samstillaSpurningasafn({ medSvorum: true }), verkefnin(), getDocs(collection(db, "users")).then((s) => { s.docs.forEach((d) => { const n = { id: d.id, ...d.data() }; if (erNemi(n)) svor.set(d.id, saekjaSvor(n)); }); return s; }), getDocs(collection(db, "graenadeildinLidsmenn")), getDocs(collection(db, "graenadeildinAefingar")), svor]); fyrirfram.catch(() => (fyrirfram = null)); } return fyrirfram; };
 export async function saekjaAlvoru() {
   const [[safn, verkefni, notendur, lid, aefingar, svorin], spv] = await Promise.all([undirbua(), fetch(new URL("../data/glaerusafn/spurningaverkefni.json", import.meta.url)).then((r) => (r.ok ? r.json() : {}))]);
   // Spurningar eftir verkefni
@@ -54,9 +64,11 @@ export async function saekjaAlvoru() {
     Object.entries(n.glaeruLesid || {}).forEach(([vid, t]) => { const slug = vid.startsWith("glaerusafn-") ? vid.slice(11) : slugFyrir.get(vid); if (slug) { v(slug).lesid = t; v(slug).opnad ||= t; } });
     const valin = {}; ["glaeruFest", "glaeruVerkefni", "glaeruHrada", "forsida"].forEach((k) => Object.entries(n[k] || {}).forEach(([slug, t]) => { valin[slug] = Math.max(valin[slug] || 1, ms(t)); }));
     const uthlutad = [...new Set([...Object.keys(n.fraThjalfara || {}), ...[...verkefni].filter(([, x]) => x.active && x.tegund !== "prof" && !x.profHopur && (x.leyfdirNotendur || []).includes(n.id)).map(([id]) => slugFyrir.get(id)).filter(Boolean)])];
-    // Hafi nemandinn ekki opnað nýju síðuna eru heimsóknirnar lesnar úr eldri svörum, í mesta lagi tvisvar á dag
+    // Hafi nemandinn ekki opnað nýju síðuna eru heimsóknirnar lesnar úr eldri svörum einu sinni, og nýjum dögum svo bætt við eftir því sem svör berast
     let dagar = n.heimsoknir; if (!dagar) { const k = "gb-heims-" + n.id; let g = null; try { g = JSON.parse(localStorage.getItem(k) || "null"); } catch { /* sótt aftur */ }
-      if (!g || Date.now() - g.t > 43200000) { const allt = await getDocs(collection(db, "users", n.id, "attempts")).catch(() => svor); g = { t: Date.now(), d: [...new Set(allt.docs.map((d) => ms(d.data().answeredAt)).filter(Boolean).map(daglykill))] }; try { localStorage.setItem(k, JSON.stringify(g)); } catch { /* sótt aftur næst */ } }
+      const nyir = svor.docs.map((d) => d.data().answeredAt).filter(Boolean).map(daglykill), adur = g?.d.length;
+      if (!g) { const allt = n.fjoldiSvarad ? await getDocs(collection(db, "users", n.id, "attempts")).catch(() => null) : { docs: [] }; g = { d: allt ? allt.docs.map((d) => ms(d.data().answeredAt)).filter(Boolean).map(daglykill) : [], villa: !allt }; }
+      g.d = [...new Set([...g.d, ...nyir])]; if (!g.villa && g.d.length !== adur) try { localStorage.setItem(k, JSON.stringify(g)); } catch { /* sótt aftur næst */ }
       dagar = { ...Object.fromEntries(g.d.map((d) => [d, 1])), ...eldriHeimsoknir(n, svor.docs.map((d) => d.data().answeredAt)) }; }
     // Það sem gamla og nýja síðan hafa alltaf talið: hvað var opnað og hve oft, og hve lengi í hvoru tæki
     const timi = (k) => Object.values(n.virkni?.[k] || {}).reduce((a, b) => a + (+b || 0), 0), listi = (o, nafn) => Object.entries(o || {}).map(([k, x]) => ({ nafn: nafn(k), fjoldi: x?.fjoldi || 0, sidast: ms(x?.sidast) })).filter((x) => x.nafn && x.fjoldi).sort((a, b) => b.fjoldi - a.fjoldi);
