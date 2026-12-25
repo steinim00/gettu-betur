@@ -188,7 +188,7 @@ export function stillaSidur(app) {
   app.addEventListener("click", async (ev) => {
     const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
     if (d.muta) return vixlaHljodi(); if (d.utskra) return skraUt(); if (b.id === "runa") return skilabod(runutexti());
-    if (skrunsmellur(b)) return; if (d.slod) return fara(d.slod);
+    if (skrunsmellur(b, ev)) return; if (d.slod) return fara(d.slod);
     if (d.afram) return afturISpurningar();
     if (d.tilbaka) return fara(fyrri);
     if (d.hattasem) { sem.id = ""; return fara("stjorn"); }

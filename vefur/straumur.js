@@ -37,3 +37,15 @@ export function draga(sofn, { oftar = [], geymd = [], sidast = "" } = {}, tala =
 }
 // Breytist textinn á glærunni passar upplesturinn ekki lengur. Þá er myndbandið sýnt án hans.
 export const undirskrift = (senur) => { let a = 5381; for (const c of senur.map((s) => [s.stort, s.heiti, s.texti].join("|")).join("\n")) a = ((a * 33) ^ c.codePointAt(0)) >>> 0; return a.toString(36); };
+
+/* ---------- Skjátextinn: fá orð í einu, og hvenær hvert orð er lesið ---------- */
+// Skilar [{ ord: [{ o, fra }] }] þar sem fra er hlutfall af senunni (0 til 1). Orð fær tíma eftir lengd, og bið er eftir greinarmerkjum.
+export function skjatexti(s) {
+  const hluti = (t, titill) => (t || "").split(" ").filter(Boolean).map((o, i, l) => ({ o, titill, v: Math.min(26, o.replace(/\d/g, "xxxxx").length + 1.5) + (i === l.length - 1 ? 8 : /[.!?:]$/.test(o) ? 6 : /[,)]$/.test(o) ? 3 : 0) }));
+  const l = [...hluti(s.stort || s.heiti, true), ...hluti(s.texti, false)], alls = l.reduce((a, x) => a + x.v, 0) || 1, ut = []; let n = 0, b = null;
+  for (const x of l) {
+    const lengd_ = b ? b.ord.reduce((a, y) => a + y.o.length + 1, 0) : 0; if (!b || b.titill !== x.titill || (!x.titill && (b.ord.length >= 4 || lengd_ + x.o.length > 24 || /[.!?,;:]$/.test(b.ord.at(-1).o)))) ut.push((b = { titill: x.titill, ord: [] }));
+    b.ord.push({ o: x.o, fra: n / alls }); n += x.v;
+  } return ut;
+}
+export const merki = (flokkur) => flokkur.split("/").map((f) => "#" + f.toLowerCase().replace(/[^\p{L}\d]+/gu, "")).filter((x, i, l) => x.length > 1 && l.indexOf(x) === i).join(" ");
