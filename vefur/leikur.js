@@ -245,7 +245,8 @@ $("form").onsubmit = (e) => { e.preventDefault(); const s = $("svar").value; if 
 $("pass").onclick = () => svaraNu(null); $("naesta").onclick = naesta; $("aftur").onclick = () => ham === "spurning" && heimAftur();
 
 let skilaTimi; export function skilabod(t, hnappur, gera) { if (/^Náði ekki|^Engar spurningar|^Vista svarið/.test(t)) ferill("v", t); const s = $("skilabod"); s.textContent = t; if (hnappur) { const b = document.createElement("button"); b.textContent = hnappur; b.onclick = () => { s.hidden = true; gera(); }; s.append(b); } s.hidden = false; clearTimeout(skilaTimi); skilaTimi = setTimeout(() => (s.hidden = true), t.length > 60 ? 9000 : 4200); }
-const staerd = () => { const v = window.visualViewport; document.documentElement.style.setProperty("--h", Math.round(v ? v.height : innerHeight) + "px"); rada(); };
+// Sýnilega hæðin minnkar líka þegar þysjað er inn með fingrum. Margfaldað með scale svo aðeins lyklaborð og gluggastærð breyti henni.
+const staerd = () => { const v = window.visualViewport; document.documentElement.style.setProperty("--h", Math.round(v ? v.height * v.scale : innerHeight) + "px"); rada(); };
 addEventListener("resize", staerd); window.visualViewport?.addEventListener("resize", staerd);
 export function synaHeim() { lokaVali(); fyllaHond(); titill(fyrirsogn()); staerd(); tolur(); }
 export const laus = () => ham === "hond";
