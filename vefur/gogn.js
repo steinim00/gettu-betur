@@ -29,7 +29,8 @@ let yfirlit; const stokkar = new Map();
 let yBid; export const hladaYfirlit = async () => yfirlit || (yBid ??= saekja("data/glaerusafn/index.json").then((j) => (yfirlit = j.stokkar)).finally(() => (yBid = null)));
 export const HRADI = { slug: "hradapakki", titill: "Hraðapakki", flokkur: "Hraðapakki" };
 export const APPSPIL = { slug: "app", titill: "Sækja appið", flokkur: "Appið" };
-export const safnid = (slug) => slug === HRADI.slug ? HRADI : slug === "app" ? APPSPIL : slug.startsWith("p:") ? profspil().find((s) => s.slug === slug) : yfirlit.find((s) => s.slug === slug) || (eg || alvoru)?.aukasofn.find((s) => s.slug === slug);
+export const SKRUN = { slug: "skrun", titill: "Skrun", flokkur: "Skrun" };
+export const safnid = (slug) => slug === HRADI.slug ? HRADI : slug === "skrun" ? SKRUN : slug === "app" ? APPSPIL : slug.startsWith("p:") ? profspil().find((s) => s.slug === slug) : yfirlit.find((s) => s.slug === slug) || (eg || alvoru)?.aukasofn.find((s) => s.slug === slug);
 
 /* ---------- Innskráning ---------- */
 export let alvoru = null, eg = null; // þjálfarinn eða nemandinn, aldrei bæði

@@ -219,7 +219,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   addEventListener("online", vistaBlad); addEventListener("pagehide", () => { vistaDrog(); vistaBlad(); });
   // Síða eða verkefni opnað: talið mest einu sinni á tíu mínútum, eins og á gömlu síðunni
   const sidast = {}, telja = (slod) => { if (nu() - (sidast[slod] || 0) < 600000) return; sidast[slod] = nu(); skrifa({ [`${slod}.fjoldi`]: increment(1), [`${slod}.sidast`]: serverTimestamp() }); };
-  const FLIPAR = { heim: "heim", verkefni: "verkefni", glaerur: "glaerusafn", glosur: "glosur", ahugavert: "ahugavert", bio: "biolisti", hverer: "hverer" };
+  const FLIPAR = { heim: "heim", skrun: "skrun", verkefni: "verkefni", glaerur: "glaerusafn", glosur: "glosur", ahugavert: "ahugavert", bio: "biolisti", hverer: "hverer" };
   const flipi = (sida) => FLIPAR[sida] && telja(`flipar.${FLIPAR[sida]}`), opnadi = (slug) => (slug === "hradapakki" ? hradaverk.slice(0, 1) : verkefnin_(slug)).forEach((id) => telja(`verkefniOpnud.${id}`)), smellur = (id) => skrifa({ [`ahugavertSmellir.${id}`]: increment(1) });
 
   /* ---------- Ferillinn: hvað er gert á síðunni (sjá ferill.js). Safnað saman og vistað í einu, 14 dagar geymdir. ---------- */

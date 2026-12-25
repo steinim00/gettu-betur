@@ -448,3 +448,39 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .graf.valid .ut{transform:translateY(-2px) scale(1.03)}
 :is(.valid,.flokkar) .a-rennur{animation:a-rennur 3.4s ease-in-out infinite alternate}@keyframes a-rennur{from{transform:translate(-14px,6px)}to{transform:translate(52px,-22px)}}
 :is(.valid,.flokkar) .a-vaxa2{animation:a-vaxa2 2.6s ease-in-out infinite}@keyframes a-vaxa2{0%,100%{transform:scaleY(.35)}40%,75%{transform:none}}
+
+/* ===== Skrun: eitt spjald fyllir skjáinn ===== */
+#skrun{position:fixed;inset:0 0 auto;height:var(--h,100dvh);z-index:36;background:var(--blek);color:#fff}
+.skflaedi{position:absolute;inset:0;overflow:hidden auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:0}.skflaedi::-webkit-scrollbar{display:none}
+.skspj{position:relative;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:var(--c);container-type:size;content-visibility:auto;contain-intrinsic-size:100vw 100dvh}
+.skgeislar{position:absolute;inset:0;width:100%;height:100%}
+.skinni{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:calc(100px + env(safe-area-inset-top))}
+.skhaus{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top)) 8px 0 12px}
+.skloka{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:var(--blek)}
+.skflokkar{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;padding:4px;scrollbar-width:none}.skflokkar button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:rgb(0 0 0/.28);font-weight:800;font-size:16px;white-space:nowrap}.skflokkar [aria-pressed=true]{background:#fff;color:var(--blek)}
+.skdagur{position:absolute;z-index:2;top:calc(64px + env(safe-area-inset-top));left:16px;font-size:15px;pointer-events:none}
+.skmynd{flex:1;min-height:0;display:grid;place-items:center;padding:4px 84px 18px 18px}
+.skmynd img{max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;border:6px solid #fff;border-radius:16px;background:#fff;box-shadow:0 6px 0 rgb(0 0 0/.28)}
+.skmynd{grid-template:minmax(0,1fr)/minmax(0,1fr)}.skmynd .graf{display:block;width:min(100%,46cqh);aspect-ratio:182/205;max-height:100%;margin:0}.skmynd .graf svg{display:block;width:100%;height:100%;overflow:visible}
+.skhlid{position:absolute;right:6px;top:calc(100px + env(safe-area-inset-top));display:grid;gap:10px;width:76px}
+.skhlid button{display:grid;justify-items:center;gap:3px;min-height:56px;padding:4px 0;border:0;background:none;font-size:13px;font-weight:800;line-height:1.1}.skhlid svg{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--blek)}.skhlid [aria-pressed=true] svg{background:var(--gult);color:var(--blek)}
+.skblad{position:relative;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-height:58%;padding:18px 20px calc(24px + env(safe-area-inset-bottom));background:var(--blek)}
+.skmidi{padding:4px 12px;border-radius:9px;background:var(--c);font-size:15px;font-weight:800}
+#skrun h2{margin:0}.skblad h2,.skmidja h2{font-size:clamp(25px,8cqw,38px);text-wrap:balance;overflow-wrap:anywhere;max-width:100%}.skspurn h2{font-size:clamp(22px,6.600cqw,32px);line-height:1.12}
+.sktexti{min-height:0;max-height:7.250em;overflow:hidden;width:100%}.sktexti p{margin:0;font-size:17px;line-height:1.45;white-space:pre-line;max-width:62ch}
+.skmeira{min-height:44px;margin:-6px 0 -10px;padding:0;border:0;background:none;color:var(--gult);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.opid .skblad{max-height:78%}.opid .skhlid button:nth-child(n+3){display:none}.opid .sktexti{max-height:none;overflow:hidden auto}
+.skblad .takki{align-self:stretch}.skblad form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;margin:0}.skblad input{height:58px;min-width:0;padding:0 16px;border:0;border-radius:16px;background:#fff;color:var(--blek);font-size:18px}
+.sksvar{width:100%;padding:12px 16px;border-radius:16px;background:#fff;color:var(--blek)}.sksvar b{display:block;margin-top:2px;font-size:30px;overflow-wrap:anywhere}.sksvar.rett{background:var(--gult)}
+.skmidja{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:100px 28px 40px;text-align:center}.skmidja p{margin:0;font-size:19px;max-width:30ch}.skmidja h2{font-size:46px}
+.skorvar{display:none}#skrun :focus-visible{outline-color:var(--gult)}
+#app[data-sida=skrun] #skilabod{bottom:40%}
+@container (max-height:520px){.skmynd,.skhlid{display:none!important}.skblad{max-height:100%!important;margin-top:auto}}
+@media(max-height:460px){.skinni{padding-top:64px}.skdagur{display:none}}
+@media(min-width:760px){
+ #skrun{inset:72px 0 auto;height:calc(var(--h,100dvh) - 72px);background:var(--graent) var(--geisli) center/cover}.skloka,.skhaus .muta{display:none}
+ .skhaus{justify-content:center;padding:12px 20px 0}.skflokkar{flex:0 1 auto}.skflokkar button{background:rgb(0 0 0/.3)}
+ .skflaedi{inset:76px 0 20px;width:min(100% - 200px,520px);margin:0 auto;border-radius:26px}.skinni{padding-top:44px}.skhlid{top:44px}.skmidja{padding-top:40px}
+ .skdagur{top:88px;left:50%;width:min(100% - 200px,520px);transform:translateX(-50%);padding-left:18px}
+ .skorvar{position:absolute;right:max(20px,calc(50% - 350px));top:50%;display:grid;gap:12px;transform:translateY(-50%)}.skorvar button{display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--blek)}.skorvar svg{width:26px;height:26px}
+}

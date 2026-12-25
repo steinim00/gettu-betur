@@ -20,7 +20,7 @@ export function heimsoknir(atburdir) {
   const ut = []; let h = null;
   atburdir.forEach((x, i) => { if (!h || x.k === "inn" || x.t - h.til > HLE) ut.push((h = { fra: x.t, til: x.t, sek: 0, taeki: "", atburdir: [] })); if (x.k === "inn") h.taeki = x.a[0] || ""; const n = atburdir[i + 1], sek = x.k === "ut" || !n || n.k === "inn" || n.t - x.t > HLE ? 0 : Math.min(300, (n.t - x.t) / 1000); h.til = x.t; h.sek += sek; h.atburdir.push({ ...x, sek }); }); return ut;
 }
-const SIDUR = ["heim", "verkefni", "glaerur", "glosur", "ahugavert", "bio", "hverer", "app", "prof"];
+const SIDUR = ["heim", "skrun", "verkefni", "glaerur", "glosur", "ahugavert", "bio", "hverer", "app", "prof"];
 // Allt saman, yfir alla nemendur: [{ id, ferill }]
 export function samantekt(nemendur, fra = 0) {
   const sidur = Object.fromEntries(SIDUR.map((s) => [s, { fjoldi: 0, sek: 0, hverjir: new Set() }])), sofn = {}, leit = {}, villur = {}, takkar = {}, hle = []; let heims = 0, sek = 0; const taeki = { simi: 0, tolva: 0 };
