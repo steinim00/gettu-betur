@@ -11,7 +11,7 @@ import { lina } from "./ferill.js";
 const pakki = window.DEMO_PAKKI; // aðeins til í sýnishorni utan síðunnar
 export const ROT = pakki ? "" : new URL("../", import.meta.url).href; // rót vefsins, hvar sem þessi mappa er
 export const myndaslod = (s) => (!s ? "" : /^https?:/.test(s) ? s : pakki ? pakki.myndir[s] || "" : ROT + s.split("/").map(encodeURIComponent).join("/"));
-const saekja = async (slod) => { if (pakki) return pakki.skrar[slod]; const s = await fetch(ROT + slod); if (!s.ok) throw new Error(s.status); return slod.endsWith(".html") ? s.text() : s.json(); };
+export const saekja = async (slod) => { if (pakki) return pakki.skrar[slod]; const s = await fetch(ROT + slod); if (!s.ok) throw new Error(s.status); return slod.endsWith(".html") ? s.text() : s.json(); };
 
 /* ---------- Geymsla í vafranum ---------- */
 const LYKILL = "gb-demo-spilin2", GAMLAR = ["eldfjoll", "borgir-a-nordurlondum", "fraeg-skip", "fraegar-bryr", "fraegir-bilar", "hvalir-vid-island", "ostar", "hljodfaeri-sinfo"], UPPHAF = GAMLAR.slice(0, 1);
