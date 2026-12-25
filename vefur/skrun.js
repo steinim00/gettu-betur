@@ -7,7 +7,7 @@ import { saekjaMynd } from "./myndir.js";
 import { geislar } from "./teikningar.js";
 import { MARK } from "./runa.js";
 import { takturA, takturAf, vekjaTakt } from "./taktur.js";
-import { tegund, erMoli, lengd, skjatexti, merki, PASA } from "./straumur.js";
+import { tegund, erMoli, lengd, skjatexti, merki, dreifa, PASA } from "./straumur.js";
 
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const TAKN = {
@@ -31,14 +31,21 @@ const nyr = () => { spjold = []; her = 0; svorud = rett = 0; bidur = null; lota+
 // data/skrun-handrit.json: { "safn/nr": { krokur, rodd, senur: [{ texti, myndir }] } }, data/skrun-hljod.json: { "safn/nr": { t } } (scripts/skrun/lesa.py)
 let handrit = {}, hljodin = {}, sotti = null; const FYRST = "50-ahrifamiklir-einstakliingar-i-sogunni/39-en";
 const hlada = () => (sotti ??= Promise.all([saekja("data/skrun-handrit.json"), saekja("data/skrun-hljod.json").catch(() => ({}))]).then(([a, b]) => { handrit = a; hljodin = b; }).catch((e) => { sotti = null; throw e; }));
-const lykillGlaeru = (slug, i) => `${slug}/${i}`, kljufa = (k) => { const n = k.lastIndexOf("/"); return [k.slice(0, n), parseInt(k.slice(n + 1), 10)];; }; // „39-en“ er sama glæra á ensku
+const lykillGlaeru = (slug, i) => `${slug}/${i}`, kljufa = (k) => { const n = k.lastIndexOf("/"); return [k.slice(0, n), parseInt(k.slice(n + 1), 10)]; }; // „39-en“ er sama glæra á ensku
 async function myndband(k) {
   const [slug, i] = kljufa(k), m = handrit[k], g = (await hladaStokk(slug)).slides[i], t = hljodin[k]?.t; if (!g) return null;
   return { teg: "saga", slug, i, g, lykill: k, krokur: m.krokur, format: m.format || "saga", hinn: m.hinn, senur: m.senur, t: t?.length === m.senur.length + 1 ? t : null };
 }
-// Öll myndböndin í handahófskenndri röð áður en það sama kemur aftur. Í fyrsta sinn er FYRST fremst og svo sama myndband á íslensku.
+// Öll myndböndin í handahófskenndri röð áður en það sama kemur aftur, og aldrei sama sniðið tvisvar í röð. Í fyrsta sinn er FYRST fremst.
 let rod = [];
-function naestaMyndband() { if (!rod.length) { rod = blanda(Object.keys(handrit)); if (!spjold.length && handrit[FYRST]) { const f = [FYRST, FYRST.replace("-en", "")].filter((k) => handrit[k]); rod = [...f, ...rod.filter((k) => !f.includes(k))]; }; if (rod.length > 1 && rod[0] === spjold.findLast((x) => x.lykill)?.lykill) rod.push(rod.shift()); } return myndband(rod.shift()); }
+function naestaMyndband() {
+  if (!rod.length) {
+    const sidasta = spjold.findLast((x) => x.lykill), fremst = !sidasta && handrit[FYRST] ? [FYRST] : [], snid = (k) => handrit[k].format || "saga", hin = blanda(Object.keys(handrit).filter((k) => !fremst.includes(k)));
+    if (hin.length > 1 && hin[0] === sidasta?.lykill) hin.push(hin.shift());
+    rod = [...fremst, ...dreifa(hin, snid, fremst.length ? snid(FYRST) : sidasta?.format)];
+  }
+  return myndband(rod.shift());
+}
 // Lesefnið er um þá sem nýbúið er að sjá
 async function moli() {
   const sidasti = spjold.findLastIndex((x) => x.teg === "moli"), ny = spjold.slice(sidasti + 1).filter((x) => x.lykill), [x] = blanda(ny); return x && erMoli(x.g) ? { teg: "moli", slug: x.slug, i: x.i, g: x.g } : null;
@@ -116,6 +123,7 @@ function yfirlag(e, x, s) {
   if (s.bid) { y.classList.add("bid"); y.innerHTML = `${x.format === "satt" ? "<b>TRUE or FALSE?</b>" : "<b>Lock it in</b>"}<span class="skteljari">${s.bid}</span>`; }
   else if (s.stimpill) { y.classList.add("stimpill", s.stimpill === "TRUE" ? "satt" : "osatt"); y.innerHTML = `<b>${s.stimpill}</b>`; }
   else if (s.nr) { y.classList.add(x.format === "gettu" ? "visbending" : "numer"); y.innerHTML = x.format === "gettu" ? `<b>Clue ${s.nr}</b>` : `<b>${s.nr}</b>`; }
+  if (x.format === "aldur") { const q = x.senur.slice(0, x.sena + 1).findLast((z) => z.aldur !== undefined); if (q) { y.classList.add("aldur"); if (s.aldur !== undefined) y.classList.add("nytt"); y.innerHTML = `<small>AGE</small><b>${h(q.aldur)}</b>`; } }
   if (x.format === "gettu") { const komid = x.senur.slice(0, x.sena + 1).some((q) => q.svar); nafn.textContent = komid ? x.g.title : "???"; if (!komid && !s.nr && !s.bid) { y.classList.add("spurn"); y.innerHTML = "<b>?</b>"; } }
 }
 function spilaSenu(afram_ = false) {
@@ -140,7 +148,8 @@ function spilaSenu(afram_ = false) {
   const afram = () => { if (spjold[virkt] !== x || stopp || !spjaldid()) return; if (x.sena + 1 < x.senur.length) { x.sena++; return spilaSenu(); } x.buid = true; e.querySelectorAll(".skstikur i").forEach((b) => (b.className = "a")); e.querySelector(".sklok").hidden = false; takturAf(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timi = setTimeout(() => spjold[virkt] === x && x.buid && fletta(1), 2500); };
   const sena = x.sena, sami = () => spjold[virkt] === x && x.sena === sena && !stopp && !x.buid;
   lesaSenu(x).then((les) => {
-    if (!sami()) return; synaHljodtakka(); if (les === null) return bannad && spjaldid().classList.add("stopp"); // bíður eftir fyrstu snertingu clearTimeout(timi); if (!erHljodlaust() && !bannad && lyst !== null) takturA([...x.slug].reduce((a, c) => a + c.charCodeAt(0), 0)); const fra = performance.now(), alls = timi_(x, sena);
+    if (!sami()) return; synaHljodtakka(); if (les === null) return bannad && spjaldid().classList.add("stopp"); // bíður eftir fyrstu snertingu
+    clearTimeout(timi); if (!erHljodlaust() && !bannad && lyst !== null && handrit[x.lykill]?.taktur !== false) takturA([...x.slug].reduce((a, c) => a + c.charCodeAt(0), 0)); const fra = performance.now(), alls = timi_(x, sena);
     const vakta = () => { if (!sami()) return; const p = les ? (spilari.currentTime - x.t[sena]) / (x.t[sena + 1] - x.t[sena]) : (performance.now() - fra) / alls; synaOrd(p); if (p >= 0.995 || (les && spilari.ended)) { if (sena + 1 >= x.senur.length) spilari.pause(); return afram(); } timi = setTimeout(vakta, 50); }; vakta();
   });
 }

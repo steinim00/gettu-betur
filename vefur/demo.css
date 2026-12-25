@@ -542,3 +542,6 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skinni:has(.sklok:not([hidden])) .skspjall,.skinni:has(.sklok:not([hidden])) .skyfir{display:none}
 @media(min-width:760px){.skyfir{top:50px}.skspjall{top:48px;bottom:70px}}
 .skspj:not(.f-spjall) .skspjall{display:none}
+/* Ævin í hraðspólun: aldurinn stendur uppi í horni og stekkur við hvert ár */
+.skyfir.aldur{justify-items:start;align-content:start;gap:0;padding-left:18px}.skyfir.aldur small{font:400 20px/1 var(--f);color:var(--blek);background:var(--gult);border-radius:8px;padding:5px 11px 4px}.skyfir.aldur b{font-size:min(34cqw,150px);line-height:.9;color:#fff;-webkit-text-stroke:14px var(--blek);paint-order:stroke fill}.skyfir.aldur.nytt b{animation:skskella .35s cubic-bezier(.2,1.5,.4,1) both}
+.f-aldur .skbiti .nu{color:#ffb454}

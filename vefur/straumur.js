@@ -21,3 +21,6 @@ export function skjatexti(s) {
   } return ut;
 }
 export const merki = (flokkur) => flokkur.split("/").map((f) => "#" + f.toLowerCase().replace(/[^\p{L}\d]+/gu, "")).filter((x, i, l) => x.length > 1 && x !== "#annað" && l.indexOf(x) === i).join(" ");
+
+// Raðar svo sama sniðið komi ekki tvisvar í röð, sé þess kostur. snid(k) skilar sniðinu, sidasta er sniðið sem var síðast á skjánum.
+export function dreifa(l, snid, sidasta) { const eftir = [...l], ut = []; let f = sidasta; while (eftir.length) { const n = {}; for (const k of eftir) n[snid(k)] = (n[snid(k)] || 0) + 1; const algengast = Object.keys(n).find((s) => s !== f && n[s] > eftir.length / 2); let i = eftir.findIndex((k) => (algengast ? snid(k) === algengast : snid(k) !== f)); if (i < 0) i = 0; const [k] = eftir.splice(i, 1); ut.push(k); f = snid(k); } return ut; }

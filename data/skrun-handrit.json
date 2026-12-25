@@ -1,83 +1,958 @@
 {
- "50-ahrifamiklir-einstakliingar-i-sogunni/39-en": {
-  "krokur": "Won the war. Lost the election.",
-  "rodd": 6,
+ "50-ahrifamiklir-einstakliingar-i-sogunni/0-en": {
+  "krokur": "Guess who?",
   "mal": "en",
+  "format": "gettu",
+  "rodd": 9,
   "senur": [
    {
-    "texti": "This guy was born in an actual palace. His ancestor was the Duke of Marlborough.",
+    "texti": "Guess who. Five clues. Can you get it before number four?",
+    "myndir": []
+   },
+   {
+    "texti": "He lived in Athens, and he annoyed everyone in it.",
+    "nr": 1,
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/27.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+     "glaerusafn/fornar-menningarborgir/14.webp"
     ]
    },
    {
-    "texti": "In school? Bro was not exactly a star student.",
+    "texti": "A famous playwright roasted him on stage, in a comedy called The Clouds.",
+    "nr": 2,
     "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp",
-     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
+     "glaerusafn/fraegir-rithofundar/7.webp"
     ]
    },
    {
-    "texti": "1915. The Gallipoli invasion flops hard. Atatürk helps stop it, and Churchill loses his job.",
+    "texti": "He never wrote a single book.",
+    "nr": 3,
     "myndir": [
-     "glaerusafn/heimsatlasinn-5-evropa/68-2.webp",
-     "glaerusafn/leidtogar-evropu/8.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/68.webp"
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp"
     ]
    },
    {
-    "texti": "Later he keeps warning everyone about Hitler. Everyone's like: bro, relax.",
+    "texti": "Almost everything we know about him comes from his student, Plato.",
+    "nr": 4,
     "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/2.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+     "glaerusafn/heimspeki-heimspekingar/9.webp"
     ]
    },
    {
-    "texti": "May 1940. He becomes prime minister. Worst timing ever.",
+    "texti": "He was sentenced to death by poison hemlock. Basically for asking too many questions.",
+    "nr": 5,
     "myndir": [
-     "glaerusafn/lundunir-i-vinnslu/9.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/17.webp"
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/13.webp"
     ]
    },
    {
-    "texti": "His big pitch? Blood, toil, tears and sweat. That's it. That's the offer.",
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Socrates.",
+    "svar": "Socrates",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/20.webp",
-     "glaerusafn/lundunir-i-vinnslu/2.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/2.webp"
     ]
    },
    {
-    "texti": "In 1941 he pulls up in Reykjavík and waves from the balcony of parliament. No cap.",
+    "texti": "He could have escaped. He stayed and drank it anyway. Infinite aura.",
     "myndir": [
-     "glaerusafn/opinberar-stofnanir/4.webp",
-     "glaerusafn/leidtogar-evropu/5.webp"
+     "glaerusafn/erlendir-myndlistamenn/26.webp"
     ]
    },
    {
-    "texti": "With Roosevelt and Stalin, he wins the war.",
+    "texti": "How many clues did you need?",
     "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/17.webp",
-     "glaerusafn/forsetar-bandarikjanna/18.webp",
-     "glaerusafn/leidtogar-evropu/7.webp"
-    ]
-   },
-   {
-    "texti": "And then he loses the 1945 election. Plot twist.",
-    "myndir": [
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp",
-     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
-    ]
-   },
-   {
-    "texti": "1953, he wins a Nobel Prize. For literature. Absolute side quest.",
-    "myndir": [
-     "glaerusafn/gjaldmidlar/40.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/2.webp"
     ]
    }
-  ],
-  "format": "saga"
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/1-en": {
+  "krokur": "They killed his teacher. He made him immortal.",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 8,
+  "senur": [
+   {
+    "texti": "Plato was the most famous student of Socrates. Then Athens executed Socrates.",
+    "myndir": [
+     "glaerusafn/heimspeki-heimspekingar/9.webp",
+     "glaerusafn/heimspeki-heimspekingar/8.webp"
+    ]
+   },
+   {
+    "texti": "So he wrote dialogues where Socrates is the main character. Forever.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/26.webp",
+     "glaerusafn/heimspeki-heimspekingar/8.webp"
+    ]
+   },
+   {
+    "texti": "The Republic. The Symposium. The Apology. Absolute classics.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/7.webp"
+    ]
+   },
+   {
+    "texti": "His wildest idea? Everything you see is just a shadow of something perfect.",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/7.webp"
+    ]
+   },
+   {
+    "texti": "He opened a school in Athens called the Academy. Yes, that's where the word comes from.",
+    "myndir": [
+     "glaerusafn/fornar-menningarborgir/14.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/3.webp"
+    ]
+   },
+   {
+    "texti": "He also wrote about Atlantis. People are still looking for it.",
+    "myndir": [
+     "glaerusafn/heimspeki-heimspekingar/12.webp"
+    ]
+   },
+   {
+    "texti": "And his most famous student? Aristotle. That's an insane teacher chain.",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/4.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/3.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/2-en": {
+  "krokur": "Top 5 Aristotle moments",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 3,
+  "senur": [
+   {
+    "texti": "Top five Aristotle moments. Number one is a crazy side job.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/4.webp"
+    ]
+   },
+   {
+    "texti": "He studied hundreds of animals and basically started biology.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/ymis-dyr/3.webp",
+     "glaerusafn/ymis-dyr/11.webp"
+    ]
+   },
+   {
+    "texti": "He wrote the rules of logic. People used them for two thousand years.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp",
+     "glaerusafn/erlendir-myndlistamenn/26.webp"
+    ]
+   },
+   {
+    "texti": "He said heavy things fall faster than light things. Wrong. It took until Galileo to really bury that one.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/mannvirki-ii/21.webp",
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/8.webp"
+    ]
+   },
+   {
+    "texti": "He studied under Plato, disagreed with him, and opened his own school. The Lyceum.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/fornar-menningarborgir/14.webp",
+     "glaerusafn/heimspeki-heimspekingar/9.webp"
+    ],
+    "lesid": "He studied under Play toe, disagreed with him, and opened his own school. The Lyceum."
+   },
+   {
+    "texti": "King Philip of Macedon hired him to tutor a teenager. That teenager was Alexander the Great.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/6.webp",
+     "glaerusafn/fraegir-hestar/2.webp"
+    ]
+   },
+   {
+    "texti": "Best student ever? You decide.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/4.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/3-en": {
+  "krokur": "He conquered the world by 30",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 6,
+  "senur": [
+   {
+    "texti": "Age 13. His dad, the king, hires Aristotle as his tutor. Casual.",
+    "aldur": "13",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/6.webp",
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/4.webp"
+    ]
+   },
+   {
+    "texti": "Age 20. His dad is assassinated. Alexander is now king of Macedon.",
+    "aldur": "20",
+    "myndir": [
+     "glaerusafn/fraegir-hestar/2.webp",
+     "glaerusafn/fraegir-hershofdingjar/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 22. He invades Persia, the biggest empire on Earth.",
+    "aldur": "22",
+    "myndir": [
+     "glaerusafn/forn-menningarsamfelog/12.webp",
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/12.webp"
+    ]
+   },
+   {
+    "texti": "Age 24. He takes Egypt and founds a city. He names it after himself.",
+    "aldur": "24",
+    "myndir": [
+     "glaerusafn/fornar-menningarborgir/19-2.webp",
+     "glaerusafn/borgir-afriku/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 25. He crushes the Persian king at Gaugamela. Then Persepolis burns.",
+    "aldur": "25",
+    "myndir": [
+     "glaerusafn/strid-atok/4.webp",
+     "glaerusafn/mannvirki-i/15.webp",
+     "glaerusafn/mannvirki-i/15-2.webp"
+    ]
+   },
+   {
+    "texti": "Age 30. He reaches India. His army says: we are going home.",
+    "aldur": "30",
+    "myndir": [
+     "glaerusafn/lond-eftir-staerd/8.webp",
+     "glaerusafn/spendyr-iii-hofdyr/31.webp"
+    ]
+   },
+   {
+    "texti": "Age 32. He dies in Babylon. He never lost a major battle.",
+    "aldur": "32",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/5.webp"
+    ]
+   },
+   {
+    "texti": "So. What are your plans for this year?",
+    "myndir": [
+     "glaerusafn/fraegir-hestar/2.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/4-en": {
+  "krokur": "Elephants. Over the Alps.",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 5,
+  "senur": [
+   {
+    "texti": "The Romans thought the Alps would protect them.",
+    "myndir": [
+     "glaerusafn/spendyr-iii-hofdyr/19-2.webp"
+    ]
+   },
+   {
+    "texti": "Hannibal showed up with elephants.",
+    "myndir": [
+     "glaerusafn/spendyr-v-ymis-spendyr/38-2.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/4.webp"
+    ]
+   },
+   {
+    "texti": "He was from Carthage, in what is now Tunisia. The story goes that as a kid he swore to hate Rome forever.",
+    "myndir": [
+     "glaerusafn/mannvirki-i/35.webp",
+     "glaerusafn/borgir-afriku/17.webp"
+    ]
+   },
+   {
+    "texti": "Most of the elephants died. He kept going.",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/4.webp",
+     "glaerusafn/spendyr-v-ymis-spendyr/38.webp"
+    ]
+   },
+   {
+    "texti": "At Cannae he surrounded a much bigger Roman army and destroyed it. People still study that battle.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/6.webp"
+    ]
+   },
+   {
+    "texti": "But he never took Rome itself.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/25.webp",
+     "glaerusafn/borgir-evropa/14-2.webp"
+    ]
+   },
+   {
+    "texti": "So Rome attacked Carthage instead, and beat him at Zama in 202 BC",
+    "lesid": "So Rome attacked Carthage instead, and beat him at Zama in two oh two B.C.",
+    "myndir": [
+     "glaerusafn/mannvirki-i/35.webp"
+    ]
+   },
+   {
+    "texti": "Rome stayed scared of him until the day he died.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/6.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/5-en": {
+  "krokur": "True or false?",
+  "mal": "en",
+  "format": "satt",
+  "rodd": 7,
+  "senur": [
+   {
+    "texti": "Julius Caesar. True or false? Keep score.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/7.webp"
+    ]
+   },
+   {
+    "texti": "He was the first Roman emperor.",
+    "myndir": [
+     "glaerusafn/forn-menningarsamfelog/17.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. He was a dictator. The first emperor was Augustus.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/keisarar-romar/6.webp"
+    ]
+   },
+   {
+    "texti": "The month of July is named after him.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. It used to be called Quintilis.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/surt-sykurlaust/25.webp"
+    ]
+   },
+   {
+    "texti": "He had a son with Cleopatra.",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True, according to Cleopatra. They called him Caesarion.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    ]
+   },
+   {
+    "texti": "He wrote about his own wars in the third person.",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. Serious main character energy.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp"
+    ]
+   },
+   {
+    "texti": "His last words were definitely \"Et tu, Brute.\"",
+    "lesid": "His last words were definitely et too, broo-tay.",
+    "myndir": [
+     "glaerusafn/strid-atok/7.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. That line is from Shakespeare.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/13.webp",
+     "glaerusafn/strid-atok/7.webp"
+    ]
+   },
+   {
+    "texti": "What was your score?",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/7.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/6-en": {
+  "krokur": "Guess who?",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 10,
+  "senur": [
+   {
+    "texti": "Guess who. Five clues. The last one is a giveaway.",
+    "myndir": []
+   },
+   {
+    "texti": "His great-uncle was the most powerful man in Rome.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp"
+    ]
+   },
+   {
+    "texti": "He was eighteen when he became the heir. Everyone underestimated him.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/25.webp"
+    ]
+   },
+   {
+    "texti": "He beat Antony and Cleopatra in a battle at sea.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    ]
+   },
+   {
+    "texti": "He bragged that he found a city of brick and left it a city of marble.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/borgir-evropa/14-2.webp",
+     "glaerusafn/borgir-evropa/14-3.webp"
+    ]
+   },
+   {
+    "texti": "There's a month named after him. And it's not July.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/borgir-evropa/14.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Augustus.",
+    "svar": "Augustus",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/8.webp"
+    ]
+   },
+   {
+    "texti": "The first Roman emperor. He just refused to call himself one.",
+    "myndir": [
+     "glaerusafn/rom-borgin-a-haedunum-sjo/4-2.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/8.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/8.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/7-en": {
+  "krokur": "We count our years from him",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 8,
+  "senur": [
+   {
+    "texti": "He never wrote a book and never led an army. We still count our years from him.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/9.webp"
+    ]
+   },
+   {
+    "texti": "Jesus grew up in Nazareth, a small village in Galilee.",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-i-stoduvotn/29.webp"
+    ]
+   },
+   {
+    "texti": "He was baptized by John the Baptist.",
+    "myndir": [
+     "glaerusafn/biblian-og-kristinfraedi/24.webp"
+    ]
+   },
+   {
+    "texti": "In the Sermon on the Mount he told people to love their enemies.",
+    "myndir": [
+     "glaerusafn/biblian-og-kristinfraedi/30.webp"
+    ]
+   },
+   {
+    "texti": "He shared the Last Supper with his twelve disciples.",
+    "myndir": [
+     "glaerusafn/biblian-og-kristinfraedi/31.webp",
+     "glaerusafn/erlendir-myndlistamenn/19.webp"
+    ]
+   },
+   {
+    "texti": "He was crucified in Jerusalem, around the year 30, under Pontius Pilate.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/32-2.webp"
+    ]
+   },
+   {
+    "texti": "Christians believe he rose on the third day. Today there are more than two billion of them.",
+    "myndir": [
+     "glaerusafn/truarbrogd-almennt-yfirlit/15.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/2.webp"
+    ]
+   },
+   {
+    "texti": "Plot twist. He was probably born a few years BC",
+    "lesid": "Plot twist. He was probably born a few years B.C.",
+    "myndir": [
+     "glaerusafn/biblian-og-kristinfraedi/14.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/8-en": {
+  "krokur": "The journey that started a calendar",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 9,
+  "senur": [
+   {
+    "texti": "Age 6. He's born in Mecca around 570. By the age of six, he's an orphan.",
+    "aldur": "6",
+    "myndir": [
+     "glaerusafn/truarbrogd-almennt-yfirlit/19.webp"
+    ]
+   },
+   {
+    "texti": "Age 25. He works with trade caravans, and marries Khadija, a businesswoman.",
+    "aldur": "25",
+    "myndir": [
+     "glaerusafn/spendyr-iii-hofdyr/6-2.webp",
+     "glaerusafn/spendyr-iii-hofdyr/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 40. Muslims believe the angel Gabriel speaks to him, in a cave near Mecca.",
+    "aldur": "40",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/20.webp"
+    ]
+   },
+   {
+    "texti": "Age 52. Mecca turns against him, so he leaves for Medina. The Islamic calendar starts here.",
+    "aldur": "52",
+    "myndir": [
+     "glaerusafn/truarbrogd-almennt-yfirlit/20.webp"
+    ]
+   },
+   {
+    "texti": "Age 60. He returns with thousands of followers. Mecca surrenders almost without a fight.",
+    "aldur": "60",
+    "myndir": [
+     "glaerusafn/borgir-asiu/25.webp",
+     "glaerusafn/mannvirki-ii/3.webp"
+    ]
+   },
+   {
+    "texti": "Age 62. Muhammad dies in Medina, after uniting much of Arabia.",
+    "aldur": "62",
+    "myndir": [
+     "glaerusafn/truarbrogd-almennt-yfirlit/20.webp"
+    ]
+   },
+   {
+    "texti": "Today, about two billion people follow Islam.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/4-3.webp",
+     "glaerusafn/fornar-menningarborgir/27-3.webp",
+     "glaerusafn/mannvirki-ii/6.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/9-en": {
+  "krokur": "The prince who quit",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 1,
+  "senur": [
+   {
+    "texti": "Siddhartha Gautama was a prince who had it all.",
+    "myndir": [
+     "glaerusafn/truarbrogd-almennt-yfirlit/28.webp"
+    ]
+   },
+   {
+    "texti": "Palace, wife, baby son.",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/20-2.webp"
+    ]
+   },
+   {
+    "texti": "At twenty-nine, he just walked out.",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/14-2.webp"
+    ]
+   },
+   {
+    "texti": "He wanted to know why people suffer.",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/14-4.webp"
+    ]
+   },
+   {
+    "texti": "The story goes that he sat under a tree until he figured it out.",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/14.webp",
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/19.webp"
+    ]
+   },
+   {
+    "texti": "That's when he became the Buddha. It means the awakened one.",
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/19.webp",
+     "glaerusafn/truarbrogd-almennt-yfirlit/28.webp"
+    ]
+   },
+   {
+    "texti": "His point? Craving causes suffering. So let go.",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/20.webp"
+    ]
+   },
+   {
+    "texti": "Honestly, the greatest glow-up in history.",
+    "myndir": [
+     "glaerusafn/mannvirki-iv/40.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/10-en": {
+  "krokur": "Constantinople, 443",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "hinn": "Roman Empire",
+  "senur": [
+   {
+    "texti": "Nice empire you have there.",
+    "fra": "G",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/12.webp"
+    ]
+   },
+   {
+    "texti": "Please don't.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "It would be a shame if something happened to it.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "How much gold do you want?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "2,100 pounds.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Okay. Done.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Every year.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "EVERY YEAR?",
+    "fra": "F",
+    "rodd": 9,
+    "lesid": "Every year?"
+   },
+   {
+    "texti": "Also, Princess Honoria sent me a ring. I'm taking that as a proposal.",
+    "fra": "G",
+    "rodd": 5,
+    "timi": "450"
+   },
+   {
+    "texti": "Absolutely not.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Cool. I want half the empire as a wedding gift.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Why are you in Italy?",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "452"
+   },
+   {
+    "texti": "Why do you think.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Okay. We're sending the Pope.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "True story. Pope Leo went to meet Attila. And Attila turned back.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/14.webp",
+     "glaerusafn/forn-menningarsamfelog/20.webp"
+    ]
+   },
+   {
+    "texti": "A year later he died on his wedding night. Maybe from a nosebleed. Seriously.",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/5.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/11-en": {
+  "krokur": "True or false?",
+  "mal": "en",
+  "format": "satt",
+  "rodd": 10,
+  "senur": [
+   {
+    "texti": "Charlemagne. True or false? Keep score.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/15.webp"
+    ]
+   },
+   {
+    "texti": "He became emperor on Christmas Day.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/7.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. The Pope crowned him in Rome, in the year 800.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/7.webp",
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/26.webp"
+    ]
+   },
+   {
+    "texti": "He was an amazing writer.",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. He practiced at night, with tablets under his pillow. It never really worked out.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp",
+     "glaerusafn/fraegir-hershofdingjar/15.webp"
+    ]
+   },
+   {
+    "texti": "His favorite city was Paris.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. It was Aachen. His chapel is still standing there.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/17-3.webp",
+     "glaerusafn/evropskar-borgir-iii-thyskaland/17.webp"
+    ]
+   },
+   {
+    "texti": "He forced the Saxons to become Christian.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/27-2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. It took about thirty years of war, and it was brutal.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/27-2.webp"
+    ]
+   },
+   {
+    "texti": "His empire stayed together forever.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/17-2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. His grandsons split it in three. That's roughly how France and Germany began.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/17-2.webp"
+    ]
+   },
+   {
+    "texti": "What was your score?",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/26.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/12-en": {
+  "krokur": "Guess who?",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 5,
+  "senur": [
+   {
+    "texti": "Guess who. Five clues. Lock in.",
+    "myndir": []
+   },
+   {
+    "texti": "His father was poisoned, and his tribe left the family to die on the steppe.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/heims-atlasinn-1-asia/60-2.webp"
+    ]
+   },
+   {
+    "texti": "His soldiers could shoot arrows backwards at full gallop.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/spendyr-iii-hofdyr/31.webp"
+    ]
+   },
+   {
+    "texti": "A giant wall didn't stop him.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/mannvirki-i/27.webp",
+     "glaerusafn/forn-menningarsamfelog/14.webp"
+    ]
+   },
+   {
+    "texti": "His family built the largest connected land empire ever.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/heims-atlasinn-1-asia/60-2.webp"
+    ]
+   },
+   {
+    "texti": "His real name was Temujin, and nobody knows where he's buried.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/heims-atlasinn-1-asia/60.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Genghis Khan.",
+    "svar": "Genghis Khan",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/14.webp"
+    ]
+   },
+   {
+    "texti": "Millions of people died in his wars.",
+    "myndir": [
+     "glaerusafn/strid-atok/13.webp",
+     "glaerusafn/mannvirki-ii/28.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/forn-menningarsamfelog/21.webp"
+    ]
+   }
+  ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/13-en": {
   "krokur": "Mainz, 1450",
@@ -185,6 +1060,1907 @@
    }
   ]
  },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/14-en": {
+  "krokur": "Teenager. Army. Saint.",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 3,
+  "senur": [
+   {
+    "texti": "Age 13. Joan starts hearing voices. She believes they come from God.",
+    "aldur": "13",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/16.webp"
+    ]
+   },
+   {
+    "texti": "Age 17. She convinces the future king to send her with an army. Orléans is free nine days later.",
+    "aldur": "17",
+    "myndir": [
+     "glaerusafn/strid-atok/15.webp",
+     "glaerusafn/evropskar-borgir-i-frakkland/16.webp"
+    ]
+   },
+   {
+    "texti": "Age 17. She stands beside him as he's crowned in Reims.",
+    "aldur": "17",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/8.webp"
+    ],
+    "lesid": "Age 17. She stands beside him as he's crowned in Reams."
+   },
+   {
+    "texti": "Age 18. She's captured, and sold to the English.",
+    "aldur": "18",
+    "myndir": [
+     "glaerusafn/biblian-og-kristinfraedi/64.webp"
+    ]
+   },
+   {
+    "texti": "Age 19. They burn her at the stake in Rouen.",
+    "aldur": "19",
+    "myndir": [
+     "glaerusafn/merkir-islendingar-vinnugogn/97.webp"
+    ],
+    "lesid": "Age 19. They burn her at the stake in Roo on."
+   },
+   {
+    "texti": "Twenty-five years later, the verdict is thrown out.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-i-frakkland/14.webp"
+    ]
+   },
+   {
+    "texti": "And in 1920, Joan of Arc becomes a saint.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/16.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/15-en": {
+  "krokur": "Vasco da Gama in 5 facts",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 6,
+  "senur": [
+   {
+    "texti": "Vasco da Gama in five facts. Number one is awful.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/17.webp"
+    ]
+   },
+   {
+    "texti": "He left Lisbon in 1497, looking for a sea route to India.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/borgir-evropa/48.webp"
+    ]
+   },
+   {
+    "texti": "He sailed around the tip of Africa. Dias had done that part ten years earlier.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/landkonnudir/7.webp",
+     "glaerusafn/fraeg-skip/9.webp"
+    ]
+   },
+   {
+    "texti": "In 1498 he made it to India. His gifts were so cheap that the court laughed at him.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/10.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/5.webp"
+    ]
+   },
+   {
+    "texti": "170 men left Portugal. Only about 55 came back.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/fraeg-skip/9.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/17.webp"
+    ]
+   },
+   {
+    "texti": "On his second trip he burned a ship full of pilgrims. Hundreds of people died.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/landkonnudir/8.webp"
+    ]
+   },
+   {
+    "texti": "Portugal got very rich. And Lisbon named a giant bridge after him.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/48-2.webp",
+     "glaerusafn/borgir-evropa/48.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/16-en": {
+  "krokur": "Top 5 Columbus fails",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 1,
+  "senur": [
+   {
+    "texti": "Top five Columbus fails. And number one is actually dark.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
+    ]
+   },
+   {
+    "texti": "He sold the trip as a shortcut to Asia. There was a whole continent in the way.",
+    "myndir": [
+     "glaerusafn/landkonnudir/4.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/14-2.webp"
+    ],
+    "nr": 5
+   },
+   {
+    "texti": "He thought the Earth was way smaller than it is. The math was not mathing.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/7.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
+    ],
+    "nr": 4
+   },
+   {
+    "texti": "Portugal turned him down. Twice. Then Spain finally paid.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/48.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/30.webp"
+    ],
+    "nr": 3
+   },
+   {
+    "texti": "He called the locals Indians, because he was sure he'd made it. He never admitted he was wrong. Delulu.",
+    "myndir": [
+     "glaerusafn/landkonnudir/9.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/15-2.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
+    ],
+    "nr": 2
+   },
+   {
+    "texti": "As governor he was so brutal that he was arrested and shipped back to Spain in chains.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/17.webp",
+     "glaerusafn/landkonnudir/9.webp"
+    ],
+    "nr": 1
+   },
+   {
+    "texti": "Also, Leif Erikson got there five hundred years earlier. Just saying.",
+    "myndir": [
+     "glaerusafn/minnisvardar-og-utilistaverk-si/68.webp",
+     "glaerusafn/landkonnudir/3.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/17-en": {
+  "krokur": "Top 5 Leonardo flexes",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 1,
+  "senur": [
+   {
+    "texti": "Top five Leonardo da Vinci flexes.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/19.webp"
+    ]
+   },
+   {
+    "texti": "Painter, engineer, scientist. Pick one? No thanks.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/evropskar-borgir-ii-italia/9.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/19.webp"
+    ]
+   },
+   {
+    "texti": "He wrote his notes backwards, in mirror writing.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/lista-munasofn/6-2.webp"
+    ]
+   },
+   {
+    "texti": "He designed flying machines. Four hundred years before planes.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-ii/8.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/9.webp"
+    ]
+   },
+   {
+    "texti": "The Last Supper is painted on a wall in Milan. He tried a new technique, and it started flaking within a few years.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/biblian-og-kristinfraedi/31.webp",
+     "glaerusafn/erlendir-myndlistamenn/19.webp"
+    ]
+   },
+   {
+    "texti": "The Mona Lisa. He kept it with him for years and never handed it over.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/lista-munasofn/11.webp"
+    ]
+   },
+   {
+    "texti": "And he barely finished anything. Relatable.",
+    "myndir": [
+     "glaerusafn/lista-munasofn/35-2.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/18-en": {
+  "krokur": "Rome, 1508",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 7,
+  "hinn": "Pope Julius II",
+  "senur": [
+   {
+    "texti": "I have a ceiling.",
+    "fra": "F",
+    "rodd": 9,
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/20.webp"
+    ]
+   },
+   {
+    "texti": "I'm a sculptor.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "It's a really big ceiling.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "I don't paint.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "It's the Sistine Chapel.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Ask Raphael.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "I'm asking you.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Ugh. Fine.",
+    "fra": "G",
+    "rodd": 6,
+    "lesid": "Okay. Fine."
+   },
+   {
+    "texti": "When will it be finished?",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "1511"
+   },
+   {
+    "texti": "When I'm done.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Done. My neck is destroyed.",
+    "fra": "G",
+    "rodd": 6,
+    "timi": "1512",
+    "vidhengi": "glaerusafn/mannvirki-ii/30.webp"
+   },
+   {
+    "texti": "Okay. That's actually insane.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "True story. Michelangelo really didn't want the job. He'd already carved David.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/22.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/20.webp"
+    ]
+   },
+   {
+    "texti": "And in his seventies, he took over Saint Peter's Basilica too.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/24.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/2.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/19-en": {
+  "krokur": "Wittenberg, 1517",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "hinn": "Pope Leo X",
+  "senur": [
+   {
+    "texti": "Quick question. Are you selling forgiveness?",
+    "fra": "G",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/21.webp"
+    ]
+   },
+   {
+    "texti": "It's called an indulgence.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "I have 95 problems with that.",
+    "fra": "G",
+    "rodd": 5,
+    "vidhengi": "glaerusafn/evropskar-borgir-iii-thyskaland/29-2.webp"
+   },
+   {
+    "texti": "Who is this?",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "A monk. From Wittenberg.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Why is everyone in Germany reading this?",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "1518"
+   },
+   {
+    "texti": "Have you heard of the printing press?",
+    "fra": "G",
+    "rodd": 5,
+    "vidhengi": "glaerusafn/100-fraegar-uppfinningar/14.webp"
+   },
+   {
+    "texti": "Take it back, or you're excommunicated.",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "1520"
+   },
+   {
+    "texti": "I burned your letter.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "You're out.",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "1521"
+   },
+   {
+    "texti": "True story. The emperor told Martin Luther to take it all back. He refused.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/10.webp",
+     "glaerusafn/biblian-og-kristinfraedi/69.webp"
+    ]
+   },
+   {
+    "texti": "Then he hid in a castle and translated the New Testament into German.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/29.webp"
+    ]
+   },
+   {
+    "texti": "The church split in two. And it never got back together.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/2.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/21.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/20-en": {
+  "krokur": "London, 1559",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 10,
+  "hinn": "Philip II of Spain",
+  "senur": [
+   {
+    "texti": "Hey Elizabeth. Sorry about your sister.",
+    "fra": "F",
+    "rodd": 9,
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/13.webp"
+    ]
+   },
+   {
+    "texti": "You mean your wife?",
+    "fra": "G",
+    "rodd": 7
+   },
+   {
+    "texti": "Yeah. Anyway. Marry me?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "No.",
+    "fra": "G",
+    "rodd": 7
+   },
+   {
+    "texti": "Your guy Drake is stealing my gold.",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "1580"
+   },
+   {
+    "texti": "Weird. I'm making him a knight.",
+    "fra": "G",
+    "rodd": 7,
+    "vidhengi": "glaerusafn/landkonnudir/14.webp"
+   },
+   {
+    "texti": "Did you just execute Mary, Queen of Scots?",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "1587"
+   },
+   {
+    "texti": "It's complicated.",
+    "fra": "G",
+    "rodd": 7
+   },
+   {
+    "texti": "I'm sending 130 ships.",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "1588"
+   },
+   {
+    "texti": "Bring a jacket. It gets windy.",
+    "fra": "G",
+    "rodd": 7
+   },
+   {
+    "texti": "...",
+    "fra": "F",
+    "rodd": 9,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "So we lost.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "True story. Elizabeth the First never married, and the Armada never landed.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/13.webp",
+     "glaerusafn/fraeg-skip/6.webp"
+    ]
+   },
+   {
+    "texti": "Meanwhile, Shakespeare was writing hits.",
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/13.webp",
+     "glaerusafn/william-shakespeare/3.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/21-en": {
+  "krokur": "True or false?",
+  "mal": "en",
+  "format": "satt",
+  "rodd": 8,
+  "senur": [
+   {
+    "texti": "Galileo. True or false? Keep score.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
+    ]
+   },
+   {
+    "texti": "He invented the telescope.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/18.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. He heard about it, and built a better one.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/18.webp",
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/8.webp"
+    ]
+   },
+   {
+    "texti": "He discovered moons around Jupiter.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. Four of them, in 1610.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
+    ]
+   },
+   {
+    "texti": "He definitely dropped balls off the Leaning Tower of Pisa.",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/21.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. It's probably just a legend.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/21.webp"
+    ]
+   },
+   {
+    "texti": "The church put him on trial for saying the Earth moves.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. He spent the rest of his life under house arrest.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/7.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/21.webp"
+    ]
+   },
+   {
+    "texti": "The church never admitted the mistake.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/7.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. It did. In 1992.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/7.webp"
+    ]
+   },
+   {
+    "texti": "What was your score?",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/22-en": {
+  "krokur": "Top 5 Louis XIV power moves",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 7,
+  "senur": [
+   {
+    "texti": "Top five power moves by Louis the Fourteenth.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/24.webp"
+    ]
+   },
+   {
+    "texti": "He became king of France at the age of four.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/24.webp"
+    ]
+   },
+   {
+    "texti": "He called himself the Sun King. Very humble.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/21.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/24.webp"
+    ]
+   },
+   {
+    "texti": "He built Versailles, and got the nobles to live there, so he could watch them.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/evropskar-borgir-i-frakkland/17.webp"
+    ]
+   },
+   {
+    "texti": "People competed to watch him get dressed in the morning. I'm not joking.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/9.webp"
+    ]
+   },
+   {
+    "texti": "He ruled for seventy-two years. No king in Europe has ever ruled longer.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/5.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/12-2.webp"
+    ]
+   },
+   {
+    "texti": "The bill went to Louis the Sixteenth. He paid with his head.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp",
+     "glaerusafn/100-fraegar-uppfinningar/30.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/23-en": {
+  "krokur": "Cambridge, 1684",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "hinn": "Edmond Halley",
+  "senur": [
+   {
+    "texti": "Quick one. If gravity pulls on a planet, what shape is its orbit?",
+    "fra": "F",
+    "rodd": 6,
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/25.webp"
+    ]
+   },
+   {
+    "texti": "An ellipse.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "How do you know??",
+    "fra": "F",
+    "rodd": 6
+   },
+   {
+    "texti": "I calculated it.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Can I see it?",
+    "fra": "F",
+    "rodd": 6
+   },
+   {
+    "texti": "I lost the paper.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "You LOST it?",
+    "fra": "F",
+    "rodd": 6,
+    "lesid": "You lost it?"
+   },
+   {
+    "texti": "I'm writing a whole book instead.",
+    "fra": "G",
+    "rodd": 9,
+    "timi": "1686"
+   },
+   {
+    "texti": "Amazing. The Royal Society will print it.",
+    "fra": "F",
+    "rodd": 6
+   },
+   {
+    "texti": "Update. They spent all the money on a book about fish.",
+    "fra": "F",
+    "rodd": 6
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 9,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "I'll pay for it myself.",
+    "fra": "F",
+    "rodd": 6,
+    "timi": "1687"
+   },
+   {
+    "texti": "True story. That book was Newton's Principia. Gravity, motion, all of it.",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/13.webp",
+     "glaerusafn/avextir/17-5.webp"
+    ]
+   },
+   {
+    "texti": "Be like Halley. Support your friends.",
+    "myndir": [
+     "glaerusafn/visindasaga-4-stjornufraedi/13.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/38.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/24-en": {
+  "krokur": "Guess who?",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 6,
+  "senur": [
+   {
+    "texti": "Guess who. Five clues. Lock in.",
+    "myndir": []
+   },
+   {
+    "texti": "He was about two meters tall.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "He traveled around Europe under a fake name, to learn how to build ships.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/fraeg-skip/9.webp"
+    ]
+   },
+   {
+    "texti": "He put a tax on beards.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/borgir-evropa/5.webp"
+    ]
+   },
+   {
+    "texti": "He beat Sweden, and turned his country into a great power.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "He built a new capital on a swamp. It has his name in it.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/borgir-evropa/9.webp",
+     "glaerusafn/borgir-evropa/9-3.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Peter the Great.",
+    "svar": "Peter the Great",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/26.webp"
+    ]
+   },
+   {
+    "texti": "Thousands of workers died building Saint Petersburg.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/11.webp",
+     "glaerusafn/borgir-evropa/9-2.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/26.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/25-en": {
+  "krokur": "She wasn't even Russian",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 3,
+  "senur": [
+   {
+    "texti": "Catherine the Great was a German princess. Her name wasn't even Catherine.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/27.webp"
+    ]
+   },
+   {
+    "texti": "She married the heir to the Russian throne. Instant ick.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/11.webp"
+    ]
+   },
+   {
+    "texti": "In 1762 he became tsar. Six months later, she took his throne.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/10.webp"
+    ]
+   },
+   {
+    "texti": "He died a few days after that. Suspicious.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/5.webp"
+    ]
+   },
+   {
+    "texti": "She collected so much art that it became the Hermitage Museum.",
+    "myndir": [
+     "glaerusafn/lista-munasofn/26.webp",
+     "glaerusafn/lista-munasofn/26-2.webp"
+    ]
+   },
+   {
+    "texti": "She was pen pals with Voltaire.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/76.webp"
+    ]
+   },
+   {
+    "texti": "Russia got huge. Crimea, and the first settlement in Alaska.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/79-2.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/79.webp"
+    ]
+   },
+   {
+    "texti": "Meanwhile, millions of peasants had no freedom at all.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/9-2.webp"
+    ]
+   },
+   {
+    "texti": "She ruled for thirty-four years.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/10.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/26-en": {
+  "krokur": "True or false?",
+  "mal": "en",
+  "format": "satt",
+  "rodd": 5,
+  "senur": [
+   {
+    "texti": "George Washington. True or false? Keep score.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/28.webp"
+    ]
+   },
+   {
+    "texti": "His false teeth were made of wood.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/29.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. Ivory, metal, and human teeth. He even paid enslaved people for teeth.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/29.webp"
+    ]
+   },
+   {
+    "texti": "He never lived in the White House.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/14.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. It wasn't finished yet.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/14.webp",
+     "glaerusafn/borgir-n-ameriku/17-3.webp"
+    ]
+   },
+   {
+    "texti": "He crossed an icy river at Christmas for a surprise attack.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/38-2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. The Delaware, in 1776.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/38.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/38-2.webp"
+    ]
+   },
+   {
+    "texti": "He is the only president elected unanimously.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/16.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. And it happened twice.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/2.webp",
+     "glaerusafn/gjaldmidlar/16.webp"
+    ]
+   },
+   {
+    "texti": "He stayed in power until he died.",
+    "myndir": [
+     "glaerusafn/borgir-n-ameriku/17-2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. He left after two terms. That was the real flex.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/borgir-n-ameriku/17-2.webp",
+     "glaerusafn/borgir-n-ameriku/17.webp"
+    ]
+   },
+   {
+    "texti": "What was your score?",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/2.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/27-en": {
+  "krokur": "The original child star",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 1,
+  "senur": [
+   {
+    "texti": "Age 5. Mozart writes his first pieces of music. Casual.",
+    "aldur": "5",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/29.webp"
+    ]
+   },
+   {
+    "texti": "Age 6. He plays for the empress in Vienna.",
+    "aldur": "6",
+    "myndir": [
+     "glaerusafn/borgir-evropa/71.webp"
+    ]
+   },
+   {
+    "texti": "Age 8. He writes his first symphony.",
+    "aldur": "8",
+    "myndir": [
+     "glaerusafn/hljodfaeri-sinfo/2.webp",
+     "glaerusafn/hljodfaeri-heimsins/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 14. He hears a famous piece in the Sistine Chapel, and writes it down from memory.",
+    "aldur": "14",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/30.webp"
+    ]
+   },
+   {
+    "texti": "Age 30. The Marriage of Figaro. Total hit.",
+    "aldur": "30",
+    "myndir": [
+     "glaerusafn/borgir-evropa/71-2.webp"
+    ]
+   },
+   {
+    "texti": "Age 35. He dies, with his Requiem unfinished.",
+    "aldur": "35",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/29.webp"
+    ]
+   },
+   {
+    "texti": "And no, Salieri didn't kill him. That's just the movie.",
+    "myndir": [
+     "glaerusafn/wolfgang-amadeus-mozart/2.webp"
+    ],
+    "lesid": "And no, Sally airy didn't kill him. That's just the movie."
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/28-en": {
+  "krokur": "The guillotine came for him too",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 9,
+  "senur": [
+   {
+    "texti": "They called him the Incorruptible. Robespierre.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/30.webp"
+    ]
+   },
+   {
+    "texti": "In 1793, King Louis the Sixteenth lost his head.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp"
+    ]
+   },
+   {
+    "texti": "Then came the Terror. About seventeen thousand people were officially executed.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/30.webp"
+    ]
+   },
+   {
+    "texti": "Anyone could be an enemy. Red flag.",
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/7-3.webp"
+    ]
+   },
+   {
+    "texti": "In July 1794, the others had enough. They arrested him.",
+    "myndir": [
+     "glaerusafn/stjornmalamenn-1500-1900/10.webp"
+    ]
+   },
+   {
+    "texti": "The next day, he went under the blade himself.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/30.webp"
+    ]
+   },
+   {
+    "texti": "The guillotine stood on a square that is now called the Square of Harmony. Ironic.",
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/7-2.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/7.webp"
+    ]
+   },
+   {
+    "texti": "Five years later, Napoleon took over.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/32.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/29-en": {
+  "krokur": "True or false?",
+  "mal": "en",
+  "format": "satt",
+  "rodd": 6,
+  "senur": [
+   {
+    "texti": "Napoleon. True or false? Keep score.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
+    ]
+   },
+   {
+    "texti": "He was super short.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. He was about one meter sixty-eight. Normal for his time.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/32.webp"
+    ]
+   },
+   {
+    "texti": "He put the crown on his own head.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/46.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. The Pope was right there, watching.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/46.webp"
+    ]
+   },
+   {
+    "texti": "His invasion of Russia was a success.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/5.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. He went in with around half a million men. Most of them never came home.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/borgir-evropa/5.webp",
+     "glaerusafn/erlendir-myndlistamenn/46-2.webp"
+    ]
+   },
+   {
+    "texti": "He escaped from exile and took France back.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/46-2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. It lasted about a hundred days. Then came Waterloo.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/33.webp",
+     "glaerusafn/erlendir-myndlistamenn/46-2.webp"
+    ]
+   },
+   {
+    "texti": "He saw his Arc de Triomphe finished.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/19.webp"
+    ],
+    "lesid": "He saw his Ark duh Tree omf finished."
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. It was finished fifteen years after he died.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/19.webp"
+    ]
+   },
+   {
+    "texti": "What was your score?",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/30-en": {
+  "krokur": "The deaf man who wrote Ode to Joy",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 10,
+  "senur": [
+   {
+    "texti": "Age 7. Beethoven plays his first public concert, in Bonn.",
+    "aldur": "7",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/16-2.webp",
+     "glaerusafn/evropskar-borgir-iii-thyskaland/16-3.webp"
+    ],
+    "lesid": "Age 7. Beethoven plays his first public concert, in Bon."
+   },
+   {
+    "texti": "Age 21. He moves to Vienna and studies with Haydn. They do not vibe.",
+    "aldur": "21",
+    "myndir": [
+     "glaerusafn/borgir-evropa/71.webp"
+    ]
+   },
+   {
+    "texti": "Age 28. He starts losing his hearing.",
+    "aldur": "28",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/32.webp"
+    ]
+   },
+   {
+    "texti": "Age 33. He dedicates a symphony to Napoleon. Then Napoleon makes himself emperor, and Beethoven scratches out the name.",
+    "aldur": "33",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/32.webp"
+    ]
+   },
+   {
+    "texti": "Age 38. The Fifth Symphony. Da da da, dum.",
+    "aldur": "38",
+    "myndir": [
+     "glaerusafn/hljodfaeri-heimsins/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 53. He premieres the Ninth. He's almost completely deaf.",
+    "aldur": "53",
+    "myndir": [
+     "glaerusafn/hljodfaeri-sinfo/2.webp",
+     "glaerusafn/borgir-evropa/71-2.webp"
+    ]
+   },
+   {
+    "texti": "They had to turn him around so he could see the applause. I'm not crying.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/12.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/31-en": {
+  "krokur": "Italy, 1860",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "hinn": "King Victor Emmanuel",
+  "senur": [
+   {
+    "texti": "Going to Sicily. Brb.",
+    "fra": "G",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/33.webp"
+    ]
+   },
+   {
+    "texti": "With what army?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "A thousand guys in red shirts.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "That's not an army.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Okay. We have Sicily.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "WHAT",
+    "fra": "F",
+    "rodd": 9,
+    "lesid": "What?"
+   },
+   {
+    "texti": "We also have Naples.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "... What do you want for it?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Nothing. It's yours.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "You're giving me half of Italy?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Yep. I'm going home to my island.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "True story. In 1861, Italy became one country.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/20.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/47.webp"
+    ]
+   },
+   {
+    "texti": "And Garibaldi, the guy who made it happen, went back to farming.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/33.webp",
+     "glaerusafn/evropskar-borgir-i-frakkland/7-2.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/32-en": {
+  "krokur": "1858",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "hinn": "Alfred Wallace",
+  "senur": [
+   {
+    "texti": "Hi Mr. Darwin! Big fan.",
+    "fra": "F",
+    "rodd": 6,
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/34.webp"
+    ]
+   },
+   {
+    "texti": "I have this little theory. Animals that fit their environment survive.",
+    "fra": "F",
+    "rodd": 6
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 10,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "And over time, that creates new species.",
+    "fra": "F",
+    "rodd": 6
+   },
+   {
+    "texti": "I've been working on that for twenty years.",
+    "fra": "G",
+    "rodd": 10
+   },
+   {
+    "texti": "Oh.",
+    "fra": "F",
+    "rodd": 6
+   },
+   {
+    "texti": "TWENTY. YEARS.",
+    "fra": "G",
+    "rodd": 10,
+    "lesid": "Twenty. years."
+   },
+   {
+    "texti": "Did you publish it?",
+    "fra": "F",
+    "rodd": 6
+   },
+   {
+    "texti": "I was getting to it.",
+    "fra": "G",
+    "rodd": 10
+   },
+   {
+    "texti": "True story. Darwin had sailed around the world on the Beagle.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/12.webp",
+     "glaerusafn/erlend-landafraedi-iii-eyjar/24.webp"
+    ]
+   },
+   {
+    "texti": "On the Galápagos he saw how animals differed from island to island.",
+    "myndir": [
+     "glaerusafn/ymis-dyr/3-2.webp",
+     "glaerusafn/ymis-dyr/11.webp"
+    ]
+   },
+   {
+    "texti": "Their papers were presented together. A year later came On the Origin of Species.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/34.webp"
+    ]
+   },
+   {
+    "texti": "And no, we don't come from chimps. We share an ancestor.",
+    "myndir": [
+     "glaerusafn/spendyr-i-primatar/24.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/33-en": {
+  "krokur": "Top 5 Bismarck power moves",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 5,
+  "senur": [
+   {
+    "texti": "Top five Bismarck power moves. Number one is unreal.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/35.webp"
+    ]
+   },
+   {
+    "texti": "He created health insurance and pensions. Partly to steal voters from the socialists.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/stjornmalamenn-1500-1900/13.webp"
+    ]
+   },
+   {
+    "texti": "He ran Prussia for years without an approved budget. Parliament was furious.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/16.webp"
+    ]
+   },
+   {
+    "texti": "Three wars in seven years. Denmark, Austria, France. He won them all.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/strid-atok/29.webp"
+    ]
+   },
+   {
+    "texti": "He edited a telegram to make France angry. It worked. France declared war.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/17.webp"
+    ]
+   },
+   {
+    "texti": "Then he founded the German Empire. In Versailles. In France.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/9.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/14.webp"
+    ]
+   },
+   {
+    "texti": "In 1890 the new kaiser pushed him out. That did not end well.",
+    "myndir": [
+     "glaerusafn/kongafolk-a-20-old/47.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/34-en": {
+  "krokur": "Guess who?",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 10,
+  "senur": [
+   {
+    "texti": "Guess who. Five clues. This one is hard.",
+    "myndir": []
+   },
+   {
+    "texti": "In 1861 he showed the first color photo. It was a tartan ribbon.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "He worked out that Saturn's rings are made of countless small pieces.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/12.webp"
+    ]
+   },
+   {
+    "texti": "He turned Faraday's experiments into math.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/31.webp"
+    ]
+   },
+   {
+    "texti": "He showed that light is an electromagnetic wave.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/7.webp"
+    ]
+   },
+   {
+    "texti": "Einstein kept his picture on the wall.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "James Clerk Maxwell.",
+    "svar": "James Clerk Maxwell",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/36.webp"
+    ]
+   },
+   {
+    "texti": "No Maxwell, no radio, no wifi.",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/38.webp",
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/36.webp"
+    ]
+   },
+   {
+    "texti": "And he worked with Icelandic crystal. Iceland mentioned!",
+    "myndir": [
+     "glaerusafn/jardfraedi/44.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/35-en": {
+  "krokur": "Top 5 Marie Curie flexes",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 3,
+  "senur": [
+   {
+    "texti": "Top five Marie Curie flexes. Nobody has ever matched number one.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/37.webp"
+    ]
+   },
+   {
+    "texti": "Women couldn't go to university in Warsaw. So she studied at a secret one.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/44.webp"
+    ]
+   },
+   {
+    "texti": "She came up with the word radioactivity.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/girls-just-wanna-have-fun/5.webp"
+    ]
+   },
+   {
+    "texti": "She and her husband Pierre discovered polonium and radium.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/64.webp"
+    ]
+   },
+   {
+    "texti": "In World War One she took X-ray trucks to the front, and drove one herself.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/64.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/37.webp"
+    ]
+   },
+   {
+    "texti": "Two Nobel Prizes, in two different sciences. Nobody else has ever done that.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/44.webp",
+     "glaerusafn/girls-just-wanna-have-fun/5.webp"
+    ]
+   },
+   {
+    "texti": "Her notebooks are still radioactive. Literally.",
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/13-2.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/36-en": {
+  "krokur": "He beat an empire without a punch",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 8,
+  "senur": [
+   {
+    "texti": "Gandhi was a lawyer who trained in London.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/53.webp"
+    ]
+   },
+   {
+    "texti": "In South Africa he was thrown off a train because of his skin color. That changed everything.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/34.webp"
+    ]
+   },
+   {
+    "texti": "In 1915 he went home to India.",
+    "myndir": [
+     "glaerusafn/lond-eftir-staerd/8.webp"
+    ]
+   },
+   {
+    "texti": "The British taxed salt. So in 1930 he walked almost four hundred kilometers to the sea, and made his own.",
+    "myndir": [
+     "glaerusafn/krydd/2.webp",
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/10.webp"
+    ]
+   },
+   {
+    "texti": "He even spun his own cloth, to boycott British fabric.",
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/17.webp"
+    ]
+   },
+   {
+    "texti": "In 1947 India became independent. But it was split in two, and hundreds of thousands were killed.",
+    "myndir": [
+     "glaerusafn/heims-atlasinn-1-asia/29.webp"
+    ]
+   },
+   {
+    "texti": "He was assassinated in 1948.",
+    "myndir": [
+     "glaerusafn/borgir-asiu/7.webp"
+    ]
+   },
+   {
+    "texti": "He never won the Nobel Peace Prize. Wild.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/38.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/37-en": {
+  "krokur": "Guess who?",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 9,
+  "senur": [
+   {
+    "texti": "Guess who. Five clues. Lock in.",
+    "myndir": []
+   },
+   {
+    "texti": "His older brother was executed for plotting to kill the tsar.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/kongafolk-a-20-old/51.webp"
+    ]
+   },
+   {
+    "texti": "The name you know him by is fake.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "In 1917, Germany put him on a train home, hoping he'd cause chaos.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/34.webp"
+    ]
+   },
+   {
+    "texti": "He did. His party took power that same year.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/11.webp"
+    ]
+   },
+   {
+    "texti": "His body is still on display in Moscow.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/borgir-evropa/6-2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Vladimir Lenin.",
+    "svar": "Vladimir Lenin",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/39.webp"
+    ]
+   },
+   {
+    "texti": "Near the end, he warned them about Stalin. They kept Stalin.",
+    "myndir": [
+     "glaerusafn/leidtogar-evropu/7.webp",
+     "glaerusafn/leidtogar-evropu/4.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/39.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/38-en": {
+  "krokur": "He lied about where he was going",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 6,
+  "senur": [
+   {
+    "texti": "Amundsen wanted to be first to the North Pole.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/40.webp"
+    ]
+   },
+   {
+    "texti": "Then two Americans said they'd already been there. Plan B.",
+    "myndir": [
+     "glaerusafn/landkonnudir/30.webp"
+    ]
+   },
+   {
+    "texti": "He borrowed a ship, and only told his crew on the way: we're going south.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/15.webp"
+    ]
+   },
+   {
+    "texti": "Robert Scott was already heading there. The race was on.",
+    "myndir": [
+     "glaerusafn/landkonnudir/29.webp"
+    ]
+   },
+   {
+    "texti": "Amundsen trusted dogs and skis. Scott also brought ponies and motor sleds. Big mistake.",
+    "myndir": [
+     "glaerusafn/eldfjoll/15.webp",
+     "glaerusafn/eldfjoll/17.webp"
+    ]
+   },
+   {
+    "texti": "On December 14th, 1911, the Norwegians got there first.",
+    "myndir": [
+     "glaerusafn/fuglar-i-heimsfuglar/5.webp"
+    ]
+   },
+   {
+    "texti": "Scott arrived a month later and found their tent. He and his four men died on the way back.",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/15.webp"
+    ]
+   },
+   {
+    "texti": "In 1928 Amundsen disappeared in a plane, trying to save someone else.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/40.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/39-en": {
+  "krokur": "Won the war. Lost the election.",
+  "rodd": 6,
+  "mal": "en",
+  "senur": [
+   {
+    "texti": "This guy was born in an actual palace. His ancestor was the Duke of Marlborough.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/27.webp",
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+    ]
+   },
+   {
+    "texti": "In school? Bro was not exactly a star student.",
+    "myndir": [
+     "glaerusafn/leidtogar-evropu/5.webp",
+     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
+    ]
+   },
+   {
+    "texti": "1915. The Gallipoli invasion flops hard. Atatürk helps stop it, and Churchill loses his job.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/68-2.webp",
+     "glaerusafn/leidtogar-evropu/8.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/68.webp"
+    ]
+   },
+   {
+    "texti": "Later he keeps warning everyone about Hitler. Everyone's like: bro, relax.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/2.webp",
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+    ]
+   },
+   {
+    "texti": "May 1940. He becomes prime minister. Worst timing ever.",
+    "myndir": [
+     "glaerusafn/lundunir-i-vinnslu/9.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/17.webp"
+    ]
+   },
+   {
+    "texti": "His big pitch? Blood, toil, tears and sweat. That's it. That's the offer.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/20.webp",
+     "glaerusafn/lundunir-i-vinnslu/2.webp"
+    ]
+   },
+   {
+    "texti": "In 1941 he pulls up in Reykjavík and waves from the balcony of parliament. No cap.",
+    "myndir": [
+     "glaerusafn/opinberar-stofnanir/4.webp",
+     "glaerusafn/leidtogar-evropu/5.webp"
+    ]
+   },
+   {
+    "texti": "With Roosevelt and Stalin, he wins the war.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/17.webp",
+     "glaerusafn/forsetar-bandarikjanna/18.webp",
+     "glaerusafn/leidtogar-evropu/7.webp"
+    ]
+   },
+   {
+    "texti": "And then he loses the 1945 election. Plot twist.",
+    "myndir": [
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp",
+     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
+    ]
+   },
+   {
+    "texti": "1953, he wins a Nobel Prize. For literature. Absolute side quest.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/40.webp",
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+    ]
+   }
+  ],
+  "format": "saga"
+ },
  "50-ahrifamiklir-einstakliingar-i-sogunni/40-en": {
   "krokur": "Guess who?",
   "mal": "en",
@@ -258,64 +3034,365 @@
    }
   ]
  },
- "50-ahrifamiklir-einstakliingar-i-sogunni/16-en": {
-  "krokur": "Top 5 Columbus fails",
+ "50-ahrifamiklir-einstakliingar-i-sogunni/41-en": {
+  "krokur": "True or false?",
   "mal": "en",
-  "format": "listi",
-  "rodd": 1,
+  "format": "satt",
+  "rodd": 7,
   "senur": [
    {
-    "texti": "Top five Columbus fails. And number one is actually dark.",
+    "texti": "Albert Einstein. True or false? Keep score.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
     ]
    },
    {
-    "texti": "He sold the trip as a shortcut to Asia. There was a whole continent in the way.",
+    "texti": "He failed math in school.",
     "myndir": [
-     "glaerusafn/landkonnudir/4.webp",
-     "glaerusafn/heimsatlasinn-3-n-amerika/14-2.webp"
-    ],
-    "nr": 5
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
+    ]
    },
    {
-    "texti": "He thought the Earth was way smaller than it is. The math was not mathing.",
-    "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/7.webp",
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
-    ],
-    "nr": 4
+    "texti": "",
+    "bid": 2
    },
    {
-    "texti": "Portugal turned him down. Twice. Then Spain finally paid.",
+    "texti": "False. He was great at math.",
+    "stimpill": "FALSE",
     "myndir": [
-     "glaerusafn/borgir-evropa/48.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/30.webp"
-    ],
-    "nr": 3
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    ]
    },
    {
-    "texti": "He called the locals Indians, because he was sure he'd made it. He never admitted he was wrong. Delulu.",
+    "texti": "He changed physics while working at a patent office.",
     "myndir": [
-     "glaerusafn/landkonnudir/9.webp",
-     "glaerusafn/heimsatlasinn-3-n-amerika/15-2.webp",
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
-    ],
-    "nr": 2
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    ]
    },
    {
-    "texti": "As governor he was so brutal that he was arrested and shipped back to Spain in chains.",
-    "myndir": [
-     "glaerusafn/heimsatlasinn-3-n-amerika/17.webp",
-     "glaerusafn/landkonnudir/9.webp"
-    ],
-    "nr": 1
+    "texti": "",
+    "bid": 2
    },
    {
-    "texti": "Also, Leif Erikson got there five hundred years earlier. Just saying.",
+    "texti": "True. Four huge papers, all in 1905.",
+    "stimpill": "TRUE",
     "myndir": [
-     "glaerusafn/minnisvardar-og-utilistaverk-si/68.webp",
-     "glaerusafn/landkonnudir/3.webp"
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp",
+     "glaerusafn/evropskar-borgir-iii-thyskaland/26.webp"
+    ]
+   },
+   {
+    "texti": "He won the Nobel Prize for relativity.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/20.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. It was for the photoelectric effect.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/hver-sagdi-hvad/9.webp"
+    ]
+   },
+   {
+    "texti": "An eclipse made him famous.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/31.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. In 1919 it showed that gravity bends light.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/31.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/21.webp"
+    ]
+   },
+   {
+    "texti": "He helped build the atomic bomb.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/87.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. He signed a letter warning about it, but he never worked on it.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/87.webp",
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    ]
+   },
+   {
+    "texti": "What was your score?",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/42-en": {
+  "krokur": "Guess who?",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 1,
+  "senur": [
+   {
+    "texti": "Guess who. Five clues. Lock in.",
+    "myndir": []
+   },
+   {
+    "texti": "He was born in Málaga, Spain.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iv-spann/8-2.webp"
+    ]
+   },
+   {
+    "texti": "His full name is ridiculously long.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "He moved to Paris, and was completely broke.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/15-2.webp"
+    ]
+   },
+   {
+    "texti": "With his friend Braque, he invented cubism.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/lista-munasofn/45-2.webp"
+    ]
+   },
+   {
+    "texti": "His painting Guernica shows the horror of a bombed town.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iv-spann/19-2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Pablo Picasso.",
+    "svar": "Pablo Picasso",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/44.webp"
+    ]
+   },
+   {
+    "texti": "This is Dora Maar. He treated the women in his life badly. Red flag.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/87.webp",
+     "glaerusafn/erlendir-myndlistamenn/87-2.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/85-2.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/43-en": {
+  "krokur": "How a democracy disappears",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 9,
+  "senur": [
+   {
+    "texti": "Mussolini started out as a socialist and a journalist.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/45.webp"
+    ]
+   },
+   {
+    "texti": "Then he founded the fascist party.",
+    "myndir": [
+     "glaerusafn/leidtogar-heimsins-si/28.webp"
+    ]
+   },
+   {
+    "texti": "In 1922 his Blackshirts marched on Rome.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/14.webp"
+    ]
+   },
+   {
+    "texti": "The king panicked, and made him prime minister.",
+    "myndir": [
+     "glaerusafn/kongafolk-a-20-old/53.webp"
+    ]
+   },
+   {
+    "texti": "Within a few years, democracy was gone. That's how it happens.",
+    "myndir": [
+     "glaerusafn/leidtogar-heimsins-si/28.webp"
+    ]
+   },
+   {
+    "texti": "In 1935 he invaded Ethiopia, the country of Haile Selassie.",
+    "myndir": [
+     "glaerusafn/kongafolk-a-20-old/66-3.webp"
+    ],
+    "lesid": "In 1935 he invaded Ethiopia, the country of Highly Selassie."
+   },
+   {
+    "texti": "Then he teamed up with Hitler. Worst duo in history.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/2.webp",
+     "glaerusafn/leidtogar-evropu/10.webp"
+    ]
+   },
+   {
+    "texti": "His invasion of Greece was a disaster.",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/4.webp"
+    ]
+   },
+   {
+    "texti": "In 1945 Italian partisans caught him, and shot him.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/45.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/44-en": {
+  "krokur": "It started with words",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 8,
+  "senur": [
+   {
+    "texti": "Hitler was rejected by the art academy in Vienna. Twice.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/46.webp"
+    ]
+   },
+   {
+    "texti": "Germany was hurting after World War One, and he blamed the Jews for everything. It was a lie.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/43.webp"
+    ]
+   },
+   {
+    "texti": "In 1923 he tried to take power by force, and failed.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/2.webp"
+    ]
+   },
+   {
+    "texti": "Then came the Depression. He won votes, and in 1933 he was made chancellor.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/42.webp"
+    ]
+   },
+   {
+    "texti": "Within months, democracy was dead.",
+    "myndir": [
+     "glaerusafn/thinghus/23.webp"
+    ]
+   },
+   {
+    "texti": "In 1939 he invaded Poland, and World War Two began.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/13.webp"
+    ]
+   },
+   {
+    "texti": "The Nazis murdered six million Jews in the Holocaust, and millions of others.",
+    "myndir": []
+   },
+   {
+    "texti": "In the spring of 1945, Berlin fell. And he was dead.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/18.webp"
+    ]
+   },
+   {
+    "texti": "It didn't start with death camps. It started with words.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/13.webp"
+    ]
+   }
+  ],
+  "taktur": false
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/45-en": {
+  "krokur": "Top 5 times de Gaulle said no",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 10,
+  "senur": [
+   {
+    "texti": "Top five times Charles de Gaulle said no.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/47.webp"
+    ]
+   },
+   {
+    "texti": "In 1940 France fell. He went on the radio from London, and said no to giving up.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp",
+     "glaerusafn/fraegir-hershofdingjar/54.webp"
+    ]
+   },
+   {
+    "texti": "In 1946 he said no to politics, and quit. Twelve years later he was back in charge.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/22.webp",
+     "glaerusafn/forsetar-frakklands/3.webp"
+    ]
+   },
+   {
+    "texti": "In 1966 he pulled France out of NATO's military command.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/island-og-umheimurinn/3-2.webp"
+    ]
+   },
+   {
+    "texti": "In Quebec he said no to Canada. He shouted: long live free Quebec.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/88.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/88-2.webp"
+    ]
+   },
+   {
+    "texti": "The British asked to join the European club. He said no. They asked again. No again.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/20.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/17.webp"
+    ]
+   },
+   {
+    "texti": "Today, the biggest airport in France is named after him.",
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/8.webp",
+     "glaerusafn/evropskar-borgir-i-frakkland/2-2.webp"
     ]
    }
   ]
@@ -423,6 +3500,279 @@
     "texti": "What was your score?",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/47-en": {
+  "krokur": "True or false?",
+  "mal": "en",
+  "format": "satt",
+  "rodd": 5,
+  "senur": [
+   {
+    "texti": "John F. Kennedy. True or false? Keep score.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/49.webp"
+    ]
+   },
+   {
+    "texti": "He was the youngest person ever elected president.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/49.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. He was forty-three.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/21.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/14.webp"
+    ]
+   },
+   {
+    "texti": "He was in the first televised presidential debates.",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/23.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. Against Nixon, in 1960.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/23.webp",
+     "glaerusafn/forsetar-bandarikjanna/21.webp"
+    ]
+   },
+   {
+    "texti": "The Cuban Missile Crisis lasted a whole year.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/87.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. Thirteen days. Some of the scariest in history.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/87.webp"
+    ]
+   },
+   {
+    "texti": "He watched the first Moon landing.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. He promised it, but he was killed in 1963. They landed in 1969.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/15.webp",
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
+    ]
+   },
+   {
+    "texti": "His vice president took over the same day.",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/22.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. Johnson was sworn in on the plane.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/22.webp"
+    ]
+   },
+   {
+    "texti": "What was your score?",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/49.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/48-en": {
+  "krokur": "27 years inside. Then president.",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 9,
+  "senur": [
+   {
+    "texti": "Mandela is born in 1918. His birth name, Rolihlahla, basically means troublemaker.",
+    "aldur": "0",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/50.webp"
+    ]
+   },
+   {
+    "texti": "Age 25. He joins the ANC, to fight racism.",
+    "aldur": "25",
+    "myndir": [
+     "glaerusafn/heims-atlasinn-2-afrika/68.webp"
+    ]
+   },
+   {
+    "texti": "Age 29. Apartheid becomes the law. People are separated by skin color.",
+    "aldur": "29",
+    "myndir": [
+     "glaerusafn/lond-eftir-staerd/26.webp"
+    ]
+   },
+   {
+    "texti": "Age 45. He's sentenced to life in prison.",
+    "aldur": "45",
+    "myndir": [
+     "glaerusafn/borgir-afriku/9.webp"
+    ]
+   },
+   {
+    "texti": "Age 71. He walks out. And he chooses peace over revenge.",
+    "aldur": "71",
+    "myndir": [
+     "glaerusafn/leidtogar-afriku/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 75. He wins the Nobel Peace Prize. Months later, he's president, in the first election open to everyone.",
+    "aldur": "75",
+    "myndir": [
+     "glaerusafn/fridarverdlaunahafar-nobels/30.webp",
+     "glaerusafn/heims-atlasinn-2-afrika/68.webp"
+    ]
+   },
+   {
+    "texti": "After one term, he stepped down. Respect.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/58.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/50.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/49-en": {
+  "krokur": "True or false?",
+  "mal": "en",
+  "format": "satt",
+  "rodd": 6,
+  "senur": [
+   {
+    "texti": "Martin Luther King Junior. True or false? Keep score.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/51.webp"
+    ]
+   },
+   {
+    "texti": "He was originally named Michael.",
+    "myndir": [
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. His father changed it.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+    ]
+   },
+   {
+    "texti": "The Montgomery bus boycott lasted a week.",
+    "myndir": [
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. More than a year. And they won.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+    ]
+   },
+   {
+    "texti": "The dream part of his famous speech was in the script.",
+    "myndir": [
+     "glaerusafn/mannvirki-iv/4.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. He improvised it.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/mannvirki-iv/4.webp",
+     "glaerusafn/borgir-n-ameriku/17.webp"
+    ]
+   },
+   {
+    "texti": "He won the Nobel Peace Prize at thirty-five.",
+    "myndir": [
+     "glaerusafn/halldor-laxness/15.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. The youngest winner ever, at the time.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+    ]
+   },
+   {
+    "texti": "There's a national holiday named after him.",
+    "myndir": [
+     "glaerusafn/borgir-n-ameriku/17-2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. The third Monday of January.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/borgir-n-ameriku/17-2.webp",
+     "glaerusafn/borgir-n-ameriku/17.webp"
+    ]
+   },
+   {
+    "texti": "He was assassinated in Memphis in 1968. He was thirty-nine.",
+    "myndir": [
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
     ]
    }
   ]
