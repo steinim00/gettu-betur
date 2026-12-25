@@ -1,0 +1,22 @@
+// Viðbótarspurningar úr glærusafninu „Jarðfræði“ (25.12.2026). Eldri spurningar eru í: serverkefni5-julia-jardfraedi. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hve gamalt er elsta berg á Íslandi, um það bil í milljónum ára?", ["15", "14", "16", "14-15"]],
+  ["Nefndu annan landshlutann þar sem elsta berg Íslands er að finna.", ["vestfirðir", "austfirðir", "vestfjörðum", "austfjörðum"]],
+  ["Hvaða meginflokkur bergtegunda er nánast ófinnanlegur á Íslandi?", ["myndbreytt berg"]],
+  ["Hvað er setberg öðru nafni kallað?", ["molaberg"]],
+  ["Hver er algengasta bergtegund á Íslandi?", ["basalt"]],
+  ["Af hverju dregur dílabasalt nafn sitt?", ["dílum", "dílunum", "feldspatdílum"]],
+  ["Úr hvaða basalttegund er Esjan að mestu?", ["blágrýti"]],
+  ["Hvað nefnist móberg þegar það ummyndast og fær brúnan lit?", ["palagónít"]],
+  ["Hvaða berg myndast við gos undir jökli þegar kvika splundrast í gufusprengingum?", ["móberg"]],
+  ["Hvað kallast bergið sem myndar kúlulaga púða við gos undir vatni eða jökli?", ["bólstraberg"]],
+  ["Hvað er líparít öðru nafni kallað?", ["rhýólít", "ljósgrýti", "ríólít"]],
+  ["Úr hvaða bergtegund er fjallið Baula?", ["líparíti", "líparít", "rhýólíti", "rhýólít"]],
+  ["Hvaða litríku hnjúkar úr líparíti eru hluti af Esjunni?", ["móskarðshnjúkar", "móskarðshnúkar"]],
+  ["Hvað kallast lóðréttur klettaveggur við sjó?", ["standberg"]],
+  ["Hvaða fjöll í Reykhólasveit eru þekktir gígtappar?", ["vaðalfjöll"]],
+  ["Hvað kallast það þegar kvika storknar í gosrás og harður tappinn stendur eftir?", ["gígtappi"]],
+  ["Hvað kallast stakir bergveggir sem mynduðust í sprungum neðanjarðar og stóðust rof jökla?", ["berggangar", "berggangur"]],
+  ["Við hvaða fjörð er bergeitillinn Sandfell?", ["fáskrúðsfjörð", "fáskrúðsfjörður"]],
+  ["Hvaða djúpberg finnst oft ásamt gabbrói, til dæmis í Eystrahorni?", ["granófýr"]],
+];

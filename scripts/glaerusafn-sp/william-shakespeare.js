@@ -54,4 +54,17 @@ module.exports = [
   ["Hvaða unga aðalskona dulbýr sig sem karlmann í „Þrettándakvöldi“?", ["víóla", "viola"]],
   ["Hvaða Íslendingur þýddi öll leikrit Shakespeares?", ["helgi hálfdanarson", "helgi"]],
   ["Hvaða skáld þýddi „Hamlet“ og „Makbeð“ á 19. öld?", ["matthías jochumsson", "matthías"]],
+  // Viðbót 25.12.2026
+  ["Hvaða verk Shakespeares fjallar um piparsveininn Benedikt og piparmeyna Beatrís?", ["ys og þys út af engu", "much ado about nothing"]],
+  ["Hvað heitir hertoginn í Aþenu í Draumi á Jónsmessunótt?", ["þeseifur", "þeseus"]],
+  ["Hvaða stúlku elska Lísander og Demetríus?", ["hermíu", "hermía", "hermia"]],
+  ["Hvað heitir kaupmaðurinn í Kaupmanninum í Feneyjum?", ["antonio", "antóníó"]],
+  ["Hvaða íslenski tónlistarmaður orti um Ófelíu á fyrstu plötu sinni 1972?", ["megas"]],
+  ["Hve margar dætur á Lér konungur?", ["3", "þrjár"]],
+  ["Nefndu aðra dótturina sem sveik Lé konung.", ["góneríl", "regan", "goneril"]],
+  ["Í lok hvaða borgarastríðs gerist Ríkharður þriðji?", ["rósastríðanna", "rósastríðin", "rósastríðsins"]],
+  ["Í hvaða borg freistar Valentín gæfunnar í Tveimur herramönnum frá Veróna?", ["mílanó"]],
+  ["Hvað kallar Víóla sig þegar hún dulbýr sig sem karlmann?", ["kesaríó", "cesario", "sesaríó"]],
+  ["Hvaða leikrit Shakespeares heitir The Comedy of Errors á ensku?", ["allt í misgripum"]],
+  ["Hvaða leikrit Shakespeares heitir Merry Wives of Windsor á ensku?", ["vindsórkonurnar kátu", "vindsór konurnar kátu", "kátu konurnar í windsor"]],
 ];

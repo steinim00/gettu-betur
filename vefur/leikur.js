@@ -5,7 +5,7 @@ import { SAFNAMYNDIR, SOFN } from "./safnateikningar.js";
 import { EINSTAKAR } from "./einstakar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
-import { stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, profspil, myndaslod } from "./gogn.js";
+import { stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, fjoldiNyrra, profspil, myndaslod } from "./gogn.js";
 import { stillaSidur } from "./sidur.js";
 import { synaHlid } from "./innskraning.js";
 import { MARK, AFANGAR } from "./runa.js";
@@ -71,7 +71,7 @@ export function fyllaHond() {
   // Á síðu nemanda sést spilið eins og hjá honum: ekki ef hann tók það af eða er þegar með appið í eins tæki
   if (!falin.app && !(n ? appid(n)[innerWidth < 760 ? "simi" : "tolva"] : uppsett())) rodin.unshift({ slug: "app", astaeda: "Beint á heimaskjáinn" }); // fremst, og það fyrsta sem sést í síma
   if (!sem.id) rodin.unshift(...profspil().map((s) => ({ slug: s.slug, astaeda: "Prófið er opið" }))); // opið próf er á undan öllu
-  spil = rodin.map((x) => ({ ...x, s: safnid(x.slug) })).filter((x) => x.s).map(({ s, astaeda: a }, i) => { const astaeda = s.slug === "app" || erProf(s) ? a : framvindaISafni(s.slug, sem.id) || (s.fjoldi ? "Lesefni" : a), e = document.createElement("button"); e.className = "spil " + (TEIKNING[s.slug] || ""); e.setAttribute("aria-label", s.titill); e.innerHTML = `<div class="i"><div class="h">${framhlid(s)}</div><div class="h b">${bakhlid}</div></div>`; hond.append(e);
+  spil = rodin.map((x) => ({ ...x, s: safnid(x.slug) })).filter((x) => x.s).map(({ s, astaeda: a }, i) => { const ny = fjoldiNyrra(s.slug), astaeda = s.slug === "app" || erProf(s) ? a : ny ? `${ny === 1 ? "1 ný spurning" : `${ny} nýjar spurningar`}` : framvindaISafni(s.slug, sem.id) || (s.fjoldi ? "Lesefni" : a), e = document.createElement("button"); e.className = "spil " + (TEIKNING[s.slug] || ""); e.setAttribute("aria-label", s.titill); e.innerHTML = `<div class="i"><div class="h">${framhlid(s)}${ny ? '<span class="spmerki">Nýjar spurningar</span>' : ""}</div><div class="h b">${bakhlid}</div></div>`; hond.append(e);
     return { s, astaeda, e, i: e.firstChild, x: B0 / 2, y: H0 + 300 + i * 90, r: 0, k: 0.9, f: 180, hx: 0, hy: 0, v: { x: 0, y: 0, r: 0, k: 0, f: 0, hx: 0, hy: 0 }, m: { x: 0, y: 0, r: 0, k: 1, f: 0, hx: 0, hy: 0 } }; });
   // Í fyrsta sinn: í síma er „Sækja appið“ í miðjunni, annars Hraðapakkinn
   if (valid < 0) { const a = spil.findIndex((p) => p.s.slug === "app"), hr = spil.findIndex((p) => p.s.slug === "hradapakki"); valid = flot = spil[0] && erProf(spil[0].s) ? 0 : Math.max(0, a >= 0 && innerWidth < 760 ? a : hr); }

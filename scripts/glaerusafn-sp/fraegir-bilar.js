@@ -96,4 +96,17 @@ module.exports = [
   ["Hvað heitir Volkswagen-bjallan nr. 53 í Disney-myndunum?", ["herbie"]],
   ["Hvaða höfundur James Bond skrifaði söguna um Chitty Chitty Bang Bang?", ["ian fleming", "fleming"]],
   ["Hvað heitir kappakstursbíllinn í Cars-myndum Pixar?", ["leiftur mcqueen", "lightning mcqueen", "mcqueen"]],
+  // Viðbót 25.12.2026
+  ["Eftir dóttur hvers var bíllinn Mercedes 35 hp nefndur?", ["emils jellinek", "emil jellinek", "jellinek"]],
+  ["Frá hvaða landi er bílaframleiðandinn Renault?", ["frakklandi", "frakkland"]],
+  ["Hvað var Louis Renault sakaður um í seinni heimsstyrjöldinni?", ["samstarf við nasista", "að vinna með nasistum", "samvinnu við nasista", "vinna með nasistum"]],
+  ["Frá hvaða landi er bílaframleiðandinn Dacia?", ["rúmeníu", "rúmenía"]],
+  ["Hvaða fyrirtæki eignaðist Dacia árið 1999?", ["renault"]],
+  ["Hvaða gamla japanska bílamerki tilheyrir Nissan?", ["datsun"]],
+  ["Frá hvaða landi er Hyundai?", ["suður-kóreu", "suður-kórea"]],
+  ["Hvaða bílaframleiðandi sameinaðist Hyundai?", ["kia"]],
+  ["Hvaða ár var Tesla stofnað?", ["2003"]],
+  ["Í hvaða borg óku Austin FX4 leigubílarnir?", ["london", "lundúnum", "lundúnir"]],
+  ["Hvaða bíll var lengi algengasti leigubíllinn í New York?", ["ford crown victoria", "crown victoria"]],
+  ["Hvernig geta leigubílar í New York verið á litinn, aðrir en gulir?", ["grænir", "grænn"]],
 ];

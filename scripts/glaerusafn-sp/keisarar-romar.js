@@ -52,4 +52,11 @@ module.exports = [
   ["Hvað kölluðu norrænir menn Konstantínópel?", ["mikligarður", "miklagarð", "mikligarð"]],
   ["Á valdatíma hvaða Býsanskeisara (527–565) náði ríkið mestri útbreiðslu?", ["jústiníanus", "jústiníanus i", "justinian"]],
   ["Hvaða ár féll Konstantínópel í hendur Tyrkja?", ["1453"]],
+  // Viðbót 25.12.2026
+  ["Hver var móðir Rómúlusar og Remusar?", ["rhea silvía", "rhea silvia"]],
+  ["Uppreisn hverra var Vespasíanus sendur til að kveða niður?", ["gyðinga", "gyðingar"]],
+  ["Hvaða borg náði Títus á sitt vald árið 70?", ["jerúsalem"]],
+  ["Hver ættleiddi Trajanus?", ["nerva"]],
+  ["Hvaða heimspekistefnu fylgdi Markús Árelíus?", ["stóuspeki", "stóuspekinni", "stóisma"]],
+  ["Hvað heitir rit Markúsar Árelíusar?", ["hugleiðingar"]],
 ];

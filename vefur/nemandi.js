@@ -8,6 +8,7 @@ import { HVER_ER, ms, stort, erHradi, erProfid, erYfirfarid, aukasafn, glaeruslu
 import { daglykill, eldriHeimsoknir, SVOR_FRA } from "./runa.js";
 import { lina, gamlirDagar } from "./ferill.js";
 import { telja as teljaUmferdir } from "./tillogur.js";
+import { nyjarHandaMer } from "./nyjar.js";
 
 // KVÓTI: hver lestur úr gagnagrunninum telur (50.000 á dag alls). Aldrei sækja heilt spurningasafn til að sýna fáeinar spurningar:
 // val á spurningum notar aðeins auðkennin úr meta/virkarSpurningar, og svo eru þær sóttar sem á að sýna.
@@ -68,7 +69,8 @@ async function svorin(uid, teljari, meiraEnIds) {
 let fyrirfram = null; export const undirbua = () => { if (!fyrirfram) { fyrirfram = Promise.all([verkefnin(), virkar()]); fyrirfram.catch(() => (fyrirfram = null)); } return fyrirfram; };
 export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () => {} } = {}) {
   const eg = doc(db, "users", uid), skrifa = (b) => updateDoc(eg, b).catch((e) => { console.error(e); villa("Náði ekki að vista. Athugaðu netið og reyndu aftur."); });
-  const [[verkefni, yfirlit], spv, svor] = await Promise.all([undirbua(), fetch(new URL("../data/glaerusafn/spurningaverkefni.json", import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})), svorin(uid, gogn.fjoldiSvarad || 0, !gogn.heimsoknir)]);
+  const skra = (f) => fetch(new URL(`../data/glaerusafn/${f}.json`, import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const [[verkefni, yfirlit], spv, nyjaskra, svor] = await Promise.all([undirbua(), skra("spurningaverkefni"), skra("nyjar"), svorin(uid, gogn.fjoldiSvarad || 0, !gogn.heimsoknir)]);
   fyrirfram = null;
   // Runan (reglan er í runa.js). Í fyrsta sinn eru eldri dagar lesnir úr því sem er þegar skráð. Heimsóknir telja til og með 23. des.
   gogn.svarDagar ??= {}; const d0 = daglykill(), telst = d0 < SVOR_FRA ? { [d0]: 1 } : {};
@@ -92,6 +94,8 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   gogn.endurtaka ??= {}; const endursvor = (gogn.endursvor ??= {}), sinnum = (q) => (ids.has(q) ? 1 + (endursvor[q] || 0) : 0);
   const ids = svor.ids, nyleg = new Map(svor.nyleg), skrad = new Set(ids);
   const spurningaIds = (slug) => (slug === "hradapakki" ? iHrada() : verkefnin_(slug)).flatMap((v) => idEftirVerkefni.get(v) || []);
+  // Spurningar sem bættust við safn sem nemandinn var byrjaður á. Þær koma fyrst þegar hann spilar safnið.
+  const nyjar = (slug) => (slug === "hradapakki" ? [] : nyjarHandaMer([...new Set(spurningaIds(slug))], nyjaskra, ids, (q) => nyleg.get(q) || 0));
   function virkni() {
     const ut = {}, v = (s) => (ut[s] ??= { svarad: 0, rett: 0, pass: 0, sidast: 0, nyleg: 0 });
     Object.entries(gogn.verkefnaStada || {}).forEach(([vid, s]) => { const slug = slugFyrir.get(vid); if (slug) { const x = v(slug); x.svarad += s.svarad || 0; x.rett += s.rett || 0; x.pass += s.pass || 0; } });
@@ -105,9 +109,9 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   const spurning = (id, g, slug) => ({ slug, id, vid: g.verkefniId, texti: g.text, svar: "", mynd: HVER_ER.has(g.text) ? g.image || "" : "", myndEftir: g.image || "", heimild: g.imageCredit || "" });
   // Aðeins auðkennin. Textinn er sóttur í umferd, fyrir þær spurningar sem verða fyrir valinu.
   const spurningar = async (slug) => [...new Set(spurningaIds(slug))].map((id) => ({ slug, id, vid: yfirlit[id] }));
-  // Fyrst það sem er komið á tíma að rifja upp, svo ósvarað, svo það sem á eftir að rifja upp, og loks það sem er búið
+  // Fyrst nýjar spurningar í safni sem hann þekkir, svo það sem er komið á tíma að rifja upp, svo ósvarað, svo það sem á eftir að rifja upp, og loks það sem er búið
   async function umferd(l, n) {
-    const e = gogn.endurtaka, nu = gogn.fjoldiSvarad || 0, rod = (q) => (!ids.has(q.id) ? 1 : e[q.id] !== undefined ? (e[q.id] <= nu ? 0 : 2) : domar.get(q.id) === false ? 2 : 3), ut = [];
+    const ny = new Set([...new Set(l.map((q) => q.slug))].flatMap(nyjar)), e = gogn.endurtaka, nu = gogn.fjoldiSvarad || 0, rod = (q) => (ny.has(q.id) ? -1 : !ids.has(q.id) ? 1 : e[q.id] !== undefined ? (e[q.id] <= nu ? 0 : 2) : domar.get(q.id) === false ? 2 : 3), ut = [];
     const r = blanda(l).map((q) => [rod(q) + Math.min(999, endursvor[q.id] || 0) / 1000, q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     for (let i = 0, lotur = 0; i < r.length && ut.length < n && lotur < 6; lotur++) { const b = r.slice(i, i + n - ut.length); i += b.length; (await Promise.all(b.map((q) => einSpurning(q.id)))).forEach((g, k) => { if (g.text && g.active !== false && (!g.handvirk || domar.has(b[k].id))) ut.push(spurning(b[k].id, g, b[k].slug)); }); }
     return ut;
@@ -255,7 +259,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   }
   return {
     oskad, oska, uid, nafn: (gogn.nafn || "").trim().split(/\s+/)[0], aukasofn, virkni, uthlutad, valin: () => { const v = {}; for (const k of ["glaeruFest", "glaeruVerkefni", "glaeruHrada", "forsida"]) Object.entries(gogn[k] || {}).forEach(([s, t]) => (v[s] = Math.max(v[s] || 1, ms(t)))); return v; }, fraThjalfara: () => gogn.fraThjalfara || {},
-    alls: (s) => spurningaIds(s).length, framvinda: (s) => teljaUmferdir([...new Set(spurningaIds(s))].map(sinnum)), spurningar, umferd, svara, rangar, stadan, samstilla, skodadi, haettiAdLesa, glaerur: glaerurVerkefnis, glosur, vistaGlosur, prof, opnaProf, skrifaDrog, skilaProfi, flipi, opnadi, smellur, ferill, ahugavert,
+    alls: (s) => spurningaIds(s).length, nyjar: (s) => nyjar(s).length, framvinda: (s) => teljaUmferdir([...new Set(spurningaIds(s))].map(sinnum)), spurningar, umferd, svara, rangar, stadan, samstilla, skodadi, haettiAdLesa, glaerur: glaerurVerkefnis, glosur, vistaGlosur, prof, opnaProf, skrifaDrog, skilaProfi, flipi, opnadi, smellur, ferill, ahugavert,
     tolur: () => ({ unnin: gogn.fjoldiRett || 0, metin: Math.max(0, (gogn.fjoldiSvarad || 0) - (gogn.fjoldiPass || 0)) }), dagar: () => ({ heimsoknir: gogn.heimsoknir, svor: gogn.svarDagar })
   };
 }

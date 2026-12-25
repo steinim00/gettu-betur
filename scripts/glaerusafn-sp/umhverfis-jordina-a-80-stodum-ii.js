@@ -123,4 +123,14 @@ module.exports = [
   ["Hvaða listmálari málaði margar frægustu myndir sínar á Moulin Rouge?", ["henri de toulouse-lautrec", "toulouse-lautrec"]],
   ["Hvaða hús Franks Lloyd Wright er reist ofan á fossi?", ["fallingwater"]],
   ["Hvaða ár var Guggenheim-safnið í Bilbao opnað?", ["1997"]],
+  // Viðbót 25.12.2026
+  ["Helgasta hof hvaða trúarbragða er Gullna hofið í Amritsar?", ["síka", "síkar", "síkisma", "síkismi"]],
+  ["Í hvaða borg er Brandenborgarhliðið?", ["berlín"]],
+  ["Af hverju er friðarminnisvarðinn í Hiroshima rúst?", ["kjarnorkusprengju", "kjarnorkusprengja", "kjarnorkusprengjunni", "vegna kjarnorkusprengjunnar"]],
+  ["Í hvaða borg er One World Trade Center?", ["new york"]],
+  ["Hvað er One World Trade Center einnig kallað?", ["freedom tower", "frelsisturninn"]],
+  ["Í hvaða borg er Mercury City-turninn?", ["moskvu", "moskva"]],
+  ["Hvers konar mannvirki er London Eye?", ["parísarhjól"]],
+  ["Hvaða fræga turn minnir Tókýó-turninn á?", ["eiffelturninn", "eiffel-turninn", "eiffel"]],
+  ["Hver hannaði Trevi-gosbrunninn?", ["nicola salvi", "salvi"]],
 ];

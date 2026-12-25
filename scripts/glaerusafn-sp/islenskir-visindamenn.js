@@ -1,0 +1,22 @@
+// Viðbótarspurningar úr glærusafninu „Íslenskir vísindamenn“ (25.12.2026). Eldri spurningar eru í: wCC28TzKy7aQUGV9zREM. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Á hvaða eyju á Breiðafirði fæddist Þorvaldur Thoroddsen?", ["flatey"]],
+  ["Hvað hét bókaflokkur Þorvaldar Thoroddsen um landið?", ["lýsing íslands"]],
+  ["Hver var faðir Þorvaldar Thoroddsen?", ["jón thoroddsen"]],
+  ["Hvaða bækur eftir Helga Pjeturss kynna heimspeki hans?", ["nýalsbækurnar", "nýall", "nýalar", "nýalsbækur", "nýal"]],
+  ["Hver sýndi fyrstur að ísöld hefði skipst í jökulskeið og hlýskeið á Íslandi?", ["helgi pjeturss", "helgi pjeturs"]],
+  ["Hvert flytjumst við eftir dauðann samkvæmt Helga Pjeturss?", ["til annarra pláneta", "annarra hnatta", "á aðra hnetti", "aðrar plánetur"]],
+  ["Í hvaða fræðigrein var Ágúst H. Bjarnason brautryðjandi á Íslandi?", ["sálfræði"]],
+  ["Hve oft var Ágúst H. Bjarnason rektor Háskóla Íslands?", ["2", "tvisvar", "tvívegis"]],
+  ["Hver var skipaður þjóðminjavörður 1947?", ["kristján eldjárn"]],
+  ["Hvaða fyrirtæki stofnaði Kári Stefánsson?", ["decode", "íslensk erfðagreining", "decode genetics"]],
+  ["Við hvaða bandaríska háskóla var Kári Stefánsson prófessor?", ["harvard"]],
+  ["Hvaða ættfræðigrunnur varð til sem hliðarverkefni deCODE?", ["íslendingabók"]],
+  ["Hvaða höfundur skrifaði Kári í jötunmóð?", ["guðni th. jóhannesson", "guðni th", "guðni jóhannesson"]],
+  ["Hver var fyrsta konan sem varð rektor Háskóla Íslands?", ["kristín ingólfsdóttir"]],
+  ["Í hvaða fræðigrein var Kristín Ingólfsdóttir prófessor?", ["lyfjafræði"]],
+  ["Hvaða fiskifræðingur kenndi við Lærða skólann í 29 ár?", ["bjarni sæmundsson"]],
+  ["Hvaða fiskifræðingur er þekktastur fyrir rannsóknir á síldargöngum?", ["árni friðriksson"]],
+  ["Í hvaða hafi eru hrygningarstöðvar álsins sem Johannes Schmidt fann?", ["þanghafinu", "þanghafið", "sargassohafi", "sargassohafið"]],
+  ["Hvað heitir náttúruritið sem Árni Friðriksson átti þátt í að stofna?", ["náttúrufræðingurinn", "náttúrufræðingnum"]],
+];

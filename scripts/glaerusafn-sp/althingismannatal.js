@@ -79,4 +79,18 @@ module.exports = [
   ["Fyrir hvaða framboð var Ingibjörg Sólrún Gísladóttir borgarstjóri 1994–2003?", ["r-listann", "reykjavíkurlistann", "r-listinn"]],
   ["Hvaða leikari var faðir Þorgerðar Katrínar Gunnarsdóttur?", ["gunnar eyjólfsson"]],
   ["Hvaða flokks hefur Þorgerður Katrín Gunnarsdóttir verið formaður frá 2017?", ["viðreisnar", "viðreisn"]],
+  // Viðbót 25.12.2026
+  ["Hver var forsætisráðherra Íslands 1922–1924 og samdi leikrit?", ["sigurður eggerz"]],
+  ["Hver var þingmaður Norður-Þingeyinga 1908–1931 og bókavörður, faðir Bjarna Benediktssonar?", ["benedikt sveinsson"]],
+  ["Í hvaða bæ var Emil Jónsson bæjarstjóri?", ["hafnarfirði", "hafnarfjörður"]],
+  ["Hvaða skóla stofnaði Emil Jónsson?", ["iðnskólann í hafnarfirði", "iðnskóli", "iðnskólann", "iðnskólinn í hafnarfirði"]],
+  ["Hvaða íslenski utanríkisráðherra er nefndur í þáttunum The Crown?", ["guðmundur í. guðmundsson", "guðmundur í"]],
+  ["Við hvaða bæ er Ingólfur Jónsson ráðherra kenndur?", ["hellu", "hella"]],
+  ["Hver var borgarstjóri í Reykjavík 1947–1959 og síðar forsætisráðherra?", ["gunnar thoroddsen"]],
+  ["Hvaða brú átti Halldór E. Sigurðsson mikinn þátt í að koma á?", ["borgarfjarðarbrúnni", "borgarfjarðarbrúin", "brúnni við borgarnes", "borgarfjarðarbrú"]],
+  ["Hver var faðir Árna Mathiesen ráðherra?", ["matthías á. mathiesen", "matthías mathiesen"]],
+  ["Hver var forseti Alþingis 1999–2005 og þekktur hagyrðingur?", ["halldór blöndal"]],
+  ["Í hvaða bæ var Davíð Oddsson borgarstjóri 1982–1991?", ["reykjavík"]],
+  ["Hvaða ráðherraembætti gegndi Guðni Ágústsson 1999–2007?", ["landbúnaðarráðherra", "landbúnaðar"]],
+  ["Fyrir hvaða flokk sat Steingrímur J. Sigfússon á þingi áður en VG varð til?", ["alþýðubandalagið"]],
 ];

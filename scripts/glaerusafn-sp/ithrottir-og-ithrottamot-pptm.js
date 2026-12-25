@@ -189,4 +189,10 @@ module.exports = [
   ["Hve margir eru í hvoru liði í krullu?", ["4", "fjórir"]],
   ["Á hvaða vetrarólympíuleikum var fyrst keppt á snjóbrettum?", ["nagano 1998", "1998", "nagano"]],
   ["Á hvaða vetrarólympíuleikum varð skíðafimi keppnisgrein?", ["albertville 1992", "1992", "albertville"]],
+  // Viðbót 25.12.2026
+  ["Hvaða tvær áhaldagreinar í fimleikum stunda bæði karlar og konur? Nefndu aðra.", ["stökk", "stökk á hesti", "gólfæfingar", "gólf"]],
+  ["Frá hvaða borg eru Steelers í NFL-deildinni?", ["pittsburgh"]],
+  ["Frá hvaða borg eru Dolphins í NFL-deildinni?", ["miami", "míamí"]],
+  ["Hvað kallast bátar með lausum kili í siglingum?", ["kænur", "kæna"]],
+  ["Frá hvaða þjóð er íþróttin pelóta komin?", ["böskum", "baskar", "baska"]],
 ];

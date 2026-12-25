@@ -201,4 +201,18 @@ module.exports = [
   ["Hvaða japanska fyrirtæki setti VHS-kerfið á markað?", ["jvc"]],
   ["Hvaða tvö fyrirtæki þróuðu geisladiskinn? Nefndu annað.", ["philips", "sony"]],
   ["Hvaða ár kom geisladiskurinn á markað?", ["1982"]],
+  // Viðbót 25.12.2026
+  ["Nefndu annan forvera píanósins með hljómborði.", ["klavíkord", "semball", "harpsíkord"]],
+  ["Hver þróaði „sjónritsímann“ í Frakklandi?", ["claude chappe", "chappe"]],
+  ["Hvað kallaði Alexander Parkes fyrsta plastefnið?", ["parkesine", "perkesine", "parkesín"]],
+  ["Hvað er PVC oftast kallað?", ["vínyl", "vínill", "vinyl"]],
+  ["Við hvað starfaði Alfred Southwick sem lagði til rafmagnsstólinn?", ["tannlækningar", "tannlæknir"]],
+  ["Í hvaða fylki Bandaríkjanna var rafmagnsstóllinn fyrst tekinn upp?", ["new york"]],
+  ["Hvaða ítalski hugvitsmaður gerði hugmyndir að þyrlu á endurreisnartímanum?", ["leonardo da vinci", "da vinci"]],
+  ["Hver hannaði nothæfa þyrlu árið 1936?", ["heinrich focke", "focke"]],
+  ["Hvaða fyrirtæki setti fyrstu nútímalegu vasareiknivélina á markað 1971?", ["busicom"]],
+  ["Hvað kallast disklingur á ensku?", ["floppy disk", "floppy"]],
+  ["Hvers konar klukka er í GPS-gervihnetti?", ["atómklukka"]],
+  ["Fyrir hvað stendur skammstöfunin GPS?", ["global positioning system"]],
+  ["Hvað smíðaði Clément Ader sem sumir telja hafa flogið fyrstan?", ["flugvél"]],
 ];

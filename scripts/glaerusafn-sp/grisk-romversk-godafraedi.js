@@ -1,0 +1,22 @@
+// Viðbótarspurningar úr glærusafninu „Grísk-rómversk goðafræði“ (25.12.2026). Eldri spurningar eru í: julia-gudir. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hvaða guð var verndari menntagyðjanna?", ["appólon", "apollon", "apolló", "appolló"]],
+  ["Hver var konungur Spörtu og eiginmaður Helenu fögru?", ["menelás", "menelaos"]],
+  ["Yfir hvaða borg réð Agamemnon?", ["mýkenu", "mýkena"]],
+  ["Hvað hét eiginkona Agamemnons?", ["klýtemnestra", "klýtæmnestra"]],
+  ["Hvaða dóttur sinni fórnaði Agamemnon fyrir Trójustríðið?", ["ífígeníu", "ífígenía", "ifígeneia", "ifígeneiu"]],
+  ["Hver felldi Patróklos í Trójustríðinu?", ["hektor"]],
+  ["Hvaða kentár ól Jason upp?", ["keiron", "kíron", "keirón"]],
+  ["Hvaða dýrmæta feld átti Jason að sækja?", ["gyllta reifið", "gullna reyfið", "gullreyfið", "gyllta reyfið"]],
+  ["Hvað hét móðir Ödipusar, sem hann giftist óafvitandi?", ["jókasta", "jókösta", "jóköstu"]],
+  ["Hver var faðir Antígónu?", ["ödipus", "ödípus"]],
+  ["Hvað heita bræður Antígónu sem felldu hvor annan? Nefndu annan.", ["etókles", "etéokles", "pólýneikes", "pólíneikes"]],
+  ["Hvað þurftu Danaosdætur að gera í undirheimum?", ["bera vatn í botnlaust ker", "bera vatn", "fylla botnlaust ker"]],
+  ["Hvað gerðu Danaosdætur við eiginmenn sína á brúðkaupsnóttina?", ["drápu þá", "drepa þá", "myrtu þá"]],
+  ["Hvaða frýgíska móðurgyðja felldi hug til Attisar?", ["kýbela", "kýbele"]],
+  ["Hvað kallast verur sem eru að hálfu menn og að hálfu hestar?", ["kentárar", "kentár", "mannfákar"]],
+  ["Á hvaða fjalli bjuggu kentárarnir?", ["pelíosfjalli", "pelíon", "pelíos"]],
+  ["Hvað kallast skógarnýmfur?", ["drýöður", "drýaða", "dríöður"]],
+  ["Hvað kallast lindanýmfur?", ["najöður", "najaða"]],
+  ["Hver var faðir Agamemnons og Menelásar samkvæmt flestum sögnum?", ["atreifur", "atreus"]],
+];

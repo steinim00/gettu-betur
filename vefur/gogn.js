@@ -185,4 +185,6 @@ export function framvinda(slug, id = "") {
   if (eg) return eg.framvinda(slug); const n = alvoru && id && nemandi(id); if (n) return alvoru.framvinda(n, slug);
   const alls = slug === HRADI.slug && !alvoru ? 0 : fjoldiSp(slug), l = id ? [] : Object.keys(stada.virkni[slug]?.svor || {}).map((q) => stada.sinnum[q] || 1); return telja([...l, ...Array(Math.max(0, alls - l.length)).fill(0)]);
 }
+// Bættust spurningar við safn sem nemandinn var byrjaður á?
+export const fjoldiNyrra = (slug) => eg?.nyjar(slug) || 0;
 export const framvindaISafni = (slug, id) => framvindutexti(framvinda(slug, id));

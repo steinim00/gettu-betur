@@ -1,0 +1,22 @@
+// Viðbótarspurningar úr glærusafninu „Íslensk myndlistarsaga“ (25.12.2026). Eldri spurningar eru í: serverkefni5-julia-myndlist. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hver málaði myndina Hestur á Þingvöllum?", ["þórarinn b. þorláksson", "þórarinn þorláksson"]],
+  ["Hver er höfundur höggmyndarinnar Úr álögum?", ["einar jónsson"]],
+  ["Á hvaða holti í Reykjavík er Listasafn Einars Jónssonar?", ["skólavörðuholti", "skólavörðuholt"]],
+  ["Hver málaði myndina Fantasía árið 1940?", ["kjarval", "jóhannes s. kjarval", "jóhannes kjarval"]],
+  ["Við hvaða götu í miðbæ Reykjavíkur stendur Vatnsberinn?", ["lækjargötu", "lækjargata"]],
+  ["Hver er höfundur Vatnsberans í Lækjargötu?", ["ásmundur sveinsson"]],
+  ["Hvaða listgrein stundaði Jón Kaldal?", ["ljósmyndun", "ljósmyndari"]],
+  ["Í hvaða bæ ólst Gunnlaugur Scheving upp?", ["seyðisfirði", "seyðisfjörður"]],
+  ["Hver málaði myndina Sumarnótt sem er í eigu RÚV?", ["gunnlaugur scheving"]],
+  ["Hvar við Hrútafjörð fæddist Þorvaldur Skúlason?", ["borðeyri", "á borðeyri"]],
+  ["Hvaða listastefnu á Íslandi var Þorvaldur Skúlason frumkvöðull að?", ["abstraktlist", "abstrakt", "abstraktlistar"]],
+  ["Í hvaða þýsku borg lærði Jóhann Briem?", ["dresden"]],
+  ["Eftir hvern er málverkið Mjólkurvagninn frá 1956?", ["jóhann briem"]],
+  ["Hver málaði verkin Madame og Gullkálfurinn?", ["jón engilberts"]],
+  ["Í hvaða húsi í Reykjavík ólst Louisa Matthíasdóttir upp?", ["höfða", "höfði"]],
+  ["Til hvaða lands fluttist Louisa Matthíasdóttir árið 1942?", ["bandaríkjanna", "bandaríkin"]],
+  ["Hvað hét listmálarinn sem var eiginmaður Louisu Matthíasdóttur?", ["leland bell"]],
+  ["Hver er höfundur höggmyndarinnar Tónlistarmaðurinn sem stendur við Hörpu?", ["ólöf pálsdóttir"]],
+  ["Hvaða listahópi tilheyrði Guðmunda Andrésdóttir?", ["septem", "septem-hópnum", "septem-hópurinn"]],
+];

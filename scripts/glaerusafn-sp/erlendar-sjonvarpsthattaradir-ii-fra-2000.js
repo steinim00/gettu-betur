@@ -75,4 +75,18 @@ module.exports = [
   ["Í hvaða landi gerist Narcos?", ["kólumbíu", "kólumbía"]],
   ["Hvaða leikkona leikur Elísabetu II í fyrstu þáttaröðum The Crown?", ["claire foy", "foy"]],
   ["Hvaða leikari, áður Doctor Who, leikur Filippus prins í fyrstu þáttaröðum The Crown?", ["matt smith"]],
+  // Viðbót 25.12.2026
+  ["Í hvaða borg er barinn Paddy's Pub?", ["fíladelfíu", "fíladelfía", "philadelphia"]],
+  ["Hvaða smávaxni leikari leikur Frank í It's Always Sunny in Philadelphia?", ["danny devito", "devito"]],
+  ["Hvað heitir kólumbísk eiginkona Jay Pritchett í Modern Family?", ["gloria"]],
+  ["Hvaða leikkona leikur Serenu í Gossip Girl?", ["blake lively"]],
+  ["Frá hvaða borg fór flugvélin í Lost?", ["sydney"]],
+  ["Við hvaða bókstaf er hótandinn í Pretty Little Liars kenndur?", ["a"]],
+  ["Hvað heitir lögfræðingurinn meðal vinkvennanna í Sex and the City, leikin af Cynthiu Nixon?", ["miranda", "miranda hobbes"]],
+  ["Hver lék Jesse Katsopolis í Full House?", ["john stamos", "stamos"]],
+  ["Hvað heitir framhaldsþáttaröð Full House?", ["fuller house"]],
+  ["Nefndu einn af þremur drekum Daenerys Targaryen.", ["drogon", "rhaegal", "viserion"]],
+  ["Hver leikur Jon Snow í Game of Thrones?", ["kit harington", "kit harrington"]],
+  ["Hver leikur Meredith Grey í Grey's Anatomy?", ["ellen pompeo", "pompeo"]],
+  ["Hvaða þættir byggja á endurminningum Piper Kerman?", ["orange is the new black"]],
 ];

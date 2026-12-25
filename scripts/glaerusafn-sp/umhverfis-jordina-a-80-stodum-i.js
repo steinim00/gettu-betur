@@ -107,4 +107,15 @@ module.exports = [
   ["Hvaða ár hófst bygging skakka turnsins í Písa?", ["1174", "1173"]],
   ["Frá tíma hvaða keisaraættar er stærsti hluti Kínamúrsins sem nú stendur?", ["ming", "ming-ættarinnar", "ming-ættin"]],
   ["Við hvaða faraó er Sfinxinn mikli talinn tengdur?", ["kefren", "khafre"]],
+  // Viðbót 25.12.2026
+  ["Hvaða leikrit Shakespeares gerist í Krónborgarkastala?", ["hamlet"]],
+  ["Í hvaða dönskum bæ er Krónborgarkastali?", ["helsingjaeyri", "helsingør", "á helsingjaeyri"]],
+  ["Hvað er efst á hvolfþaki Panþeon í Róm?", ["op", "gat", "hringlaga op"]],
+  ["Hvað kallast stríðin þrjú milli Rómar og Karþagó?", ["púnversku stríðin", "púnverjastríðin"]],
+  ["Í hvaða borg er Galata-turninn?", ["istanbúl", "istanbul", "konstantínópel"]],
+  ["Hvað hét borgin Luxor til forna?", ["þeba", "þebu"]],
+  ["Hvaða hringleikahús hófu Rómverjar að reisa árið 70?", ["kólosseum", "colosseum"]],
+  ["Við hvaða byggingu stendur skakki turninn í Písa?", ["dómkirkjuna", "dómkirkja", "dómkirkjuna í písa"]],
+  ["Um hve margar gráður hallar skakki turninn í Písa?", ["4", "fjórar"]],
+  ["Hvaða dýrs er búkur sfinxins?", ["ljóns", "ljón"]],
 ];

@@ -59,4 +59,14 @@ module.exports = [
   ["Hvað heitir þjóðarleikvangur Dana í Kaupmannahöfn?", ["parken"]],
   ["Hvaða ár var Laugardalsvöllur vígður?", ["1957"]],
   ["Hvaða völlur var þjóðarleikvangur Íslendinga á undan Laugardalsvelli?", ["melavöllurinn", "melavöllur"]],
+  // Viðbót 25.12.2026
+  ["Hver kallaði Old Trafford „Theatre of Dreams“?", ["bobby charlton", "charlton"]],
+  ["Í hvaða borg er Friends Arena?", ["stokkhólmi", "stokkhólmur"]],
+  ["Hvaða leikvang leysti Friends Arena af hólmi?", ["råsunda", "rasunda", "råsunda stadium"]],
+  ["Hvaða lið leikur á stærsta leikvangi Hollands?", ["ajax", "ajax amsterdam"]],
+  ["Stuðningsmenn hvaða tveggja liða komu við sögu á Heysel 1985? Nefndu annað.", ["liverpool", "juventus"]],
+  ["Á hvaða leikvangi léku Juventus og Tórínó áður, hann var rifinn?", ["stadio delle alpi", "delle alpi"]],
+  ["Fyrir hvaða ólympíuleika var þjóðarleikvangurinn í Peking reistur?", ["2008", "peking 2008"]],
+  ["Í hvaða kanadísku borg setti bygging ólympíuleikvangs borgina nánast á hausinn?", ["montreal", "montréal", "í montreal"]],
+  ["Hvaða lið leikur á Parken?", ["fc köbenhavn", "fc kaupmannahöfn", "fck"]],
 ];

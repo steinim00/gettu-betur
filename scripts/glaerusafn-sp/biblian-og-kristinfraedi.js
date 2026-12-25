@@ -211,4 +211,14 @@ module.exports = [
   ["Hve margir létust í fjöldasjálfsmorðinu í Jonestown 1978?", ["909"]],
   ["Hvaða halastjarna varð tilefni fjöldasjálfsmorðs Heaven's Gate árið 1997?", ["hale-bopp", "hale bopp"]],
   ["Í hvaða borg í Kansas starfar Westboro Baptist Church?", ["topeka"]],
+  // Viðbót 25.12.2026
+  ["Í hvað breyttist Nílarfljót í fyrstu plágunni?", ["blóð"]],
+  ["Hve margir sátu að síðustu kvöldmáltíðinni að Jesú meðtöldum?", ["13", "þrettán"]],
+  ["Hvaða þrjár persónur mynda heilaga þrenningu? Nefndu eina.", ["guð", "faðirinn", "sonurinn", "jesús", "heilagur andi"]],
+  ["Hver er litur stórhátíða í kirkjunni?", ["hvítur", "hvítt"]],
+  ["Hver er litur vonar og vaxtar í kirkjunni?", ["grænn", "grænt"]],
+  ["Hvernig er Andrésarkross í laginu?", ["x", "x-laga", "eins og x"]],
+  ["Verndardýrlingur hvaða þjóða er Andrés postuli? Nefndu aðra.", ["skota", "skotar", "rússa", "rússar", "skotland", "rússland"]],
+  ["Hver skipulagði klaustrið á Cassinohæð?", ["benedikt frá núrsíu", "benedikt", "heilagur benedikt"]],
+  ["Hvaða landsvæði lagði Þýska riddarareglan undir sig á 13. öld?", ["prússland"]],
 ];

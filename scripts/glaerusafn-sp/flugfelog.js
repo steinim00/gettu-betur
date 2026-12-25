@@ -53,4 +53,16 @@ module.exports = [
   ["Hver stofnaði WOW Air?", ["skúli mogensen"]],
   ["Hvaða ár varð WOW Air gjaldþrota?", ["2019"]],
   ["Hvað heitir íslenska fragtflugfélagið Bluebird Cargo á íslensku?", ["bláfugl"]],
+  // Viðbót 25.12.2026
+  ["Hvert er stærsta flugfélag Japans?", ["all nippon airways", "ana"]],
+  ["Þjóðarflugfélag hvaða lands er Avianca?", ["kólumbíu", "kólumbía"]],
+  ["Þjóðarflugfélag hvaða lands er LOT?", ["póllands", "pólland"]],
+  ["Þjóðarflugfélag hvaða lands er TAP?", ["portúgals", "portúgal"]],
+  ["Hvaða bandalag flugfélaga var stofnað árið 2000 með Air France og Delta?", ["skyteam", "sky team"]],
+  ["Hvaða þotur notuðu aðeins Air France og British Airways?", ["concorde", "concorde-þotur"]],
+  ["Þjóðarflugfélag hvaða lands er Aeroflot?", ["rússlands", "rússland"]],
+  ["Þjóðarflugfélag hvaða lands er Qantas?", ["ástralíu", "ástralía"]],
+  ["Hvaða dýr er í viðurnefni flugfélagsins Qantas?", ["kengúra", "kengúran"]],
+  ["Frá hvaða landi er flugfélagið Iberia?", ["spáni", "spánn"]],
+  ["Á rústum hvaða sólarlandaflugfélags var Arnarflug stofnað?", ["air viking"]],
 ];

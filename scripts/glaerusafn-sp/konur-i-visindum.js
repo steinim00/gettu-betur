@@ -1,0 +1,20 @@
+// Viðbótarspurningar úr glærusafninu „Konur í vísindum“ (25.12.2026). Eldri spurningar eru í: serverkefni5-julia-visindi. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hvaða fræga skáld var faðir Ödu Lovelace?", ["byron", "byron lávarður", "lord byron"]],
+  ["Fyrir hvern starfaði Ada Lovelace?", ["charles babbage", "babbage"]],
+  ["Hvað er Ada Lovelace oft sögð vera, fyrst allra í sögunni?", ["forritari", "fyrsti forritarinn"]],
+  ["Hvað kallast reiknirit öðru nafni?", ["algóritmi", "algrím", "algrími"]],
+  ["Hvaða tvö frumefni uppgötvuðu Curie-hjónin 1898? Nefndu annað.", ["pólon", "pólóníum", "póliníum", "radíum", "radín"]],
+  ["Frá hvaða landi var Lise Meitner?", ["austurríki"]],
+  ["Með hvaða efnafræðingi starfaði Lise Meitner um árabil?", ["otto hahn", "hahn"]],
+  ["Hvaða ferli í úrani útskýrði Lise Meitner?", ["kjarnaklofnun", "kjarnaklofnunina"]],
+  ["Hvaða fræga jafna var staðfest með orkunni sem losnaði við kjarnaklofnun?", ["e=mc2", "e=mc²"]],
+  ["Hverju átti Margaret Sanger þátt í að koma á markað á 6. áratugnum?", ["getnaðarvarnarpillunni", "getnaðarvarnarpillan", "pillunni", "pillan"]],
+  ["Með hvaða hormónasérfræðingi starfaði Margaret Sanger?", ["gregory pincus", "pincus"]],
+  ["Hvaða skordýr festist í tölvu hjá starfsfólki Grace Hopper?", ["mölfluga", "mölur"]],
+  ["Hvaða hugtak um að laga galla í tölvum er kennt við Grace Hopper?", ["debugging", "debug", "aflúsun"]],
+  ["Fyrir hvaða her starfaði Grace Hopper?", ["bandaríska flotann", "bandaríski flotinn", "bandaríska sjóherinn", "bandaríkjaher"]],
+  ["Í hvaða landi fæddist Dorothy Hodgkin?", ["egyptalandi", "egyptaland"]],
+  ["Fyrir rannsóknir á hvaða vítamíni hlaut Dorothy Hodgkin nóbelsverðlaun?", ["b12", "b12-vítamíni", "b12 vítamíni"]],
+  ["Hvað kallast það þegar tvö eða fleiri atóm eru bundin saman með efnatengjum?", ["sameind", "mólekúl"]],
+];

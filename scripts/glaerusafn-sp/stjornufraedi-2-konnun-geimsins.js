@@ -66,4 +66,14 @@ module.exports = [
   ["Hvað hét könnunarjeppinn sem fór með Mars Pathfinder til Mars 1997?", ["sojourner"]],
   ["Hvaða Mars-jeppi lenti árið 2012 (skotið á loft 2011)?", ["curiosity"]],
   ["Við hvern er Parker-könnunarfarið, sem kannar sólina, kennt?", ["eugene parker", "parker"]],
+  // Viðbót 25.12.2026
+  ["Hver er höfundur stjörnuskrárinnar Almagest?", ["ptólemaíos", "ptólemaeus", "ptolemaios"]],
+  ["Í hvaða borg starfaði Ptólemaíos?", ["alexandríu", "alexandría"]],
+  ["Í hvaða borg eru höfuðstöðvar NASA?", ["washington"]],
+  ["Hvaða reikistjörnu flaug Venera 1 fram hjá árið 1961?", ["venus"]],
+  ["Áhöfn hvaða Apollo-fars flaug fyrst til tunglsins?", ["apollo 8"]],
+  ["Hvað hét geimferjan sem aðeins var notuð til æfinga og rannsókna?", ["enterprise"]],
+  ["Hvað heitir geimferðastofnun Rússlands?", ["roscosmos"]],
+  ["Hvað heitir geimstöð Kínverja?", ["tiangong"]],
+  ["Hver er skammstöfun evrópsku geimferðastofnunarinnar?", ["esa"]],
 ];

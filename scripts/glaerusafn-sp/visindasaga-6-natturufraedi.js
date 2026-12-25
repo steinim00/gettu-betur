@@ -1,0 +1,20 @@
+// Viðbótarspurningar úr glærusafninu „Vísindasaga 6 Náttúrufræði“ (25.12.2026). Eldri spurningar eru í: wCC28TzKy7aQUGV9zREM. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Upp hvaða á í Venesúela ferðaðist Alexander von Humboldt?", ["orinoco", "órínókó", "orinoco-ána"]],
+  ["Hvaða eldfjall kleif Humboldt og setti þar með hæðarmet?", ["chimborazo"]],
+  ["Hvaða jarðsögutímabil lagði Humboldt grunn að með rannsóknum á steingervingum?", ["júra", "júratímabilið", "júratímabilinu"]],
+  ["Í hvaða borg er Humboldt-háskólinn?", ["berlín"]],
+  ["Hvaða ár kom Uppruni tegundanna út?", ["1859"]],
+  ["Hvaða náttúrufræðingur komst að sömu niðurstöðu og Darwin?", ["alfred russel wallace", "wallace"]],
+  ["Hvað kallast það þegar hæfustu einstaklingarnir fjölga sér helst, samkvæmt Darwin?", ["náttúruval", "náttúruúrval", "úrval náttúrunnar"]],
+  ["Hver setti fram landrekskenninguna árið 1912?", ["alfred wegener", "wegener"]],
+  ["Hvað kallast risaheimsálfan sem eitt sinn var til samkvæmt Wegener?", ["pangea", "pangæa", "allland"]],
+  ["Hvað kallast hafið sem umlukti Pangeu?", ["panþalassa", "panthalassa"]],
+  ["Með hverjum þróaði Charles Richter skjálftakvarða sinn?", ["beno gutenberg", "gutenberg"]],
+  ["Hvaða kvarði metur áhrif jarðskjálfta á byggingar?", ["mercalli", "mercalli-kvarðinn", "mercalli-skalinn"]],
+  ["Hvað nefnist fræg beinagrind suðurapa sem fannst 1974?", ["lucy"]],
+  ["Eftir lagi hvaða hljómsveitar var Lucy nefnd?", ["bítlanna", "bítlarnir", "the beatles"]],
+  ["Hvaða manntegund er kölluð Homo habilis á latínu?", ["hæfimaðurinn", "hæfimaður"]],
+  ["Hvaða manntegund kunni fyrst að nota eldinn samkvæmt glærunum?", ["reismaðurinn", "reismaður", "homo erectus"]],
+  ["Skammt frá hvaða þýsku borg fundust leifar neanderdalsmannsins 1856?", ["düsseldorf", "dusseldorf"]],
+];

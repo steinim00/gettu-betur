@@ -1,0 +1,20 @@
+// Viðbótarspurningar úr glærusafninu „Vísindasaga 5 Stærðfræði“ (25.12.2026). Eldri spurningar eru í: wCC28TzKy7aQUGV9zREM. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hvað starfaði Pierre de Fermat við, annað en stærðfræði?", ["lögfræði", "lögfræðingur"]],
+  ["Með hverjum þróaði Fermat líkindareikning?", ["blaise pascal", "pascal"]],
+  ["Frá hvaða landi var Leonard Euler?", ["sviss"]],
+  ["Hvaða bókstafur táknar kvaðratrótina af mínus einum?", ["i"]],
+  ["Nefndu annan upphafsmann örsmæðareiknings.", ["newton", "leibniz", "isaac newton", "gottfried leibniz"]],
+  ["Hverjar eru tvær aðalaðferðir örsmæðareiknings? Nefndu aðra.", ["deildun", "heildun", "diffrun", "tegrun"]],
+  ["Með hvorri aðferðinni finnst hallatala ferils, deildun eða heildun?", ["deildun"]],
+  ["Hver sýndi fyrstur að pí væri óræð tala?", ["johann heinrich lambert", "lambert"]],
+  ["Hvaða tala er hlutfall ummáls hrings og þvermáls?", ["pí", "pi", "π"]],
+  ["Frá hvaða landi var Carl Friedrich Gauss?", ["þýskalandi", "þýskaland"]],
+  ["Frá hvaða landi var Niels Henrik Abel?", ["noregi", "noregur"]],
+  ["Hve gamall var Niels Henrik Abel þegar hann lést?", ["26", "27"]],
+  ["Hvaða stærðfræðiverðlaun eru kennd við Norðmann?", ["abelsverðlaunin", "abelsverðlaun", "abel-verðlaunin"]],
+  ["Hvað hét rafræna tölvan sem smíðuð var í Pennsylvaníu?", ["eniac"]],
+  ["Hvað hét breska tölvan sem notuð var við að ráða dulmál í seinna stríði?", ["colossus", "kólossus"]],
+  ["Hver sannaði tilgátu Poincarés?", ["grigori perelman", "perelman"]],
+  ["Frá hvaða landi er Grigori Perelman?", ["rússlandi", "rússland"]],
+];
