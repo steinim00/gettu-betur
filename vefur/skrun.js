@@ -29,7 +29,7 @@ let flokkur = "", spjold = [], her = 0, bidur = null, lota = 0, svorud = 0, rett
 const nyr = () => { spjold = []; her = 0; svorud = rett = 0; bidur = null; lota++; notadar = new Set(); rod = []; };
 // Byrjað er á einu safni og fáum myndböndum með eigin handriti, svo hægt sé að slípa þau áður en fleiri bætast við.
 // data/skrun-handrit.json: { "safn/nr": { krokur, rodd, senur: [{ texti, myndir }] } }, data/skrun-hljod.json: { "safn/nr": { t } } (scripts/skrun/lesa.py)
-let handrit = {}, hljodin = {}, sotti = null; const FYRST = "50-ahrifamiklir-einstakliingar-i-sogunni/39-en";
+let handrit = {}, hljodin = {}, sotti = null; const FYRST = "50-ahrifamiklir-einstakliingar-i-sogunni/39-list-en";
 const hlada = () => (sotti ??= Promise.all([saekja("data/skrun-handrit.json"), saekja("data/skrun-hljod.json").catch(() => ({}))]).then(([a, b]) => { handrit = a; hljodin = b; }).catch((e) => { sotti = null; throw e; }));
 const lykillGlaeru = (slug, i) => `${slug}/${i}`, kljufa = (k) => { const n = k.lastIndexOf("/"); return [k.slice(0, n), parseInt(k.slice(n + 1), 10)]; }; // „39-en“ er sama glæra á ensku
 async function myndband(k) {
@@ -172,7 +172,7 @@ export function raesaSkrun(sida) {
 }
 async function teikna() {
   const f = rot.querySelector(".skflaedi"), min = lota; stodva(); virkt = -1; f.innerHTML = "";
-  if (flokkur === "geymt" && !spjold.length) { for (const [slug, i] of [...geymt].reverse().slice(0, 100)) { try { const g = (await hladaStokk(slug)).slides[i]; if (min !== lota) return; if (g && safnid(slug)) spjold.push(handrit[lykillGlaeru(slug, i)] ? await myndband(lykillGlaeru(slug, i)) : { teg: "moli", slug, i, g }); } catch { /* safnið er ekki lengur til */ } } }
+  if (flokkur === "geymt" && !spjold.length) { for (const [slug, i] of [...geymt].reverse().slice(0, 100)) { try { const g = (await hladaStokk(slug)).slides[i]; if (min !== lota) return; const k = Object.keys(handrit).find((x) => { const [a, b] = kljufa(x); return a === slug && b === i; }); if (g && safnid(slug)) spjold.push(k ? await myndband(k) : { teg: "moli", slug, i, g }); } catch { /* safnið er ekki lengur til */ } } }
   if (flokkur === "geymt" && !spjold.length) { f.innerHTML = `<section class="skspj" style="--c:#0b7a4c">${GEISLAR}<div class="skmidja"><h2>Ekkert geymt enn</h2><p>Ýttu á Geyma á spjaldi sem þú vilt rifja upp seinna.</p><button class="takki" data-skfl="">Byrja að skruna</button></div></section>`; return; }
   const h0 = her; if (!spjold.length) f.innerHTML = '<section class="skspj skbid" style="--c:#12823f"></section>'; spjold.forEach(baeta); f.scrollTop = h0 * f.clientHeight; her = h0; fylla();
 }

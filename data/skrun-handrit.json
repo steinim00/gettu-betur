@@ -2984,103 +2984,6 @@
    }
   ]
  },
- "50-ahrifamiklir-einstakliingar-i-sogunni/39-en": {
-  "krokur": "The painter who won the war",
-  "rodd": 6,
-  "mal": "en",
-  "senur": [
-   {
-    "texti": "Did you know that Winston Churchill painted more than five hundred pictures?",
-    "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp",
-     "glaerusafn/borgir-afriku/16.webp"
-    ]
-   },
-   {
-    "texti": "He picked up a brush in 1915, right after Gallipoli cost him his job.",
-    "myndir": [
-     "glaerusafn/heimsatlasinn-5-evropa/68-2.webp",
-     "glaerusafn/leidtogar-evropu/8.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/68.webp"
-    ]
-   },
-   {
-    "texti": "He first showed his art in Paris, under a fake name.",
-    "myndir": [
-     "glaerusafn/paris-la-ville-des-lumieres/2.webp"
-    ]
-   },
-   {
-    "texti": "In 1943 he painted this mosque in Marrakesh, as a gift for Roosevelt. Angelina Jolie later sold it for over eight million pounds.",
-    "myndir": [
-     "glaerusafn/borgir-afriku/16.webp"
-    ]
-   },
-   {
-    "texti": "And did you know he won a Nobel Prize? Not for peace. For literature.",
-    "myndir": [
-     "glaerusafn/gjaldmidlar/40.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
-    ]
-   },
-   {
-    "texti": "Six books on World War Two, biographies, speeches. He even wrote a novel.",
-    "myndir": [
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
-    ]
-   },
-   {
-    "texti": "Oh, and his day job. Born in a palace. Captured in the Boer War. Escaped.",
-    "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/27.webp",
-     "glaerusafn/strid-atok/30.webp"
-    ]
-   },
-   {
-    "texti": "In the thirties he warned everyone about Hitler. Everyone's like: bro, relax.",
-    "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/2.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
-    ]
-   },
-   {
-    "texti": "May 1940. Prime minister. Worst timing ever. His big pitch? Blood, toil, tears and sweat.",
-    "myndir": [
-     "glaerusafn/lundunir-i-vinnslu/9.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/17.webp"
-    ]
-   },
-   {
-    "texti": "In 1941 he pulls up in Reykjavík and waves from the balcony of parliament. No cap.",
-    "myndir": [
-     "glaerusafn/opinberar-stofnanir/4.webp",
-     "glaerusafn/leidtogar-evropu/5.webp"
-    ]
-   },
-   {
-    "texti": "He wins the war, and then loses the 1945 election. Plot twist.",
-    "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/17.webp",
-     "glaerusafn/forsetar-bandarikjanna/18.webp",
-     "glaerusafn/leidtogar-evropu/7.webp"
-    ]
-   },
-   {
-    "texti": "Then he warned the world about an iron curtain across Europe.",
-    "myndir": [
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp",
-     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
-    ]
-   },
-   {
-    "texti": "And in 1951 he was prime minister again. Bro never logged off.",
-    "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp"
-    ]
-   }
-  ],
-  "format": "saga"
- },
  "50-ahrifamiklir-einstakliingar-i-sogunni/40-en": {
   "krokur": "Guess who?",
   "mal": "en",
@@ -4046,6 +3949,138 @@
     "texti": "So. What did I get wrong?",
     "myndir": [
      "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/3.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/39-en": {
+  "krokur": "The man who refused to give up",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 6,
+  "senur": [
+   {
+    "texti": "Did you know that Churchill escaped from a prison camp before he was even in parliament? That was the Boer War.",
+    "myndir": [
+     "glaerusafn/leidtogar-evropu/5.webp",
+     "glaerusafn/strid-atok/30.webp"
+    ]
+   },
+   {
+    "texti": "He was born in an actual palace. His ancestor was the Duke of Marlborough.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/27.webp"
+    ]
+   },
+   {
+    "texti": "1915. The Gallipoli invasion flops hard, and he loses his job.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/68-2.webp",
+     "glaerusafn/leidtogar-evropu/8.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/68.webp"
+    ]
+   },
+   {
+    "texti": "In the thirties he warned everyone about Hitler. Everyone's like: bro, relax.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/2.webp",
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+    ]
+   },
+   {
+    "texti": "May 10th, 1940. He becomes prime minister. The same day, Hitler attacks France, and British troops land in Iceland. Worst timing ever.",
+    "lesid": "May tenth, nineteen forty. He becomes prime minister. The same day, Hitler attacks France, and British troops land in Iceland. Worst timing ever.",
+    "myndir": [
+     "glaerusafn/lundunir-i-vinnslu/9.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/17.webp"
+    ]
+   },
+   {
+    "texti": "His big pitch? Blood, toil, tears and sweat. That's it. That's the offer.",
+    "myndir": [
+     "glaerusafn/leidtogar-evropu/5.webp"
+    ]
+   },
+   {
+    "texti": "In 1941 he pulls up in Reykjavík and waves from the balcony of parliament. No cap.",
+    "myndir": [
+     "glaerusafn/opinberar-stofnanir/4.webp",
+     "glaerusafn/leidtogar-evropu/5.webp"
+    ]
+   },
+   {
+    "texti": "He wins the war, and then loses the 1945 election. Plot twist.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/17.webp",
+     "glaerusafn/forsetar-bandarikjanna/18.webp",
+     "glaerusafn/leidtogar-evropu/7.webp"
+    ]
+   },
+   {
+    "texti": "Then he warned the world about an iron curtain across Europe.",
+    "myndir": [
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp",
+     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
+    ]
+   },
+   {
+    "texti": "And in 1951 he was prime minister again. Bro never logged off.",
+    "myndir": [
+     "glaerusafn/leidtogar-evropu/5.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/39-list-en": {
+  "krokur": "The artist and the writer",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 9,
+  "senur": [
+   {
+    "texti": "Did you know that Winston Churchill painted more than five hundred pictures?",
+    "myndir": [
+     "glaerusafn/leidtogar-evropu/5.webp",
+     "glaerusafn/borgir-afriku/16.webp"
+    ]
+   },
+   {
+    "texti": "He picked up a brush in 1915, right after Gallipoli cost him his job.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/68-2.webp",
+     "glaerusafn/leidtogar-evropu/8.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/68.webp"
+    ]
+   },
+   {
+    "texti": "He first showed his art in Paris, under a fake name.",
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/2.webp"
+    ]
+   },
+   {
+    "texti": "In 1943 he painted this mosque in Marrakesh, as a gift for Roosevelt. Angelina Jolie later sold it for over eight million pounds.",
+    "myndir": [
+     "glaerusafn/borgir-afriku/16.webp"
+    ]
+   },
+   {
+    "texti": "And did you know he won a Nobel Prize? Not for peace. For literature.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/40.webp",
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+    ]
+   },
+   {
+    "texti": "Six books on World War Two, biographies, speeches. He even wrote a novel.",
+    "myndir": [
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+    ]
+   },
+   {
+    "texti": "War reporter, painter, novelist, Nobel winner. And that was the side quest.",
+    "myndir": [
+     "glaerusafn/leidtogar-evropu/5.webp"
     ]
    }
   ]
