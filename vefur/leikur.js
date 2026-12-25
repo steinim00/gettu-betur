@@ -5,10 +5,11 @@ import { SAFNAMYNDIR, SOFN } from "./safnateikningar.js";
 import { EINSTAKAR } from "./einstakar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
-import { stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, falid, profspil, myndaslod } from "./gogn.js";
+import { stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, profspil, myndaslod } from "./gogn.js";
 import { stillaSidur } from "./sidur.js";
 import { synaHlid } from "./innskraning.js";
 import { MARK, AFANGAR } from "./runa.js";
+import { appid } from "./ferill.js";
 
 const $ = (id) => document.getElementById(id), app = $("app"), hond = $("hond"), blad = $("blad");
 export const rolegt = matchMedia("(prefers-reduced-motion: reduce)");
@@ -65,9 +66,10 @@ let spil = [], valid = -1, flot = 0, ham = "hond", B0 = 0, H0 = 0, haldid = null
 export function fyllaHond() {
   if (!opin()) return (spil = []); hond.innerHTML = ""; $("sembordi").hidden = !sem.id; $("semnafn").textContent = nemandi(sem.id)?.nafn || "";
   B0 = hond.clientWidth; H0 = hond.clientHeight;
-  if (sem.id && !nemandi(sem.id)) sem.id = ""; const rodin = hondFyrir(sem.id);
-  if (sem.id || !falid("hradapakki")) rodin.splice(Math.min(1, rodin.length), 0, { slug: "hradapakki", astaeda: "Blandaðar spurningar" });
-  if (!sem.id && !stada.falin.app && !uppsett()) rodin.unshift({ slug: "app", astaeda: "Beint á heimaskjáinn" }); // fremst, og það fyrsta sem sést í síma
+  if (sem.id && !nemandi(sem.id)) sem.id = ""; const rodin = hondFyrir(sem.id), n = nemandi(sem.id), falin = n ? n.falin || {} : stada.falin;
+  if (!falin.hradapakki) rodin.splice(Math.min(1, rodin.length), 0, { slug: "hradapakki", astaeda: "Blandaðar spurningar" });
+  // Á síðu nemanda sést spilið eins og hjá honum: ekki ef hann tók það af eða er þegar með appið í eins tæki
+  if (!falin.app && !(n ? appid(n)[innerWidth < 760 ? "simi" : "tolva"] : uppsett())) rodin.unshift({ slug: "app", astaeda: "Beint á heimaskjáinn" }); // fremst, og það fyrsta sem sést í síma
   if (!sem.id) rodin.unshift(...profspil().map((s) => ({ slug: s.slug, astaeda: "Prófið er opið" }))); // opið próf er á undan öllu
   spil = rodin.map((x) => ({ ...x, s: safnid(x.slug) })).filter((x) => x.s).map(({ s, astaeda: a }, i) => { const astaeda = s.slug === "app" || erProf(s) ? a : framvindaISafni(s.slug, sem.id) || (s.fjoldi ? "Lesefni" : a), e = document.createElement("button"); e.className = "spil " + (TEIKNING[s.slug] || ""); e.setAttribute("aria-label", s.titill); e.innerHTML = `<div class="i"><div class="h">${framhlid(s)}</div><div class="h b">${bakhlid}</div></div>`; hond.append(e);
     return { s, astaeda, e, i: e.firstChild, x: B0 / 2, y: H0 + 300 + i * 90, r: 0, k: 0.9, f: 180, hx: 0, hy: 0, v: { x: 0, y: 0, r: 0, k: 0, f: 0, hx: 0, hy: 0 }, m: { x: 0, y: 0, r: 0, k: 1, f: 0, hx: 0, hy: 0 } }; });
@@ -190,7 +192,7 @@ function fylla() {
 }
 const fokus = () => { if (matchMedia("(pointer:fine)").matches) $("svar").focus(); };
 export async function spila(slugs, nafn) {
-  if (ham !== "hond") return; if (slugs[0] === "app") return saekjaApp((s) => (location.hash = s)); if (slugs[0].startsWith("p:")) return (location.hash = "prof/" + slugs[0].slice(2)); if (slugs.length === 1 && slugs[0] !== "hradapakki" && barLesefni(safnid(slugs[0]))) return (location.hash = "glaerur/" + slugs[0]); ham = "flug"; hljod("spil"); let allar; const hradi = slugs[0] === "hradapakki";
+  if (ham !== "hond") return; if (slugs[0] === "app") return sem.id ? skilabod(`Hér sækir ${nemandi(sem.id).nafn} appið.`) : saekjaApp((s) => (location.hash = s)); if (slugs[0].startsWith("p:")) return (location.hash = "prof/" + slugs[0].slice(2)); if (slugs.length === 1 && slugs[0] !== "hradapakki" && barLesefni(safnid(slugs[0]))) return (location.hash = "glaerur/" + slugs[0]); ham = "flug"; hljod("spil"); let allar; const hradi = slugs[0] === "hradapakki";
   if (hradi && eg) nafn = "Hraðapakki"; else if (hradi) { slugs = [...new Set([...(alvoru ? ["hradapakki"] : []), ...(sem.id ? nemandi(sem.id).hradi : stada.hradi)])]; if (!slugs.length) slugs = hondFyrir(sem.id).map((x) => x.slug); nafn = "Hraðapakki"; }
   let valdar = []; try { allar = (await Promise.all(slugs.map(spurningar))).flat(); if (allar.length) valdar = await umferd(allar, hradi ? 25 : 10); } catch { ham = "hond"; rada(); return skilabod("Náði ekki í spurningarnar. Athugaðu netið og reyndu aftur."); }
   if (!valdar.length) { ham = "hond"; rada(); return skilabod(hradi ? "Hraðapakkinn er tómur. Settu söfn í hann í Glærum." : "Engar spurningar eru til úr þessu efni."); }
