@@ -72,7 +72,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/2.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Heimspeki",
+   "Fornöld"
+  ],
+  "leit": "socrates"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/1-en": {
   "krokur": "They killed his teacher. He made him immortal.",
@@ -126,7 +131,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/3.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Heimspeki",
+   "Fornöld"
+  ],
+  "leit": "plato"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/2-en": {
   "krokur": "Top 5 Aristotle moments",
@@ -187,7 +197,13 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/4.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Heimspeki",
+   "Vísindi",
+   "Fornöld"
+  ],
+  "leit": "aristotle"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/3-en": {
   "krokur": "He conquered the world by 30",
@@ -264,7 +280,14 @@
      "glaerusafn/fraegir-hestar/2.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Herforingjar",
+   "Leiðtogar",
+   "Fornöld"
+  ],
+  "leit": "alexander the great",
+  "mynd": "glaerusafn/fraegir-hershofdingjar/6.webp"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/4-en": {
   "krokur": "Elephants. Over the Alps.",
@@ -325,7 +348,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/6.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Herforingjar",
+   "Fornöld"
+  ],
+  "leit": "hannibal karþagó carthage"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/5-en": {
   "krokur": "Caesar tier list",
@@ -400,7 +428,13 @@
      "glaerusafn/keisarar-romar/6.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Herforingjar",
+   "Leiðtogar",
+   "Fornöld"
+  ],
+  "leit": "julius caesar"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/6-en": {
   "krokur": "Guess who?",
@@ -474,7 +508,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/8.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "Fornöld"
+  ],
+  "leit": "augustus"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/7-en": {
   "krokur": "We count our years from him",
@@ -538,7 +577,12 @@
      "glaerusafn/biblian-og-kristinfraedi/14.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Trú",
+   "Fornöld"
+  ],
+  "leit": "jesus christ"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/8-en": {
   "krokur": "The journey that started a calendar",
@@ -605,7 +649,14 @@
      "glaerusafn/mannvirki-ii/6.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Trú",
+   "Leiðtogar",
+   "Miðaldir"
+  ],
+  "leit": "muhammad mohammed islam",
+  "mynd": "glaerusafn/truarbrogd-almennt-yfirlit/19.webp"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/9-en": {
   "krokur": "The prince who quit",
@@ -663,7 +714,13 @@
      "glaerusafn/mannvirki-iv/40.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Trú",
+   "Heimspeki",
+   "Fornöld"
+  ],
+  "leit": "buddha siddhartha"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/10-en": {
   "krokur": "Constantinople, 443",
@@ -773,7 +830,12 @@
      "glaerusafn/merkileg-artol-i-mannkynssogunni-i/5.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Herforingjar",
+   "Fornöld"
+  ],
+  "leit": "attila the hun"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/11-en": {
   "krokur": "Charlemagne tier list",
@@ -849,7 +911,12 @@
      "glaerusafn/kongar-keisarar-faroar-til-1000-i/26.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "Miðaldir"
+  ],
+  "leit": "charlemagne karl mikli"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/12-en": {
   "krokur": "Guess who?",
@@ -928,7 +995,13 @@
      "glaerusafn/forn-menningarsamfelog/21.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Herforingjar",
+   "Leiðtogar",
+   "Miðaldir"
+  ],
+  "leit": "genghis khan temujin mongólar"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/13-en": {
   "krokur": "Mainz, 1450",
@@ -1034,7 +1107,12 @@
      "glaerusafn/islenskir-arkitektar/31.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Vísindi",
+   "Miðaldir"
+  ],
+  "leit": "gutenberg prentun"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/14-en": {
   "krokur": "Teenager. Army. Saint.",
@@ -1092,7 +1170,13 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/16.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Herforingjar",
+   "Konur",
+   "Miðaldir"
+  ],
+  "leit": "joan of arc"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/15-en": {
   "krokur": "Top 5 Vasco da Gama facts",
@@ -1151,7 +1235,12 @@
      "glaerusafn/borgir-evropa/48.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Landkönnuðir",
+   "1500–1800"
+  ],
+  "leit": "vasco da gama"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/16-en": {
   "krokur": "Top 5 Columbus fails",
@@ -1219,7 +1308,12 @@
      "glaerusafn/landkonnudir/9.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Landkönnuðir",
+   "1500–1800"
+  ],
+  "leit": "columbus"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/17-en": {
   "krokur": "Top 5 Leonardo flexes",
@@ -1277,7 +1371,13 @@
      "glaerusafn/lista-munasofn/35-2.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Listir og tónlist",
+   "Vísindi",
+   "1500–1800"
+  ],
+  "leit": "leonardo da vinci mona lisa"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/18-en": {
   "krokur": "Rome, 1508",
@@ -1368,7 +1468,12 @@
      "glaerusafn/mannvirki-iii-1500-1900/2.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Listir og tónlist",
+   "1500–1800"
+  ],
+  "leit": "michelangelo sistine"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/19-en": {
   "krokur": "Wittenberg, 1517",
@@ -1461,7 +1566,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/21.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Trú",
+   "1500–1800"
+  ],
+  "leit": "martin luther siðaskipti"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/20-en": {
   "krokur": "London, 1559",
@@ -1553,7 +1663,13 @@
      "glaerusafn/william-shakespeare/3.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "Konur",
+   "1500–1800"
+  ],
+  "leit": "elizabeth"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/21-en": {
   "krokur": "Galileo tier list",
@@ -1629,7 +1745,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Vísindi",
+   "1500–1800"
+  ],
+  "leit": "galileo"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/22-en": {
   "krokur": "Top 5 Louis XIV power moves",
@@ -1687,7 +1808,12 @@
      "glaerusafn/100-fraegar-uppfinningar/30.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "1500–1800"
+  ],
+  "leit": "louis xiv sólkonungurinn versalir"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/23-en": {
   "krokur": "Cambridge, 1684",
@@ -1781,7 +1907,12 @@
      "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/38.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Vísindi",
+   "1500–1800"
+  ],
+  "leit": "newton"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/24-en": {
   "krokur": "Guess who?",
@@ -1850,7 +1981,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/26.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "1500–1800"
+  ],
+  "leit": "peter the great"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/25-en": {
   "krokur": "She wasn't even Russian",
@@ -1920,7 +2056,13 @@
      "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/10.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "Konur",
+   "1500–1800"
+  ],
+  "leit": "catherine the great"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/26-en": {
   "krokur": "Washington tier list",
@@ -1999,7 +2141,13 @@
      "glaerusafn/borgir-n-ameriku/17-3.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "Herforingjar",
+   "1500–1800"
+  ],
+  "leit": "washington bandaríkjaforseti"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/27-en": {
   "krokur": "The original child star",
@@ -2057,7 +2205,12 @@
     ],
     "lesid": "And no, Sally airy didn't kill him. That's just the movie."
    }
-  ]
+  ],
+  "efni": [
+   "Listir og tónlist",
+   "1500–1800"
+  ],
+  "leit": "mozart tónskáld"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/28-en": {
   "krokur": "The guillotine came for him too",
@@ -2114,7 +2267,12 @@
      "glaerusafn/fraegir-hershofdingjar/32.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "1500–1800"
+  ],
+  "leit": "robespierre franska byltingin"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/29-en": {
   "krokur": "Napoleon tier list",
@@ -2189,7 +2347,13 @@
      "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/15.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Herforingjar",
+   "Leiðtogar",
+   "19. öld"
+  ],
+  "leit": "napoleon"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/30-en": {
   "krokur": "The deaf man who wrote Ode to Joy",
@@ -2256,7 +2420,12 @@
      "glaerusafn/tonskald-i-sigildri-tonlist/12.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Listir og tónlist",
+   "19. öld"
+  ],
+  "leit": "beethoven tónskáld"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/31-en": {
   "krokur": "Italy, 1860",
@@ -2344,7 +2513,12 @@
      "glaerusafn/evropskar-borgir-v-bretland/11.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Herforingjar",
+   "19. öld"
+  ],
+  "leit": "garibaldi"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/32-en": {
   "krokur": "1858",
@@ -2430,7 +2604,12 @@
      "glaerusafn/spendyr-i-primatar/24.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Vísindi",
+   "19. öld"
+  ],
+  "leit": "darwin þróun"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/33-en": {
   "krokur": "Top 5 Bismarck power moves",
@@ -2492,7 +2671,12 @@
      "glaerusafn/heimsatlasinn-3-n-amerika/67.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "19. öld"
+  ],
+  "leit": "bismarck"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/34-en": {
   "krokur": "Guess who?",
@@ -2562,7 +2746,12 @@
      "glaerusafn/jardfraedi/44.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Vísindi",
+   "19. öld"
+  ],
+  "leit": "maxwell"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/35-en": {
   "krokur": "Top 5 Marie Curie flexes",
@@ -2619,7 +2808,13 @@
      "glaerusafn/paris-la-ville-des-lumieres/13-2.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Vísindi",
+   "Konur",
+   "20. öld"
+  ],
+  "leit": "marie curie"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/36-en": {
   "krokur": "He beat an empire without a punch",
@@ -2676,7 +2871,13 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/38.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "Mannréttindi",
+   "20. öld"
+  ],
+  "leit": "gandhi"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/37-en": {
   "krokur": "Guess who?",
@@ -2746,7 +2947,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/39.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "20. öld"
+  ],
+  "leit": "lenin"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/38-en": {
   "krokur": "He lied about where he was going",
@@ -2806,7 +3012,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/40.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Landkönnuðir",
+   "20. öld"
+  ],
+  "leit": "amundsen suðurpóllinn"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/40-en": {
   "krokur": "Guess who?",
@@ -2882,7 +3093,12 @@
      "glaerusafn/leidtogar-evropu/7.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "20. öld"
+  ],
+  "leit": "stalin"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/41-en": {
   "krokur": "Einstein tier list",
@@ -2960,7 +3176,12 @@
      "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Vísindi",
+   "20. öld"
+  ],
+  "leit": "einstein"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/42-en": {
   "krokur": "Guess who?",
@@ -3030,7 +3251,12 @@
      "glaerusafn/erlendir-myndlistamenn/85-2.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Listir og tónlist",
+   "20. öld"
+  ],
+  "leit": "picasso málari"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/43-en": {
   "krokur": "How a democracy disappears",
@@ -3098,7 +3324,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/45.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "20. öld"
+  ],
+  "leit": "mussolini"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/44-en": {
   "krokur": "It started with words",
@@ -3160,7 +3391,12 @@
     ]
    }
   ],
-  "taktur": false
+  "taktur": false,
+  "efni": [
+   "Leiðtogar",
+   "20. öld"
+  ],
+  "leit": "hitler"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/45-en": {
   "krokur": "Top 5 times de Gaulle said no",
@@ -3220,7 +3456,12 @@
      "glaerusafn/evropskar-borgir-i-frakkland/2-2.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "20. öld"
+  ],
+  "leit": "de gaulle"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/46-en": {
   "krokur": "Mao Zedong tier list",
@@ -3296,7 +3537,12 @@
      "glaerusafn/gjaldmidlar/52.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "20. öld"
+  ],
+  "leit": "mao zedong"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/47-en": {
   "krokur": "JFK tier list",
@@ -3374,7 +3620,12 @@
      "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "20. öld"
+  ],
+  "leit": "kennedy jfk bandaríkjaforseti"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/48-en": {
   "krokur": "27 years inside. Then president.",
@@ -3432,7 +3683,13 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/50.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "Mannréttindi",
+   "20. öld"
+  ],
+  "leit": "mandela"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/49-en": {
   "krokur": "MLK tier list",
@@ -3509,7 +3766,12 @@
      "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Mannréttindi",
+   "20. öld"
+  ],
+  "leit": "martin luther king mlk"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/39-en": {
   "krokur": "The man who refused to give up",
@@ -3586,7 +3848,12 @@
      "glaerusafn/leidtogar-evropu/5.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Leiðtogar",
+   "20. öld"
+  ],
+  "leit": "churchill"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/39-list-en": {
   "krokur": "The artist and the writer",
@@ -3639,7 +3906,13 @@
      "glaerusafn/leidtogar-evropu/5.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Listir og tónlist",
+   "Bókmenntir",
+   "20. öld"
+  ],
+  "leit": "churchill málari listmálari rithöfundur"
  },
  "101-ahrifamestu-skaldsogur-sogunnar/0-en": {
   "krokur": "Top 5 books of the ancient world",
@@ -3703,7 +3976,12 @@
      "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/11.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Bókmenntir",
+   "Fornöld"
+  ],
+  "leit": "Hómer Sófókles Virgill Óvíð Gilgameskviða Ilíonskviða Ódysseifskviða bækur bók skáldsögur"
  },
  "101-ahrifamestu-skaldsogur-sogunnar/8-en": {
   "krokur": "Top 5 books of the Middle Ages",
@@ -3765,7 +4043,12 @@
      "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/18.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Bókmenntir",
+   "Miðaldir"
+  ],
+  "leit": "Dante Snorri Sturluson Edda Genji Boccaccio Chaucer Tídægra bækur bók skáldsögur"
  },
  "101-ahrifamestu-skaldsogur-sogunnar/13-en": {
   "krokur": "Top 5 books, 1500 to 1800",
@@ -3828,7 +4111,12 @@
      "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/30.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Bókmenntir",
+   "1500–1800"
+  ],
+  "leit": "Shakespeare Hamlet Don Kíkóti Machiavelli Furstinn Útópía Gúlliver bækur bók skáldsögur"
  },
  "101-ahrifamestu-skaldsogur-sogunnar/26-en": {
   "krokur": "Top 5 books of the 1800s",
@@ -3889,7 +4177,12 @@
      "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/78.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Bókmenntir",
+   "19. öld"
+  ],
+  "leit": "Frankenstein Kofi Tómasar frænda Dostojevskí Jane Austen Moby Dick Melville bækur bók skáldsögur"
  },
  "101-ahrifamestu-skaldsogur-sogunnar/62-en": {
   "krokur": "Top 5 books of the 1900s",
@@ -3950,6 +4243,11 @@
      "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/20.webp"
     ]
    }
-  ]
+  ],
+  "efni": [
+   "Bókmenntir",
+   "20. öld"
+  ],
+  "leit": "Orwell Kafka Tolkien Hringadróttinssaga García Márquez Harper Lee bækur bók skáldsögur"
  }
 }

@@ -27,3 +27,21 @@ export function dreifa(l, snid, sidasta) { const eftir = [...l], ut = []; let f 
 
 // Myndbönd sem eiga sér röð (t.d. bækurnar, frá fornöld til okkar daga) halda sætunum sínum í straumnum en koma í réttri röð innbyrðis.
 export function iRod(l, nr) { const a = l.filter((k) => nr(k) !== undefined).sort((x, y) => nr(x) - nr(y)); return l.map((k) => (nr(k) === undefined ? k : a.shift())); }
+
+/* ---------- Leitin: eftir einstaklingum, efni, tímabili og sniði ---------- */
+export const EFNI = [["Efni", ["Leiðtogar", "Herforingjar", "Vísindi", "Listir og tónlist", "Bókmenntir", "Heimspeki", "Trú", "Landkönnuðir", "Mannréttindi", "Konur"]], ["Tímabil", ["Fornöld", "Miðaldir", "1500–1800", "19. öld", "20. öld"]], ["Snið", ["Sögur", "Topp 5", "Tier list", "Guess who", "Spjall", "Ævin á hraðspólun"]]];
+export const SNID = { saga: "Sögur", listi: "Topp 5", tier: "Tier list", gettu: "Guess who", spjall: "Spjall", aldur: "Ævin á hraðspólun" };
+export const einfalda = (t) => String(t ?? "").toLowerCase().replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+// Ein innsláttarvilla: stafur vantar, er of mikið, er rangur, eða tveir hafa víxlast
+export function naerri(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; let m = a.length - 1, n = b.length - 1; while (m >= i && n >= i && a[m] === b[n]) { m--; n--; }
+  return (m - i < 1 && n - i < 1) || (m - i === 1 && n - i === 1 && a[i] === b[i + 1] && a[i + 1] === b[i]);
+}
+// l: [{ k, nafn, leit, efni: [], texti }]. valin eru hnapparnir og þurfa allir að passa. Nafnið vegur mest, svo efnið og loks það sem er sagt í myndbandinu.
+export function leita(l, q, valin = []) {
+  const ord = einfalda(q).split(" ").filter(Boolean), stig = (x) => {
+    const reitir = [[`${x.nafn} ${x.leit || ""}`, 3], [x.efni.join(" "), 2], [x.texti || "", 1]].map(([t, v]) => [einfalda(t).split(" "), v]); let s = 0;
+    for (const o of ord) { const r = reitir.find(([t]) => t.some((y) => y.startsWith(o))) || (o.length > 4 && reitir.slice(0, 2).find(([t]) => t.some((y) => naerri(o, y.slice(0, Math.max(o.length, y.length < o.length ? 0 : y.length)))))); if (!r) return 0; s += r[1]; } return s || 1;
+  };
+  return l.filter((x) => valin.every((v) => x.efni.includes(v))).map((x, i) => [x, stig(x), i]).filter(([, s]) => s).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(([x]) => x);
+}
