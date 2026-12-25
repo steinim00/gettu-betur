@@ -1373,7 +1373,7 @@
    }
   ],
   "efni": [
-   "Listir og tónlist",
+   "Myndlist",
    "Vísindi",
    "1500–1800"
   ],
@@ -1470,7 +1470,7 @@
    }
   ],
   "efni": [
-   "Listir og tónlist",
+   "Myndlist",
    "1500–1800"
   ],
   "leit": "michelangelo sistine"
@@ -2207,7 +2207,7 @@
    }
   ],
   "efni": [
-   "Listir og tónlist",
+   "Tónlist",
    "1500–1800"
   ],
   "leit": "mozart tónskáld"
@@ -2422,7 +2422,7 @@
    }
   ],
   "efni": [
-   "Listir og tónlist",
+   "Tónlist",
    "19. öld"
   ],
   "leit": "beethoven tónskáld"
@@ -3253,7 +3253,7 @@
    }
   ],
   "efni": [
-   "Listir og tónlist",
+   "Myndlist",
    "20. öld"
   ],
   "leit": "picasso málari"
@@ -3908,7 +3908,7 @@
    }
   ],
   "efni": [
-   "Listir og tónlist",
+   "Myndlist",
    "Bókmenntir",
    "20. öld"
   ],
@@ -5991,7 +5991,7 @@
   "rodd": 8,
   "titill": "Vincent van Gogh",
   "efni": [
-   "Listir og tónlist",
+   "Myndlist",
    "19. öld"
   ],
   "leit": "van gogh málari stjörnubjört nótt sólblóm",
@@ -6059,7 +6059,7 @@
   "rodd": 6,
   "titill": "Mona Lisa",
   "efni": [
-   "Listir og tónlist",
+   "Myndlist",
    "20. öld"
   ],
   "leit": "mona lisa louvre picasso leonardo þjófnaður",
@@ -6120,7 +6120,7 @@
   "rodd": 7,
   "titill": "Frida Kahlo",
   "efni": [
-   "Listir og tónlist",
+   "Myndlist",
    "Konur",
    "20. öld"
   ],
@@ -6180,6 +6180,1775 @@
     "texti": "How many clues did you need?",
     "myndir": [
      "glaerusafn/erlendir-myndlistamenn/102.webp"
+    ]
+   }
+  ]
+ },
+ "51-fraegustu-listaverk-sogunnar/24-en": {
+  "krokur": "The Scream was stolen. Twice.",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 3,
+  "titill": "Ópið",
+  "efni": [
+   "Myndlist",
+   "19. öld"
+  ],
+  "leit": "munch scream ópið oslo noregur þjófnaður",
+  "senur": [
+   {
+    "texti": "Did you know that The Scream has been stolen twice?",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp"
+    ]
+   },
+   {
+    "texti": "1994. The Winter Olympics open in Norway, and everyone is busy.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp"
+    ]
+   },
+   {
+    "texti": "Two guys climb a ladder, break a window, and take it. It takes less than a minute.",
+    "myndir": []
+   },
+   {
+    "texti": "They leave a note. Thanks for the poor security.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp"
+    ]
+   },
+   {
+    "texti": "Three months later the police got it back.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp"
+    ]
+   },
+   {
+    "texti": "Then in 2004, masked men with guns took another version. In the middle of the day.",
+    "myndir": []
+   },
+   {
+    "texti": "Munch made four. One of them sold for almost a hundred and twenty million dollars.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp"
+    ]
+   },
+   {
+    "texti": "And the figure isn't even screaming. Munch said that he felt a scream going through nature. So it's covering its ears.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp"
+    ]
+   }
+  ]
+ },
+ "51-fraegustu-listaverk-sogunnar/20-en": {
+  "krokur": "Painting drama tier list",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 7,
+  "titill": "Frægustu málverkin",
+  "efni": [
+   "Myndlist"
+  ],
+  "leit": "rembrandt næturvörðurinn vermeer perlueyrnalokkur monet american gothic síðasta kvöldmáltíðin málverk",
+  "senur": [
+   {
+    "texti": "Ranking famous paintings by drama, from S tier to F.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/14.webp",
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/22.webp"
+    ]
+   },
+   {
+    "texti": "The Night Watch, by Rembrandt. They cut pieces off it, so that it would fit on a wall. Later it was attacked with knives, and acid.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/22.webp"
+    ]
+   },
+   {
+    "texti": "S tier. Leave her alone.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/51-fraegustu-listaverk-sogunnar/22.webp"
+   },
+   {
+    "texti": "The Last Supper. Someone cut a door through the bottom, right through Jesus's feet. Then a bomb hit the building.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/19.webp"
+    ]
+   },
+   {
+    "texti": "A tier. The wall survived.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/erlendir-myndlistamenn/19.webp"
+   },
+   {
+    "texti": "Girl with a Pearl Earring. Nobody knows who she is. In 1881 she was sold for about two guilders.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/14.webp"
+    ]
+   },
+   {
+    "texti": "B. Best deal in history.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/51-fraegustu-listaverk-sogunnar/14.webp"
+   },
+   {
+    "texti": "American Gothic. Everyone thinks they're husband and wife. It's the artist's sister, and his dentist.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/44.webp"
+    ]
+   },
+   {
+    "texti": "C. Awkward.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/51-fraegustu-listaverk-sogunnar/44.webp"
+   },
+   {
+    "texti": "Impression, Sunrise, by Monet. A critic made fun of the title.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/61.webp"
+    ]
+   },
+   {
+    "texti": "F for the critic. The insult became the name of the whole movement.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/erlendir-myndlistamenn/61.webp"
+   },
+   {
+    "texti": "Which one would you hang in your room?",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/22.webp"
+    ]
+   }
+  ]
+ },
+ "erlendir-myndlistamenn/98-en": {
+  "krokur": "Guess the artist",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 10,
+  "titill": "Salvador Dalí",
+  "efni": [
+   "Myndlist",
+   "20. öld"
+  ],
+  "leit": "dali dalí súrrealismi chupa chups",
+  "senur": [
+   {
+    "texti": "Guess the artist. Five clues. This guy was not normal.",
+    "myndir": []
+   },
+   {
+    "texti": "He was Spanish, and he said that he painted his dreams.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "He once gave a talk in London in a deep-sea diving suit. He almost suffocated.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "He designed the logo for a lollipop. Chupa Chups.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "He walked around with a wild cat on a leash.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "The mustache. And the melting clocks.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Salvador Dalí.",
+    "svar": "Salvador Dalí",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/100-3.webp"
+    ]
+   },
+   {
+    "texti": "The melting clocks are called The Persistence of Memory. It's about the size of a sheet of paper.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/36.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/100-3.webp"
+    ]
+   }
+  ]
+ },
+ "erlendir-myndlistamenn/45-en": {
+  "krokur": "He was just getting started",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 9,
+  "titill": "Hokusai",
+  "efni": [
+   "Myndlist",
+   "19. öld"
+  ],
+  "leit": "hokusai japan bylgjan mikla great wave",
+  "senur": [
+   {
+    "texti": "Age 6. Hokusai starts drawing. He never stops.",
+    "aldur": "6",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/47.webp"
+    ]
+   },
+   {
+    "texti": "Age 18. He becomes a student of a famous artist. Later he gets kicked out.",
+    "aldur": "18",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/47.webp"
+    ]
+   },
+   {
+    "texti": "Age 50. By now he has changed his name again and again. In the end it's around thirty names. He moved more than ninety times.",
+    "aldur": "50",
+    "myndir": []
+   },
+   {
+    "texti": "Age 70. He makes The Great Wave. Yes, at seventy.",
+    "aldur": "70",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/47.webp"
+    ]
+   },
+   {
+    "texti": "Age 74. He writes that nothing he made before seventy was any good.",
+    "aldur": "74",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/47.webp"
+    ]
+   },
+   {
+    "texti": "Age 88. He dies. The story goes that he wanted just five more years, to become a real artist.",
+    "aldur": "88",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/47.webp"
+    ]
+   },
+   {
+    "texti": "His prints changed European art. Monet collected them.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/61.webp",
+     "glaerusafn/erlendir-myndlistamenn/47.webp"
+    ]
+   },
+   {
+    "texti": "So no, you're not too old to start.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/47.webp"
+    ]
+   }
+  ]
+ },
+ "51-fraegustu-listaverk-sogunnar/26-en": {
+  "krokur": "Top 5 statues",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 8,
+  "titill": "Frægustu stytturnar",
+  "efni": [
+   "Myndlist"
+  ],
+  "leit": "davíð michelangelo rodin hugsuðurinn venus frá míló pietà kringlukastarinn stytta höggmynd",
+  "senur": [
+   {
+    "texti": "Did you know that one of the most famous statues in the world is made from a block that nobody else wanted? Top five statues.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/52.webp",
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/28.webp"
+    ]
+   },
+   {
+    "texti": "The Discus Thrower. The Greek original is gone. All we have are Roman copies.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/102.webp"
+    ]
+   },
+   {
+    "texti": "The Thinker, by Rodin. He was made to sit above the gates of hell.",
+    "lesid": "The Thinker, by Roh-dan. He was made to sit above the gates of hell.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/52.webp"
+    ]
+   },
+   {
+    "texti": "The Venus de Milo. A farmer found her on a Greek island in 1820. Nobody knows what her arms were doing.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/10.webp"
+    ]
+   },
+   {
+    "texti": "The Pietà, by Michelangelo. The only work he ever signed. In 1972 a man attacked it with a hammer.",
+    "lesid": "The Pee-ay-tah, by Michelangelo. The only work he ever signed. In 1972 a man attacked it with a hammer.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/24.webp"
+    ]
+   },
+   {
+    "texti": "David. Other artists had given up on that block of marble. Michelangelo was twenty-six when he started. It's five meters tall.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/28.webp"
+    ]
+   },
+   {
+    "texti": "And if you go to Florence, the one outside is a copy.",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/28.webp"
+    ]
+   }
+  ]
+ },
+ "tonskald-i-sigildri-tonlist/22-en": {
+  "krokur": "Composer drama tier list",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 5,
+  "titill": "Tónskáldin",
+  "efni": [
+   "Tónlist"
+  ],
+  "leit": "liszt paganini bach haydn schumann berlioz klassík tónskáld",
+  "senur": [
+   {
+    "texti": "Ranking composers by drama, from S tier to F. Classical music is not boring.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/24.webp",
+     "glaerusafn/tonskald-i-sigildri-tonlist/5.webp"
+    ]
+   },
+   {
+    "texti": "Franz Liszt. The first rock star. Women fought over his gloves, and wore his piano strings as jewelry.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/24.webp"
+    ]
+   },
+   {
+    "texti": "S tier. They called it Lisztomania.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/24.webp"
+   },
+   {
+    "texti": "Paganini. He was so good at the violin that people said he had sold his soul to the devil.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/14-2.webp"
+    ]
+   },
+   {
+    "texti": "A tier. Great marketing.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/14-2.webp"
+   },
+   {
+    "texti": "Bach. He tried to quit his job, so his boss put him in jail. For a month.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/5.webp"
+    ]
+   },
+   {
+    "texti": "A. Also, he had twenty kids.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/5.webp"
+   },
+   {
+    "texti": "Haydn. The story goes that people fell asleep, so he put a huge bang into a quiet symphony.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/8.webp"
+    ]
+   },
+   {
+    "texti": "B. Respect.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/8.webp"
+   },
+   {
+    "texti": "Schumann. He wanted to be a better pianist, and ruined his own hand.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/23.webp"
+    ]
+   },
+   {
+    "texti": "C. Ouch.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/23.webp"
+   },
+   {
+    "texti": "Berlioz. His fiancée dumped him for someone richer. So he bought a maid's dress, and planned a murder.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/20.webp"
+    ]
+   },
+   {
+    "texti": "F. He calmed down on the way. Luckily.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/20.webp"
+   },
+   {
+    "texti": "Who did I forget?",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/24.webp"
+    ]
+   }
+  ]
+ },
+ "tonskald-i-sigildri-tonlist/20-en": {
+  "krokur": "Guess the composer",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 1,
+  "titill": "Frédéric Chopin",
+  "efni": [
+   "Tónlist",
+   "19. öld"
+  ],
+  "leit": "chopin píanó pólland varsjá",
+  "senur": [
+   {
+    "texti": "Guess the composer. Five clues. The third one is wild.",
+    "myndir": []
+   },
+   {
+    "texti": "He wrote almost only for the piano.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "He left his home country at twenty, and never came back.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "After he died, his sister smuggled his heart across the border. In a jar of alcohol.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "His body is in Paris. His heart is inside a pillar, in a church in Warsaw.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "The airport in Warsaw is named after him.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Frédéric Chopin.",
+    "lesid": "Frederick Show-pan.",
+    "svar": "Frédéric Chopin",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/22.webp"
+    ]
+   },
+   {
+    "texti": "He was terrified of being buried alive. And he was only thirty-nine.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/22.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/22.webp"
+    ]
+   }
+  ]
+ },
+ "tonskald-i-sigildri-tonlist/47-en": {
+  "krokur": "Paris, May 1913",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "titill": "Vorblótið",
+  "efni": [
+   "Tónlist",
+   "20. öld"
+  ],
+  "leit": "stravinsky vorblót rite of spring ballett",
+  "hinn": "Igor Stravinsky",
+  "senur": [
+   {
+    "texti": "How was the premiere?",
+    "fra": "G",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/49.webp"
+    ]
+   },
+   {
+    "texti": "They laughed.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "At the jokes?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "It's a ballet.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Then they started yelling.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 5,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "Then they started throwing things.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Over a BALLET?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "The dancers couldn't hear the music.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "So what did you do?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "I walked out.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Of your own premiere?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "The choreographer was standing on a chair, shouting the counts.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "True story. It was The Rite of Spring, and it's one of the most famous scandals in music.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/49.webp"
+    ]
+   },
+   {
+    "texti": "Today it's a classic. And there were people in that theater who hated it before it even started.",
+    "myndir": [
+     "glaerusafn/tonskald-i-sigildri-tonlist/49.webp"
+    ]
+   }
+  ]
+ },
+ "bitlarnir/1-en": {
+  "krokur": "They got rejected",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 6,
+  "titill": "Bítlarnir",
+  "efni": [
+   "Tónlist",
+   "20. öld"
+  ],
+  "leit": "beatles bítlarnir lennon mccartney ringo harrison liverpool",
+  "senur": [
+   {
+    "texti": "Did you know that a record label said no to the Beatles?",
+    "myndir": [
+     "glaerusafn/bitlarnir/3.webp"
+    ]
+   },
+   {
+    "texti": "1962. They play for Decca. The answer: guitar groups are on the way out.",
+    "myndir": [
+     "glaerusafn/bitlarnir/3.webp"
+    ]
+   },
+   {
+    "texti": "Two years later they had the whole top five in America. All five songs.",
+    "myndir": [
+     "glaerusafn/bitlarnir/3.webp"
+    ]
+   },
+   {
+    "texti": "Yesterday came to Paul in a dream. Until he had real words, he called it Scrambled Eggs.",
+    "myndir": [
+     "glaerusafn/bitlarnir/19.webp"
+    ]
+   },
+   {
+    "texti": "They stopped touring in 1966. The fans screamed so loudly that the band couldn't hear itself.",
+    "myndir": [
+     "glaerusafn/bitlarnir/2.webp"
+    ]
+   },
+   {
+    "texti": "In 1969 they played on a roof in London, until the police showed up. It was their last concert.",
+    "myndir": [
+     "glaerusafn/bitlarnir/18.webp",
+     "glaerusafn/bitlarnir/20.webp"
+    ]
+   },
+   {
+    "texti": "And in 2023 they had a new number one. With a little help from a computer, that cleaned up John's old demo tape.",
+    "myndir": [
+     "glaerusafn/bitlarnir/3.webp"
+    ]
+   },
+   {
+    "texti": "Ringo got a Grammy for it. At eighty-four.",
+    "myndir": [
+     "glaerusafn/bitlarnir/21.webp"
+    ]
+   }
+  ]
+ },
+ "eurovision/5-en": {
+  "krokur": "Top 5 Eurovision moments",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 3,
+  "titill": "Eurovision",
+  "efni": [
+   "Tónlist",
+   "20. öld"
+  ],
+  "leit": "eurovision evróvisjón söngvakeppni abba celine dion ísland",
+  "senur": [
+   {
+    "texti": "Did you know that a Eurovision song helped start a revolution? Top five moments.",
+    "myndir": [
+     "glaerusafn/eurovision/18.webp",
+     "glaerusafn/eurovision/7.webp"
+    ]
+   },
+   {
+    "texti": "1956. The very first one. Luxembourg let Switzerland vote for them. And guess who won. Switzerland.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/eurovision/2.webp"
+    ]
+   },
+   {
+    "texti": "1969. Four countries won. At the same time. Nobody had made a rule for a tie.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/eurovision/5.webp"
+    ]
+   },
+   {
+    "texti": "1988. Celine Dion wins, by one point. For Switzerland. She's Canadian.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/eurovision/11.webp"
+    ]
+   },
+   {
+    "texti": "1974. Four people from Sweden sing Waterloo. You know the rest. ABBA.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/eurovision/7.webp"
+    ]
+   },
+   {
+    "texti": "Same year. Portugal shared last place. But weeks later the song was played on the radio, as a secret signal. The army moved, and the dictatorship fell.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "And Iceland? Second place. Twice. We're still waiting.",
+    "myndir": [
+     "glaerusafn/eurovision/14.webp",
+     "glaerusafn/eurovision/16.webp"
+    ]
+   }
+  ]
+ },
+ "matarheimshornid/15-en": {
+  "krokur": "Top 5 foods named after people",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 9,
+  "titill": "Matur sem heitir eftir fólki",
+  "efni": [
+   "Matur"
+  ],
+  "leit": "pizza margherita pavlova wellington stroganoff eggs benedict matur",
+  "senur": [
+   {
+    "texti": "Did you know that your pizza might be named after a queen? Top five foods named after people.",
+    "myndir": [
+     "glaerusafn/matarheimshornid/18.webp",
+     "glaerusafn/matarheimshornid/17.webp"
+    ]
+   },
+   {
+    "texti": "Beef Stroganoff. Named after a super rich family in Russia. The chef got nothing.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/matarheimshornid/11.webp"
+    ]
+   },
+   {
+    "texti": "Beef Wellington. The duke who beat Napoleon at Waterloo. Probably. Nobody can prove it.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/matarheimshornid/23.webp"
+    ]
+   },
+   {
+    "texti": "Eggs Benedict. One story says that it was a guy called Lemuel Benedict, at a hotel in New York, with a terrible hangover.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/matarheimshornid/12.webp"
+    ]
+   },
+   {
+    "texti": "Pavlova. Named after a Russian ballerina. Australia and New Zealand are still fighting about who made it first.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/matur-vin/28.webp"
+    ]
+   },
+   {
+    "texti": "Pizza Margherita. The story goes that it was made for Queen Margherita of Italy, in the colors of the flag. Red, white and green.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/matarheimshornid/17.webp"
+    ]
+   },
+   {
+    "texti": "And the hamburger? That's just a city.",
+    "myndir": [
+     "glaerusafn/matarheimshornid/18.webp"
+    ]
+   }
+  ]
+ },
+ "matarheimshornid/17-en": {
+  "krokur": "The fries war",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 6,
+  "titill": "Franskar kartöflur",
+  "efni": [
+   "Matur"
+  ],
+  "leit": "french fries franskar belgía frakkland kartöflur",
+  "hinn": "Belgium",
+  "senur": [
+   {
+    "texti": "Quick question. Why are they called FRENCH fries?",
+    "fra": "F",
+    "rodd": 9,
+    "myndir": [
+     "glaerusafn/matarheimshornid/19.webp"
+    ]
+   },
+   {
+    "texti": "Because we invented them.",
+    "fra": "G",
+    "rodd": 3
+   },
+   {
+    "texti": "Did you though?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "It's literally in the name.",
+    "fra": "G",
+    "rodd": 3
+   },
+   {
+    "texti": "American soldiers came here in World War One. We spoke French. They got confused.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "We sold them on the bridges of Paris in the seventeen hundreds.",
+    "fra": "G",
+    "rodd": 3
+   },
+   {
+    "texti": "We fried them in the winter, when the river froze and we couldn't fry fish.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Can you prove that?",
+    "fra": "G",
+    "rodd": 3
+   },
+   {
+    "texti": "...",
+    "fra": "F",
+    "rodd": 9,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "We have a museum. For fries.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 3,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "Nobody knows for sure. But many historians think that it was Paris.",
+    "myndir": [
+     "glaerusafn/matarheimshornid/19.webp"
+    ]
+   },
+   {
+    "texti": "The museum is real, though. It's in Bruges.",
+    "myndir": [
+     "glaerusafn/matarheimshornid/19.webp"
+    ]
+   }
+  ]
+ },
+ "ostar/16-en": {
+  "krokur": "Cheese tier list",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 8,
+  "titill": "Ostarnir",
+  "efni": [
+   "Matur"
+  ],
+  "leit": "ostur parmesan roquefort cheddar limburger casu marzu",
+  "senur": [
+   {
+    "texti": "Ranking cheese, from S tier to F. The last one is alive.",
+    "myndir": [
+     "glaerusafn/ostar/4.webp",
+     "glaerusafn/ostar/2.webp"
+    ]
+   },
+   {
+    "texti": "Parmesan. There's a bank in Italy where farmers can use it to get a loan. The bank keeps it in a giant vault.",
+    "myndir": [
+     "glaerusafn/ostar/2.webp"
+    ]
+   },
+   {
+    "texti": "S tier. Edible money.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/ostar/2.webp"
+   },
+   {
+    "texti": "Roquefort. It has to ripen in the caves of one single village in France.",
+    "lesid": "Rock-for. It has to ripen in the caves of one single village in France.",
+    "myndir": [
+     "glaerusafn/ostar/7.webp"
+    ]
+   },
+   {
+    "texti": "A tier. Fancy mold.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/ostar/7.webp"
+   },
+   {
+    "texti": "Cheddar. Named after a village in England. It's really a kind of off-white. The orange is added.",
+    "myndir": [
+     "glaerusafn/ostar/5.webp"
+    ]
+   },
+   {
+    "texti": "B. Living a lie.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/ostar/5.webp"
+   },
+   {
+    "texti": "Limburger. It smells like feet, because it's the same family of bacteria.",
+    "myndir": [
+     "glaerusafn/ostar/12.webp"
+    ]
+   },
+   {
+    "texti": "C. No thank you.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/ostar/12.webp"
+   },
+   {
+    "texti": "Casu marzu, from Sardinia. It's full of living maggots.",
+    "myndir": [
+     "glaerusafn/ostar/18.webp"
+    ]
+   },
+   {
+    "texti": "F. It's illegal to sell. I wonder why.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/ostar/18.webp"
+   },
+   {
+    "texti": "Where would you put brown cheese from Norway?",
+    "myndir": [
+     "glaerusafn/ostar/13.webp"
+    ]
+   }
+  ]
+ },
+ "krydd/13-en": {
+  "krokur": "Guess the food",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 7,
+  "titill": "Súkkulaði",
+  "efni": [
+   "Matur"
+  ],
+  "leit": "chocolate kakó súkkulaði aztekar maya",
+  "senur": [
+   {
+    "texti": "Guess the food. Five clues. You love this one.",
+    "myndir": []
+   },
+   {
+    "texti": "The scientific name means food of the gods.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "It grows on trees. Right on the trunk.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "The Aztecs used it as money.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "For thousands of years people drank it. Bitter, sometimes with chili.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "It's really bad for your dog.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Chocolate.",
+    "svar": "Chocolate",
+    "myndir": [
+     "glaerusafn/krydd/15.webp"
+    ]
+   },
+   {
+    "texti": "That thing is a cocoa pod. And the first real chocolate bar wasn't made until 1847, in England.",
+    "myndir": [
+     "glaerusafn/krydd/15.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/krydd/15.webp"
+    ]
+   }
+  ]
+ },
+ "tiska-og-fraegir-honnudir/5-en": {
+  "krokur": "From orphan to icon",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 7,
+  "titill": "Coco Chanel",
+  "efni": [
+   "Tíska og hönnun",
+   "Konur",
+   "20. öld"
+  ],
+  "leit": "chanel tíska parís ilmvatn",
+  "senur": [
+   {
+    "texti": "Age 11. Her mother dies, and her father leaves her at an orphanage. The nuns teach her to sew.",
+    "aldur": "11",
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+    ]
+   },
+   {
+    "texti": "Age 27. She opens a hat shop in Paris.",
+    "aldur": "27",
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+    ]
+   },
+   {
+    "texti": "Age 37. Chanel Number Five. She picked sample number five, and just kept the name.",
+    "aldur": "37",
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+    ]
+   },
+   {
+    "texti": "Age 43. The little black dress. Before that, black was for funerals.",
+    "aldur": "43",
+    "myndir": []
+   },
+   {
+    "texti": "Age 56. War. She closes the shop. During the occupation she lives at the Ritz, with a German officer. Red flag.",
+    "aldur": "56",
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+    ]
+   },
+   {
+    "texti": "Age 70. Everyone thinks that she's finished. She comes back, and does it all again.",
+    "aldur": "70",
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+    ]
+   },
+   {
+    "texti": "Age 87. She dies, at the Ritz. She had been working the day before.",
+    "aldur": "87",
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+    ]
+   },
+   {
+    "texti": "Fashion genius. Complicated person.",
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+    ]
+   }
+  ]
+ },
+ "tiska-og-fraegir-honnudir/1-en": {
+  "krokur": "Top 5 clothes with wild stories",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 3,
+  "titill": "Föt með furðulega sögu",
+  "efni": [
+   "Tíska og hönnun"
+  ],
+  "leit": "gallabuxur bikiní nælon panamahattur bermúda föt",
+  "senur": [
+   {
+    "texti": "Did you know that the Panama hat isn't from Panama? Top five clothes with wild stories.",
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/5-3.webp",
+     "glaerusafn/tiska-og-fraegir-honnudir/3.webp"
+    ]
+   },
+   {
+    "texti": "The Panama hat. It's from Ecuador. Panama was just where people bought them.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/5-3.webp"
+    ]
+   },
+   {
+    "texti": "Bermuda shorts. British soldiers wore them in the heat. In Bermuda, men still wear them to the office. With a suit jacket.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/5.webp"
+    ]
+   },
+   {
+    "texti": "Nylon stockings. After World War Two there weren't enough. In Pittsburgh, forty thousand people lined up. It turned into a riot.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/4.webp"
+    ]
+   },
+   {
+    "texti": "Jeans. The word comes from Genoa in Italy. And denim? From Nîmes, in France.",
+    "lesid": "Jeans. The word comes from Genoa in Italy. And denim? From Neem, in France.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/3.webp"
+    ]
+   },
+   {
+    "texti": "The bikini. Named after an island where they had tested a nuclear bomb, four days earlier. No model would wear it.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/6.webp"
+    ]
+   },
+   {
+    "texti": "And you just put on a hoodie.",
+    "myndir": [
+     "glaerusafn/tiska-og-fraegir-honnudir/3.webp"
+    ]
+   }
+  ]
+ },
+ "honnunarsagan/15-en": {
+  "krokur": "Guess the brand",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 9,
+  "titill": "IKEA",
+  "efni": [
+   "Tíska og hönnun",
+   "20. öld"
+  ],
+  "leit": "ikea svíþjóð húsgögn kamprad",
+  "senur": [
+   {
+    "texti": "Guess the brand. Five clues. You've been there.",
+    "myndir": []
+   },
+   {
+    "texti": "The founder was seventeen when he started it.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "The name is his initials, plus the farm and the village he grew up in.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "He was dyslexic, so the products got names instead of numbers.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "They sell around a billion meatballs a year.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "You've had a fight with someone while building their stuff.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "IKEA.",
+    "svar": "IKEA",
+    "myndir": [
+     "glaerusafn/honnunarsagan/17.webp"
+    ]
+   },
+   {
+    "texti": "Ingvar Kamprad, from the farm Elmtaryd, near the village Agunnaryd. That's I, K, E, A.",
+    "myndir": [
+     "glaerusafn/honnunarsagan/17-2.webp",
+     "glaerusafn/honnunarsagan/17-3.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/honnunarsagan/17.webp"
+    ]
+   }
+  ]
+ },
+ "erlendur-arkitektur/16-en": {
+  "krokur": "Still not finished",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 9,
+  "titill": "Antoni Gaudí",
+  "efni": [
+   "Borgir og mannvirki",
+   "Tíska og hönnun"
+  ],
+  "leit": "gaudi sagrada familia barcelona spánn kirkja",
+  "senur": [
+   {
+    "texti": "Age 25. Gaudí finishes school. His teacher supposedly says: this is either a genius, or a madman.",
+    "lesid": "Age 25. Gow-dee finishes school. His teacher supposedly says: this is either a genius, or a madman.",
+    "aldur": "25",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/17.webp"
+    ]
+   },
+   {
+    "texti": "Age 31. He takes over a church in Barcelona. The Sagrada Família.",
+    "aldur": "31",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/18.webp"
+    ]
+   },
+   {
+    "texti": "Age 60. He has finished his last private house. From now on it's only the church. Someone asks why it takes so long. My client is not in a hurry, he says. He means God.",
+    "aldur": "60",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/19.webp"
+    ]
+   },
+   {
+    "texti": "Age 73. He's hit by a tram. His clothes are so worn that people think he's a beggar. He dies three days later.",
+    "aldur": "73",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/17.webp"
+    ]
+   },
+   {
+    "texti": "Then came a civil war. His plans were burned, and his models were smashed. They kept building.",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/18.webp"
+    ]
+   },
+   {
+    "texti": "June 10th, 2026. Exactly a hundred years after his death, the Pope blesses the last big tower.",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/18.webp"
+    ]
+   },
+   {
+    "texti": "It's now the tallest church in the world. And they're still not done.",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/18.webp"
+    ]
+   }
+  ]
+ },
+ "erlendur-arkitektur/40-en": {
+  "krokur": "Sydney, 1957",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 10,
+  "titill": "Óperuhúsið í Sydney",
+  "efni": [
+   "Borgir og mannvirki",
+   "Tíska og hönnun",
+   "20. öld"
+  ],
+  "leit": "sydney ópera utzon ástralía danmörk",
+  "hinn": "Sydney",
+  "senur": [
+   {
+    "texti": "Congratulations! You won the competition!",
+    "fra": "F",
+    "rodd": 3,
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/42.webp"
+    ]
+   },
+   {
+    "texti": "Me? I've never even been to Australia.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "One of the judges found your drawing in the reject pile.",
+    "fra": "F",
+    "rodd": 3
+   },
+   {
+    "texti": "So. How much will it cost?",
+    "fra": "F",
+    "rodd": 3
+   },
+   {
+    "texti": "Seven million.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Perfect. How long?",
+    "fra": "F",
+    "rodd": 3
+   },
+   {
+    "texti": "Six years.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "It's been nine years.",
+    "fra": "F",
+    "rodd": 3,
+    "timi": "1966"
+   },
+   {
+    "texti": "It's a very difficult roof.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "We stopped paying you.",
+    "fra": "F",
+    "rodd": 3
+   },
+   {
+    "texti": "I quit.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "It's done! The Queen is here!",
+    "fra": "F",
+    "rodd": 3,
+    "timi": "1973"
+   },
+   {
+    "texti": "How much was it?",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "102 million.",
+    "fra": "F",
+    "rodd": 3
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 9,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "True story. Ten years late, and fourteen times over budget.",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/42.webp"
+    ]
+   },
+   {
+    "texti": "The architect was Jørn Utzon, from Denmark. He never came back to see it finished.",
+    "lesid": "The architect was Yurn Oot-zon, from Denmark. He never came back to see it finished.",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/41.webp"
+    ]
+   },
+   {
+    "texti": "Today, nobody can imagine Sydney without it.",
+    "myndir": [
+     "glaerusafn/erlendur-arkitektur/42.webp"
+    ]
+   }
+  ]
+ },
+ "william-shakespeare/10-en": {
+  "krokur": "Guess the play",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 1,
+  "titill": "Rómeó og Júlía",
+  "efni": [
+   "Bókmenntir"
+  ],
+  "leit": "shakespeare romeo juliet verona leikrit",
+  "senur": [
+   {
+    "texti": "Guess the play. Five clues. By William Shakespeare.",
+    "myndir": []
+   },
+   {
+    "texti": "He tells you how it ends in the very first speech.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/william-shakespeare/2.webp"
+    ]
+   },
+   {
+    "texti": "The whole thing takes less than a week.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "She's thirteen.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "The plan was that a letter would explain everything. The letter never arrived.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "Two families. One balcony.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Romeo and Juliet.",
+    "svar": "Romeo and Juliet",
+    "myndir": [
+     "glaerusafn/william-shakespeare/12.webp"
+    ]
+   },
+   {
+    "texti": "That's the balcony in Verona. It was added in the twentieth century, for tourists.",
+    "myndir": [
+     "glaerusafn/william-shakespeare/12.webp"
+    ]
+   },
+   {
+    "texti": "And the word balcony isn't even in the play. How many clues did you need?",
+    "myndir": [
+     "glaerusafn/william-shakespeare/12.webp"
+    ]
+   }
+  ]
+ },
+ "aevintyri-grimm-braedra/4-en": {
+  "krokur": "How dark are the originals?",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 6,
+  "titill": "Grimms-ævintýri",
+  "efni": [
+   "Bókmenntir",
+   "19. öld"
+  ],
+  "leit": "grimm ævintýri öskubuska mjallhvít hans og gréta rauðhetta þyrnirós gullgæsin",
+  "senur": [
+   {
+    "texti": "Ranking Grimm fairy tales by how dark they are. S is the darkest.",
+    "myndir": [
+     "glaerusafn/aevintyri-grimm-braedra/2.webp",
+     "glaerusafn/aevintyri-grimm-braedra/6.webp"
+    ]
+   },
+   {
+    "texti": "Snow White. The evil queen has to dance in red-hot iron shoes, until she drops dead.",
+    "myndir": [
+     "glaerusafn/aevintyri-grimm-braedra/2.webp"
+    ]
+   },
+   {
+    "texti": "S tier. At the wedding.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/aevintyri-grimm-braedra/2.webp"
+   },
+   {
+    "texti": "Hansel and Gretel. Their own parents leave them in the forest. Then Gretel pushes the witch into the oven.",
+    "myndir": [
+     "glaerusafn/aevintyri-grimm-braedra/6.webp"
+    ]
+   },
+   {
+    "texti": "A tier. Good for Gretel.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/aevintyri-grimm-braedra/6.webp"
+   },
+   {
+    "texti": "Little Red Riding Hood. A hunter cuts her out of the wolf, alive. Then they fill him with rocks.",
+    "myndir": [
+     "glaerusafn/aevintyri-grimm-braedra/9.webp"
+    ]
+   },
+   {
+    "texti": "B. Weirdly happy ending.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/aevintyri-grimm-braedra/9.webp"
+   },
+   {
+    "texti": "Sleeping Beauty. Lots of princes tried to get to her before the right one did. They got stuck in the thorns, and died.",
+    "myndir": [
+     "glaerusafn/aevintyri-grimm-braedra/11.webp"
+    ]
+   },
+   {
+    "texti": "C. For bad timing.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/aevintyri-grimm-braedra/11.webp"
+   },
+   {
+    "texti": "The Golden Goose. Everyone who touches it gets stuck. That's it. That's the story.",
+    "myndir": [
+     "glaerusafn/aevintyri-grimm-braedra/13.webp"
+    ]
+   },
+   {
+    "texti": "F. Zero darkness.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/aevintyri-grimm-braedra/13.webp"
+   },
+   {
+    "texti": "Oh, and Cinderella? The stepsisters cut pieces off their own feet, to fit the shoe. Sleep well.",
+    "myndir": [
+     "glaerusafn/aevintyri-grimm-braedra/2.webp"
+    ]
+   }
+  ]
+ },
+ "h-c-andersen/0-en": {
+  "krokur": "June 1857",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "titill": "Andersen og Dickens",
+  "efni": [
+   "Bókmenntir",
+   "19. öld"
+  ],
+  "leit": "hc andersen charles dickens gestur danmörk",
+  "hinn": "Charles Dickens",
+  "senur": [
+   {
+    "texti": "Hello! I'm here!",
+    "fra": "G",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/h-c-andersen/2.webp"
+    ]
+   },
+   {
+    "texti": "Hans! Welcome. Two weeks, right?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "At most!",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "In Denmark, one of the sons shaves the guest.",
+    "fra": "G",
+    "rodd": 5,
+    "timi": "The next morning"
+   },
+   {
+    "texti": "Excuse me?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Why are you lying on my lawn?",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "Week 2"
+   },
+   {
+    "texti": "I got a bad review.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Are you crying?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 5,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "So. When is your train?",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "Week 3"
+   },
+   {
+    "texti": "What train?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "I will miss you!",
+    "fra": "G",
+    "rodd": 5,
+    "timi": "Week 5"
+   },
+   {
+    "texti": "Bye.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "True story. Afterwards Dickens put up a note. Hans Andersen slept in this room for five weeks, which seemed to the family ages.",
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/29.webp"
+    ]
+   },
+   {
+    "texti": "And Andersen? He wrote The Little Mermaid, and The Ugly Duckling. And he never understood why Dickens stopped writing back.",
+    "myndir": [
+     "glaerusafn/h-c-andersen/5.webp",
+     "glaerusafn/h-c-andersen/7.webp"
+    ]
+   }
+  ]
+ },
+ "kvikmyndasagan-til-1940/2-en": {
+  "krokur": "Top 5 wild early film stories",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 10,
+  "titill": "Fyrstu kvikmyndirnar",
+  "efni": [
+   "Kvikmyndir",
+   "20. öld"
+  ],
+  "leit": "kvikmynd bíó le prince méliès keaton harold lloyd edison",
+  "senur": [
+   {
+    "texti": "Did you know that the man who made the first film got on a train, and was never seen again? Top five.",
+    "myndir": [
+     "glaerusafn/kvikmyndasagan-til-1940/4.webp"
+    ]
+   },
+   {
+    "texti": "The first film studio, 1893. Edison's people built it on wheels, so that they could turn it to follow the sun.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/kvikmyndasagan-til-1940/3.webp"
+    ]
+   },
+   {
+    "texti": "A Trip to the Moon, 1902. It was made by a magician. Georges Méliès.",
+    "lesid": "A Trip to the Moon, 1902. It was made by a magician. George Mell-yes.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/kvikmyndasagan-til-1940/4.webp"
+    ]
+   },
+   {
+    "texti": "Harold Lloyd, hanging from a clock. He was missing two fingers on his right hand.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/kvikmyndasagan-til-1940/7.webp"
+    ]
+   },
+   {
+    "texti": "Buster Keaton. He crashed a real train into a real river, for one single shot. No second take.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/kvikmyndasagan-til-1940/7-2.webp"
+    ]
+   },
+   {
+    "texti": "Louis Le Prince. In 1888 he filmed his family in a garden. It's two seconds long. Two years later he got on a train to Paris, and vanished.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "Nobody ever found out what happened.",
+    "myndir": [
+     "glaerusafn/kvikmyndasagan-til-1940/4.webp"
+    ]
+   }
+  ]
+ },
+ "kvikmyndasagan-til-1940/6-en": {
+  "krokur": "Guess the movie star",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 6,
+  "titill": "Charlie Chaplin",
+  "efni": [
+   "Kvikmyndir",
+   "20. öld"
+  ],
+  "leit": "chaplin þöglar myndir flækingurinn",
+  "senur": [
+   {
+    "texti": "Guess the movie star. Five clues.",
+    "myndir": []
+   },
+   {
+    "texti": "He grew up so poor in London that he was sent to a workhouse, at seven.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "He was born four days before Hitler. Then he made a movie making fun of him.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "America wouldn't let him back in. Twenty years later he returned for an Oscar, and they clapped for twelve minutes.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "After he died, two men stole his coffin, and asked for money.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "Little mustache. Big shoes. Never said a word.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Charlie Chaplin.",
+    "svar": "Charlie Chaplin",
+    "myndir": [
+     "glaerusafn/kvikmyndasagan-til-1940/8.webp"
+    ]
+   },
+   {
+    "texti": "They found the coffin in a cornfield. This time they buried it under concrete.",
+    "myndir": [
+     "glaerusafn/kvikmyndasagan-til-1940/8.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/kvikmyndasagan-til-1940/8.webp"
     ]
    }
   ]

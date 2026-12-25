@@ -203,11 +203,11 @@ function synaLeit() {
   p.querySelectorAll("[data-sk=efni]").forEach((b) => { const a = valin.includes(b.dataset.e); b.setAttribute("aria-pressed", a); b.disabled = !a && !leita(skra, leitord, [...valin, b.dataset.e]).length; });
   p.querySelector(".skfjoldi").textContent = fannst.length ? (fannst.length === 1 ? "1 myndband" : `${fannst.length} myndbönd`) : "Ekkert fannst. Prófaðu annað orð eða færri hnappa.";
   // „Guess who“ segir ekki hver það er nema leitað hafi verið að nafninu
-  p.querySelector(".sknet").innerHTML = fannst.map((x) => { const fela = x.format === "gettu" && !nafngreint; return `<button data-sk="horfa" data-k="${h(x.k)}">${fela ? '<i class="L">?</i>' : `<img src="${h(myndaslod(x.mynd))}" alt="" loading="lazy" decoding="async" style="object-position:${Math.max(0, midjur[x.mynd] ?? 50)}% 25%">`}<span><b>${fela ? "Guess who?" : h(x.nafn.replace("Áhrifamestu bækurnar, topp 5: ", "Bækur: "))}</b><small>${h(fela ? "Fimm vísbendingar" : x.krokur)}</small></span></button>`; }).join("");
+  p.querySelector(".sknet").innerHTML = fannst.map((x) => { const fela = x.format === "gettu" && !nafngreint; return `<button data-sk="horfa" data-k="${h(x.k)}">${fela ? '<i class="L">?</i>' : `<img src="${h(myndaslod(x.mynd))}" alt="" loading="lazy" decoding="async" style="object-position:${Math.max(0, midjur[x.mynd] ?? 50)}% 25%">`}<span><b>${fela ? h(x.krokur.replace(/^(Guess who).*/, "$1?")) : h(x.nafn.replace("Áhrifamestu bækurnar, topp 5: ", "Bækur: "))}</b><small>${h(fela ? "Fimm vísbendingar" : x.krokur)}</small></span></button>`; }).join("");
 }
 function horfa(k) {
   const l = fannst.map((x) => x.k), i = l.indexOf(k), eitt = fannst[i], ord = leitord.trim(), allt = !ord && !valin.length, einn = allt ? [k] : [...l.slice(i), ...l.slice(0, i)];
-  leitnafn = [...valin, ...(ord ? [new Set(fannst.map((x) => x.nafn)).size === 1 ? eitt.nafn : ord] : [])].join(", ") || (eitt.format === "gettu" ? "Guess who?" : eitt.nafn); lokaLeit(false); flokkur = "leit"; nyr(); leitrod = einn; leitfjoldi = einn.length; merkjaFlokk(); hljod("spil"); teikna();
+  leitnafn = [...valin, ...(ord ? [new Set(fannst.map((x) => x.nafn)).size === 1 ? eitt.nafn : ord] : [])].join(", ") || (eitt.format === "gettu" ? eitt.krokur.replace(/^(Guess who).*/, "$1?") : eitt.nafn); lokaLeit(false); flokkur = "leit"; nyr(); leitrod = einn; leitfjoldi = einn.length; merkjaFlokk(); hljod("spil"); teikna();
 }
 const merkjaFlokk = () => rot.querySelectorAll(".skflokkar button").forEach((x) => { const leit = x.dataset.sk === "leit", a = leit ? flokkur === "leit" : x.dataset.skfl === flokkur; x.setAttribute("aria-pressed", a); if (leit) x.querySelector("span").textContent = a ? leitnafn : "Leita"; if (a) x.scrollIntoView({ block: "nearest", inline: "center" }); });
 
