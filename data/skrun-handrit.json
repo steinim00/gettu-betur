@@ -1627,7 +1627,7 @@
     "rodd": 7
    },
    {
-    "texti": "I'm sending 130 ships.",
+    "texti": "I'm sending 140 ships.",
     "fra": "F",
     "rodd": 9,
     "timi": "1588"
@@ -5199,7 +5199,7 @@
     "tierMynd": "glaerusafn/spendyr-ii-randyr/17.webp"
    },
    {
-    "texti": "And the cheetah? Fastest on land. But scientists don't even count it as a big cat.",
+    "texti": "And the cheetah? Fastest on land. But scientists usually don't even count it as a big cat.",
     "myndir": [
      "glaerusafn/spendyr-ii-randyr/20.webp"
     ]
@@ -5220,7 +5220,7 @@
   "taktur": false,
   "senur": [
    {
-    "texti": "Did you know that Titanic got six ice warnings, on the same day it hit the iceberg?",
+    "texti": "Did you know that Titanic got seven ice warnings before it hit the iceberg?",
     "myndir": [
      "glaerusafn/fraeg-skip/18.webp",
      "glaerusafn/islensk-landafraedi-iii-austfirdingafjordungur/45.webp"
@@ -6422,8 +6422,8 @@
     "myndir": []
    },
    {
-    "texti": "Age 70. He makes The Great Wave. Yes, at seventy.",
-    "aldur": "70",
+    "texti": "Age 71. He makes The Great Wave. Yes, at seventy-one.",
+    "aldur": "71",
     "myndir": [
      "glaerusafn/erlendir-myndlistamenn/47.webp"
     ]
@@ -7845,7 +7845,7 @@
     ]
    },
    {
-    "texti": "The first film studio, 1893. Edison's people built it on wheels, so that they could turn it to follow the sun.",
+    "texti": "The first film studio, 1893. Edison's people built it on a turntable, so that they could turn it to follow the sun.",
     "nr": 5,
     "myndir": [
      "glaerusafn/kvikmyndasagan-til-1940/3.webp"
@@ -8217,6 +8217,1653 @@
     "rodd": 7,
     "svip": "hlaer",
     "lesid": "I have chills."
+   }
+  ]
+ },
+ "keisarar-romar/13-en": {
+  "krokur": "Roman emperor tier list",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 9,
+  "titill": "Keisarar Rómar",
+  "efni": [
+   "Mannkynssaga",
+   "Leiðtogar",
+   "Fornöld"
+  ],
+  "leit": "róm rómaveldi trajanus hadríanus kládíus kalígúla neró keisari",
+  "senur": [
+   {
+    "texti": "Ranking Roman emperors, from S tier to F. Somebody made a horse famous.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/10.webp",
+     "glaerusafn/keisarar-romar/8.webp"
+    ]
+   },
+   {
+    "texti": "Trajan. Under him, the empire was bigger than ever.",
+    "lesid": "Tray-jan. Under him, the empire was bigger than ever.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/15.webp"
+    ]
+   },
+   {
+    "texti": "S tier. The Senate used to wish new emperors: may you be better than {Trajan|Tray-jan}.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/keisarar-romar/15.webp"
+   },
+   {
+    "texti": "Hadrian. He built a wall across Britain. A hundred and seventeen kilometers of it.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/16.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-ii/3.webp"
+    ]
+   },
+   {
+    "texti": "A tier. Respectfully told the north: no.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/keisarar-romar/16.webp"
+   },
+   {
+    "texti": "Claudius. The story goes that guards found him hiding behind a curtain, and made him emperor on the spot.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/9.webp"
+    ]
+   },
+   {
+    "texti": "B. He did a good job. Then someone poisoned him.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/keisarar-romar/9.webp"
+   },
+   {
+    "texti": "Caligula. People say that he wanted to give his horse one of the top jobs in Rome.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/8.webp"
+    ]
+   },
+   {
+    "texti": "C. It probably never happened. But the horse had a marble stable.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/keisarar-romar/8.webp"
+   },
+   {
+    "texti": "Nero. He had his own mother killed, and thought that he was a great singer.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/10.webp"
+    ]
+   },
+   {
+    "texti": "F. For Family.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/keisarar-romar/10.webp"
+   },
+   {
+    "texti": "Who's your number one?",
+    "myndir": [
+     "glaerusafn/keisarar-romar/17.webp"
+    ]
+   }
+  ]
+ },
+ "merkileg-artol-i-mannkynssogunni-i/14-en": {
+  "krokur": "One wrong turn",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 6,
+  "titill": "Sarajevó 1914",
+  "efni": [
+   "Mannkynssaga",
+   "20. öld"
+  ],
+  "leit": "franz ferdinand sarajevo princip fyrri heimsstyrjöldin wwi morð bosnía",
+  "senur": [
+   {
+    "texti": "Did you know that a wrong turn helped start World War One?",
+    "myndir": [
+     "glaerusafn/borgir-evropa/63-2.webp",
+     "glaerusafn/strid-atok/33.webp"
+    ]
+   },
+   {
+    "texti": "June 28th, 1914. Archduke Franz Ferdinand is visiting Sarajevo. Six guys are waiting to kill him.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/63.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/38.webp"
+    ]
+   },
+   {
+    "texti": "One of them throws a bomb. It bounces off the car, and blows up under the next one.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/63-2.webp"
+    ]
+   },
+   {
+    "texti": "He swallows poison, and jumps into the river. The poison is too old. The river is ankle deep.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/63-2.webp"
+    ]
+   },
+   {
+    "texti": "The archduke is fine. Later he wants to visit the wounded in the hospital. But nobody tells the driver about the new route.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/38.webp"
+    ]
+   },
+   {
+    "texti": "So the driver turns onto the wrong street. He stops. Right in front of Gavrilo Princip. Nineteen years old. With a gun.",
+    "lesid": "So the driver turns onto the wrong street. He stops. Right in front of Gav-reelo Prin-tsip. Nineteen years old. With a gun.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/63-2.webp"
+    ]
+   },
+   {
+    "texti": "Two shots. One month later, Europe is at war.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/55.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/16.webp"
+    ]
+   },
+   {
+    "texti": "Millions of people died. So yeah. Always check the route.",
+    "myndir": [
+     "glaerusafn/strid-atok/33.webp"
+    ]
+   }
+  ]
+ },
+ "leidtogar-sovetrikjanna/4-en": {
+  "krokur": "October 1962",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 10,
+  "titill": "Kúbudeilan",
+  "efni": [
+   "Mannkynssaga",
+   "Leiðtogar",
+   "20. öld"
+  ],
+  "leit": "cuban missile crisis kúbudeilan kennedy krútsjov kjarnorka kalda stríðið sovétríkin",
+  "hinn": "Nikita Khrushchev",
+  "senur": [
+   {
+    "texti": "What's in Cuba?",
+    "fra": "G",
+    "rodd": 6,
+    "timi": "Oct 16",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/21.webp"
+    ]
+   },
+   {
+    "texti": "Nothing.",
+    "fra": "F",
+    "rodd": 9,
+    "myndir": [
+     "glaerusafn/leidtogar-sovetrikjanna/6.webp"
+    ]
+   },
+   {
+    "texti": "We have photos. From a spy plane.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "...",
+    "fra": "F",
+    "rodd": 9,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "What do YOU have in Turkey?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 6,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "I'm putting ships around Cuba.",
+    "fra": "G",
+    "rodd": 6,
+    "timi": "Oct 22"
+   },
+   {
+    "texti": "That's a blockade!",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "It's a \"quarantine\".",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "That's just a blockade with a different name.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Take the missiles home.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Promise that you won't invade Cuba. And get yours out of Turkey.",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "Oct 27"
+   },
+   {
+    "texti": "Deal. But don't tell anyone about Turkey.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Deal.",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "Oct 28"
+   },
+   {
+    "texti": "Next time, let's just talk.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "We don't have a phone line.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "True story. Thirteen days, and the closest we ever came to nuclear war.",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/21.webp",
+     "glaerusafn/leidtogar-sovetrikjanna/6.webp"
+    ]
+   },
+   {
+    "texti": "On one Soviet submarine, two of three officers wanted to fire a nuclear torpedo. The third one, Vasily Arkhipov, said no.",
+    "lesid": "On one Soviet submarine, two of three officers wanted to fire a nuclear torpedo. The third one, Va-seely Ar-kee-pov, said no.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/65.webp"
+    ]
+   },
+   {
+    "texti": "The next year they set up a direct line between Washington and Moscow. It wasn't a red phone. It was basically texting.",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/21.webp",
+     "glaerusafn/leidtogar-sovetrikjanna/6.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/23-en": {
+  "krokur": "Top 5 weirdest wars",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 3,
+  "titill": "Skrítnustu stríðin",
+  "efni": [
+   "Mannkynssaga",
+   "Súrt og sykurlaust"
+  ],
+  "leit": "stríð fótboltastríðið kökustríðið emúastríðið zanzibar jenkins eyra ástralía el salvador hondúras mexíkó",
+  "senur": [
+   {
+    "texti": "Did you know that Australia lost a war against birds? Top five weirdest wars.",
+    "myndir": [
+     "glaerusafn/fuglar-i-heimsfuglar/3-3.webp",
+     "glaerusafn/stormot-i-knattspyrnu/12.webp"
+    ]
+   },
+   {
+    "texti": "The Football War, 1969. El Salvador and Honduras were already angry at each other. Then they met in the World Cup qualifiers. Riots, and then four days of real war.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/stormot-i-knattspyrnu/12.webp"
+    ]
+   },
+   {
+    "texti": "The Pastry War, 1838. A French baker in Mexico wanted money for his wrecked shop. France sent the navy.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/lond-eftir-staerd/15.webp"
+    ]
+   },
+   {
+    "texti": "The War of Jenkins' Ear, 1739. Britain against Spain. Eight years earlier, a captain said that the Spanish had cut his ear off.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/fraeg-skip/10.webp"
+    ]
+   },
+   {
+    "texti": "Britain against Zanzibar, 1896. It lasted about forty minutes. The shortest war in history.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/12.webp"
+    ]
+   },
+   {
+    "texti": "The Emu War, 1932. Australia sent soldiers with machine guns after twenty thousand emus. The emus split up, and ran. The soldiers gave up.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/fuglar-i-heimsfuglar/3-3.webp"
+    ]
+   },
+   {
+    "texti": "Emus, one. Humans, zero.",
+    "myndir": [
+     "glaerusafn/fuglar-i-heimsfuglar/3-3.webp"
+    ]
+   }
+  ]
+ },
+ "merkileg-artol-i-mannkynssogunni-i/1-en": {
+  "krokur": "Blame the royal family",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 1,
+  "titill": "Maraþon",
+  "efni": [
+   "Mannkynssaga",
+   "Fornöld"
+  ],
+  "leit": "maraþon marathon hlaup persar aþena sparta ólympíuleikar feidippídes 42 km",
+  "senur": [
+   {
+    "texti": "Did you know that a marathon is 42 kilometers because of the British royal family?",
+    "myndir": [
+     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/15.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/3.webp"
+    ]
+   },
+   {
+    "texti": "490 BC. The Persians attack Greece. Athens beats them, at a place called Marathon.",
+    "myndir": [
+     "glaerusafn/strid-atok/2.webp"
+    ]
+   },
+   {
+    "texti": "The legend: a man runs all the way to Athens, says \"we won\", and drops dead.",
+    "myndir": [
+     "glaerusafn/forn-menningarsamfelog/10.webp"
+    ]
+   },
+   {
+    "texti": "But the oldest source doesn't mention that. It says that he ran to Sparta, before the battle, to ask for help. 240 kilometers.",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/10.webp"
+    ]
+   },
+   {
+    "texti": "And the Spartans said: sorry, we have to wait for the full moon.",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/11.webp"
+    ]
+   },
+   {
+    "texti": "In 1896 the first modern Olympics had a marathon. About 40 kilometers. A Greek water carrier won.",
+    "myndir": [
+     "glaerusafn/svipmyndir-af-sumar-olympium/5.webp"
+    ]
+   },
+   {
+    "texti": "Then London, 1908. They started at Windsor Castle, and finished right in front of the royal box. 42.195 kilometers. And it stuck.",
+    "lesid": "Then London, 1908. They started at Windsor Castle, and finished right in front of the royal box. Forty-two point one nine five kilometers. And it stuck.",
+    "myndir": [
+     "glaerusafn/svipmyndir-af-sumar-olympium/12.webp",
+     "glaerusafn/mannvirki-ii/9.webp"
+    ]
+   },
+   {
+    "texti": "So when your legs give up at 41, you know who to call.",
+    "myndir": [
+     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/15.webp"
+    ]
+   }
+  ]
+ },
+ "strid-atok/14-en": {
+  "krokur": "Spring 1453",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 5,
+  "titill": "Fall Konstantínópel",
+  "efni": [
+   "Mannkynssaga",
+   "Leiðtogar",
+   "Miðaldir"
+  ],
+  "leit": "konstantínópel istanbúl mehmed ottómanar tyrkir býsans austrómverska umsátur 1453",
+  "hinn": "Mehmed II",
+  "senur": [
+   {
+    "texti": "Hi. I would like your city.",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "April 1453",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/23.webp"
+    ]
+   },
+   {
+    "texti": "No. We have the best walls in the world.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "I have the biggest cannon in the world.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 9,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "You still can't get your ships in. There's a giant chain across the harbor.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "I saw that.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Look at the hill.",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "April 22"
+   },
+   {
+    "texti": "What about the hill?",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Why are there SHIPS on the hill?",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Logs. And a lot of grease.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "That's cheating.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "I'm 21, by the way.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "We're in.",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "May 29",
+    "myndir": [
+     "glaerusafn/strid-atok/16.webp"
+    ]
+   },
+   {
+    "texti": "True story. He rolled his ships over land, and took Constantinople after 53 days.",
+    "myndir": [
+     "glaerusafn/strid-atok/16.webp",
+     "glaerusafn/fraegir-hershofdingjar/23.webp"
+    ]
+   },
+   {
+    "texti": "It was the end of the last piece of the Roman Empire.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/6.webp"
+    ]
+   },
+   {
+    "texti": "And today the city is called Istanbul.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/3.webp",
+     "glaerusafn/borgir-evropa/3-2.webp"
+    ]
+   }
+  ]
+ },
+ "kongar-keisarar-faroar-til-1000-i/15-en": {
+  "krokur": "Not even Egyptian",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 7,
+  "titill": "Kleópatra",
+  "efni": [
+   "Mannkynssaga",
+   "Leiðtogar",
+   "Konur",
+   "Fornöld"
+  ],
+  "leit": "cleopatra kleópatra egyptaland sesar markús antoníus róm faraó drottning",
+  "senur": [
+   {
+    "texti": "Age 18. Cleopatra becomes queen of Egypt. Together with her little brother.",
+    "aldur": "18",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    ]
+   },
+   {
+    "texti": "Age 21. The brother kicks her out. So she gets herself smuggled into the palace, to meet Julius Caesar. In a sack. Not a carpet.",
+    "aldur": "21",
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp"
+    ]
+   },
+   {
+    "texti": "Age 22. She and Caesar have a son. The brother has drowned in the Nile.",
+    "aldur": "22",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    ]
+   },
+   {
+    "texti": "Age 28. New guy. Mark Antony. They have three kids.",
+    "aldur": "28",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    ]
+   },
+   {
+    "texti": "Age 38. They lose a huge sea battle against Rome.",
+    "aldur": "38",
+    "myndir": [
+     "glaerusafn/keisarar-romar/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 39. She dies. The story says that it was a snake. But nobody knows.",
+    "aldur": "39",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    ]
+   },
+   {
+    "texti": "And she wasn't really Egyptian. Her family was Greek, for almost three hundred years. She's the only one of them known to have learned the language.",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/12.webp",
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    ]
+   },
+   {
+    "texti": "Oh, and she lived closer to the Moon landing than to the building of the Great Pyramid. Think about that.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/28-2.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/22.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/40-en": {
+  "krokur": "Top 5 history lies",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 6,
+  "titill": "Mýtur í mannkynssögunni",
+  "efni": [
+   "Mannkynssaga"
+  ],
+  "leit": "mýta kínamúrinn víkingar hyrndir hjálmar newton epli marie antoinette kökur neró fiðla",
+  "senur": [
+   {
+    "texti": "Did you know that Marie Antoinette never said \"let them eat cake\"? Top five history lies.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp"
+    ]
+   },
+   {
+    "texti": "Vikings had horns on their helmets. There's no evidence for that. The look comes from the eighteen hundreds, and Wagner's operas made it famous.",
+    "lesid": "Vikings had horns on their helmets. There's no evidence for that. The look comes from the eighteen hundreds, and Vahgner's operas made it famous.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/strid-atok/9.webp"
+    ]
+   },
+   {
+    "texti": "An apple hit Newton on the head. He did tell people that he saw one fall. But the head part is made up.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/51.webp"
+    ]
+   },
+   {
+    "texti": "Let them eat cake. That line was written down when Marie Antoinette was nine years old, and had never even been to France.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp"
+    ]
+   },
+   {
+    "texti": "Nero played the fiddle while Rome burned. The fiddle hadn't been invented. And he may not even have been in the city.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/keisarar-romar/10.webp"
+    ]
+   },
+   {
+    "texti": "You can see the Great Wall of China from the Moon. You can't. China's first astronaut couldn't even see it from orbit.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/42.webp"
+    ]
+   },
+   {
+    "texti": "And who told you all of this? Exactly. School.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/42.webp"
+    ]
+   }
+  ]
+ },
+ "merkileg-artol-i-mannkynssogunni-ii/8-en": {
+  "krokur": "Guess the disaster",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 10,
+  "titill": "Bruninn mikli í London",
+  "efni": [
+   "Mannkynssaga",
+   "Skip og hamfarir",
+   "1500–1800"
+  ],
+  "leit": "great fire of london bruninn 1666 pepys pudding lane st paul's",
+  "senur": [
+   {
+    "texti": "Guess the disaster. Five clues.",
+    "myndir": []
+   },
+   {
+    "texti": "It started in a bakery, in the middle of the night.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "The mayor took one look, said that a woman could pee it out, and left.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "One man buried his cheese in the garden, to save it.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "It went on for four days, and took more than thirteen thousand houses.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "After it, Saint Paul's Cathedral had to be built all over again.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "The Great Fire of London.",
+    "svar": "The Great Fire of London",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-ii/9.webp"
+    ]
+   },
+   {
+    "texti": "1666. The bakery was on a street called Pudding Lane. And the cheese guy was Samuel Pepys. It was Parmesan. He wrote it all down in his diary.",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-ii/9.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": []
+   }
+  ]
+ },
+ "kongar-keisarar-faroar-til-1000-i/12-en": {
+  "krokur": "Scared of dying",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 9,
+  "titill": "Fyrsti keisari Kína",
+  "efni": [
+   "Mannkynssaga",
+   "Leiðtogar",
+   "Fornöld"
+  ],
+  "leit": "qin shi huang kína terracotta leirher keisari kínamúrinn",
+  "senur": [
+   {
+    "texti": "Did you know that the first emperor of China was so afraid of dying, that it may have killed him?",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14.webp",
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14-2.webp"
+    ]
+   },
+   {
+    "texti": "He became king at thirteen. By 221 BC he had beaten every other kingdom, and invented a new title. Emperor.",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14.webp"
+    ]
+   },
+   {
+    "texti": "He connected the old walls in the north, into one Great Wall.",
+    "myndir": [
+     "glaerusafn/forn-menningarsamfelog/14.webp",
+     "glaerusafn/mannvirki-i/27.webp"
+    ]
+   },
+   {
+    "texti": "But he wanted to live forever. So he sent out ships, with hundreds of young people, to find a magic potion. They never came back.",
+    "myndir": [
+     "glaerusafn/landkonnudir/5.webp"
+    ]
+   },
+   {
+    "texti": "He also took special medicine. One theory is that it had mercury in it. That's poison.",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14.webp"
+    ]
+   },
+   {
+    "texti": "He died on a trip. His people kept it secret, and put carts of rotten fish around him. So that nobody would notice the smell.",
+    "myndir": [
+     "glaerusafn/borgir-asiu/12.webp"
+    ]
+   },
+   {
+    "texti": "He was buried with an army of over eight thousand clay soldiers. Farmers found it in 1974.",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14-2.webp"
+    ]
+   },
+   {
+    "texti": "His actual tomb? Still closed. Nobody has looked inside.",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14-2.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/61-en": {
+  "krokur": "Guess the object",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 7,
+  "titill": "Rosettusteinninn",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Mannkynssaga",
+   "Fornöld"
+  ],
+  "leit": "rosetta stone rósettusteinn híeróglýfur egyptaland champollion british museum",
+  "senur": [
+   {
+    "texti": "Guess the object. Five clues.",
+    "myndir": []
+   },
+   {
+    "texti": "The text on it is pretty boring. Priests saying nice things about their king.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "Later, someone used it to build a fort.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "French soldiers found it in 1799. Then the British took it.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "It says the same thing three times.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "Without it, we might still not be able to read hieroglyphs.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "The Rosetta Stone.",
+    "svar": "The Rosetta Stone",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/63.webp"
+    ]
+   },
+   {
+    "texti": "Champollion cracked the code in 1822. He ran to his brother, yelled \"I've got it\", and collapsed. Today it's the most visited thing in the British Museum.",
+    "lesid": "Shampollion cracked the code in 1822. He ran to his brother, yelled \"I've got it\", and collapsed. Today it's the most visited thing in the British Museum.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/63.webp",
+     "glaerusafn/lundunir-i-vinnslu/17.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": []
+   }
+  ]
+ },
+ "surt-sykurlaust/63-en": {
+  "krokur": "He asked for this",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 10,
+  "titill": "Hinn raunverulegi Róbinson Krúsó",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Skip og hamfarir",
+   "1500–1800"
+  ],
+  "leit": "selkirk robinson crusoe róbinson krúsó eyðieyja skip defoe",
+  "senur": [
+   {
+    "texti": "Did you know that the real Robinson Crusoe asked to be left on the island?",
+    "myndir": [
+     "glaerusafn/fraeg-skip/4.webp"
+    ]
+   },
+   {
+    "texti": "1704. Alexander Selkirk is sure that his ship is about to sink. So he tells the captain: I would rather stay here.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/4.webp"
+    ]
+   },
+   {
+    "texti": "The captain says: okay. Selkirk changes his mind right away. The captain doesn't.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/8.webp"
+    ]
+   },
+   {
+    "texti": "He was alone for four years and four months.",
+    "myndir": [
+     "glaerusafn/lond-eftir-staerd/39.webp"
+    ]
+   },
+   {
+    "texti": "At night, rats attacked him. So he made friends with the wild cats.",
+    "myndir": [
+     "glaerusafn/spendyr-ii-randyr/13-3.webp"
+    ]
+   },
+   {
+    "texti": "He hunted goats on foot. Once he fell off a cliff. He survived, because he landed on the goat.",
+    "myndir": [
+     "glaerusafn/spendyr-iii-hofdyr/20-2.webp"
+    ]
+   },
+   {
+    "texti": "In 1709, a ship finally picked him up. His story became famous, and probably inspired Robinson Crusoe.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/8.webp"
+    ]
+   },
+   {
+    "texti": "And his old ship? It sank. He was right the whole time.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/4.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/13-en": {
+  "krokur": "Dinner with the king",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 6,
+  "titill": "Damóklesarsverðið",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Goðafræði",
+   "Fornöld"
+  ],
+  "leit": "damókles sverð sword of damocles sýrakúsa díónýsíos cicero orðatiltæki",
+  "hinn": "King Dionysius",
+  "senur": [
+   {
+    "texti": "Must be nice to be king.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "You want to try it? One evening.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "YES",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Okay this is amazing. Golden seat. Best food ever.",
+    "fra": "G",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/15.webp"
+    ]
+   },
+   {
+    "texti": "Look up.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Is that a SWORD?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "It is.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "What's holding it up?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "One hair. From a horse.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 5,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "I'm not that hungry.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "That's what being king feels like. All the time.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Can I go home?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "It's an old story. The Roman writer Cicero made it famous.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/15.webp"
+    ]
+   },
+   {
+    "texti": "So when something bad is hanging over you, like a deadline, that's your sword of Damocles.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/15.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/69-en": {
+  "krokur": "Switzerland, 1307",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 3,
+  "titill": "Vilhjálmur Tell",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Goðafræði",
+   "Miðaldir"
+  ],
+  "leit": "william tell epli sviss þjóðsaga lásbogi rossini schiller gessler",
+  "hinn": "Gessler",
+  "senur": [
+   {
+    "texti": "You there. Bow to my hat.",
+    "fra": "F",
+    "rodd": 10,
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/36.webp"
+    ]
+   },
+   {
+    "texti": "To your what?",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "My hat. It's on the pole.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "No.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Then shoot this apple. Off your son's head.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 6,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "Done.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Wow. Nice shot.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Why did you take out TWO arrows?",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "The second one was for you.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Excuse me?",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "In case I missed the first one.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "ARREST HIM",
+    "fra": "F",
+    "rodd": 10,
+    "lesid": "Arrest him"
+   },
+   {
+    "texti": "William Tell is Switzerland's biggest hero. There's just one problem. He probably never existed.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/36.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/36-2.webp"
+    ]
+   },
+   {
+    "texti": "In Denmark, almost the same story was written down much earlier. Apple, son, and extra arrows.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/7.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/27-en": {
+  "krokur": "Top 5 sayings with a story",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 8,
+  "titill": "Orðatiltæki með sögu",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Fornöld"
+  ],
+  "leit": "orðatiltæki heureka gordíonshnútur pýrrhosarsigur potemkintjöld kólumbusaregg arkímedes alexander",
+  "senur": [
+   {
+    "texti": "Did you know that eureka was first shouted by a naked man running down the street? Top five sayings with a story.",
+    "myndir": [
+     "glaerusafn/visindasaga-2-uppfinningamenn/2.webp",
+     "glaerusafn/strid-atok/4.webp"
+    ]
+   },
+   {
+    "texti": "Cutting the Gordian knot. Whoever untied it would rule Asia. Alexander the Great just used his sword.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/strid-atok/4.webp"
+    ]
+   },
+   {
+    "texti": "A Pyrrhic victory. King Pyrrhus beat the Romans, and lost so many men that he said: one more win like this, and we're done.",
+    "lesid": "A Pyrrhic victory. King Pirrus beat the Romans, and lost so many men that he said: one more win like this, and we're done.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/13.webp"
+    ]
+   },
+   {
+    "texti": "A Potemkin village. The story goes that fake villages were built, just to impress Catherine the Great. It's mostly exaggerated.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/10.webp"
+    ]
+   },
+   {
+    "texti": "The egg of Columbus. Can you make an egg stand up? He supposedly smashed the end a little. Easy, once you know how.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/landkonnudir/9.webp"
+    ]
+   },
+   {
+    "texti": "Eureka. Archimedes got into the bath, saw the water rise, and solved his problem. So he ran out, and forgot his clothes.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/visindasaga-2-uppfinningamenn/2.webp"
+    ]
+   },
+   {
+    "texti": "He probably didn't, by the way. But it's a great story.",
+    "myndir": [
+     "glaerusafn/visindasaga-2-uppfinningamenn/2.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/59-en": {
+  "krokur": "The story is a lie",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 9,
+  "titill": "Raspútín",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Mannkynssaga",
+   "20. öld"
+  ],
+  "leit": "rasputin raspútín rússland keisari alexei dreyrasýki júsúpov morð",
+  "senur": [
+   {
+    "texti": "Did you know that the most famous murder story in Russia was told by the murderer?",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/61.webp"
+    ]
+   },
+   {
+    "texti": "Rasputin was a farmer's son from Siberia, who said that he could heal people.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/61.webp"
+    ]
+   },
+   {
+    "texti": "The emperor's son had a disease that kept his blood from clotting. His mother was sure that only Rasputin could help.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/61.webp"
+    ]
+   },
+   {
+    "texti": "The nobles hated him. In December 1916, Prince Yusupov invited him over, to the basement.",
+    "lesid": "The nobles hated him. In December 1916, Prince You-soo-pov invited him over, to the basement.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/9-3.webp",
+     "glaerusafn/borgir-evropa/9-2.webp"
+    ]
+   },
+   {
+    "texti": "The story: he ate poisoned cakes, and nothing happened. They shot him, and he got back up. So they shot him again, and threw him in an icy river.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/9-2.webp"
+    ]
+   },
+   {
+    "texti": "But the prince wrote that story himself.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/61.webp"
+    ]
+   },
+   {
+    "texti": "The doctor who examined the body found no poison, and no drowning. Just gunshots. One of them in the forehead.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/9.webp"
+    ]
+   },
+   {
+    "texti": "Less than three months later, there was no emperor either.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/61.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/11-en": {
+  "krokur": "The song with no music",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 7,
+  "titill": "John Cage",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Tónlist",
+   "20. öld"
+  ],
+  "leit": "john cage 4'33 þögn silence tónskáld halberstadt orgel as slow as possible",
+  "senur": [
+   {
+    "texti": "Did you know that there's a famous piece of music with no music in it?",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/23.webp"
+    ]
+   },
+   {
+    "texti": "1952. A pianist walks on stage, sits down, closes the lid, and does nothing. For four minutes and thirty-three seconds.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/23.webp"
+    ]
+   },
+   {
+    "texti": "People heard the wind. The rain on the roof. And other people getting annoyed. Some of them walked out.",
+    "myndir": [
+     "glaerusafn/hljodfaeri-heimsins/6.webp"
+    ]
+   },
+   {
+    "texti": "That was the point. The composer, John Cage, said that there's no such thing as silence.",
+    "myndir": []
+   },
+   {
+    "texti": "He also wrote a piece called As Slow as Possible. In a church in Germany, they took that seriously.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/34.webp"
+    ]
+   },
+   {
+    "texti": "The organ started in 2001. It's supposed to finish in the year 2640.",
+    "myndir": []
+   },
+   {
+    "texti": "The next time the sound changes is October 5th, 2027. Put it in your calendar.",
+    "myndir": []
+   }
+  ]
+ },
+ "surt-sykurlaust/52-en": {
+  "krokur": "Guess who",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 8,
+  "titill": "Mata Hari",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Konur",
+   "20. öld"
+  ],
+  "leit": "mata hari njósnari dansari fyrri heimsstyrjöldin holland",
+  "senur": [
+   {
+    "texti": "Guess who. Five clues.",
+    "myndir": []
+   },
+   {
+    "texti": "She was born in the Netherlands, but said that she was a princess from Java.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "She became a star in Paris overnight. As a dancer.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "Her stage name means eye of the day. That's the sun.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "In World War One, she was arrested as a German spy. Code name: H21.",
+    "lesid": "In World War One, she was arrested as a German spy. Code name: H twenty-one.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "She refused the blindfold, and blew a kiss to the soldiers who shot her.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Mata Hari.",
+    "svar": "Mata Hari",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   },
+   {
+    "texti": "Her real name was Margaretha Zelle. And some historians think that she wasn't a spy at all. France just needed someone to blame.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": []
+   }
+  ]
+ },
+ "surt-sykurlaust/68-en": {
+  "krokur": "The saddest love story",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 7,
+  "titill": "Taj Mahal",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Borgir og mannvirki",
+   "1500–1800"
+  ],
+  "leit": "taj mahal indland agra shah jahan mumtaz mahal grafhýsi",
+  "senur": [
+   {
+    "texti": "Did you know that the Taj Mahal is a grave?",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/6.webp",
+     "glaerusafn/surt-sykurlaust/70.webp"
+    ]
+   },
+   {
+    "texti": "1631. The emperor's favorite wife, Mumtaz Mahal, dies. She was giving birth to their fourteenth child.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/5.webp"
+    ]
+   },
+   {
+    "texti": "So Shah Jahan decides to build the most beautiful thing in the world. For her.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/70.webp"
+    ]
+   },
+   {
+    "texti": "More than twenty thousand people. Marble, pulled by oxen and elephants. It took over twenty years.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/6.webp"
+    ]
+   },
+   {
+    "texti": "Then he got sick, and his sons started fighting over the throne. One of them won, and locked his father up in a fort nearby.",
+    "myndir": [
+     "glaerusafn/heims-atlasinn-1-asia/29.webp"
+    ]
+   },
+   {
+    "texti": "He was there for eight years, until he died. He could see the Taj Mahal from there.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/5.webp"
+    ]
+   },
+   {
+    "texti": "And then they buried him. Right next to her.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/70.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/12-en": {
+  "krokur": "Top 5 names with a story",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 1,
+  "titill": "Nöfn með furðulega sögu",
+  "efni": [
+   "Súrt og sykurlaust"
+  ],
+  "leit": "dollar dalur big ben uncle sam sámur frændi hermannaveiki ukulele nafn uppruni",
+  "senur": [
+   {
+    "texti": "Did you know that the dollar is named after a valley in the Czech Republic? Top five names with a story.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/14.webp",
+     "glaerusafn/surt-sykurlaust/9.webp"
+    ]
+   },
+   {
+    "texti": "Ukulele. It means something like jumping flea, in Hawaiian. Look at the fingers of someone who's good at it.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/hljodfaeri-heimsins/3-2.webp"
+    ]
+   },
+   {
+    "texti": "Big Ben. That's only the bell. The tower is called Elizabeth Tower. And Ben was probably a very tall politician.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/9.webp"
+    ]
+   },
+   {
+    "texti": "Legionnaires' disease. In 1976, war veterans met at a hotel in Philadelphia. The air conditioning made them sick.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/borgir-n-ameriku/11-2.webp"
+    ]
+   },
+   {
+    "texti": "Uncle Sam. The story goes that Sam Wilson sold meat to the army. The boxes said U.S. The workers said: that's Uncle Sam.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/2.webp"
+    ]
+   },
+   {
+    "texti": "The dollar. In the fifteen hundreds, silver coins came from Joachimsthal. So people called them thalers. Say it fast, for a few hundred years. Dollar.",
+    "lesid": "The dollar. In the fifteen hundreds, silver coins came from Yoakims-tahl. So people called them tah-lers. Say it fast, for a few hundred years. Dollar.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/14.webp"
+    ]
+   },
+   {
+    "texti": "And thal just means valley. So you're paying with valleys.",
+    "lesid": "And tahl just means valley. So you're paying with valleys.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/14.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/14-en": {
+  "krokur": "How real are these legends?",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 5,
+  "titill": "Þjóðsögur",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Goðafræði"
+  ],
+  "leit": "el dorado atlantis lorelei hollendingurinn fljúgandi grýfon þjóðsögur goðsögn",
+  "senur": [
+   {
+    "texti": "Ranking legends by how real they are. S is the most real.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/29.webp",
+     "glaerusafn/surt-sykurlaust/50.webp"
+    ]
+   },
+   {
+    "texti": "El Dorado. It wasn't a city at first. It was a man. In Colombia, a new leader was covered in gold dust, at a holy lake.",
+    "myndir": [
+     "glaerusafn/landkonnudir/11.webp"
+    ]
+   },
+   {
+    "texti": "S tier. That part most likely happened. The city of gold didn't.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/landkonnudir/11.webp"
+   },
+   {
+    "texti": "The Lorelei. A woman on a cliff by the Rhine, who sings until the ships crash.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/50.webp"
+    ]
+   },
+   {
+    "texti": "A tier. No singing. But the cliff is real, and so are the shipwrecks.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/surt-sykurlaust/50.webp"
+   },
+   {
+    "texti": "The Flying Dutchman. A ghost ship that can never go home. A future king of England was on a ship that reported seeing it.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/2.webp"
+    ]
+   },
+   {
+    "texti": "B. Most likely a mirage. Still creepy.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/fraeg-skip/2.webp"
+   },
+   {
+    "texti": "The griffin. Half eagle, half lion, and it guards gold.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/29.webp"
+    ]
+   },
+   {
+    "texti": "C. Great logo. Never existed.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/surt-sykurlaust/29.webp"
+   },
+   {
+    "texti": "Atlantis. A whole island that sank into the sea.",
+    "myndir": [
+     "glaerusafn/heimspeki-heimspekingar/9.webp"
+    ]
+   },
+   {
+    "texti": "F. Plato made it up, to teach people a lesson.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/heimspeki-heimspekingar/9.webp"
+   },
+   {
+    "texti": "Sorry, Atlantis.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/50.webp"
+    ]
+   }
+  ]
+ },
+ "surt-sykurlaust/9-en": {
+  "krokur": "Pacific Ocean, 1789",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 9,
+  "titill": "Uppreisnin á Bounty",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Skip og hamfarir",
+   "1500–1800"
+  ],
+  "leit": "bounty bligh fletcher christian uppreisn pitcairn tahítí skip kókoshnetur",
+  "hinn": "Captain Bligh",
+  "senur": [
+   {
+    "texti": "Who stole my coconuts?",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "April 27",
+    "myndir": [
+     "glaerusafn/fraeg-skip/9.webp"
+    ]
+   },
+   {
+    "texti": "Your what?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "My coconuts. There are fewer than yesterday.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Nobody touched them.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "No rum for anyone. And half the food.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Over COCONUTS?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Why am I in a small boat?",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "April 28"
+   },
+   {
+    "texti": "Good luck, captain.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "It's six thousand kilometers to the nearest port!",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Then you should start rowing.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "True story. Bligh had eighteen men with him, and almost no food. And he made it.",
+    "lesid": "True story. Bly had eighteen men with him, and almost no food. And he made it.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/9.webp"
+    ]
+   },
+   {
+    "texti": "Some of the mutineers hid on a tiny island called Pitcairn. Their descendants still live there. About 35 people.",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/13.webp"
+    ]
    }
   ]
  }
