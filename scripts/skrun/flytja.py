@@ -13,11 +13,14 @@ for s in stokkar:
     g = lesa(f"data/glaerusafn/{s['slug']}.json"); skrar[f"data/glaerusafn/{s['slug']}.json"] = {"titill": g["titill"], "slides": [{k: x[k] for k in ("title", "body", "image") if x.get(k) is not None} for x in g["slides"]]}
     myndir |= {x["image"] for x in g["slides"] if x.get("image")}
 myndir |= {m for v in handrit.values() for q in v["senur"] for m in q.get("myndir", []) + ([q["vidhengi"]] if q.get("vidhengi") else [])}
-skrar |= {"data/glaerusafn/index.json": {"stokkar": [{k: s[k] for k in ("slug", "titill", "flokkur", "fjoldi", "mynd") if k in s} for s in stokkar]}, "data/skrun-handrit.json": handrit, "data/skrun-hljod.json": lesa("data/skrun-hljod.json"), "data/biolisti.json": {}, "hver-er.html": ""}
+skrar |= {"data/glaerusafn/index.json": {"stokkar": [{k: s[k] for k in ("slug", "titill", "flokkur", "fjoldi", "mynd") if k in s} for s in stokkar]}, "data/skrun-handrit.json": handrit, "data/skrun-hljod.json": lesa("data/skrun-hljod.json"), "data/skrun-myndir.json": lesa("data/skrun-myndir.json"), "data/biolisti.json": {}, "hver-er.html": ""}
 for m in sorted(myndir):
     os.makedirs(os.path.dirname(UT + m), exist_ok=True); i = Image.open(ROT + m).convert("RGB"); i.thumbnail((900, 900)); i.save(UT + m, "WEBP", quality=76)
 os.makedirs(UT + "hljod"); [shutil.copy(f"{ROT}hljod/{k.replace('/', '-')}.mp3", UT + "hljod/") for k in handrit]
 shutil.copy(ROT + "vefur/demo.css", UT + "demo.css"); shutil.copy(ROT + "vefur/ikon/merki.svg", UT + "merki.svg")
+# Sé síðan sett á heimaskjáinn opnast Skrunið á öllum skjánum
+for n in ("ikon-180", "ikon-192", "ikon-512"): shutil.copy(f"{ROT}vefur/ikon/{n}.png", UT)
+json.dump({"name": "Skrun", "short_name": "Skrun", "lang": "is", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#1d1a16", "theme_color": "#1d1a16", "icons": [{"src": f"ikon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png"} for n in (192, 512)]}, open(UT + "manifest.webmanifest", "w"))
 open(UT + "pakki.js", "w").write("window.DEMO_PAKKI=" + json.dumps({"skrar": skrar, "myndir": {**{m: m for m in sorted(myndir)}, "merki": "merki.svg"}}, ensure_ascii=False, separators=(",", ":")) + ";\n")
 ytri = ["./alvoru.js", "./nemandi.js", "./thjalfari.js", "../js/auth.js", "../js/firebase-config.js", "https://*"]
 subprocess.run(["npx", "--yes", "esbuild", ROT + "vefur/leikur.js", "--bundle", "--minify", "--format=esm", "--charset=utf8", "--define:localStorage=SKRUNGEYMSLA", "--outfile=" + UT + "app.js"] + ["--external:" + x for x in ytri], check=True)
@@ -43,7 +46,7 @@ const SKRUNGEYMSLA = { getItem: (k) => localStorage.getItem("skrun:" + k), setIt
 h = open(ROT + "index.html").read(); merki = open(ROT + "vefur/ikon/merki.svg").read()
 h = re.sub(r'<link rel="(modulepreload|manifest|apple-touch-icon|icon|preconnect|preload)"[^>]*>\n?', "", h); h = re.sub(r"<!-- Allt sótt samhliða.*?-->\n?", "", h)
 h = re.sub(r"<script>\n// Beinagrindin.*?</script>", lambda _: UMGJORD, h, count=1, flags=re.S); assert "SKRUNGEYMSLA" in h
-h = h.replace("<title>Gettu betur</title>", '<title>Skrun</title>\n<meta name="robots" content="noindex">\n<link rel="icon" type="image/svg+xml" href="merki.svg">').replace("vefur/ikon/merki.svg", "merki.svg")
+h = h.replace("<title>Gettu betur</title>", '<title>Skrun</title>\n<meta name="robots" content="noindex">\n<link rel="icon" type="image/svg+xml" href="merki.svg">\n<link rel="apple-touch-icon" href="ikon-180.png">\n<link rel="manifest" href="manifest.webmanifest">').replace("vefur/ikon/merki.svg", "merki.svg")
 utg = lambda f: f"{f}?v={hashlib.md5(open(UT + f, 'rb').read()).hexdigest()[:8]}"
 h = h.replace("vefur/demo.css", utg("demo.css")).replace('<script type="module" src="vefur/leikur.js">', f'<script src="{utg("pakki.js")}"></script>\n<script type="module" src="{utg("app.js")}">'); assert "pakki.js?" in h and "vefur/" not in h, re.findall(r".*vefur/.*", h)
 open(UT + "index.html", "w").write(h); print(len(handrit), "myndbönd,", len(myndir), "myndir")

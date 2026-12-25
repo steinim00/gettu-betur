@@ -29,8 +29,8 @@ let flokkur = "", spjold = [], her = 0, bidur = null, lota = 0, svorud = 0, rett
 const nyr = () => { spjold = []; her = 0; svorud = rett = 0; bidur = null; lota++; notadar = new Set(); rod = []; };
 // Byrjað er á einu safni og fáum myndböndum með eigin handriti, svo hægt sé að slípa þau áður en fleiri bætast við.
 // data/skrun-handrit.json: { "safn/nr": { krokur, rodd, senur: [{ texti, myndir }] } }, data/skrun-hljod.json: { "safn/nr": { t } } (scripts/skrun/lesa.py)
-let handrit = {}, hljodin = {}, sotti = null; const FYRST = "50-ahrifamiklir-einstakliingar-i-sogunni/39-list-en";
-const hlada = () => (sotti ??= Promise.all([saekja("data/skrun-handrit.json"), saekja("data/skrun-hljod.json").catch(() => ({}))]).then(([a, b]) => { handrit = a; hljodin = b; }).catch((e) => { sotti = null; throw e; }));
+let handrit = {}, hljodin = {}, midjur = {}, sotti = null; const FYRST = "50-ahrifamiklir-einstakliingar-i-sogunni/39-list-en";
+const hlada = () => (sotti ??= Promise.all([saekja("data/skrun-handrit.json"), saekja("data/skrun-hljod.json").catch(() => ({})), saekja("data/skrun-myndir.json").catch(() => ({}))]).then(([a, b, c]) => { handrit = a; hljodin = b; midjur = c || {}; }).catch((e) => { sotti = null; throw e; }));
 const lykillGlaeru = (slug, i) => `${slug}/${i}`, kljufa = (k) => { const n = k.lastIndexOf("/"); return [k.slice(0, n), parseInt(k.slice(n + 1), 10)]; }; // „39-en“ er sama glæra á ensku
 async function myndband(k) {
   const [slug, i] = kljufa(k), m = handrit[k], g = (await hladaStokk(slug)).slides[i], t = hljodin[k]?.t; if (!g) return null;
@@ -131,10 +131,11 @@ function spilaSenu(afram_ = false) {
   clearTimeout(timi); const x = spjold[virkt], e = spjaldid(); if (!x?.senur || !e || stopp || document.hidden) return; x.sena ??= 0; const s = x.senur[x.sena], ms = timi_(x, x.sena); x.buid = false;
   e.classList.remove("stopp"); e.querySelector(".sklok").hidden = true; e.style.setProperty("--ms", ms + "ms");
   const m = e.querySelector(".skmyndir"), n = s.myndir?.length || 0; let mynd = -1; if (s.myndir && !n) m.innerHTML = ""; // engin „myndir“: sú síðasta stendur áfram
-  // Nokkrar myndir við hverja línu. Breið mynd fær að sjást nær öll, með sjálfa sig óskýra á bak við.
+  // Nokkrar myndir við hverja línu.
   const synaMynd = (k) => {
     if (k === mynd || !n) return; mynd = k; const slod = myndaslod(s.myndir[k]), b = document.createElement("span"), i = new Image(), nr = x.sena * 2 + k; b.className = `skein ${nr % 2 ? "h" : "v"}`; b.style.setProperty("--l", ms / n + 400 + "ms"); i.alt = ""; i.src = slod;
-    const laga = () => { const r = i.naturalWidth / i.naturalHeight; if (r > 1.15) { b.classList.add("breid"); i.style.aspectRatio = Math.min(r, 1.3); const o = new Image(); o.alt = ""; o.src = slod; o.className = "bakmynd"; b.prepend(o); } }; i.complete && i.naturalWidth ? laga() : (i.onload = laga);
+    // Myndin fyllir skjáinn. midjur segir hvað á að sjást af breiðri mynd, og hún rennur rétt til hliðar við það.
+    const laga = () => { const midja = midjur[s.myndir[k]] ?? 50; if (midja < 0) return b.classList.add("teygd"); const hluti = Math.min(1, m.clientWidth / m.clientHeight / (i.naturalWidth / i.naturalHeight)), p = hluti > 0.98 ? 50 : Math.max(0, Math.min(100, ((midja / 100 - hluti / 2) / (1 - hluti)) * 100)), d = nr % 2 ? 7 : -7; b.style.setProperty("--a", Math.max(0, Math.min(100, p - d)) + "%"); b.style.setProperty("--b", Math.max(0, Math.min(100, p + d)) + "%"); }; i.complete && i.naturalWidth ? laga() : (i.onload = laga);
     b.append(i); m.append(b); while (m.childElementCount > 2) m.firstChild.remove();
   }; synaMynd(0);
   e.querySelectorAll(".skstikur i").forEach((b, i) => (b.className = i < x.sena ? "a" : i === x.sena ? "n" : "")); const tal = e.querySelector(".sktal"), bitar = s.fra ? [] : skjatexti(s); if (!bitar.length) tal.innerHTML = ""; yfirlag(e, x, s); let biti = -1, ord = -1; synaHjarta(x);
@@ -155,7 +156,9 @@ function spilaSenu(afram_ = false) {
   });
 }
 addEventListener("gb-hljod", () => { stodva(); if (rot?.isConnected && !stopp && !spjold[virkt]?.buid) spilaSenu(); synaHljodtakka(); });
-document.addEventListener("visibilitychange", () => (document.hidden ? stodva() : spjold[virkt]?.buid || spilaSenu())); addEventListener("hashchange", () => { if (location.hash !== "#skrun") stodva(); });
+document.addEventListener("visibilitychange", () => (document.hidden ? stodva() : spjold[virkt]?.buid || spilaSenu())); addEventListener("hashchange", () => { if (location.hash !== "#skrun") { stodva(); stika(false); } });
+// Stikan efst í símanum verður svört eins og myndbandið, svo ekkert grænt standi út af
+const stika = (a) => document.querySelector('meta[name="theme-color"]')?.setAttribute("content", a && innerWidth < 760 ? "#1d1a16" : "#12823f");
 
 /* ---------- Haus: flokkar og dagurinn ---------- */
 const dagur = () => { const r = runan(); return r ? (r.buid ? "Dagurinn er kominn" : `${r.idag} af ${MARK} svörum í dag`) : ""; };
@@ -169,7 +172,7 @@ export function raesaSkrun(sida) {
   rot = sida.querySelector("#skrun"); sjar?.disconnect(); if (!rot) return; const f = rot.querySelector(".skflaedi");
   sjar = new IntersectionObserver((l) => l.forEach((x) => { if (!x.isIntersecting) return; const nr = +x.target.dataset.nr; if (Number.isNaN(nr)) return; if (nr !== her) x.target.classList.contains("sk-spurning") || document.activeElement?.closest?.("#skrun form") && document.activeElement.blur(); her = nr; virkja(nr); const s = spjold[nr]; if (s?.i !== undefined && !sed.has(lykillGlaeru(s.slug, s.i))) { sed.add(lykillGlaeru(s.slug, s.i)); skrifa(lykill("sed"), [...sed].slice(-3000)); } fylla(); }), { root: f, threshold: 0.6 });
   new ResizeObserver(() => { if (!f.isConnected) return; f.scrollTop = her * f.clientHeight; f.querySelectorAll(".skspj").forEach(maela); }).observe(f);
-  teikna(); f.focus({ preventScroll: true });
+  teikna(); stika(true); f.focus({ preventScroll: true });
 }
 async function teikna() {
   const f = rot.querySelector(".skflaedi"), min = lota; stodva(); virkt = -1; f.innerHTML = "";
