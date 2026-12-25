@@ -1095,13 +1095,13 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/15-en": {
-  "krokur": "Vasco da Gama in 5 facts",
+  "krokur": "Top 5 Vasco da Gama facts",
   "mal": "en",
   "format": "listi",
   "rodd": 6,
   "senur": [
    {
-    "texti": "Vasco da Gama in five facts. Number one is awful.",
+    "texti": "Top five facts about Vasco da Gama. Number one is awful.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/17.webp"
     ]
@@ -3511,116 +3511,6 @@
    }
   ]
  },
- "101-ahrifamestu-skaldsogur-sogunnar/0-en": {
-  "krokur": "Top 10 most influential books",
-  "mal": "en",
-  "format": "listi",
-  "rodd": 7,
-  "titill": "Áhrifamestu bókmenntirnar, topp 10",
-  "senur": [
-   {
-    "texti": "Did you know that the oldest story on this list is about four thousand years old? Top ten most influential books ever.",
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/2.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/18.webp"
-    ]
-   },
-   {
-    "texti": "Fiction only, no holy books. Ready to disagree?",
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/69.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/38.webp"
-    ]
-   },
-   {
-    "texti": "Nineteen Eighty-Four, by George Orwell. Big Brother is watching you. That's from here.",
-    "nr": 10,
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/78.webp"
-    ]
-   },
-   {
-    "texti": "The Metamorphosis, by Kafka. A man wakes up as a giant insect. Now we say kafkaesque.",
-    "nr": 9,
-    "lesid": "The Metamorphosis, by Kafka. A man wakes up as a giant insect. Now we say Kafka-esk.",
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/64.webp"
-    ]
-   },
-   {
-    "texti": "Uncle Tom's Cabin, by Harriet Beecher Stowe. It turned millions of people against slavery.",
-    "nr": 8,
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/39.webp"
-    ]
-   },
-   {
-    "texti": "Frankenstein. Mary Shelley started it as a teenager, and basically invented science fiction.",
-    "nr": 7,
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/30.webp"
-    ]
-   },
-   {
-    "texti": "Ovid's Metamorphoses. Most Greek myths you know? Artists got them from this book.",
-    "nr": 6,
-    "lesid": "Ovid's Metta-morpho-sees. Most Greek myths you know? Artists got them from this book.",
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/9.webp"
-    ]
-   },
-   {
-    "texti": "Dante's Divine Comedy. When you picture hell, you picture this. It also shaped the Italian language.",
-    "nr": 5,
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/11.webp"
-    ]
-   },
-   {
-    "texti": "The Epic of Gilgamesh. It had a great flood long before the Bible was written.",
-    "nr": 4,
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/2.webp"
-    ]
-   },
-   {
-    "texti": "Hamlet, by Shakespeare. To be or not to be. And The Lion King is basically Hamlet with lions.",
-    "nr": 3,
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/18.webp"
-    ]
-   },
-   {
-    "texti": "Don Quixote, by Cervantes. A guy reads too many books and fights windmills. Often called the first modern novel.",
-    "nr": 2,
-    "lesid": "Don Key-ho-tay, by Servantes. A guy reads too many books and fights windmills. Often called the first modern novel.",
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/20.webp"
-    ]
-   },
-   {
-    "texti": "The Iliad and the Odyssey, by Homer. Western literature starts here.",
-    "nr": 1,
-    "myndir": [
-     "glaerusafn/fraegir-rithofundar/2.webp",
-     "glaerusafn/grisk-romversk-godafraedi/35.webp"
-    ]
-   },
-   {
-    "texti": "Honorable mention: Snorri's Edda. Without it, we'd barely know Thor. Iceland mentioned!",
-    "lesid": "Honorable mention: Snorry's Edda. Without it, we'd barely know Thor. Iceland mentioned!",
-    "myndir": [
-     "glaerusafn/islensk-bokmennta-landafraedi/11.webp"
-    ]
-   },
-   {
-    "texti": "So. What did I get wrong?",
-    "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/3.webp"
-    ]
-   }
-  ]
- },
  "50-ahrifamiklir-einstakliingar-i-sogunni/39-en": {
   "krokur": "The man who refused to give up",
   "mal": "en",
@@ -3747,6 +3637,317 @@
     "texti": "War reporter, painter, novelist, Nobel winner. And that was the side quest.",
     "myndir": [
      "glaerusafn/leidtogar-evropu/5.webp"
+    ]
+   }
+  ]
+ },
+ "101-ahrifamestu-skaldsogur-sogunnar/0-en": {
+  "krokur": "Top 5 books of the ancient world",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 7,
+  "rod": 0,
+  "titill": "Áhrifamestu bækurnar, topp 5: Fornöld",
+  "senur": [
+   {
+    "texti": "Did you know that the oldest story we still have is about four thousand years old? Top five books of the ancient world.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/2.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/3.webp"
+    ]
+   },
+   {
+    "texti": "Oedipus Rex, by Sophocles. He kills his dad and marries his mom, without knowing it. Freud named a complex after him.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/5.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/5.webp"
+    ],
+    "lesid": "Edipus Rex, by Sophocleez. He kills his dad and marries his mom, without knowing it. Freud named a complex after him."
+   },
+   {
+    "texti": "The Aeneid, by Virgil. The epic about where Rome came from. Ancient PR.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/8.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/8.webp"
+    ],
+    "lesid": "The Uh-nee-id, by Virgil. The epic about where Rome came from. Ancient P R."
+   },
+   {
+    "texti": "Ovid's Metamorphoses. Most Greek myths you know? Artists got them from this book.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/9.webp"
+    ],
+    "lesid": "Ovid's Metta-morpho-sees. Most Greek myths you know? Artists got them from this book."
+   },
+   {
+    "texti": "The Epic of Gilgamesh. It had a great flood long before the Bible was written.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/2.webp"
+    ]
+   },
+   {
+    "texti": "The Iliad and the Odyssey, by Homer. Western literature starts here.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/2.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/3.webp"
+    ]
+   },
+   {
+    "texti": "Next stop, the Middle Ages.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/11.webp"
+    ]
+   }
+  ]
+ },
+ "101-ahrifamestu-skaldsogur-sogunnar/8-en": {
+  "krokur": "Top 5 books of the Middle Ages",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 9,
+  "rod": 1,
+  "titill": "Áhrifamestu bækurnar, topp 5: Miðaldir",
+  "senur": [
+   {
+    "texti": "Did you know that what's often called the world's first novel was written by a woman in Japan, a thousand years ago? Top five books of the Middle Ages.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/10.webp"
+    ]
+   },
+   {
+    "texti": "The Canterbury Tales, by Chaucer. He wrote in English, when fancy people wrote in French and Latin.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/10.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/13.webp"
+    ]
+   },
+   {
+    "texti": "The Decameron, by Boccaccio. Ten people hide from the plague and tell a hundred stories. The original lockdown content.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/12.webp"
+    ],
+    "lesid": "The Decameron, by Bo-catch-oh. Ten people hide from the plague and tell a hundred stories. The original lockdown content."
+   },
+   {
+    "texti": "The Tale of Genji, by Murasaki Shikibu. That's the first novel I mentioned.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/10.webp"
+    ]
+   },
+   {
+    "texti": "Snorri's Edda. Without it, we'd barely know Thor. Iceland mentioned!",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/islensk-bokmennta-landafraedi/11.webp",
+     "glaerusafn/merkir-islendingar-i-870-1262/49.webp"
+    ],
+    "lesid": "Snorry's Edda. Without it, we'd barely know Thor. Iceland mentioned!"
+   },
+   {
+    "texti": "Dante's Divine Comedy. When you picture hell, you picture this. It also shaped the Italian language.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/9.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/11.webp"
+    ]
+   },
+   {
+    "texti": "Next stop, the age of Shakespeare.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/18.webp"
+    ]
+   }
+  ]
+ },
+ "101-ahrifamestu-skaldsogur-sogunnar/13-en": {
+  "krokur": "Top 5 books, 1500 to 1800",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 6,
+  "rod": 2,
+  "titill": "Áhrifamestu bækurnar, topp 5: 1500 til 1800",
+  "senur": [
+   {
+    "texti": "Did you know that the word utopia comes from a book title? It basically means no place. Top five books from fifteen hundred to eighteen hundred.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/15.webp"
+    ]
+   },
+   {
+    "texti": "Gulliver's Travels, by Jonathan Swift. The word yahoo comes from here. Yes, really.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/23.webp"
+    ]
+   },
+   {
+    "texti": "Utopia, by Thomas More. He invented a perfect country. Then the king had his head cut off.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/stjornmalamenn-1500-1900/3.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/15.webp"
+    ]
+   },
+   {
+    "texti": "The Prince, by Machiavelli. A guide to getting power and keeping it. His name became an insult.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/11.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/17.webp"
+    ],
+    "lesid": "The Prince, by Mackia-velly. A guide to getting power and keeping it. His name became an insult."
+   },
+   {
+    "texti": "Hamlet, by Shakespeare. To be or not to be. And The Lion King is basically Hamlet with lions.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/13.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/18.webp"
+    ]
+   },
+   {
+    "texti": "Don Quixote, by Cervantes. A guy reads too many books and fights windmills. Often called the first modern novel.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/12.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/20.webp"
+    ],
+    "lesid": "Don Key-ho-tay, by Servantes. A guy reads too many books and fights windmills. Often called the first modern novel."
+   },
+   {
+    "texti": "Next stop, the eighteen hundreds.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/30.webp"
+    ]
+   }
+  ]
+ },
+ "101-ahrifamestu-skaldsogur-sogunnar/26-en": {
+  "krokur": "Top 5 books of the 1800s",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 3,
+  "rod": 3,
+  "titill": "Áhrifamestu bækurnar, topp 5: 19. öld",
+  "senur": [
+   {
+    "texti": "Did you know that Frankenstein was started by a teenager? Top five books of the eighteen hundreds.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/30.webp"
+    ]
+   },
+   {
+    "texti": "Moby-Dick, by Herman Melville. It flopped. Now Starbucks is named after one of the characters.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/31.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/38.webp"
+    ]
+   },
+   {
+    "texti": "Pride and Prejudice, by Jane Austen. Her name wasn't even on it. Every rom-com owes her money.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/19.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/29.webp"
+    ]
+   },
+   {
+    "texti": "Crime and Punishment, by Dostoevsky. He once stood in front of a firing squad, and was spared at the last second.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/32.webp"
+    ],
+    "lesid": "Crime and Punishment, by Dosto-yefsky. He once stood in front of a firing squad, and was spared at the last second."
+   },
+   {
+    "texti": "Frankenstein, by Mary Shelley. She was eighteen, and basically invented science fiction.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/30.webp"
+    ]
+   },
+   {
+    "texti": "Uncle Tom's Cabin, by Harriet Beecher Stowe. Three hundred thousand copies in a year. It turned people against slavery.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/28.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/39.webp"
+    ]
+   },
+   {
+    "texti": "Next stop, the nineteen hundreds.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/78.webp"
+    ]
+   }
+  ]
+ },
+ "101-ahrifamestu-skaldsogur-sogunnar/62-en": {
+  "krokur": "Top 5 books of the 1900s",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 10,
+  "rod": 4,
+  "titill": "Áhrifamestu bækurnar, topp 5: 20. öld",
+  "senur": [
+   {
+    "texti": "Did you know that Big Brother comes from a book? Top five books of the nineteen hundreds.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/78.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/69.webp"
+    ]
+   },
+   {
+    "texti": "To Kill a Mockingbird, by Harper Lee. Racism in Alabama, seen by a kid.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/93.webp"
+    ]
+   },
+   {
+    "texti": "One Hundred Years of Solitude, by Gabriel García Márquez. Magical realism goes worldwide.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/95.webp"
+    ],
+    "lesid": "One Hundred Years of Solitude, by Gabriel Garsia Markez. Magical realism goes worldwide."
+   },
+   {
+    "texti": "The Lord of the Rings, by Tolkien. Even Gandalf's name comes from an old Icelandic poem.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/islensk-bokmennta-landafraedi/11.webp"
+    ]
+   },
+   {
+    "texti": "The Metamorphosis, by Kafka. He asked his friend to burn his unfinished work. His friend said no.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/56.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/64.webp"
+    ]
+   },
+   {
+    "texti": "Nineteen Eighty-Four, by George Orwell. Big Brother is watching you. Your phone too, probably.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/78.webp"
+    ]
+   },
+   {
+    "texti": "So. What did I get wrong?",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/3.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/20.webp"
     ]
    }
   ]

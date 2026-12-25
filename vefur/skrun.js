@@ -7,7 +7,7 @@ import { saekjaMynd } from "./myndir.js";
 import { geislar } from "./teikningar.js";
 import { MARK } from "./runa.js";
 import { takturA, takturAf, vekjaTakt } from "./taktur.js";
-import { tegund, erMoli, lengd, skjatexti, merki, dreifa, PASA } from "./straumur.js";
+import { tegund, erMoli, lengd, skjatexti, merki, dreifa, iRod, PASA } from "./straumur.js";
 
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const TAKN = {
@@ -42,7 +42,7 @@ function naestaMyndband() {
   if (!rod.length) {
     const sidasta = spjold.findLast((x) => x.lykill), fremst = !sidasta && handrit[FYRST] ? [FYRST] : [], snid = (k) => handrit[k].format || "saga", hin = blanda(Object.keys(handrit).filter((k) => !fremst.includes(k)));
     if (hin.length > 1 && hin[0] === sidasta?.lykill) hin.push(hin.shift());
-    rod = [...fremst, ...dreifa(hin, snid, fremst.length ? snid(FYRST) : sidasta?.format)];
+    rod = [...fremst, ...iRod(dreifa(hin, snid, fremst.length ? snid(FYRST) : sidasta?.format), (k) => handrit[k].rod)];
   }
   return myndband(rod.shift());
 }
