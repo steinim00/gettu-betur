@@ -328,110 +328,76 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/5-en": {
-  "krokur": "True or false?",
+  "krokur": "Caesar tier list",
   "mal": "en",
-  "format": "satt",
+  "format": "tier",
   "rodd": 7,
   "senur": [
    {
-    "texti": "Julius Caesar. True or false? Keep score.",
+    "texti": "Ranking Julius Caesar, from S tier all the way down to F.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/7.webp"
     ]
    },
    {
-    "texti": "He was the first Roman emperor.",
-    "myndir": [
-     "glaerusafn/forn-menningarsamfelog/17.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. He was a dictator. The first emperor was Augustus.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/keisarar-romar/6.webp"
-    ]
-   },
-   {
-    "texti": "The month of July is named after him.",
+    "texti": "He fixed the calendar. We still use basically the same one.",
     "myndir": [
      "glaerusafn/keisarar-romar/5.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "S tier. You used it today.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/keisarar-romar/5.webp"
    },
    {
-    "texti": "True. It used to be called Quintilis.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/keisarar-romar/5.webp",
-     "glaerusafn/surt-sykurlaust/25.webp"
-    ]
-   },
-   {
-    "texti": "He had a son with Cleopatra.",
-    "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True, according to Cleopatra. They called him Caesarion.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
-    ]
-   },
-   {
-    "texti": "He started a civil war by crossing a river.",
+    "texti": "He crossed the Rubicon with an army, said the die is cast, and started a civil war.",
     "myndir": [
      "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "A tier. Iconic line. Messy result.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp"
    },
    {
-    "texti": "True. The Rubicon. He supposedly said: the die is cast.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/keisarar-romar/5.webp",
-     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp"
-    ]
-   },
-   {
-    "texti": "His last words were definitely \"Et tu, Brute.\"",
-    "lesid": "His last words were definitely et too, broo-tay.",
-    "myndir": [
-     "glaerusafn/strid-atok/7.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. He was killed on the Ides of March, but that line is Shakespeare.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/fraegir-rithofundar/13.webp",
-     "glaerusafn/strid-atok/7.webp"
-    ]
-   },
-   {
-    "texti": "What was your score?",
+    "texti": "He wrote about his own wars, in the third person.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/7.webp"
+    ]
+   },
+   {
+    "texti": "B. Main character energy.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/7.webp"
+   },
+   {
+    "texti": "Cleopatra. She said he was the father of her son, Caesarion.",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    ]
+   },
+   {
+    "texti": "C. He already had a wife.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+   },
+   {
+    "texti": "Making himself dictator for life.",
+    "myndir": [
+     "glaerusafn/strid-atok/7.webp"
+    ]
+   },
+   {
+    "texti": "F tier. It lasted about a month.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/strid-atok/7.webp"
+   },
+   {
+    "texti": "They killed him on the Ides of March. And no, he was never emperor. That was Augustus.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/6.webp"
     ]
    }
   ]
@@ -810,107 +776,75 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/11-en": {
-  "krokur": "True or false?",
+  "krokur": "Charlemagne tier list",
   "mal": "en",
-  "format": "satt",
+  "format": "tier",
   "rodd": 10,
   "senur": [
    {
-    "texti": "Charlemagne. True or false? Keep score.",
+    "texti": "Ranking Charlemagne, from S tier to F. King of the Franks, father of Europe.",
     "myndir": [
      "glaerusafn/fraegir-hershofdingjar/15.webp"
     ]
    },
    {
-    "texti": "He became emperor on Christmas Day.",
+    "texti": "The Pope crowned him emperor. On Christmas Day, in the year 800.",
     "myndir": [
      "glaerusafn/surt-sykurlaust/7.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "S tier. Best Christmas present ever.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/surt-sykurlaust/7.webp"
    },
    {
-    "texti": "True. The Pope crowned him in Rome, in the year 800.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/surt-sykurlaust/7.webp",
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/26.webp"
-    ]
-   },
-   {
-    "texti": "He was an amazing writer.",
-    "myndir": [
-     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. He practiced at night, with tablets under his pillow. It never really worked out.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp",
-     "glaerusafn/fraegir-hershofdingjar/15.webp"
-    ]
-   },
-   {
-    "texti": "His favorite city was Paris.",
-    "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. It was Aachen. His chapel is still standing there.",
-    "stimpill": "FALSE",
+    "texti": "He brought scholars to Aachen, and they copied tons of ancient books.",
     "myndir": [
      "glaerusafn/evropskar-borgir-iii-thyskaland/17-3.webp",
      "glaerusafn/evropskar-borgir-iii-thyskaland/17.webp"
     ]
    },
    {
-    "texti": "He forced the Saxons to become Christian.",
+    "texti": "A tier. A lot of Latin books survived because of that.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/evropskar-borgir-iii-thyskaland/17-3.webp"
+   },
+   {
+    "texti": "He tried to learn to write as an adult. He kept tablets under his pillow.",
     "myndir": [
-     "glaerusafn/evropskar-borgir-iii-thyskaland/27-2.webp"
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "B for effort. It never really worked out.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp"
    },
    {
-    "texti": "True. It took about thirty years of war, and it was brutal.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/evropskar-borgir-iii-thyskaland/27-2.webp"
-    ]
-   },
-   {
-    "texti": "His empire stayed together forever.",
-    "myndir": [
-     "glaerusafn/evropskar-borgir-iii-thyskaland/17-2.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. His grandsons split it in three. That's roughly how France and Germany began.",
-    "stimpill": "FALSE",
+    "texti": "His grandsons split the empire in three.",
     "myndir": [
      "glaerusafn/evropskar-borgir-iii-thyskaland/17-2.webp"
     ]
    },
    {
-    "texti": "What was your score?",
+    "texti": "C. But that's roughly how France and Germany began.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/evropskar-borgir-iii-thyskaland/17-2.webp"
+   },
+   {
+    "texti": "He spent thirty years forcing the Saxons to become Christian.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/27-2.webp"
+    ]
+   },
+   {
+    "texti": "F. Thousands were killed.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/evropskar-borgir-iii-thyskaland/27-2.webp"
+   },
+   {
+    "texti": "Where would you put him?",
     "myndir": [
      "glaerusafn/kongar-keisarar-faroar-til-1000-i/26.webp"
     ]
@@ -1622,123 +1556,75 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/21-en": {
-  "krokur": "True or false?",
+  "krokur": "Galileo tier list",
   "mal": "en",
-  "format": "satt",
+  "format": "tier",
   "rodd": 8,
   "senur": [
    {
-    "texti": "Galileo. True or false? Keep score.",
+    "texti": "Ranking Galileo, from S tier to F.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
     ]
    },
    {
-    "texti": "He invented the telescope.",
+    "texti": "In 1610 he found four moons around Jupiter.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/18.webp"
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "S tier. So not everything circles the Earth.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
    },
    {
-    "texti": "False. He heard about it, and built a better one.",
-    "stimpill": "FALSE",
+    "texti": "He didn't invent the telescope. He heard about it, and built a better one.",
     "myndir": [
      "glaerusafn/100-fraegar-uppfinningar/18.webp",
      "glaerusafn/visindasaga-1-edlis-og-efnafraedi/8.webp"
     ]
    },
    {
-    "texti": "He discovered moons around Jupiter.",
+    "texti": "A tier. Copy, paste, improve.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/100-fraegar-uppfinningar/18.webp"
+   },
+   {
+    "texti": "You can see his finger in a museum in Florence.",
     "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "B, for bizarre.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
    },
    {
-    "texti": "True. Four of them, in 1610.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
-    ]
-   },
-   {
-    "texti": "He definitely dropped balls off the Leaning Tower of Pisa.",
-    "myndir": [
-     "glaerusafn/mannvirki-ii/21.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. It's probably just a legend.",
-    "stimpill": "FALSE",
+    "texti": "Dropping balls off the Leaning Tower of Pisa.",
     "myndir": [
      "glaerusafn/mannvirki-ii/21.webp"
     ]
    },
    {
-    "texti": "The church put him on trial for saying the Earth moves.",
+    "texti": "C. It probably never happened.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/mannvirki-ii/21.webp"
+   },
+   {
+    "texti": "The church put him on trial for saying the Earth moves. House arrest, for life.",
     "myndir": [
      "glaerusafn/mannvirki-iii-1500-1900/2.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "F for the church. They admitted it in 1992.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/mannvirki-iii-1500-1900/2.webp"
    },
    {
-    "texti": "True. He spent the rest of his life under house arrest.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/7.webp",
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/21.webp"
-    ]
-   },
-   {
-    "texti": "The church never admitted the mistake.",
-    "myndir": [
-     "glaerusafn/surt-sykurlaust/7.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. It did. In 1992.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/surt-sykurlaust/7.webp"
-    ]
-   },
-   {
-    "texti": "You can see his finger in a museum.",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. It's in Florence. Weird, but true.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
-    ]
-   },
-   {
-    "texti": "What was your score?",
+    "texti": "And yet it moves? He probably never said that.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
     ]
@@ -2037,110 +1923,80 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/26-en": {
-  "krokur": "True or false?",
+  "krokur": "Washington tier list",
   "mal": "en",
-  "format": "satt",
+  "format": "tier",
   "rodd": 5,
   "senur": [
    {
-    "texti": "George Washington. True or false? Keep score.",
+    "texti": "Ranking George Washington, from S tier to F.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/28.webp"
     ]
    },
    {
-    "texti": "His false teeth were made of wood.",
-    "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/29.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. Ivory, metal, and human teeth. He even paid enslaved people for teeth.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/29.webp"
-    ]
-   },
-   {
-    "texti": "He never lived in the White House.",
-    "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/14.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. It wasn't finished yet.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/14.webp",
-     "glaerusafn/borgir-n-ameriku/17-3.webp"
-    ]
-   },
-   {
-    "texti": "He crossed an icy river at Christmas for a surprise attack.",
-    "myndir": [
-     "glaerusafn/heimsatlasinn-3-n-amerika/38-2.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. The Delaware, in 1776.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/heimsatlasinn-3-n-amerika/38.webp",
-     "glaerusafn/heimsatlasinn-3-n-amerika/38-2.webp"
-    ]
-   },
-   {
-    "texti": "He is the only president elected unanimously.",
-    "myndir": [
-     "glaerusafn/gjaldmidlar/16.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. And it happened twice.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/forsetar-bandarikjanna/2.webp",
-     "glaerusafn/gjaldmidlar/16.webp"
-    ]
-   },
-   {
-    "texti": "He stayed in power until he died.",
-    "myndir": [
-     "glaerusafn/borgir-n-ameriku/17-2.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. He left after two terms. That was the real flex.",
-    "stimpill": "FALSE",
+    "texti": "He gave up power after two terms.",
     "myndir": [
      "glaerusafn/borgir-n-ameriku/17-2.webp",
      "glaerusafn/borgir-n-ameriku/17.webp"
     ]
    },
    {
-    "texti": "What was your score?",
+    "texti": "S tier. That was the real flex.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/borgir-n-ameriku/17-2.webp"
+   },
+   {
+    "texti": "He crossed an icy river at Christmas for a surprise attack.",
     "myndir": [
-     "glaerusafn/forsetar-bandarikjanna/2.webp"
+     "glaerusafn/heimsatlasinn-3-n-amerika/38.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/38-2.webp"
+    ]
+   },
+   {
+    "texti": "A tier. The Delaware, 1776.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/heimsatlasinn-3-n-amerika/38.webp"
+   },
+   {
+    "texti": "Elected unanimously. Twice. Nobody else has ever done that.",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/2.webp",
+     "glaerusafn/gjaldmidlar/16.webp"
+    ]
+   },
+   {
+    "texti": "Also A.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/forsetar-bandarikjanna/2.webp"
+   },
+   {
+    "texti": "The false teeth. Not wood. Ivory, metal, and human teeth.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/29.webp"
+    ]
+   },
+   {
+    "texti": "C. Nightmare fuel.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/fraegir-hershofdingjar/29.webp"
+   },
+   {
+    "texti": "He owned enslaved people. He even paid some of them for their teeth.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/29.webp"
+    ]
+   },
+   {
+    "texti": "F. No excuses.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/fraegir-hershofdingjar/29.webp"
+   },
+   {
+    "texti": "And he never lived in the White House. It wasn't finished yet.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/14.webp",
+     "glaerusafn/borgir-n-ameriku/17-3.webp"
     ]
    }
   ]
@@ -2261,108 +2117,76 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/29-en": {
-  "krokur": "True or false?",
+  "krokur": "Napoleon tier list",
   "mal": "en",
-  "format": "satt",
+  "format": "tier",
   "rodd": 6,
   "senur": [
    {
-    "texti": "Napoleon. True or false? Keep score.",
+    "texti": "Ranking Napoleon, from S tier to F.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
     ]
    },
    {
-    "texti": "He was super short.",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. He was about one meter sixty-eight. Normal for his time.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/32.webp"
-    ]
-   },
-   {
-    "texti": "He put the crown on his own head.",
-    "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/46.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. The Pope was right there, watching.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/46.webp"
-    ]
-   },
-   {
-    "texti": "His invasion of Russia was a success.",
-    "myndir": [
-     "glaerusafn/borgir-evropa/5.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. He went in with around half a million men. Most of them never came home.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/borgir-evropa/5.webp",
-     "glaerusafn/erlendir-myndlistamenn/46-2.webp"
-    ]
-   },
-   {
-    "texti": "He escaped from exile and took France back.",
-    "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/46-2.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. It lasted about a hundred days. Then came Waterloo.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/33.webp",
-     "glaerusafn/erlendir-myndlistamenn/46-2.webp"
-    ]
-   },
-   {
-    "texti": "He was born in Corsica.",
-    "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/15.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. Just after France took over the island. He died on another one, Saint Helena.",
-    "stimpill": "FALSE",
+    "texti": "The Napoleonic Code. Laws all over the world still come from it.",
     "myndir": [
      "glaerusafn/mannvirki-iii-1500-1900/19.webp"
     ]
    },
    {
-    "texti": "What was your score?",
+    "texti": "S tier. Boring, but huge.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/mannvirki-iii-1500-1900/19.webp"
+   },
+   {
+    "texti": "He crowned himself emperor, while the Pope just sat there.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
+     "glaerusafn/erlendir-myndlistamenn/46.webp"
+    ]
+   },
+   {
+    "texti": "A tier. Insane aura.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/erlendir-myndlistamenn/46.webp"
+   },
+   {
+    "texti": "He escaped from exile, and took France back.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/46-2.webp"
+    ]
+   },
+   {
+    "texti": "B. It lasted a hundred days. Then came Waterloo.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/erlendir-myndlistamenn/46-2.webp"
+   },
+   {
+    "texti": "Being super short.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/32.webp"
+    ]
+   },
+   {
+    "texti": "C. Fake news. One meter sixty-eight. Normal for his time.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/fraegir-hershofdingjar/32.webp"
+   },
+   {
+    "texti": "Invading Russia, with around half a million men.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/5.webp"
+    ]
+   },
+   {
+    "texti": "F. Most of them never came home.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/borgir-evropa/5.webp"
+   },
+   {
+    "texti": "Born on one island, Corsica. Died on another, Saint Helena.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/15.webp"
     ]
    }
   ]
@@ -3061,127 +2885,79 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/41-en": {
-  "krokur": "True or false?",
+  "krokur": "Einstein tier list",
   "mal": "en",
-  "format": "satt",
+  "format": "tier",
   "rodd": 7,
   "senur": [
    {
-    "texti": "Albert Einstein. True or false? Keep score.",
+    "texti": "Ranking Albert Einstein, from S tier to F.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
     ]
    },
    {
-    "texti": "He failed math in school.",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. He was great at math.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
-    ]
-   },
-   {
-    "texti": "He changed physics while working at a patent office.",
-    "myndir": [
-     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. Four huge papers, all in 1905. One of them gave us E equals M C squared.",
-    "stimpill": "TRUE",
+    "texti": "1905. He works at a patent office, and writes four papers that change physics.",
     "myndir": [
      "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp",
      "glaerusafn/evropskar-borgir-iii-thyskaland/26.webp"
-    ],
-    "lesid": "True. Four huge papers, all in 1905. One of them gave us E equals M C squared."
-   },
-   {
-    "texti": "He won the Nobel Prize for relativity.",
-    "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/20.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "S tier. One of them gave us E equals M C squared.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
    },
    {
-    "texti": "False. It was for the photoelectric effect.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/hver-sagdi-hvad/9.webp"
-    ]
-   },
-   {
-    "texti": "An eclipse made him famous.",
-    "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/31.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. In 1919 it showed that gravity bends light.",
-    "stimpill": "TRUE",
+    "texti": "1919. An eclipse shows that gravity bends light, just like he said.",
     "myndir": [
      "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/31.webp",
      "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/21.webp"
     ]
    },
    {
-    "texti": "He helped build the atomic bomb.",
+    "texti": "A tier. Famous overnight.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/31.webp"
+   },
+   {
+    "texti": "They asked him to be president of Israel. He said no.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/87.webp"
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "Also A. Know your limits.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
    },
    {
-    "texti": "False. He signed a letter warning about it, but he never worked on it.",
-    "stimpill": "FALSE",
+    "texti": "His Nobel Prize. Not for relativity. For the photoelectric effect.",
+    "myndir": [
+     "glaerusafn/hver-sagdi-hvad/9.webp"
+    ]
+   },
+   {
+    "texti": "B. Right guy, unexpected reason.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/hver-sagdi-hvad/9.webp"
+   },
+   {
+    "texti": "Failing math in school.",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    ]
+   },
+   {
+    "texti": "F. It never happened. He was great at math.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+   },
+   {
+    "texti": "And he signed a letter warning about the atomic bomb. But he never worked on it.",
     "myndir": [
      "glaerusafn/100-fraegar-uppfinningar/87.webp",
      "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
-    ]
-   },
-   {
-    "texti": "He was asked to become president of Israel.",
-    "myndir": [
-     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. In 1952. He said no.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
-    ]
-   },
-   {
-    "texti": "What was your score?",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
     ]
    }
   ]
@@ -3447,233 +3223,155 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/46-en": {
-  "krokur": "True or false?",
+  "krokur": "Mao Zedong tier list",
   "mal": "en",
-  "format": "satt",
+  "format": "tier",
   "rodd": 7,
   "senur": [
    {
-    "texti": "Mao Zedong. True or false? Keep score.",
+    "texti": "Ranking Mao Zedong, from S tier to F. It gets dark.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp"
     ]
    },
    {
-    "texti": "He told the whole country to kill sparrows.",
-    "myndir": [
-     "glaerusafn/fuglar-ii-islenskir-varpfuglar/101-2.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. But sparrows eat bugs. So the bugs ate the crops.",
-    "myndir": [
-     "glaerusafn/fuglar-ii-islenskir-varpfuglar/101.webp",
-     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/33.webp"
-    ],
-    "stimpill": "TRUE"
-   },
-   {
-    "texti": "His Great Leap Forward made China rich.",
+    "texti": "He won a civil war, and founded the People's Republic of China in 1949.",
     "myndir": [
      "glaerusafn/heims-atlasinn-1-asia/53.webp",
      "glaerusafn/lond-eftir-staerd/4.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "S tier, for impact. Not for kindness.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/heims-atlasinn-1-asia/53.webp"
    },
    {
-    "texti": "False. Tens of millions starved. One of the worst famines in history.",
-    "myndir": [],
-    "stimpill": "FALSE"
-   },
-   {
-    "texti": "His Little Red Book is one of the most printed books ever.",
-    "myndir": [
-     "glaerusafn/hver-sagdi-hvad/11.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. Hundreds of millions of copies, at least.",
+    "texti": "His Little Red Book. Hundreds of millions of copies.",
     "myndir": [
      "glaerusafn/hver-sagdi-hvad/11.webp",
      "glaerusafn/borgir-asiu/12-2.webp"
-    ],
-    "stimpill": "TRUE"
-   },
-   {
-    "texti": "He never met an American president.",
-    "myndir": [
-     "glaerusafn/heims-atlasinn-1-asia/52.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "A tier. For marketing.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/hver-sagdi-hvad/11.webp"
    },
    {
-    "texti": "False. Nixon showed up in 1972. Nobody saw it coming.",
+    "texti": "Meeting Nixon in 1972.",
     "myndir": [
      "glaerusafn/forsetar-bandarikjanna/23.webp",
      "glaerusafn/borgir-asiu/12.webp"
-    ],
-    "stimpill": "FALSE"
-   },
-   {
-    "texti": "His face is still on Chinese money.",
-    "myndir": [
-     "glaerusafn/borgir-asiu/12-2.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "B. Nobody saw it coming.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/forsetar-bandarikjanna/23.webp"
    },
    {
-    "texti": "True. Check any hundred yuan note.",
+    "texti": "Telling the whole country to kill sparrows.",
+    "myndir": [
+     "glaerusafn/fuglar-ii-islenskir-varpfuglar/101-2.webp"
+    ]
+   },
+   {
+    "texti": "F. Sparrows eat bugs. So the bugs ate the crops.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/fuglar-ii-islenskir-varpfuglar/101-2.webp"
+   },
+   {
+    "texti": "The Great Leap Forward, and the Cultural Revolution.",
+    "myndir": []
+   },
+   {
+    "texti": "F. Tens of millions starved. No tier is low enough.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/leidtogar-asiu/8.webp"
+   },
+   {
+    "texti": "And his face is still on the money.",
     "myndir": [
      "glaerusafn/gjaldmidlar/52.webp"
-    ],
-    "stimpill": "TRUE"
-   },
-   {
-    "texti": "The Cultural Revolution was good for artists.",
-    "myndir": [
-     "glaerusafn/leidtogar-asiu/8.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. Artists and teachers were attacked, and many were killed.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/leidtogar-asiu/8.webp"
-    ]
-   },
-   {
-    "texti": "What was your score?",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp"
     ]
    }
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/47-en": {
-  "krokur": "True or false?",
+  "krokur": "JFK tier list",
   "mal": "en",
-  "format": "satt",
+  "format": "tier",
   "rodd": 5,
   "senur": [
    {
-    "texti": "John F. Kennedy. True or false? Keep score.",
+    "texti": "Ranking John F. Kennedy, from S tier to F.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/49.webp"
     ]
    },
    {
-    "texti": "He was the youngest person ever elected president.",
+    "texti": "He promised the Moon, before an American had even been in orbit.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/49.webp"
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "S tier. They landed in 1969.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
    },
    {
-    "texti": "True. He was forty-three, and the first Catholic president.",
-    "stimpill": "TRUE",
+    "texti": "The Cuban Missile Crisis. Thirteen days from nuclear war.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/87.webp"
+    ]
+   },
+   {
+    "texti": "A tier. We're still here.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/100-fraegar-uppfinningar/87.webp"
+   },
+   {
+    "texti": "The youngest ever elected. Forty-three. And the first Catholic.",
     "myndir": [
      "glaerusafn/forsetar-bandarikjanna/21.webp",
      "glaerusafn/mannvirki-iii-1500-1900/14.webp"
     ]
    },
    {
-    "texti": "He was in the first televised presidential debates.",
-    "myndir": [
-     "glaerusafn/forsetar-bandarikjanna/23.webp"
-    ]
+    "texti": "Also A.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/forsetar-bandarikjanna/21.webp"
    },
    {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. Against Nixon, in 1960.",
-    "stimpill": "TRUE",
+    "texti": "The first televised debates, against Nixon.",
     "myndir": [
      "glaerusafn/forsetar-bandarikjanna/23.webp",
      "glaerusafn/forsetar-bandarikjanna/21.webp"
     ]
    },
    {
-    "texti": "The Cuban Missile Crisis lasted a whole year.",
+    "texti": "B. Politics became a TV show.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/forsetar-bandarikjanna/23.webp"
+   },
+   {
+    "texti": "The Bay of Pigs. A secret invasion of Cuba.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/87.webp"
+     "glaerusafn/heimsatlasinn-3-n-amerika/15.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "F. It collapsed in three days.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/heimsatlasinn-3-n-amerika/15.webp"
    },
    {
-    "texti": "False. Thirteen days. Some of the scariest in history.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/87.webp"
-    ]
-   },
-   {
-    "texti": "He watched the first Moon landing.",
-    "myndir": [
-     "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. He promised it, but he was shot in Dallas in 1963. They landed in 1969.",
-    "stimpill": "FALSE",
+    "texti": "He was shot in Dallas in 1963. He never saw the Moon landing.",
     "myndir": [
      "glaerusafn/borgir-n-ameriku/14.webp",
      "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
-    ]
-   },
-   {
-    "texti": "His vice president took over the same day.",
-    "myndir": [
-     "glaerusafn/forsetar-bandarikjanna/22.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. Johnson was sworn in on the plane.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/forsetar-bandarikjanna/22.webp"
-    ]
-   },
-   {
-    "texti": "What was your score?",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/49.webp"
     ]
    }
   ]
@@ -3737,103 +3435,73 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/49-en": {
-  "krokur": "True or false?",
+  "krokur": "MLK tier list",
   "mal": "en",
-  "format": "satt",
+  "format": "tier",
   "rodd": 6,
   "senur": [
    {
-    "texti": "Martin Luther King Junior. True or false? Keep score.",
+    "texti": "Ranking Martin Luther King Junior. Spoiler. There is no F tier today.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/51.webp"
     ]
    },
    {
-    "texti": "He was originally named Michael.",
+    "texti": "The Montgomery bus boycott. It started when Rosa Parks refused to give up her seat.",
     "myndir": [
      "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
     ]
    },
    {
-    "texti": "",
-    "bid": 2
+    "texti": "S tier. More than a year. And they won.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
    },
    {
-    "texti": "True. His father changed it.",
-    "stimpill": "TRUE",
-    "myndir": [
-     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
-    ]
-   },
-   {
-    "texti": "The Montgomery bus boycott lasted a week.",
-    "myndir": [
-     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. More than a year. It started when Rosa Parks refused to give up her seat.",
-    "stimpill": "FALSE",
-    "myndir": [
-     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
-    ]
-   },
-   {
-    "texti": "The dream part of his famous speech was in the script.",
-    "myndir": [
-     "glaerusafn/mannvirki-iv/4.webp"
-    ]
-   },
-   {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "False. He improvised it.",
-    "stimpill": "FALSE",
+    "texti": "The dream part of his famous speech. Not in the script. He improvised it.",
     "myndir": [
      "glaerusafn/mannvirki-iv/4.webp",
      "glaerusafn/borgir-n-ameriku/17.webp"
     ]
    },
    {
-    "texti": "He won the Nobel Peace Prize at thirty-five.",
-    "myndir": [
-     "glaerusafn/halldor-laxness/15.webp"
-    ]
+    "texti": "S tier. Obviously.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/mannvirki-iv/4.webp"
    },
    {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. The youngest winner ever, at the time.",
-    "stimpill": "TRUE",
+    "texti": "The Nobel Peace Prize, at thirty-five.",
     "myndir": [
      "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
     ]
    },
    {
-    "texti": "There's a national holiday named after him.",
-    "myndir": [
-     "glaerusafn/borgir-n-ameriku/17-2.webp"
-    ]
+    "texti": "A tier. The youngest winner ever, at the time.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
    },
    {
-    "texti": "",
-    "bid": 2
-   },
-   {
-    "texti": "True. The third Monday of January.",
-    "stimpill": "TRUE",
+    "texti": "A national holiday in his name.",
     "myndir": [
      "glaerusafn/borgir-n-ameriku/17-2.webp",
      "glaerusafn/borgir-n-ameriku/17.webp"
     ]
+   },
+   {
+    "texti": "A. The third Monday of January.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/borgir-n-ameriku/17-2.webp"
+   },
+   {
+    "texti": "He was born Michael. His father changed it to Martin Luther.",
+    "myndir": [
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+    ]
+   },
+   {
+    "texti": "B. Good call, dad.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
    },
    {
     "texti": "He was assassinated in Memphis in 1968. He was thirty-nine.",

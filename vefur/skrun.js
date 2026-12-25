@@ -113,16 +113,17 @@ function virkja(nr) {
   synaHljodtakka();
 }
 const timi_ = (x, n) => (x.t && !erHljodlaust() ? Math.max(400, (x.t[n + 1] - x.t[n]) * 1000) : lengd(x.senur[n]));
-// Hvert snið hefur sitt yfirlag: spjallþráður, númer á lista, vísbending, niðurtalning eða stimpill
+// Hvert snið hefur sitt yfirlag: spjallþráður, númer á lista, vísbending, niðurtalning, aldur eða tafla
 function yfirlag(e, x, s) {
   const y = e.querySelector(".skyfir"), sp = e.querySelector(".skspjall"), nafn = e.querySelector(".skum b"); y.className = "skyfir"; y.innerHTML = "";
   if (x.format === "spjall") {
     const l = x.senur.slice(0, x.sena + 1); sp.hidden = !s.fra; if (!s.fra) return;
     sp.innerHTML = `<span class="skspjhaus"><i>${h(x.hinn[0])}</i>${h(x.hinn)}</span><span class="skthradur">${l.map((q, i) => `${q.timi || !i ? `<small>${h(q.timi || x.krokur)}</small>` : ""}<span class="skbola ${q.fra === "G" ? "eg" : ""} ${i === x.sena ? "ny" : ""}">${q.vidhengi ? `<img src="${h(myndaslod(q.vidhengi))}" alt="">` : ""}${h(q.texti)}</span>`).join("")}</span>`; return;
   }
-  if (s.bid) { y.classList.add("bid"); y.innerHTML = `${x.format === "satt" ? "<b>TRUE or FALSE?</b>" : "<b>Lock it in</b>"}<span class="skteljari">${s.bid}</span>`; }
-  else if (s.stimpill) { y.classList.add("stimpill", s.stimpill === "TRUE" ? "satt" : "osatt"); y.innerHTML = `<b>${s.stimpill}</b>`; }
+  if (s.bid) { y.classList.add("bid"); y.innerHTML = `<b>Lock it in</b><span class="skteljari">${s.bid}</span>`; }
   else if (s.nr) { y.classList.add(x.format === "gettu" ? "visbending" : "numer"); y.innerHTML = x.format === "gettu" ? `<b>Clue ${s.nr}</b>` : `<b>${s.nr}</b>`; }
+  // Taflan fyllist jafnóðum: hvert atriði fær sinn staf, frá S niður í F
+  if (x.format === "tier" && x.sena) { const l = x.senur.slice(0, x.sena + 1).filter((q) => q.tier); y.classList.add("tier"); y.innerHTML = `<span class="sktafla">${[..."SABCF"].map((k) => `<span class="${s.tier === k ? "nu" : ""}"><b>${k}</b>${l.filter((q) => q.tier === k).map((q) => `<img src="${h(myndaslod(q.tierMynd))}" alt="" ${q === s ? 'class="ny"' : ""}>`).join("")}</span>`).join("")}</span>${s.tier ? `<span class="skdomur t${s.tier}">${s.tier}</span>` : ""}`; }
   if (x.format === "aldur") { const q = x.senur.slice(0, x.sena + 1).findLast((z) => z.aldur !== undefined); if (q) { y.classList.add("aldur"); if (s.aldur !== undefined) y.classList.add("nytt"); y.innerHTML = `<small>AGE</small><b>${h(q.aldur)}</b>`; } }
   if (x.format === "gettu") { const komid = x.senur.slice(0, x.sena + 1).some((q) => q.svar); nafn.textContent = komid ? x.titill : "???"; if (!komid && !s.nr && !s.bid) { y.classList.add("spurn"); y.innerHTML = "<b>?</b>"; } }
 }
