@@ -1,6 +1,7 @@
 // Nemandinn sjálfur: hans efni sótt og svörin vistuð í sömu reiti og gamla síðan (js/quiz.js), svo tölurnar haldi áfram
 // þar sem frá var horfið. Aldrei notað fyrir þjálfarann og aldrei þegar síðan er skoðuð „sem nemandi“.
 import { db } from "../js/firebase-config.js";
+import { baetaVid, plus } from "./bidrod.js";
 import { anGlaera, vekjaVerkefni } from "../js/verkefnayfirlit.js";
 import { samraema, erSvarRett } from "../js/yfirferd.js";
 import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, query, where, orderBy, limit, increment, arrayUnion, deleteField, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
@@ -68,7 +69,15 @@ async function svorin(uid, teljari, meiraEnIds) {
 
 let fyrirfram = null; export const undirbua = () => { if (!fyrirfram) { fyrirfram = Promise.all([verkefnin(), virkar()]); fyrirfram.catch(() => (fyrirfram = null)); } return fyrirfram; };
 export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () => {} } = {}) {
-  const eg = doc(db, "users", uid), skrifa = (b) => updateDoc(eg, b).catch((e) => { console.error(e); villa("Náði ekki að vista. Athugaðu netið og reyndu aftur."); });
+  const eg = doc(db, "users", uid), sjaanleg = () => document.visibilityState === "visible";
+  // KVÓTI (20.000 skrif á dag alls): allt sem fer á notendaskjalið safnast í eina biðröð og er sent í EINU skrifi, í síðasta lagi eftir mínútu
+  // og alltaf þegar síðan er falin. Aldrei skrifa á tímamæli án þess að eitthvað hafi gerst, og aldrei úr síðu í bakgrunni.
+  const rod = new Map(), MINUTA = 60000; let sending = 0, sendingKl = 0, adur = () => {};
+  const skrifa = (b, bid = MINUTA) => { baetaVid(rod, b); const kl = Date.now() + (sjaanleg() ? bid : 0); if (!sending || kl < sendingKl) { clearTimeout(sending); sendingKl = kl; sending = setTimeout(senda, kl - Date.now()); } };
+  function senda() {
+    clearTimeout(sending); sending = 0; adur(); if (!rod.size) return Promise.resolve(); const l = new Map(rod); rod.clear();
+    return updateDoc(eg, Object.fromEntries([...l].map(([k, x]) => [k, x?.plus !== undefined ? increment(x.plus) : x?.baeta ? arrayUnion(...x.baeta) : x]))).catch((e) => { console.error(e); const nyrra = [...rod]; rod.clear(); l.forEach((x, k) => rod.set(k, x)); nyrra.forEach(([k, x]) => baetaVid(rod, { [k]: x })); villa("Náði ekki að vista. Athugaðu netið og reyndu aftur."); });
+  }
   const skra = (f) => fetch(new URL(`../data/glaerusafn/${f}.json`, import.meta.url)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const [[verkefni, yfirlit], spv, nyjaskra, svor] = await Promise.all([undirbua(), skra("spurningaverkefni"), skra("nyjar"), svorin(uid, gogn.fjoldiSvarad || 0, !gogn.heimsoknir)]);
   fyrirfram = null;
@@ -125,13 +134,13 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
     const r = doc(db, "users", uid, "attempts", q.id), vid = q.vid, stada = (k) => `verkefnaStada.${vid}.${k}`, b = {};
     if (!skrad.has(q.id)) { await setDoc(r, { svar, answeredAt: serverTimestamp() }); skrad.add(q.id); }
     const rs = await rettSvor(q.id), rett = !pass && rs.length > 0 && erSvarRett(svar, rs), nytt = !ids.has(q.id), endurtekin = gogn.endurtaka[q.id] !== undefined;
-    const v = vid ? ((gogn.verkefnaStada ??= {})[vid] ??= {}) : {}, teljari = (k, reitur) => { b[k] = increment(1); gogn[k] = (gogn[k] || 0) + 1; if (reitur && vid) { b[stada(reitur)] = increment(1); v[reitur] = (v[reitur] || 0) + 1; } };
+    const v = vid ? ((gogn.verkefnaStada ??= {})[vid] ??= {}) : {}, teljari = (k, reitur) => { b[k] = plus(1); gogn[k] = (gogn[k] || 0) + 1; if (reitur && vid) { b[stada(reitur)] = plus(1); v[reitur] = (v[reitur] || 0) + 1; } };
     if (nytt) {
       ids.add(q.id); teljari("fjoldiSvarad", "svarad"); b.sidastSvaradAt = serverTimestamp(); if (pass) teljari("fjoldiPass", "pass"); else if (rett) teljari("fjoldiRett", "rett");
     } else if (endurtekin && rett) { await deleteDoc(r); await setDoc(r, { svar, answeredAt: serverTimestamp() }); teljari("fjoldiRett", "rett"); b[`endurtaka.${q.id}`] = deleteField(); delete gogn.endurtaka[q.id]; }
     if (!rett && (nytt ? !pass : endurtekin)) b[`endurtaka.${q.id}`] = gogn.endurtaka[q.id] = (gogn.fjoldiSvarad || 0) + 15 + Math.floor(Math.random() * 6);
-    if (!pass) { const d = daglykill(); b[`svarDagar.${d}`] = increment(1); gogn.svarDagar[d] = (gogn.svarDagar[d] || 0) + 1; }
-    if (!nytt && !pass) { b[`endursvor.${q.id}`] = increment(1); endursvor[q.id] = (endursvor[q.id] || 0) + 1; } // svo sjáist hve oft er búið að fara í gegnum safnið
+    if (!pass) { const d = daglykill(); b[`svarDagar.${d}`] = plus(1); gogn.svarDagar[d] = (gogn.svarDagar[d] || 0) + 1; }
+    if (!nytt && !pass) { b[`endursvor.${q.id}`] = plus(1); endursvor[q.id] = (endursvor[q.id] || 0) + 1; } // svo sjáist hve oft er búið að fara í gegnum safnið
     if (nytt || (endurtekin && rett)) nyleg.set(q.id, Date.now());
     if (Object.keys(b).length) skrifa(b); return { rett, svar: stort(rs[0]) || "–" };
   }
@@ -159,18 +168,17 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
     const l = listar(st), m = myndir(st), b = {}, G = { hond: "forsida", valin: "glaeruFest", hradi: "glaeruHrada", tek: "ahugavertTek", falin: "forsidaFalin", lesid: "glaeruLesid" };
     for (const k in LISTAR) { const adur = sidasta.listar[k]; for (const s of l[k]) if (!adur.includes(s)) { Object.assign(b, LISTAR[k](s, k === "falin" ? st.falin[s] : true)); setja(gogn, `${G[k]}.${k === "lesid" ? verkefnidUrSlug(s) : s}`, nu()); } for (const s of adur) if (!l[k].includes(s)) { Object.assign(b, LISTAR[k](s, false)); setja(gogn, `${G[k]}.${k === "lesid" ? verkefnidUrSlug(s) : s}`); } }
     for (const id in m) if (sidasta.myndir[id] !== m[id]) b[`biolistiSed.${id}`] = { stjornur: m[id] || null }; for (const id in sidasta.myndir) if (!(id in m)) b[`biolistiSed.${id}`] = af();
-    sidasta = { listar: structuredClone(l), myndir: m }; if (Object.keys(b).length) skrifa(b);
+    sidasta = { listar: structuredClone(l), myndir: m }; if (Object.keys(b).length) skrifa(b, 3000);
   }
 
   /* ---------- Glærur: hvenær opnað og hve langt komið ---------- */
   let opid = null; const vistaLengst = () => { if (!opid) return; const s = ((gogn.glaerurOpnad ??= {})[opid.vid] ??= {}); if (opid.nr > (s.lengst || 0)) { s.lengst = opid.nr; skrifa({ [`glaerurOpnad.${opid.vid}.lengst`]: opid.nr }); } };
   // nr og af eru án titilglærunnar, alls er fjöldinn með henni eins og gagnagrunnurinn telur
   function skodadi(slug, nr, fjoldi, alls = fjoldi) {
-    const vid = verkefnidUrSlug(slug); if (opid?.vid !== vid) { if (opid) haettiAdLesa(); opid = { vid, nr: 0 }; const s = ((gogn.glaerurOpnad ??= {})[vid] ??= {}); s.af = alls; s.sidast = nu(); skrifa({ [`glaerurOpnad.${vid}.fjoldi`]: increment(1), [`glaerurOpnad.${vid}.sidast`]: serverTimestamp(), [`glaerurOpnad.${vid}.af`]: alls }); }
+    const vid = verkefnidUrSlug(slug); if (opid?.vid !== vid) { if (opid) haettiAdLesa(); opid = { vid, nr: 0 }; const s = ((gogn.glaerurOpnad ??= {})[vid] ??= {}); s.af = alls; s.sidast = nu(); skrifa({ [`glaerurOpnad.${vid}.fjoldi`]: plus(1), [`glaerurOpnad.${vid}.sidast`]: serverTimestamp(), [`glaerurOpnad.${vid}.af`]: alls }); }
     opid.sidast = Math.max(opid.sidast || 0, nr); opid.alls = fjoldi; opid.nr = Math.max(opid.nr, nr >= fjoldi ? alls : Math.min(alls, nr + (alls > fjoldi ? 1 : 0)));
   }
   const haettiAdLesa = () => { vistaLengst(); if (opid) ferill("l", opid.vid.replace(/^glaerusafn-/, ""), opid.sidast, opid.alls); opid = null; };
-  setInterval(vistaLengst, 120000);
 
   /* ---------- Minnisblaðið: users/{uid}/glosur/notepad ---------- */
   const blad = doc(db, "users", uid, "glosur", "notepad"), DROG = `gb_notepad_drog_${uid}`; let glosa = null, timi = 0, ovistad = false;
@@ -183,20 +191,20 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
     const [g, sg] = await Promise.all([getDocs(collection(db, "users", uid, "glosur")), getDocs(collection(db, "users", uid, "spurningaGlosur"))]), t = (x) => (x.data().texti || "").trim();
     glosa = [...g.docs.filter(t).map((x) => `${x.data().verkefniTitill || "Verkefni"}\n${t(x)}`), ...sg.docs.filter(t).map((x) => `${x.data().spurning || "Spurning"}\n${t(x)}`)].join("\n\n").slice(0, 49000); if (glosa) await setjaBlad(glosa); return glosa;
   }
-  const vistaGlosur = (t) => { glosa = t.slice(0, 49999); ovistad = true; geyma(DROG, { texti: glosa, ovistad: true }); clearTimeout(timi); timi = setTimeout(vistaBlad, 1200); };
+  const vistaGlosur = (t) => { glosa = t.slice(0, 49999); ovistad = true; geyma(DROG, { texti: glosa, ovistad: true }); clearTimeout(timi); timi = setTimeout(vistaBlad, 8000); };
 
   /* ---------- Próf ---------- */
   const profskjol = new Map(), skilad = (id) => !!gogn.profSkilad?.[id] || !!(idEftirVerkefni.get(id)?.length && idEftirVerkefni.get(id).every((q) => ids.has(q)));
   const stadaProfs = (id, v) => ({ id, titill: v.title || "Próf", opid: !!v.active, skilad: skilad(id), yfirfarid: erYfirfarid(v), fjoldi: v.fjoldiSpurninga || idEftirVerkefni.get(id)?.length || 0, rett: Object.values(v.yfirferd || {}).filter((x) => x === true).length, lokad: ms(v.lokadKl) || ms(v.createdAt) });
   const prof = () => [...profskjol].map(([id, v]) => stadaProfs(id, v)).filter((p) => p.opid || p.skilad).sort((a, b) => b.lokad - a.lokad);
   await new Promise((r) => { const t = setTimeout(r, 4000); let fyrst = true; onSnapshot(query(collection(db, "verkefni"), where("leyfdirNotendur", "array-contains", uid)), (s) => { profskjol.clear(); s.docs.forEach((d) => { if (d.data().profHopur) profskjol.set(d.id, d.data()); }); clearTimeout(t); fyrst ? r() : breytt(); fyrst = false; }, (e) => { console.warn("Prófvakt", e); clearTimeout(t); r(); }); });
-  let drogTimi = 0, drog = {}; const vistaDrog = () => { clearTimeout(drogTimi); if (!Object.keys(drog).length) return; const b = drog; drog = {}; skrifa(b); };
+  let drogTimi = 0, drog = {}; const vistaDrog = () => { clearTimeout(drogTimi); if (!Object.keys(drog).length) return; const b = drog; drog = {}; skrifa(b, 0); };
   async function opnaProf(id) {
     const v = profskjol.get(id); if (!v) return null; const p = stadaProfs(id, v), l = (await spurningarVerkefnis(id)).map(([qid, g]) => ({ id: qid, texti: g.text, svar: gogn.profDrog?.[id]?.[qid] || "" })).sort((a, b) => (a.id < b.id ? -1 : 1));
     if (p.skilad && p.yfirfarid) await Promise.all(l.map(async (q) => { const s = (await getDoc(doc(db, "users", uid, "attempts", q.id))).data()?.svar; q.svar ||= s && s !== SLEPPT ? s : ""; q.domur = v.yfirferd[q.id] === true; q.rett = stort((await rettSvor(q.id))[0]); }));
     return { ...p, spurningar: l };
   }
-  const skrifaDrog = (id, q, t) => { setja(gogn, `profDrog.${id}.${q}`, t); drog[`profDrog.${id}.${q}`] = t; clearTimeout(drogTimi); drogTimi = setTimeout(vistaDrog, 1500); };
+  const skrifaDrog = (id, q, t) => { setja(gogn, `profDrog.${id}.${q}`, t); drog[`profDrog.${id}.${q}`] = t; clearTimeout(drogTimi); drogTimi = setTimeout(vistaDrog, 8000); };
   async function skilaProfi(id) {
     const l = (await spurningarVerkefnis(id)).filter(([q]) => !ids.has(q)), d = gogn.profDrog?.[id] || {}, b = writeBatch(db); let autt = 0; if (!l.length) return;
     clearTimeout(drogTimi); drog = {};
@@ -209,36 +217,32 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   const simi = /Android.+Mobile|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent) ? "simi" : "tolva"; let fra = document.visibilityState === "visible" ? nu() : 0, snerting = nu(), hreyfing = true, sek = 0, sidastSkrifad = 0;
   const online = () => { if (gogn.aaetladAminning) setDoc(doc(db, "onlineStada", uid), { t: serverTimestamp() }).catch(() => {}); };
   const stodva = () => { if (fra) { sek += Math.max(0, Math.min(nu(), snerting + 30000) - fra) / 1000; fra = 0; } };
-  function vistaTima() {
-    stodva(); const s = Math.round(sek), b = {}, d = new Date(); sek = 0; if (hreyfing || s >= 1) { b.lastActive = serverTimestamp(); online(); } hreyfing = false;
-    if (s >= 1) { b.screenTimeSeconds = increment(s); b[`virkni.${simi}.d${(d.getUTCDay() + 6) % 7}h${d.getUTCHours()}`] = increment(s); }
-    if (document.visibilityState === "hidden") b.farinnKl = b.lastActive = serverTimestamp(); // fer strax af listanum yfir þá sem eru á síðunni
-    if (Object.keys(b).length) updateDoc(eg, b).catch(() => (sek += s)); if (document.visibilityState === "visible") fra = nu();
-  }
-  for (const a of ["click", "touchstart", "keydown", "scroll", "mousemove"]) addEventListener(a, () => { if (document.visibilityState === "visible" && nu() - snerting > 30000) { stodva(); fra = nu(); } snerting = nu(); hreyfing = true; }, { passive: true, capture: true });
-  for (const a of ["click", "touchstart", "keydown"]) addEventListener(a, () => { if (nu() - sidastSkrifad < 120000) return; sidastSkrifad = nu(); updateDoc(eg, { lastActive: serverTimestamp() }).catch(() => {}); online(); }, { passive: true });
-  const maettur = () => { sidastSkrifad = nu(); updateDoc(eg, { lastActive: serverTimestamp() }).catch(() => {}); }; sidastSkrifad = nu(); // komutíminn fer með fyrstu línunni í ferlinum
-  setInterval(vistaTima, 120000);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { vistaTima(); fra = 0; vistaLengst(); vistaDrog(); vistaBlad(); } else { fra = snerting = nu(); maettur(); } });
-  addEventListener("online", vistaBlad); addEventListener("pagehide", () => { vistaDrog(); vistaBlad(); });
+  // Rétt áður en biðröðin er send: skjátíminn og „síðast virk(ur)“ fara með í sama skrifi
+  adur = () => {
+    stodva(); vistaLengst(); const s = Math.round(sek), d = new Date(), b = {}; sek = 0;
+    if (s >= 1) { b.screenTimeSeconds = plus(s); b[`virkni.${simi}.d${(d.getUTCDay() + 6) % 7}h${d.getUTCHours()}`] = plus(s); }
+    if (hreyfing || s >= 1) { b.lastActive = serverTimestamp(); online(); } if (!sjaanleg()) b.farinnKl = b.lastActive = serverTimestamp(); // fer strax af listanum yfir þá sem eru á síðunni
+    hreyfing = false; sidastSkrifad = nu(); baetaVid(rod, b); if (sjaanleg()) fra = nu();
+  };
+  for (const a of ["click", "touchstart", "keydown", "scroll", "mousemove"]) addEventListener(a, () => { if (sjaanleg() && nu() - snerting > 30000) { stodva(); fra = nu(); } snerting = nu(); hreyfing = true; }, { passive: true, capture: true });
+  // Merki um að nemandinn sé enn við: á tveggja mínútna fresti og aðeins ef hann hefur gert eitthvað síðan síðast
+  setInterval(() => sjaanleg() && hreyfing && nu() - sidastSkrifad >= 110000 && senda(), 120000);
+  document.addEventListener("visibilitychange", () => { if (sjaanleg()) { fra = snerting = nu(); hreyfing = true; } });
+  addEventListener("online", vistaBlad); addEventListener("pagehide", () => { vistaDrog(); vistaBlad(); if (rod.size) senda(); });
   // Síða eða verkefni opnað: talið mest einu sinni á tíu mínútum, eins og á gömlu síðunni
-  const sidast = {}, telja = (slod) => { if (nu() - (sidast[slod] || 0) < 600000) return; sidast[slod] = nu(); skrifa({ [`${slod}.fjoldi`]: increment(1), [`${slod}.sidast`]: serverTimestamp() }); };
+  const sidast = {}, telja = (slod) => { if (nu() - (sidast[slod] || 0) < 600000) return; sidast[slod] = nu(); skrifa({ [`${slod}.fjoldi`]: plus(1), [`${slod}.sidast`]: serverTimestamp() }); };
   const FLIPAR = { heim: "heim", verkefni: "verkefni", glaerur: "glaerusafn", glosur: "glosur", ahugavert: "ahugavert", bio: "biolisti", hverer: "hverer" };
-  const flipi = (sida) => FLIPAR[sida] && telja(`flipar.${FLIPAR[sida]}`), opnadi = (slug) => (slug === "hradapakki" ? hradaverk.slice(0, 1) : verkefnin_(slug)).forEach((id) => telja(`verkefniOpnud.${id}`)), smellur = (id) => skrifa({ [`ahugavertSmellir.${id}`]: increment(1) });
+  const flipi = (sida) => FLIPAR[sida] && telja(`flipar.${FLIPAR[sida]}`), opnadi = (slug) => (slug === "hradapakki" ? hradaverk.slice(0, 1) : verkefnin_(slug)).forEach((id) => telja(`verkefniOpnud.${id}`)), smellur = (id) => skrifa({ [`ahugavertSmellir.${id}`]: plus(1) });
 
   /* ---------- Ferillinn: hvað er gert á síðunni (sjá ferill.js). Safnað saman og vistað í einu, 14 dagar geymdir. ---------- */
-  let linur = [], ferilTimi = 0; const HAMARK = 600, talid = {}; let hreinsad = false;
-  function vistaFeril() {
-    clearTimeout(ferilTimi); ferilTimi = 0; if (!linur.length) return; const l = linur, b = {}; linur = [];
-    l.forEach(([d, x]) => (b[d] ??= []).push(x)); const u = Object.fromEntries(Object.entries(b).map(([d, x]) => [`ferill.${d}`, arrayUnion(...x)])); if (!hreinsad) { hreinsad = true; gamlirDagar(gogn.ferill).forEach((d) => (u[`ferill.${d}`] = deleteField())); }
-    if (document.visibilityState === "visible") { u.lastActive = serverTimestamp(); sidastSkrifad = nu(); } // eitt skrif í stað tveggja
-    updateDoc(eg, u).catch((e) => { console.warn("Ferill", e); if (linur.length < 200) linur = [...l, ...linur]; });
-  }
-  function ferill(k, ...a) { const d = daglykill(); talid[d] ??= (gogn.ferill?.[d] || []).length; if (++talid[d] > HAMARK) return; linur.push([d, lina(k, a)]); if (linur.length >= 25) vistaFeril(); else ferilTimi ||= setTimeout(vistaFeril, 30000); }
+  const HAMARK = 600, talid = {};
+  gamlirDagar(gogn.ferill).forEach((d) => baetaVid(rod, { [`ferill.${d}`]: deleteField() })); // fer með næsta skrifi
+  function ferill(k, ...a) { const d = daglykill(); talid[d] ??= (gogn.ferill?.[d] || []).length; if (++talid[d] <= HAMARK) skrifa({ [`ferill.${d}`]: { baeta: [lina(k, a)] } }); }
   const semApp = matchMedia("(display-mode: standalone)").matches || !!navigator.standalone;
-  ferill("inn", simi, semApp ? "app" : "vafri", Math.round(performance.now())); setTimeout(vistaFeril, 1000); if (semApp) skrifa({ [`appOpnad.${simi}`]: serverTimestamp() }); // geymist lengur en ferillinn
+  ferill("inn", simi, semApp ? "app" : "vafri", Math.round(performance.now())); skrifa(semApp ? { [`appOpnad.${simi}`]: serverTimestamp() } : {}, 1500); // geymist lengur en ferillinn
   addEventListener("appinstalled", () => ferill("t", "Sótti appið"));
-  document.addEventListener("visibilitychange", () => { ferill(document.visibilityState === "hidden" ? "ut" : "aftur"); if (document.visibilityState === "hidden") vistaFeril(); });
+  // Falin: allt sent í einu skrifi. Komið aftur: beðið í fimm sekúndur, svo það kosti lítið að skjótast milli forrita.
+  document.addEventListener("visibilitychange", () => { if (sjaanleg()) { ferill("aftur"); skrifa({}, 5000); } else { ferill("ut"); vistaDrog(); vistaBlad(); senda(); fra = 0; } });
   for (const a of ["error", "unhandledrejection"]) addEventListener(a, (e) => { const t = e.message || e.reason?.message; if (t && !/ResizeObserver|Script error/.test(t)) ferill("v", `Kóðavilla: ${t}`); });
 
   let hlekkir; const ahugavert = async () => {

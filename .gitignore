@@ -5,3 +5,7 @@ scripts/*.json
 scripts/innsláttur/
 .firebase/
 *.log
+
+# skjáskot úr prófunum
+/n-*.png
+/um*.png
