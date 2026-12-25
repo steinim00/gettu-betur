@@ -44,7 +44,7 @@ export function skjatexti(s) {
   const hluti = (t, titill) => (t || "").split(" ").filter(Boolean).map((o, i, l) => ({ o, titill, v: Math.min(26, o.replace(/\d/g, "xxxxx").length + 1.5) + (i === l.length - 1 ? 8 : /[.!?:]$/.test(o) ? 6 : /[,)]$/.test(o) ? 3 : 0) }));
   const l = [...hluti(s.stort || s.heiti, true), ...hluti(s.texti, false)], alls = l.reduce((a, x) => a + x.v, 0) || 1, ut = []; let n = 0, b = null;
   for (const x of l) {
-    const lengd_ = b ? b.ord.reduce((a, y) => a + y.o.length + 1, 0) : 0; if (!b || b.titill !== x.titill || (!x.titill && (b.ord.length >= 4 || lengd_ + x.o.length > 24 || /[.!?,;:]$/.test(b.ord.at(-1).o)))) ut.push((b = { titill: x.titill, ord: [] }));
+    const lengd_ = b ? b.ord.reduce((a, y) => a + y.o.length + 1, 0) : 0; if (!b || b.titill !== x.titill || (!x.titill && (b.ord.length >= 4 || lengd_ + x.o.length > 24 || (/[.!?,;:]$/.test(b.ord.at(-1).o) && !/(\d|^\p{L}{1,3})\.$/u.test(b.ord.at(-1).o))))) ut.push((b = { titill: x.titill, ord: [] }));
     b.ord.push({ o: x.o, fra: n / alls }); n += x.v;
   } return ut;
 }
