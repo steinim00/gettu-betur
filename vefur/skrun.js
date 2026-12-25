@@ -101,7 +101,7 @@ const synaHljodtakka = () => { const b = rot?.querySelector(".skhljod"); if (b) 
 // Skilar true ef upplesturinn ræður ferðinni, annars er tíminn talinn eins og áður
 async function lesaSenu(x) {
   if (!x.t || erHljodlaust()) return false; if (bannad) return null; const fra = x.t[x.sena]; try {
-    if (lyst !== x.lykill) { lyst = x.lykill; spilari.src = `${ROTIN}hljod/${x.lykill.replace("/", "-")}.mp3`; }
+    if (lyst !== x.lykill) { lyst = x.lykill; spilari.src = `${ROTIN}hljod/${x.lykill.replace("/", "-")}.mp3?v=${hljodin[x.lykill]?.h || ""}`; }
     if (Math.abs(spilari.currentTime - fra) > 0.35) spilari.currentTime = fra; if (spilari.paused) await spilari.play(); return true;
   } catch (v) { if (v.name === "NotAllowedError") { bannad = true; return null; } if (v.name !== "AbortError") { lyst = ""; return false; } return null; }
 }
