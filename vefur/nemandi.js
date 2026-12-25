@@ -242,8 +242,19 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
     hlekkir = (await getDocs(collection(db, "ahugavert"))).docs.map((d) => ({ id: d.id, ...d.data() })); geyma("gb-ahugavert-v1", { t: nu(), l: hlekkir }); return hlekkir;
   };
   const uthlutad = () => [...new Set([...eftirTima(gogn.fraThjalfara), ...[...verkefni].filter(([id, v]) => v.active && !erProfid(v) && minn(v) && slugFyrir.has(id)).map(([id]) => slugFyrir.get(id))])];
+  // „Óska eftir spurningum“: users/{uid}.spurningaOskir.{slug}, sami reitur og á gamla vefnum. Daglega keyrslan afgreiðir óskirnar.
+  const oskad = (s) => !!gogn.spurningaOskir?.[s] && !gogn.spurningaOskir[s].afgreitt;
+  async function oska(slug, titill) {
+    const fleiri = spurningaIds(slug).length > 0; await updateDoc(eg, { [`spurningaOskir.${slug}`]: { titill, timi: serverTimestamp(), afgreitt: false, fleiri } });
+    (gogn.spurningaOskir ??= {})[slug] = { titill, afgreitt: false, fleiri }; ferill("t", `Óskaði eftir ${fleiri ? "fleiri " : ""}spurningum: ${titill}`);
+    postur(slug, titill + (fleiri ? " (fleiri spurningar)" : ""));
+  }
+  // Póstur til þjálfarans eins og á gamla vefnum. Bregðist hann er óskin samt skráð.
+  async function postur(slug, titill) {
+    try { const url = (await getDoc(doc(db, "meta", "oskaPostur"))).data()?.url; if (url) await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ adgerd: "oskSpurninga", nemandi: gogn.nafn || "", titill, slug }) }); } catch (e) { console.warn("Póstur um ósk", e); }
+  }
   return {
-    uid, nafn: (gogn.nafn || "").trim().split(/\s+/)[0], aukasofn, virkni, uthlutad, valin: () => { const v = {}; for (const k of ["glaeruFest", "glaeruVerkefni", "glaeruHrada", "forsida"]) Object.entries(gogn[k] || {}).forEach(([s, t]) => (v[s] = Math.max(v[s] || 1, ms(t)))); return v; }, fraThjalfara: () => gogn.fraThjalfara || {},
+    oskad, oska, uid, nafn: (gogn.nafn || "").trim().split(/\s+/)[0], aukasofn, virkni, uthlutad, valin: () => { const v = {}; for (const k of ["glaeruFest", "glaeruVerkefni", "glaeruHrada", "forsida"]) Object.entries(gogn[k] || {}).forEach(([s, t]) => (v[s] = Math.max(v[s] || 1, ms(t)))); return v; }, fraThjalfara: () => gogn.fraThjalfara || {},
     alls: (s) => spurningaIds(s).length, framvinda: (s) => teljaUmferdir([...new Set(spurningaIds(s))].map(sinnum)), spurningar, umferd, svara, rangar, stadan, samstilla, skodadi, haettiAdLesa, glaerur: glaerurVerkefnis, glosur, vistaGlosur, prof, opnaProf, skrifaDrog, skilaProfi, flipi, opnadi, smellur, ferill, ahugavert,
     tolur: () => ({ unnin: gogn.fjoldiRett || 0, metin: Math.max(0, (gogn.fjoldiSvarad || 0) - (gogn.fjoldiPass || 0)) }), dagar: () => ({ heimsoknir: gogn.heimsoknir, svor: gogn.svarDagar })
   };
