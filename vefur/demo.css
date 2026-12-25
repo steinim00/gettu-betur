@@ -475,7 +475,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skmidja{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:100px 28px 40px;text-align:center}.skmidja p{margin:0;font-size:19px;max-width:30ch}.skmidja h2{font-size:46px}
 .skorvar{display:none}#skrun :focus-visible{outline-color:var(--gult)}
 #app[data-sida=skrun] #skilabod{bottom:40%}
-@container (max-height:520px){.skmynd,.skhlid{display:none!important}.skblad{max-height:100%!important;margin-top:auto}}
+@container (max-height:440px){.skmynd,.skhlid{display:none!important}.skblad{max-height:100%!important;margin-top:auto}}
 @media(max-height:460px){.skinni{padding-top:64px}.skdagur{display:none}}
 @media(min-width:760px){
  #skrun{inset:72px 0 auto;height:calc(var(--h,100dvh) - 72px);background:var(--graent) var(--geisli) center/cover}.skloka,.skhaus .muta{display:none}
