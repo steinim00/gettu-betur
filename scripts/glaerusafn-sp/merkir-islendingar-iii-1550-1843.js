@@ -1,0 +1,20 @@
+// Viðbótarspurningar úr glærusafninu „Merkir Íslendingar III 1550–1843“ (25.12.2026). Eldri spurningar eru í: gs-merkir-islendingar-vinnugogn. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hvaða viðurnefni fékk Jón Guðmundsson fræðimaður, sakaður um galdur?", ["lærði", "hinn lærði"]],
+  ["Hjá hvaða konungi var Jón Indíafari skytta á herskipum?", ["danakonungi", "kristjáni iv", "danakonungur", "kristján iv"]],
+  ["Hvaða fornkvæði þýddi Stefán Ólafsson á latínu?", ["völuspá"]],
+  ["Hvaða viðurnefni hafði Gísli Magnússon sýslumaður?", ["vísi", "vísi-gísli"]],
+  ["Á hvaða bæ í Fljótshlíð bjó Vísi-Gísli?", ["hlíðarenda", "hlíðarendi", "á hlíðarenda"]],
+  ["Við hvaða bæ er skáldið Vigfús Jónsson á Mýrum kenndur?", ["leirulæk", "leirulækur"]],
+  ["Hvaða handritasafnari var bróðursonur Leirulækjar-Fúsa?", ["árni magnússon"]],
+  ["Á hvaða bæ bjó Magnús Sigurðsson sem átti í deilum út af konu sinni Þórdísi?", ["bræðratungu", "bræðratunga", "í bræðratungu"]],
+  ["Hvar fæddist Jón Þorkelsson Thorcillius?", ["innri-njarðvík", "njarðvík"]],
+  ["Við hvaða skóla var Jón Þorkelsson Thorcillius skólameistari?", ["skálholtsskóla", "skálholtsskóli", "skálholt"]],
+  ["Hvaða lærdómsmaður fæddist á Stað í Grunnavík 1705?", ["grunnavíkur-jón", "jón ólafsson úr grunnavík", "jón ólafsson"]],
+  ["Hjá hverjum ólst Grunnavíkur-Jón upp?", ["páli vídalín", "páll vídalín"]],
+  ["Hvar á Breiðafirði fæddist Eggert Ólafsson?", ["svefneyjum", "svefneyjar", "í svefneyjum"]],
+  ["Með hverjum ferðaðist Eggert Ólafsson um Ísland 1752–1757?", ["bjarna pálssyni", "bjarni pálsson"]],
+  ["Hvaða eldsumbrot rannsakaði Magnús Stephensen?", ["skaftárelda", "skaftáreldar"]],
+  ["Hverju mótmælti Almenna bænaskráin 1795?", ["versluninni", "verslun", "slæmum verslunarkjörum", "verslunarháttum", "einokun"]],
+  ["Hvaða læknir var með þeim fyrstu til að skýra eðli skriðjökla?", ["sveinn pálsson"]],
+];

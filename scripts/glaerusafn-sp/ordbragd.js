@@ -1,0 +1,22 @@
+// Viðbótarspurningar úr glærusafninu „Orðbragð“ (25.12.2026). Eldri spurningar eru í: serverkefni5-julia-ordbragd. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hvort er málsháttur eða orðtak sjálfstæð setning?", ["málsháttur"]],
+  ["Ljúktu málshættinum: Of seint er að byrgja brunninn þá barnið er ...", ["dottið ofan í", "dottið í hann"]],
+  ["Ljúktu málshættinum: Kalt er ... bú.", ["kýrlaust"]],
+  ["Ljúktu málshættinum: Koma dagar, koma ...", ["ráð"]],
+  ["Í sögu um hvaða bræður kemur fyrir að botninn hafi orðið eftir í Borgarfirði?", ["bakkabræður"]],
+  ["Ljúktu málshættinum: Sjaldan koma öll kurl til ...", ["grafar"]],
+  ["Ljúktu málshættinum: Kóngur vill sigla en ... hlýtur að ráða.", ["byr"]],
+  ["Hvað merkir orðið bára í „sjaldan er ein báran stök“?", ["alda", "öldu"]],
+  ["Ljúktu málshættinum: Margur drukknar nærri ...", ["landi"]],
+  ["Ljúktu málshættinum: Sinn er siður í hverju ...", ["landi"]],
+  ["Ljúktu málshættinum: Endinn skyldi í upphafi ...", ["skoða"]],
+  ["Ljúktu málshættinum: Að hika er sama og að ...", ["tapa"]],
+  ["Ljúktu málshættinum: Sök bítur ...", ["sekan"]],
+  ["Ljúktu málshættinum: Fáir kunna tveimur ... í senn að þjóna.", ["herrum"]],
+  ["Hvað merkir að ríða baggamuninn?", ["að ráða úrslitum", "ráða úrslitum"]],
+  ["Hvers konar bók var Grallarinn sem orðið grallaralaus er dregið af?", ["messusöngsbók", "söngbók", "sálmabók"]],
+  ["Hvað kallast krikinn milli þumalfingurs og vísifingurs?", ["greip"]],
+  ["Hvað merkir gamla tökuorðið karpús?", ["hetta", "húfa"]],
+  ["Hvað merkir að hafa eitthvað á takteinum?", ["að hafa það á reiðum höndum", "hafa á reiðum höndum", "hafa á hreinu"]],
+];

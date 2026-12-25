@@ -121,4 +121,16 @@ module.exports = [
   ["Hver tók við af Hitler sem forseti Þýskalands í maí 1945?", ["karl dönitz", "dönitz"]],
   ["Hvaða sovéski hershöfðingi stýrði vörn Stalíngrad og Leníngrad?", ["georgí zhukov", "zhukov", "zjúkov"]],
   ["Hvaða bandaríski hershöfðingi stýrði herjum Bandamanna í fyrra Persaflóastríðinu?", ["norman schwarzkopf", "schwarzkopf"]],
+  // Viðbót 25.12.2026
+  ["Eftirmaður hvers var Jósúa?", ["móse", "mósesar", "móses"]],
+  ["Hvaða borg sigruðu Gyðingar undir stjórn Jósúa þegar múrarnir hrundu?", ["jeríkó", "jeríkóborg"]],
+  ["Vinur og hershöfðingi hvaða keisara var Markús Agrippa?", ["ágústusar", "ágústus", "oktavíanusar", "oktavíanus"]],
+  ["Hvaða þjóð gersigruðu Húnar árið 375?", ["gota", "gotar"]],
+  ["Við hvaða fljót settust Húnar að eftir 400?", ["dóná"]],
+  ["Fyrir hvaða trúarhóp á enska þinginu fór Oliver Cromwell?", ["púrítana", "púrítanar", "hreintrúarmenn"]],
+  ["Hvaða franski markgreifi barðist í frelsisstríði Bandaríkjanna?", ["lafayette", "de lafayette"]],
+  ["Hver var forseti Þýskalands 1925–1934 og fyrrverandi hershöfðingi?", ["paul von hindenburg", "hindenburg", "hindenburgh"]],
+  ["Hvaða virki varði Pétain gegn Þjóðverjum 1916?", ["verdun"]],
+  ["Á hvaða eyjaklasa lofaði MacArthur að snúa aftur?", ["filippseyjar", "filippseyja", "filippseyjum", "filipsseyjar"]],
+  ["Í hvaða heimsálfu varð Rommel þekktur sem eyðimerkurrefurinn?", ["afríku", "afríka", "norður-afríku"]],
 ];

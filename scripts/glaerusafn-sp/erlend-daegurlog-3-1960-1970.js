@@ -105,4 +105,16 @@ module.exports = [
   ["Dóttir hvaða söngvara söng These Boots Are Made for Walkin'?", ["frank sinatra", "sinatra"]],
   ["Hvaða velska söngkona söng Those Were the Days?", ["mary hopkin", "hopkin"]],
   ["Hver söng Stand by Me?", ["ben e. king", "ben e king"]],
+  // Viðbót 25.12.2026
+  ["Úr hvaða kvikmynd er lagið Mrs. Robinson þekkt?", ["the graduate", "graduate"]],
+  ["Hvert er fornafn Garfunkels?", ["art", "arthur"]],
+  ["Hver var trommari Rolling Stones?", ["charlie watts", "watts"]],
+  ["Ríkisborgari hvaða lands varð Tina Turner árið 2013?", ["sviss"]],
+  ["Hvert er kunnasta lag Buffalo Springfield?", ["for what it's worth", "for what its worth"]],
+  ["Hver var bassaleikari Pink Floyd í upphafi?", ["roger waters", "waters"]],
+  ["Hvað hét fyrsta plata Pink Floyd?", ["the piper at the gates of dawn", "piper at the gates of dawn"]],
+  ["Frá hvaða landi var Leonard Cohen?", ["kanada"]],
+  ["Hver gerði fræga útgáfu af laginu Hallelujah eftir Cohen?", ["jeff buckley", "buckley"]],
+  ["Í hvaða borg var Velvet Underground stofnuð?", ["new york"]],
+  ["Hvaða söngvara fylgdi hljómsveitin The Shadows?", ["cliff richard"]],
 ];

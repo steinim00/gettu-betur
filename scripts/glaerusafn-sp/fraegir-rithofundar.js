@@ -189,4 +189,14 @@ module.exports = [
   ["Hvaða bók Salmans Rushdie vakti reiði og dauðadóm frá Khomeini?", ["söngvar satans", "the satanic verses", "satanic verses"]],
   ["Fyrir hvaða bók frá 1981 hlaut Salman Rushdie mikið lof?", ["miðnæturbörnin", "midnight's children"]],
   ["Hvað heitir táknfræðingurinn í bókum Dans Brown?", ["robert langdon", "langdon"]],
+  // Viðbót 25.12.2026
+  ["Við hvaða sjóorrustu er fæðing Evrípídesar tengd?", ["salamis", "við salamis"]],
+  ["Hvers konar leikrit samdi Aristófanes?", ["gamanleiki", "gamanleikir", "gamanleikrit"]],
+  ["Í hvaða stríði barðist Lév Tolstoj?", ["krímstríðinu", "krímstríðið"]],
+  ["Í hvaða borg fæddist Oscar Wilde?", ["dyflinni", "dublin", "dyflin"]],
+  ["Hvað hét Knut Hamsun upphaflega?", ["knut pedersen", "knud pedersen"]],
+  ["Hver samdi tónlistina við Túskildingsóperuna?", ["kurt weill", "weill"]],
+  ["Í hvaða borg fæddist Heinrich Böll?", ["köln"]],
+  ["Hvert er frumheiti landsins sem Doris Lessing ólst upp í, nú Simbabve?", ["suður-ródesía", "suður-ródesíu", "ródesía"]],
+  ["Í hvaða borg, nú í Póllandi, fæddist Günter Grass?", ["gdansk", "danzig"]],
 ];

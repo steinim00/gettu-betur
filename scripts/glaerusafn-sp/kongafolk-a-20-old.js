@@ -120,4 +120,14 @@ module.exports = [
   ["Í hvaða konungsríki er konungurinn kallaður „Drekakonungurinn“?", ["bútan", "bhútan"]],
   ["Hver er soldáninn í Brúnei, einn auðugasti maður heims?", ["hassanal bolkiah", "bolkiah"]],
   ["Hver var fyrsti konungur Sádi-Arabíu?", ["ibn saud", "ibn sád"]],
+  // Viðbót 25.12.2026
+  ["Frá hvaða landi kom prinsinn sem varð Hákon VII Noregskonungur?", ["danmörku", "danmörk"]],
+  ["Hvaða konungur ríkti bæði yfir Svíþjóð og Noregi til 1905?", ["óskar ii", "óskar annar"]],
+  ["Hvaða Svíakonungur ríkti 1907–1950?", ["gústaf v", "gústaf fimmti", "gústav v"]],
+  ["Hvað nefndist nýlenda Leópolds II?", ["kongó", "kongó-fríríkið"]],
+  ["Frá hvaða landi var Ástríður, fyrri kona Leópolds III?", ["svíþjóð"]],
+  ["Hver tók við af Leópold III Belgíukonungi 1951?", ["baldvin", "baldvin i", "baudouin"]],
+  ["Hvað hét Eswatini áður?", ["svasíland", "swaziland", "svasiland"]],
+  ["Hver er konungur í Eswatini?", ["mswati iii", "mswati"]],
+  ["Hvaða Grikkjakonungur ríkti 1947–1964?", ["páll", "páll i"]],
 ];

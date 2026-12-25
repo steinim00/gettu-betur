@@ -123,4 +123,15 @@ module.exports = [
   ["Hvaða lið sló Ísland út í 8-liða úrslitum EM 2016?", ["frakkland", "frakkar"]],
   ["Hvaða þjóð varð fyrsti Evrópumeistari kvenna árið 1984?", ["svíþjóð", "svíar"]],
   ["Í hvaða landi lék íslenska kvennalandsliðið fyrst í lokakeppni EM, árið 2009?", ["finnlandi", "finnland"]],
+  // Viðbót 25.12.2026
+  ["Hvers vegna voru engin HM haldin 1942 og 1946?", ["vegna seinni heimsstyrjaldarinnar", "seinni heimsstyrjöldin", "stríðsins", "heimsstyrjöld", "stríð"]],
+  ["Hvaða þjóð varði heimsmeistaratitilinn í Chile 1962?", ["brasilía", "brasilíumenn"]],
+  ["Hvers konar náttúruhamfarir skullu á Chile tveimur árum fyrir HM 1962?", ["jarðskjálfti", "jarðskjálftar"]],
+  ["Í hvaða landi var umdeilt HM 1978 haldið undir herforingjastjórn?", ["argentínu", "argentína"]],
+  ["Hver skoraði markið sem kallað er „hönd Guðs“?", ["maradona", "diego maradona"]],
+  ["Gegn hvaða þjóð var markið „hönd Guðs“ skorað?", ["englandi", "england", "englendingum"]],
+  ["Hver stýrði íslenska landsliðinu í undankeppni HM 1982?", ["guðni kjartansson"]],
+  ["Í hvaða heimsálfu var HM haldið í fyrsta sinn árið 2010?", ["afríku", "afríka"]],
+  ["Hver stýrði íslenska landsliðinu í undankeppni HM 2002?", ["atli eðvaldsson"]],
+  ["Hvaða þjóð tapaði úrslitaleik fyrsta HM kvenna?", ["noregur", "norðmenn"]],
 ];

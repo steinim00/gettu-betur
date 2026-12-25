@@ -68,4 +68,15 @@ module.exports = [
   ["Hvað hét labrador Bills Clinton?", ["buddy"]],
   ["Hvað hét spanielhundur George Bush eldri, sem „gaf út“ eigin bók?", ["millie"]],
   ["Hvað hét hundurinn sem Richard Nixon varði í frægri ræðu árið 1952?", ["checkers"]],
+  // Viðbót 25.12.2026
+  ["Hvað kallast border collie á íslensku?", ["merkjakoli"]],
+  ["Til hvers voru golden retriever-hundar upphaflega ræktaðir?", ["sækja bráð", "að sækja bráð", "veiða", "veiðihundar"]],
+  ["Hvað hét hundur Gunnars á Hlíðarenda?", ["sámur"]],
+  ["Frá hvaða landi er enskur cocker spaniel sagður upprunninn?", ["spáni", "spánn"]],
+  ["Hvaða dýrum smöluðu síberískir husky-hundar upphaflega?", ["hreindýrum", "hreindýr"]],
+  ["Hverju voru dalmatíuhundar ræktaðir til að fylgja?", ["hestakerrum", "hestvögnum", "hestakerrur", "hestvagnar"]],
+  ["Hvaða þjóðhöfðingi var frægur fyrir að eiga corgi-hunda?", ["elísabet ii", "elísabet englandsdrottning", "elísabet önnur", "elísabet"]],
+  ["Í hvaða borg fannst flækingshundurinn Laika?", ["moskvu", "moskva"]],
+  ["Hvaða Bandaríkjaforseti átti hundana Bo og Sunny?", ["barack obama", "obama"]],
+  ["Hvaða Bandaríkjaforseti átti skoska terrier-hundinn Fala?", ["franklin d. roosevelt", "franklin roosevelt", "roosevelt"]],
 ];

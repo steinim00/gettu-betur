@@ -1,0 +1,20 @@
+// Viðbótarspurningar úr glærusafninu „80 ómissandi ljóð I 870-1900“ (25.12.2026). Eldri spurningar eru í: gs-100-fraeg-islensk-ljod. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Ljúktu línunni: „Björt mey og hrein mér unni ein á ... landi“", ["ísaköldu", "ísa köldu"]],
+  ["Ljúktu línunni: „Eldgamla Ísafold, ástkæra ..., fjallkonan fríð“", ["fósturmold"]],
+  ["Ljúktu línunni: „Fljúga hvítu ... fyrir utan glugga“", ["fiðrildin"]],
+  ["Í hvaða hrepp hafði Bólu-Hjálmar dvalið í fimmtíu ár þegar hann orti Umkvörtun?", ["akrahrepp", "akrahreppi", "akrahreppur"]],
+  ["Hvað vildi móðir Egils kaupa handa honum, auk fagurra ára?", ["fley", "skip"]],
+  ["Yfir hvaða dranga skýla næturský ástarstjörnunni í Ferðalokum?", ["hraundranga", "hraundrangar"]],
+  ["Ljúktu línunni: „Heyr, himna smiður, hvers ... biður“", ["skáldið", "skáldið biðr"]],
+  ["Ljúktu línunni: „Allt fram streymir endalaust, ár og ... líða“", ["dagar"]],
+  ["Ljúktu línunni: „Táp og fjör og frískir ... finnast hér á landi enn“", ["menn"]],
+  ["Hvað elskar Hannes Hafstein í kvæðinu sem hefst á „Ég elska þig“ og „sem geisar um grund“?", ["storminn", "storm", "stormur", "stormurinn"]],
+  ["Hvað var skáldið dæmt af í vísunni „Vondslega hefur oss veröldin blekkt“, sem Jón Arason orti?", ["danskri slekt", "dönsk slekt"]],
+  ["Ljúktu línunni: „Yfir kaldan ... einn um nótt ég sveima“", ["eyðisand"]],
+  ["Hvað er horfið í vísu Kristjáns Fjallaskálds, „Yfir kaldan eyðisand“?", ["norðurland", "norðurlandið"]],
+  ["Um hvaða mann orti Bjarni Thorarensen „Íslands óhamingju verður allt að vopni“?", ["baldvin einarsson", "baldvins einarssonar"]],
+  ["Ljúktu línunni: „Ó, blessuð vertu, ..., er sveipar gulli dal og hól“", ["sumarsól"]],
+  ["Ljúktu línunni: „Ísland ögrum ..., eg vil nefna þig“", ["skorið"]],
+  ["Ljúktu línunni: „Ungum er það allra best að óttast ... sinn herra“", ["guð"]],
+];

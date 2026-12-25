@@ -1,0 +1,20 @@
+// Viðbótarspurningar úr glærusafninu „Vísindasaga 1 Eðlis- og efnafræði“ (25.12.2026). Eldri spurningar eru í: wCC28TzKy7aQUGV9zREM. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Í hvaða borg á Sikiley fæddist Arkímedes?", ["sýrakúsu", "sýrakúsa"]],
+  ["Hver gerði tilraunina með Magdeborgarhálfkúlurnar?", ["otto von guericke", "guericke", "von guericke"]],
+  ["Hvað sýndu Magdeborgarhálfkúlurnar fram á?", ["loftþrýsting", "loftþrýstingur", "þrýsting andrúmslofts"]],
+  ["Hvaða tungl Satúrnusar uppgötvaði Christiaan Huygens?", ["títan"]],
+  ["Hvað heitir höfuðrit Isaacs Newton frá 1687?", ["principia", "principia mathematica"]],
+  ["Hve mörg eru hreyfilögmál Newtons?", ["3", "þrjú"]],
+  ["Hver lagði grunn að örsmæðareikningi, samtímis Newton en óháð honum?", ["leibniz", "gottfried leibniz", "gottfried wilhelm leibniz"]],
+  ["Hvað sýndi Ole Rømer fram á árið 1676?", ["að ljósið hefur endanlegan hraða", "ljóshraði", "ljóshraða", "endanlegan hraða ljóss", "ljóshraðann"]],
+  ["Hjá hvaða Frakkakonungi var Ole Rømer einkakennari við hirðina?", ["loðvíki xiv", "loðvík xiv", "loðvík 14"]],
+  ["Frá hvaða landi var Coulomb?", ["frakklandi", "frakkland"]],
+  ["Í gegnum hvaða dautt dýr hleypti Luigi Galvani rafmagni?", ["frosk", "froskur"]],
+  ["Hver leiðrétti kenningu Galvanis um dýrarafmagn?", ["alessandro volta", "volta"]],
+  ["Hvaða danski eðlisfræðingur tók eftir að rafmagn hreyfði áttavitanál?", ["hans christian ørsted", "ørsted", "örsted", "h.c. ørsted"]],
+  ["Hvaða tvö frumefni einangraði Humphry Davy árið 1807? Nefndu annað.", ["natrín", "kalín", "natríum", "kalíum", "kalí"]],
+  ["Hvaða aðferð notaði Humphry Davy til að einangra frumefni?", ["rafgreiningu", "rafgreining"]],
+  ["Hvaða stærð lýsir lögmál Ohms, táknuð með R?", ["rafviðnám", "viðnám", "rafmótstaða", "mótstaða"]],
+  ["Við hvern eru dökku línurnar í litrófi sólar kenndar?", ["fraunhofer", "joseph von fraunhofer"]],
+];

@@ -1,0 +1,22 @@
+// Viðbótarspurningar úr glærusafninu „Stjörnufræði 1 Stjörnur, reikistjörnur og fleira“ (25.12.2026). Eldri spurningar eru í: serverkefni5-julia-stjornufraedi. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hver er þriðja reikistjarnan frá sólu?", ["jörðin", "jörð"]],
+  ["Hver er eðlisþyngsta reikistjarna sólkerfisins?", ["jörðin", "jörð"]],
+  ["Hvaða létta frumefni rennur saman í kjarna sólstjarna?", ["vetni"]],
+  ["Hvað kallast það þegar létt frumefni renna saman í þyngri í iðrum stjarna?", ["kjarnasamruni"]],
+  ["Hvað kallast stjörnur sem breyta birtu sinni?", ["breytistjörnur"]],
+  ["Hvað kallast það þegar jörðin gengur inn í skugga tunglsins?", ["sólmyrkvi"]],
+  ["Hvers konar sólmyrkvi verður þegar tunglið er fyrir miðju sólar en hylur hana ekki alla?", ["hringmyrkvi"]],
+  ["Hvers konar sólmyrkvi verður þegar tunglið er ekki fyrir miðju sólkringlunnar?", ["deildarmyrkvi"]],
+  ["Hvað kallast efni í alheiminum sem ekki sést en er talið halda vetrarbrautum saman?", ["hulduefni"]],
+  ["Hvað kallast tilgátuskýið af íshnöttum langt utan við Neptúnus?", ["oort-skýið", "oortskýið", "oort skýið"]],
+  ["Hvaða dýrahópi á loftsteinn að hafa útrýmt?", ["risaeðlum", "risaeðlur", "risaeðlurnar"]],
+  ["Nefndu aðra skærustu stjörnuna í Tvíburunum.", ["kastor", "pollux"]],
+  ["Hvaða skrímsli barðist Herakles við þegar krabbinn beit hann í fótinn?", ["lernuorminn", "lernuormurinn", "hýdruna", "hýdra"]],
+  ["Hvert er næststærsta stjörnumerkið á himninum?", ["meyjan", "mærin"]],
+  ["Hver er bjartasta stjarnan í Meyjunni?", ["spíka", "spica", "axið"]],
+  ["Hvaða merki dýrahringsins er hvorki dýr né lifandi vera?", ["vogin"]],
+  ["Hve mörg stjörnumerki ættu í raun að vera í dýrahringnum?", ["13", "þrettán"]],
+  ["Hvaða gyðja kom krabbanum fyrir á himninum?", ["hera"]],
+  ["Frá hverju er Herakles sagður hafa flegið feld í fyrstu þraut sinni?", ["nemuljóninu", "nemuljónið", "ljóninu", "ljóni"]],
+];

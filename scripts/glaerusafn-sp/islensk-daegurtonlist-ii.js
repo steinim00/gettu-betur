@@ -1,0 +1,21 @@
+// Viðbótarspurningar úr glærusafninu „Íslensk dægurtónlist II“ (25.12.2026). Eldri spurningar eru í: serverkefni4-hekla. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hver er söngvari Sálarinnar hans Jóns míns?", ["stefán hilmarsson"]],
+  ["Hvaða gítarleikari stofnaði Sálina hans Jóns míns með Stefáni Hilmarssyni og Jóni Ólafssyni?", ["guðmundur jónsson"]],
+  ["Nefndu annan söngvara hljómsveitarinnar Nýdönsk.", ["daníel ágúst", "björn jörundur", "daníel ágúst haraldsson"]],
+  ["Hvaða lagasmiður var í Jet Black Joe með Páli Rósinkranz?", ["gunnar bjarni ragnarsson", "gunnar bjarni"]],
+  ["Hver var söngkona hljómsveitarinnar Unun?", ["heiða eiríksdóttir", "heiða"]],
+  ["Hver samdi lög hljómsveitarinnar Unun?", ["dr. gunni", "doktor gunni"]],
+  ["Hvaða lag Ununar gerði Nylon síðar ábreiðu af?", ["lög unga fólksins"]],
+  ["Hver er söngvari hljómsveitarinnar Maus?", ["birgir örn steinarsson", "biggi í maus", "biggi"]],
+  ["Hvert er vinsælasta lag hljómsveitarinnar Maus?", ["kerfisbundin þrá"]],
+  ["Hvers konar tónlist leikur GusGus?", ["raftónlist", "elektróník"]],
+  ["Eftir hvers konar hópi við Kaaba í Mekka er hljómsveitin Quarashi nefnd?", ["ættbálki múhameðs", "ættbálki", "ættbálkur múhameðs spámanns", "ættbálki múhameðs spámanns"]],
+  ["Hvert er listamannsnafn Erps Eyvindarsonar?", ["blaz roca"]],
+  ["Hvaða rappsveit vann Músíktilraunir árið 2000?", ["xxx rottweilerhundar", "rottweiler", "xxx rottweiler"]],
+  ["Hvert er rétt nafn tónlistarmannsins Mugisons?", ["örn elías guðmundsson"]],
+  ["Við hvaða nafn er Sigurlaug Gísladóttir úr múm kennd sem sólólistamaður?", ["mr. silla", "mr silla"]],
+  ["Úr hvaða bæ er hljómsveitin Dikta?", ["garðabæ", "garðabær", "garðabænum"]],
+  ["Hver semur flesta texta Baggalúts?", ["bragi valdimar skúlason", "bragi valdimar"]],
+  ["Nefndu annan aðalsöngvara Hjaltalín.", ["högni egilsson", "sigríður thorlacius"]],
+];

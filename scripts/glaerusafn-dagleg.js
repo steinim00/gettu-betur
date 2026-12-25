@@ -5,8 +5,12 @@
 // það birtist EKKI í „Í gangi“ hjá nemendum heldur velja þeir það sjálfir í Glærum (＋ Verkefni / ⚡ Hraðapakki),
 // eða þjálfarinn fyrir þá í stjórnborðinu (🗂️ Setja glærur). Óskir nemenda um spurningar úr safninu eru merktar afgreiddar.
 // Röðin er í scripts/glaerusafn-rod.txt (óskir nemenda ganga fyrir). Keyra má aftur (óbreyttar spurningar haldast).
+// Bætist spurningar við safn sem átti þær fyrir fer það í data/glaerusafn/nyjar.json = { slug: { t, eftir } }: spurningar gs-<slug>-NN
+// með NN > eftir eru nýjar, og nemendur sem voru byrjaðir á þeim gömlu sjá „Nýjar spurningar“ (vefur/nyjar.js).
 // Notkun: NODE_PATH=... node glaerusafn-dagleg.js <slug> [<slug> ...]
-//   (keyrir svo samstilla-spurningayfirlit.js og glaerusafn-spurningar.js)
+//   (uppfærir svo yfirlitsskjölin með skraNyjar og keyrir glaerusafn-spurningar.js)
+// KVÓTI: ekki keyra samstilla-spurningayfirlit.js á eftir. Hún les allan bankann (~10.000 lestrar) og lætur stjórnborðið sækja
+// hann allan upp á nýtt (~20.000 í viðbót). skraNyjar skráir aðeins það sem breyttist.
 const path = require("path");
 const fs = require("fs");
 const { execFileSync } = require("child_process");
@@ -32,6 +36,12 @@ const admin = require("firebase-admin");
 admin.initializeApp({ credential: admin.credential.cert(require(path.join(__dirname, "serviceAccountKey.json"))) });
 const db = admin.firestore();
 
+const NYJAR = path.join(__dirname, "../data/glaerusafn/nyjar.json");
+const nyttSkra = fs.existsSync(NYJAR) ? JSON.parse(fs.readFileSync(NYJAR, "utf8")) : {};
+const { skraNyjar } = require("./verkefnayfirlit.js");
+const breyttar = {};
+const verkefniSafna = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/glaerusafn/spurningaverkefni.json"), "utf8"));
+
 (async () => {
   const notendur = (await db.collection("users").get()).docs;
   for (const { slug, deck, spurningar } of gogn) {
@@ -56,10 +66,15 @@ const db = admin.firestore();
       const f = fyrir.get(qid);
       if (f && f.text === text) return;
       nyjar++;
+      breyttar[qid] = ID;
       batch.set(db.doc(`questions/${qid}`), { text, verkefniId: ID, active: true, createdAt: admin.firestore.Timestamp.fromMillis(grunn + i * 1000) });
       batch.set(db.doc(`answers/${qid}`), { correctAnswers: svor.map((x) => String(x).toLowerCase()) });
     });
     await batch.commit();
+    if (spurningar.length > fyrir.size && (fyrir.size || (verkefniSafna[slug] || []).some((v) => v !== ID))) {
+      nyttSkra[slug] = { t: grunn, eftir: fyrir.size };
+      fs.writeFileSync(NYJAR, JSON.stringify(nyttSkra, null, 1) + "\n");
+    }
     // Óskir nemenda um spurningar úr þessu glærusafni eru þar með afgreiddar
     const oskir = notendur.filter((u) => {
       const o = (u.data().spurningaOskir || {})[slug];
@@ -68,10 +83,12 @@ const db = admin.firestore();
     for (const u of oskir) await u.ref.update(new admin.firestore.FieldPath("spurningaOskir", slug, "afgreitt"), true);
     console.log(`${deck.titill} (${ID}): ${slides.length} glærur, ${spurningar.length} spurningar (${nyjar} nýjar/breyttar)` + (oskir.length ? `, ${oskir.length} ósk(ir) afgreiddar` : ""));
   }
-  for (const s of ["samstilla-spurningayfirlit.js", "glaerusafn-spurningar.js"]) {
+  await skraNyjar(db, admin.firestore, breyttar);
+  for (const s of ["glaerusafn-spurningar.js"]) {
     const ut = execFileSync(process.execPath, [path.join(__dirname, s)], { env: process.env, encoding: "utf8" });
     console.log(ut.trim().split("\n").slice(0, 2).join("\n"));
   }
+  console.log("Settu í git: scripts/glaerusafn-sp/ og data/glaerusafn/ (spurningar, spurningaverkefni, nyjar)");
   process.exit(0);
 })().catch((e) => {
   console.error(e);

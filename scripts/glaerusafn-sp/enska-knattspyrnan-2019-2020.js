@@ -68,4 +68,18 @@ module.exports = [
   ["Hvað heitir heimavöllur Sunderland?", ["stadium of light"]],
   ["Hvert er viðurnefni Hull City?", ["the tigers", "tígrarnir", "tigers"]],
   ["Hvað heitir heimavöllur Swansea City?", ["liberty stadium"]],
+  // Viðbót 25.12.2026
+  ["Hvaða ár vann Bournemouth sér fyrst sæti í efstu deild Englands?", ["2015"]],
+  ["Hvaða knattspyrnustjóri kom Bournemouth upp í úrvalsdeildina?", ["eddie howe", "howe"]],
+  ["Hvaða þjálfari Englands tapaði fyrir Íslandi á EM 2016?", ["roy hodgson", "hodgson"]],
+  ["Hvaða umdeildi eigandi Sports Direct átti Newcastle United?", ["mike ashley", "ashley"]],
+  ["Hver var knattspyrnustjóri Watford þegar liðið varð í 2. sæti 1983?", ["graham taylor", "taylor"]],
+  ["Hvaða ár varð Blackburn Rovers síðast enskur meistari?", ["1995"]],
+  ["Hvað heitir heimavöllur Blackburn Rovers?", ["ewood park"]],
+  ["Á hvaða áratug 20. aldar var Huddersfield Town upp á sitt besta?", ["3. áratugnum", "þriðja áratugnum", "1920"]],
+  ["Hvaða lið leikur á The Hawthorns?", ["west bromwich albion", "wba", "west brom", "west bromwich"]],
+  ["Hvaða lið leikur á Riverside Stadium?", ["middlesbrough"]],
+  ["Hvaða lið lék á Roker Park og leikur nú á Stadium of Light?", ["sunderland"]],
+  ["Hvaða knattspyrnustjóri tók við Manchester City og er frá Spáni?", ["pep guardiola", "guardiola"]],
+  ["Hvaða bikar vann Middlesbrough árið 2004?", ["deildarbikarinn", "deildabikarinn"]],
 ];

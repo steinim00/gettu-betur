@@ -53,4 +53,16 @@ module.exports = [
   ["Hvaða kvikmyndafyrirtæki stofnaði Harrison, sem framleiddi myndir Monty Python?", ["handmade films", "handmade"]],
   ["Hvaða leikkonu úr Bond-myndinni The Spy Who Loved Me kvæntist Ringo Starr?", ["barbara bach", "bach"]],
   ["Með hvaða íslensku hljómsveit lék Ringo Starr í Atlavík 1984?", ["stuðmönnum", "stuðmenn"]],
+  // Viðbót 25.12.2026
+  ["Hvaða plata Bítlanna var ekki að mestu tekin upp í Abbey Road?", ["let it be"]],
+  ["Hvaða ár kom fyrsta plata Bítlanna út?", ["1963"]],
+  ["Hvað hét önnur breiðskífa Bítlanna?", ["with the beatles"]],
+  ["Hvaða Bítlalag var einnig hljóðritað á þýsku, auk She Loves You?", ["i want to hold your hand", "i wanna hold your hand"]],
+  ["Hver var fyrsta Bítlaplatan með eingöngu lögum eftir þá sjálfa?", ["a hard day's night", "hard day's night"]],
+  ["Af hvaða plötu er lagið Eight Days a Week?", ["beatles for sale"]],
+  ["Hvaða indverska hljóðfæri heyrist í laginu Norwegian Wood?", ["sítar"]],
+  ["Hvaða Bítill hafði mestan áhuga á indverskri tónlist?", ["george harrison", "george", "harrison"]],
+  ["Hvaða lag var á smáskífu með Strawberry Fields Forever?", ["penny lane"]],
+  ["Hver samdi Bítlalagið Something?", ["george harrison", "harrison"]],
+  ["Hverri kvæntist Paul McCartney árið 1969?", ["lindu eastman", "linda eastman", "linda mccartney"]],
 ];

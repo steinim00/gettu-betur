@@ -94,4 +94,18 @@ module.exports = [
   ["Hvaða krabbameinsvaldandi steintegund var notuð til einangrunar á 20. öld?", ["asbest"]],
   ["Hvað kallast berg úr talkúm, einnig kallað kléberg?", ["sápusteinn", "steatít", "tálgusteinn"]],
   ["Hvaða steind er í glerungi tanna?", ["apatít"]],
+  // Viðbót 25.12.2026
+  ["Hvað ræður skiptingu storkubergs í tegundir?", ["sýrustig", "kísilmagn", "sýrustigið"]],
+  ["Hvernig er basískt storkuberg yfirleitt á litinn?", ["dökkt", "dökkur", "svart"]],
+  ["Hvað er dólerít öðru nafni kallað?", ["grágrýti", "grásteinn"]],
+  ["Hvaða basíska djúpberg hefur storknað hægar en grágrýti?", ["gabbró"]],
+  ["Hvað er kalsít öðru nafni kallað?", ["kalkspat", "silfurberg"]],
+  ["Við hvaða sælgæti er sykurberg kennt vegna útlitsins?", ["kandís", "kandíssykur"]],
+  ["Hvaða steind er kölluð þungspat?", ["barít", "barýt"]],
+  ["Hvaða frumefni er einkum unnið úr baríti?", ["baríum", "barín"]],
+  ["Hvaða frumefni gerir demanta bláleita?", ["bór"]],
+  ["Hvaða frumefni gerir demanta gulleita?", ["köfnunarefni", "nitur"]],
+  ["Úr hvaða frumefni er demantur?", ["kolefni"]],
+  ["Hvaða skrautsteinn er stundum notaður í stað demanta?", ["sirkon", "zirkon"]],
+  ["Til hvers var asbest einkum notað í mannvirkjum á 20. öld?", ["einangrunar", "einangrun", "hitaeinangrunar", "hljóðeinangrunar"]],
 ];

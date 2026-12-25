@@ -9,9 +9,11 @@
   "serverkefni5-julia-belle-epoque"
  ],
  "forsetar-lydveldisins-islands": [
+  "gs-forsetar-lydveldisins-islands",
   "serverkefni5-julia-forsetar"
  ],
  "forsaetisradherrar-islands": [
+  "gs-forsaetisradherrar-islands",
   "serverkefni5-julia-forsaetisradherrar"
  ],
  "merkir-islendingar-vinnugogn": [
@@ -21,24 +23,29 @@
   "gs-merkir-islendingar-i-870-1262"
  ],
  "merkir-islendingar-ii-1261-1551": [
+  "gs-merkir-islendingar-ii-1261-1551",
   "gs-merkir-islendingar-vinnugogn"
  ],
  "merkir-islendingar-iii-1550-1843": [
+  "gs-merkir-islendingar-iii-1550-1843",
   "gs-merkir-islendingar-vinnugogn"
  ],
  "stjornmalasaga-island": [
+  "gs-stjornmalasaga-island",
   "serverkefni5-julia-stjornmal"
  ],
  "belle-epoque-utlond-1990-2015": [
   "gs-belle-epoque-utlond-1990-2015"
  ],
  "forsetar-bandarikjanna": [
+  "gs-forsetar-bandarikjanna",
   "serverkefni5-julia-forsetar-usa"
  ],
  "fraegir-hershofdingjar": [
   "gs-fraegir-hershofdingjar"
  ],
  "girls-just-wanna-have-fun": [
+  "gs-girls-just-wanna-have-fun",
   "serverkefni5-julia-konur"
  ],
  "keisarar-romar": [
@@ -54,9 +61,11 @@
   "gs-biblian-og-kristinfraedi"
  ],
  "grisk-romversk-godafraedi": [
-  "julia-gudir"
+  "julia-gudir",
+  "gs-grisk-romversk-godafraedi"
  ],
  "truarbrogd-almennt-yfirlit": [
+  "gs-truarbrogd-almennt-yfirlit",
   "serverkefni4-julia"
  ],
  "fanar-i-evropa": [
@@ -78,10 +87,12 @@
   "gs-islensk-fjoll"
  ],
  "80-omissandi-ljod-i-870-1900": [
-  "gs-100-fraeg-islensk-ljod"
+  "gs-100-fraeg-islensk-ljod",
+  "gs-80-omissandi-ljod-i-870-1900"
  ],
  "80-omissandi-ljod-ii-1900-2018": [
-  "gs-100-fraeg-islensk-ljod"
+  "gs-100-fraeg-islensk-ljod",
+  "gs-80-omissandi-ljod-ii-1900-2018"
  ],
  "100-fraeg-islensk-ljod": [
   "gs-100-fraeg-islensk-ljod"
@@ -93,7 +104,8 @@
   "gs-harry-potter-glosur"
  ],
  "islensk-ljodlist-i": [
-  "gs-100-fraeg-islensk-ljod"
+  "gs-100-fraeg-islensk-ljod",
+  "gs-islensk-ljodlist-i"
  ],
  "jonas-hallgrimsson": [
   "gs-jonas-hallgrimsson"
@@ -117,6 +129,7 @@
   "gs-erlendir-myndlistamenn"
  ],
  "islensk-myndlistarsaga": [
+  "gs-islensk-myndlistarsaga",
   "serverkefni5-julia-myndlist"
  ],
  "bitlarnir": [
@@ -135,34 +148,43 @@
   "gs-islensk-daegurtonlist-i"
  ],
  "islensk-daegurtonlist-ii": [
+  "gs-islensk-daegurtonlist-ii",
   "serverkefni4-hekla"
  ],
  "100-fraegar-uppfinningar": [
   "gs-100-fraegar-uppfinningar"
  ],
  "islenskir-visindamenn": [
+  "gs-islenskir-visindamenn",
   "wCC28TzKy7aQUGV9zREM"
  ],
  "konur-i-visindum": [
+  "gs-konur-i-visindum",
   "serverkefni5-julia-visindi"
  ],
  "visindasaga-1-edlis-og-efnafraedi": [
+  "gs-visindasaga-1-edlis-og-efnafraedi",
   "wCC28TzKy7aQUGV9zREM"
  ],
  "visindasaga-2-uppfinningamenn": [
+  "gs-visindasaga-2-uppfinningamenn",
   "wCC28TzKy7aQUGV9zREM"
  ],
  "visindasaga-3-liffraedi": [
+  "gs-visindasaga-3-liffraedi",
   "serverkefni5-julia-visindi",
   "wCC28TzKy7aQUGV9zREM"
  ],
  "visindasaga-4-stjornufraedi": [
+  "gs-visindasaga-4-stjornufraedi",
   "wCC28TzKy7aQUGV9zREM"
  ],
  "visindasaga-5-staerdfraedi": [
+  "gs-visindasaga-5-staerdfraedi",
   "wCC28TzKy7aQUGV9zREM"
  ],
  "visindasaga-6-natturufraedi": [
+  "gs-visindasaga-6-natturufraedi",
   "wCC28TzKy7aQUGV9zREM"
  ],
  "bergtegundir-steindir": [
@@ -181,6 +203,7 @@
   "gs-hvalir-vid-island"
  ],
  "jardfraedi": [
+  "gs-jardfraedi",
   "serverkefni5-julia-jardfraedi"
  ],
  "jurtir-og-blom-i-i-islenskri-floru": [
@@ -196,6 +219,7 @@
   "gs-madurinn-thath"
  ],
  "sjukdomar": [
+  "gs-sjukdomar",
   "serverkefni5-julia-sjukdomar"
  ],
  "spendyr-ii-randyr": [
@@ -205,12 +229,14 @@
   "gs-vedurfraedi"
  ],
  "ymis-dyr": [
+  "gs-ymis-dyr",
   "serverkefni5-julia-dyr"
  ],
  "dyrahringurinn": [
   "gs-dyrahringurinn"
  ],
  "stjornufraedi-1-stjornur-reikistjornur-og-fleira": [
+  "gs-stjornufraedi-1-stjornur-reikistjornur-og-fleira",
   "serverkefni5-julia-stjornufraedi"
  ],
  "stjornufraedi-2-konnun-geimsins": [
@@ -232,9 +258,11 @@
   "gs-fraegir-tennisleikarar"
  ],
  "fraegir-okuthorar-i-formulu-1": [
-  "gs-formula-1"
+  "gs-formula-1",
+  "gs-fraegir-okuthorar-i-formulu-1"
  ],
  "island-a-sumar-olympiuleikunum": [
+  "gs-island-a-sumar-olympiuleikunum",
   "hinrik-olympiuleikar"
  ],
  "ithrottir-og-ithrottamot-pptm": [
@@ -256,12 +284,14 @@
   "gs-heimspeki-heimspekingar"
  ],
  "surt-sykurlaust": [
+  "gs-surt-sykurlaust",
   "serverkefni5-julia-surt"
  ],
  "matur-vin": [
   "gs-matur-vin"
  ],
  "ordbragd": [
+  "gs-ordbragd",
   "serverkefni5-julia-ordbragd"
  ],
  "fraegir-knattspyrnukappar": [

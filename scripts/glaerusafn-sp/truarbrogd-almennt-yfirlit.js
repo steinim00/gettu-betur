@@ -1,0 +1,21 @@
+// Viðbótarspurningar úr glærusafninu „Trúarbrögð – almennt yfirlit“ (25.12.2026). Eldri spurningar eru í: serverkefni4-julia. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Með höfuð hvaða fugls er egypski guðinn Hórus sýndur?", ["fálka", "fálki"]],
+  ["Hvaða erkiengill boðaði Maríu fæðingu Jesú?", ["gabríel"]],
+  ["Í hvaða landi er Mekka?", ["sádi-arabíu", "sádi-arabía", "saudi arabíu"]],
+  ["Hvað kallast gjörðir manna sem stýra endurfæðingu í hindúasið?", ["karma"]],
+  ["Hvað heitir fararskjóti Vishnus, sem er örn?", ["garuda"]],
+  ["Hvað heitir eiginkona hindúaguðsins Vishnus?", ["lakshmi"]],
+  ["Avatar hvaða guðs er Krishna talinn vera?", ["vishnu", "vishnús"]],
+  ["Í hvaða helgiljóðum birtist Krishna sem lærimeistari?", ["bhagavadgita", "bhagavad gita"]],
+  ["Hvert var upphaflegt nafn Búdda?", ["siddharta gautama", "siddhartha gautama", "siddharta"]],
+  ["Í hvaða landi á lamasiður rætur sínar?", ["tíbet"]],
+  ["Hvað snúa lamatrúarmenn við bænahald?", ["bænahjólum", "bænahjól"]],
+  ["Í hvaða landi er hofið Angkor Wat?", ["kambódíu", "kambódía"]],
+  ["Hvaða guði var Angkor Wat upphaflega tileinkað?", ["vishnu"]],
+  ["Hvaða kínversku trúarbrögð byggjast á jin og jang og „veginum“?", ["taóismi", "daóismi"]],
+  ["Í hvaða landi hófst bahá'í-trúin árið 1844?", ["íran", "persíu", "persía"]],
+  ["Hver stofnaði Vísindakirkjuna?", ["l. ron hubbard", "ron hubbard", "hubbard"]],
+  ["Hvað kallast Vísindakirkjan á ensku?", ["scientology"]],
+  ["Í hvaða stórveldi fornaldar var íranski guðinn Míþras vinsæll?", ["rómaveldi", "rómarveldi", "róm"]],
+];

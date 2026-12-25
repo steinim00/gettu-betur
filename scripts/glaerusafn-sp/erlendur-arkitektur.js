@@ -51,4 +51,17 @@ module.exports = [
   ["Hvaða gælunafn hefur háhýsið að 30 St Mary Axe í London?", ["gúrkan", "the gherkin", "gherkin"]],
   ["Hvaða byggingarstíll ríkti í Evrópu um 1550–1800, á undan nýklassík?", ["barokk", "barokkstíll"]],
   ["Hvað kallast Art Nouveau-stíllinn líka á íslensku?", ["júgendstíll", "jugendstíll", "júgend"]],
+  // Viðbót 25.12.2026
+  ["Hvaða kirkja í London reis í stað dómkirkju sem brann 1666?", ["sankti páls-kirkjan", "st. paul's", "pálskirkjan", "st paul's cathedral"]],
+  ["Hver hannaði Robie House í Chicago?", ["frank lloyd wright", "wright"]],
+  ["Frá hvaða landi var Le Corbusier upphaflega?", ["sviss"]],
+  ["Í hvaða borg er fjölbýlishúsið Unité d'habitation eftir Le Corbusier?", ["marseille"]],
+  ["Hvaða arkitekt hannaði Finlandia-húsið í Helsinki?", ["alvar aalto", "aalto"]],
+  ["Hvaða heilsuhæli í Finnlandi er frægt verk Alvars Aalto?", ["paimio", "paimo"]],
+  ["Hver hannaði SAS-hótelið í Kaupmannahöfn?", ["arne jacobsen", "jacobsen"]],
+  ["Fyrir hvaða flugvöll í New York hannaði Eero Saarinen flugstöð?", ["jfk", "kennedy-flugvöll", "john f. kennedy"]],
+  ["Við hvaða safn í París stendur glerpýramídi I.M. Pei?", ["louvre", "louvre-safnið"]],
+  ["Frá hvaða landi var Friedensreich Hundertwasser?", ["austurríki"]],
+  ["Hvaða stíll var fyrirmynd skrautstíls Hundertwassers?", ["júgendstíll", "júgendstíllinn", "jugendstil"]],
+  ["Hver er helsti upphafsmaður fúnkísstílsins samkvæmt glærunum?", ["walter gropius", "gropius"]],
 ];

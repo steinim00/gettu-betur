@@ -1,7 +1,9 @@
 // Býr til / uppfærir meta/virkarSpurningar (spurningaID -> verkefniID fyrir virkar spurningar) og
 // meta/verkefnayfirlit (öll verkefni án glærutexta).
 // Admin-síðan gerir þetta sjálfkrafa þegar hún er opnuð; þetta skripta er fyrir handvirka keyrslu.
-// Keyrið ALLTAF eftir skriftur sem breyta spurningum eða verkefnum - setur líka alltFra í meta/spurningaBreytingar.
+// DÝRT: les allan bankann (~10.000 lestrar) og lætur stjórnborðið sækja hann allan aftur (~20.000). Notið skraNyjar í
+// verkefnayfirlit.js þegar vitað er hvaða spurningar breyttust.
+// Keyrið annars skriftur sem breyta spurningum eða verkefnum - setur líka alltFra í meta/spurningaBreytingar.
 const path = require("path");
 const admin = require("firebase-admin");
 admin.initializeApp({ credential: admin.credential.cert(require(path.join(__dirname, "serviceAccountKey.json"))) });

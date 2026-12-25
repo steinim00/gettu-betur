@@ -134,4 +134,15 @@ module.exports = [
   ["Hvaða göng, þau lengstu á Íslandi, voru opnuð árið 2010?", ["héðinsfjarðargöng"]],
   ["Hvaða sveitarfélag varð til við sameiningu Siglufjarðar og Ólafsfjarðar?", ["fjallabyggð"]],
   ["Hvaða handboltamaður var valinn íþróttamaður ársins 2010 eftir brons á EM í Austurríki?", ["alexander petersson"]],
+  // Viðbót 25.12.2026
+  ["Hver var stærsti viðskiptabanki SÍS?", ["landsbankinn", "landsbanki íslands"]],
+  ["Hvaða íslenski leikari lék í K-19: The Widowmaker?", ["ingvar e. sigurðsson", "ingvar sigurðsson"]],
+  ["Hver skrifaði Höll minninganna?", ["ólafur jóhann ólafsson", "ólafur jóhann"]],
+  ["Hjá hvaða fjölmiðlakóngi starfaði söguhetjan í Höll minninganna?", ["william randolph hearst", "hearst"]],
+  ["Hvaða hljómsveit hlaut MTV-verðlaun fyrir besta myndband 2003?", ["sigur rós"]],
+  ["Hvaða raunveruleikaþáttur á Íslandi 2005 snerist um síðustu rósina?", ["piparsveinninn", "íslenski bachelorinn", "bachelor"]],
+  ["Við hvaða sveitarfélag sameinaðist Álftanes?", ["garðabæ", "garðabær"]],
+  ["Hvaða banki bauð upp á Icesave-reikninga?", ["landsbankinn"]],
+  ["Í hvaða tveimur löndum var Icesave í boði? Nefndu annað.", ["bretlandi", "hollandi", "bretland", "holland"]],
+  ["Hve margir voru í framboði til Stjórnlagaþings 2010?", ["522"]],
 ];

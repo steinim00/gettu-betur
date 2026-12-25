@@ -1,0 +1,21 @@
+// Viðbótarspurningar úr glærusafninu „80 ómissandi ljóð II 1900-2018“ (25.12.2026). Eldri spurningar eru í: gs-100-fraeg-islensk-ljod. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Ljúktu línunni: „Einn sit ég yfir drykkju aftaninn ... langan“", ["vetrarlangan", "vetrar"]],
+  ["Ljúktu línunni úr Alþingishátíðarljóðinu: „Brennið þið ...“", ["vitar"]],
+  ["Ljúktu línunni: „Hver á sér fegra ...“", ["föðurland"]],
+  ["Hvað rís há og fögur og minnir á ástir og álfasögur?", ["hamraborgin", "hamraborg"]],
+  ["Ljúktu vísunni: „Láttu smátt, en ... hátt“", ["hyggðu"]],
+  ["Við hvað bilað líkir skáldið sér í ljóðinu „Er nokkur í Kórónafötum hér inni?“", ["sjónvarp", "sjónvarpi"]],
+  ["Ljúktu línunni: „Kyssti mig sól og sagði: Sérðu ekki hvað ég ...?“", ["skín"]],
+  ["Við hvað er jörðinni líkt í ljóðinu „Tilvera okkar er undarlegt ferðalag“?", ["hótel", "hóteli"]],
+  ["Ljúktu línunni: „Rís þú, unga ... merki“", ["íslands"]],
+  ["Við hvaða flóa byggði skáldið sér hús samkvæmt ljóði Steins Steinarrs?", ["hudsonflóa", "hudson bay", "hudsonflói"]],
+  ["Ljúktu línunni: „Sofðu unga ástin mín, úti ... grætur“", ["regnið"]],
+  ["Hvað geymir mamma í vísunni Sofðu unga ástin mín, auk gömlu leggjanna?", ["völuskrín", "gullin", "gullin þín"]],
+  ["Ljúktu línunni: „Land, þjóð og ..., þrenning sönn og ein“", ["tunga"]],
+  ["Hvert á tunglið að bera barnið í vísunni „Tunglið, tunglið taktu mig“?", ["upp til skýja", "til skýja", "skýja", "skýjanna"]],
+  ["Hvað er sagt vera „reikult og rótlaust“ í ljóðinu Heimþrá?", ["þangið", "þang"]],
+  ["Á hvaða fjallvegi er reimt samkvæmt kvæðinu Áfangar?", ["kili", "kjölur", "á kili"]],
+  ["Við hvað er tímanum líkt í þekktasta ljóði Steins Steinarrs?", ["vatn", "vatnið"]],
+  ["Hvað heitir sá sem vagga á í svefn í ljóðinu sem hefst „... góða ..., ég á að vagga þér“?", ["erla"]],
+];

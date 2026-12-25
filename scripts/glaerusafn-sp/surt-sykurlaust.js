@@ -1,0 +1,23 @@
+// Viðbótarspurningar úr glærusafninu „Súrt & sykurlaust“ (25.12.2026). Eldri spurningar eru í: serverkefni5-julia-surt. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hvað kallast X-laga krossinn sem táknar Skotland í breska fánanum?", ["andrésarkross", "andrésarkrossinn"]],
+  ["Hvaða húsvættur í norrænni þjóðtrú birtist sem lítill gamall karl?", ["búálfur"]],
+  ["Hvaða fróða manni voru eddukvæðin ranglega eignuð?", ["sæmundi fróða", "sæmundur fróði"]],
+  ["Hvaða harði vetur er undanfari ragnaraka?", ["fimbulvetur"]],
+  ["Hvaða frumandar eru sagðir búa í eldi?", ["salamöndrur", "salamandra"]],
+  ["Hvaða frumandar eru sagðir búa í jörðu?", ["gnómar", "gnómur"]],
+  ["Hverjum eru Hávamál lögð í munn?", ["óðni", "óðinn"]],
+  ["Hvað kallast fyrsti hluti Hávamála?", ["gestaþáttur"]],
+  ["Frá hvaða landi voru hreindýr flutt til Íslands?", ["noregi", "noregur"]],
+  ["Í hvaða landshluta lifðu hreindýrin af eftir innflutninginn á 18. öld?", ["austurlandi", "múlasýslu", "austurland", "múlasýsla"]],
+  ["Hvar hreinsast sálir af syndum sínum samkvæmt kaþólskri trú?", ["hreinsunareldinum", "hreinsunareldur", "hreinsunareldurinn"]],
+  ["Hver stofnaði útgerðarfélagið Kveldúlf ásamt sonum sínum?", ["thor jensen"]],
+  ["Hvar við Eyjafjörð reisti Kveldúlfur síldarstöð?", ["hjalteyri", "á hjalteyri"]],
+  ["Hvaða ráðherra var stefnt fyrir Landsdóm árið 2011?", ["geir h. haarde", "geir haarde"]],
+  ["Hvaða hátíð gyðinga er þakkar- og uppskeruhátíð að hausti?", ["laufskálahátíð", "laufskálahátíðin"]],
+  ["Hvaða uppnefni fékk sálmabók Magnúsar Stephensens frá 1801?", ["leirgerður"]],
+  ["Hvaða postuli er sagður hafa setið í Mamertínska fangelsinu?", ["pétur", "pétur postuli"]],
+  ["Hvaða óvættur veldur martröð samkvæmt þjóðtrú?", ["mara"]],
+  ["Hver er grísk hliðstæða herguðsins Mars?", ["ares"]],
+  ["Hvert var listamannsnafn hollenska dansarans og njósnarans Margarethu Zelle?", ["mata hari"]],
+];

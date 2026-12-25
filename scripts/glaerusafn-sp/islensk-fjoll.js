@@ -108,4 +108,14 @@ module.exports = [
   ["Hvaða ár varð Dyngjufjallagosið mikla í Öskju?", ["1875"]],
   ["Hvaða fjallgarður nálægt Kili var með skíðasvæði til ársins 2000?", ["kerlingarfjöll"]],
   ["Hvert er hæsta fjall Íslands utan jökla?", ["snæfell"]],
+  // Viðbót 25.12.2026
+  ["Hvaða tegund gígs er Eldborg á Mýrum?", ["gjallgígur"]],
+  ["Hvaða bær dregur nafn íþróttafélags síns af Tindastóli?", ["sauðárkrókur", "sauðárkróki"]],
+  ["Af hverju draga Dyrfjöll nafn sitt?", ["skarði", "skarðinu", "skarðinu dyr", "dyr"]],
+  ["Milli hvaða fjarðar og Jökulsárhlíðar eru Smjörfjöll?", ["vopnafjarðar", "vopnafjörður"]],
+  ["Hvaða góðmálmur hefur fundist í Eystrahorni?", ["gull", "silfur"]],
+  ["Norðan við hvaða jökul er Mælifellssandur?", ["mýrdalsjökul", "mýrdalsjökull"]],
+  ["Hvað er Hekla stundum kölluð?", ["drottning íslenskra eldfjalla", "drottning eldfjallanna", "drottningin"]],
+  ["Hvaða fell dregur nafn sitt af lyklum ráðsmanns í Skálholti?", ["lyklafell"]],
+  ["Hvað eru margir tindar á fjallinu Þríhyrningi?", ["3", "þrír"]],
 ];

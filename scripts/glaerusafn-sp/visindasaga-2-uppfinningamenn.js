@@ -1,0 +1,22 @@
+// Viðbótarspurningar úr glærusafninu „Vísindasaga 2 Uppfinningamenn“ (25.12.2026). Eldri spurningar eru í: wCC28TzKy7aQUGV9zREM. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hvað flytur Arkímedesarskrúfan?", ["vatn"]],
+  ["Hver smíðaði gufuvél til að dæla vatni úr námum um 1710?", ["thomas newcomen", "newcomen"]],
+  ["Frá hvaða landi var James Watt?", ["skotlandi", "skotland"]],
+  ["Hvað kallast myrkvaði kassinn sem varpar mynd í gegnum lítið op?", ["camera obscura"]],
+  ["Hver er stundum kallaður faðir tölvunnar?", ["charles babbage", "babbage"]],
+  ["Hvað kallaði Babbage reiknivélina sem hann lauk aldrei við?", ["analytical engine"]],
+  ["Hvaða listgrein stundaði Samuel Morse?", ["myndlist", "listmálun", "listmálari", "málaralist"]],
+  ["Hvaða heimilistæki endurbætti Isaac Singer?", ["saumavélina", "saumavél", "saumavélin"]],
+  ["Hve mörg börn átti Isaac Singer?", ["24"]],
+  ["Hvaða öryggistæki þróaði Elisha Otis?", ["lyftu", "öryggislyftu", "lyfta", "lyftuna", "öryggislyftan"]],
+  ["Hvers konar skammbyssu smíðaði Samuel Colt fyrstur?", ["marghleypu", "marghleypa", "marghleypuna"]],
+  ["Hvað fann Alfred Nobel upp?", ["dýnamít", "dínamít", "dýnamítið"]],
+  ["Hve mörg einkaleyfi fékk Alfred Nobel um ævina, um það bil?", ["350", "355"]],
+  ["Hver smíðaði fyrsta vélhjólið með Gottlieb Daimler?", ["wilhelm maybach", "maybach"]],
+  ["Hvers konar farartæki smíðaði Ferdinand von Zeppelin?", ["loftskip", "loftför", "loftfar"]],
+  ["Hver er jafnan talinn hafa fundið upp bílinn?", ["karl benz", "benz", "carl benz"]],
+  ["Hvað hét eiginkona Karls Benz?", ["bertha", "bertha benz", "berta"]],
+  ["Hver varð rétt á eftir Bell að sækja um einkaleyfi á símanum?", ["elisha gray", "gray"]],
+  ["Hvaða ár fékk Alexander Graham Bell einkaleyfi á símanum?", ["1876"]],
+];

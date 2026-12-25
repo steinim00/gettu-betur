@@ -81,4 +81,14 @@ module.exports = [
   ["Hver leikstýrði fyrstu tveimur Harry Potter-myndunum?", ["chris columbus", "columbus"]],
   ["Hver leikstýrði þriðju Harry Potter-myndinni, Fanganum frá Azkaban?", ["alfonso cuarón", "alfonso cuaron", "cuarón", "cuaron"]],
   ["Hver leikstýrði síðustu fjórum Harry Potter-myndunum?", ["david yates", "yates"]],
+  // Viðbót 25.12.2026
+  ["Hver beit Remus Lupin svo hann varð varúlfur?", ["fenrir grábakur", "grábakur", "fenrir greyback"]],
+  ["Hvaða námsgrein kennir Remus Lupin í Hogwarts?", ["varnir gegn myrku öflunum", "vörnum gegn myrku öflunum"]],
+  ["Hverjir eru litir Gryffindor? Nefndu annan.", ["rauður", "gylltur", "gull"]],
+  ["Hvert var fornafn stofnanda Slytherin?", ["salazar"]],
+  ["Hvert var fornafn stofnanda Gryffindor?", ["godric"]],
+  ["Í hvaða hafi er galdramannafangelsið Azkaban?", ["norðursjó", "norðursjór"]],
+  ["Hvaða fangelsiseyja í San Francisco-flóa er fyrirmynd Azkaban?", ["alcatraz"]],
+  ["Hvað heitir barinn sem er inngangur að Skástræti?", ["leki seiðpotturinn", "leka seiðpottinum"]],
+  ["Hvar kaupa galdramenn sprota í Skástræti?", ["hjá olivander", "ollivander", "olivander", "sprotabúð olivanders"]],
 ];

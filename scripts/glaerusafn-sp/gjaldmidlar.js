@@ -65,4 +65,13 @@ module.exports = [
   ["Hvað heitir gjaldmiðill Ísraels?", ["sikill", "nýi ísraelski sjekelinn", "sjekel", "shekel", "sjegel"]],
   ["Hvað heitir gjaldmiðill Japans?", ["jen", "yen"]],
   ["Hvað heitir gjaldmiðill Kenía?", ["skildingur", "shilling", "kenískur skildingur", "schilling"]],
+  // Viðbót 25.12.2026
+  ["Hvað merkir latneska orðið pondus, sem orðið peningur er líklega komið af?", ["þyngd", "þungi"]],
+  ["Í hvaða þorpi voru Péturskrónur notaðar?", ["bíldudal", "bíldudalur", "á bíldudal"]],
+  ["Hver var á 50 króna seðlinum 1981–1987?", ["guðbrandur þorláksson", "guðbrandur biskup"]],
+  ["Hvaða rithöfundur kom í stað Charles Darwin á tíu punda seðlinum 2017?", ["jane austen", "austen"]],
+  ["Hvaða rithöfundur var á sænska 20 króna seðlinum?", ["selma lagerlöf"]],
+  ["Hvaða náttúrufræðingur var á sænska 100 króna seðlinum?", ["carl von linné", "linné", "linneus"]],
+  ["Hvaða listmálari var á norska 1000 króna seðlinum?", ["edvard munch", "munch"]],
+  ["Hvaða náttúrufyrirbæri útskýrði Kristian Birkeland, sem var á norskum seðli?", ["norðurljósin", "norðurljós"]],
 ];

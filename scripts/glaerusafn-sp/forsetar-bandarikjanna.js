@@ -1,0 +1,21 @@
+// Viðbótarspurningar úr glærusafninu „Forsetar Bandaríkjanna“ (25.12.2026). Eldri spurningar eru í: serverkefni5-julia-forsetar-usa. Sjá scripts/glaerusafn-dagleg.js.
+module.exports = [
+  ["Hvaða forseti Bandaríkjanna var hershöfðingi í stríðinu 1812 gegn Bretum?", ["andrew jackson", "jackson"]],
+  ["Við hvaða land háði James Polk stríð sem stækkaði Bandaríkin umtalsvert?", ["mexíkó"]],
+  ["Hvaða fylki Bandaríkjanna, sem gekk í ríkjasambandið um 1845, hafði áður verið sjálfstætt ríki um tíma?", ["texas"]],
+  ["Hver var fyrsti demókratinn sem kjörinn var forseti eftir þrælastríðið?", ["grover cleveland", "cleveland"]],
+  ["Í hvaða fylki var Woodrow Wilson ríkisstjóri áður en hann varð forseti?", ["new jersey"]],
+  ["Hvaða forseti var endurkjörinn 1916 undir slagorðinu „He kept us out of war“?", ["woodrow wilson", "wilson"]],
+  ["Frá hvaða fylki var Warren G. Harding?", ["ohio"]],
+  ["Hvaða forseti tók óvænt við þegar Warren G. Harding féll frá 1923?", ["calvin coolidge", "coolidge"]],
+  ["Í hvaða fylki var Calvin Coolidge ríkisstjóri?", ["massachusetts"]],
+  ["Undir hvaða þriggja stafa skammstöfun var Franklin Delano Roosevelt þekktur?", ["fdr"]],
+  ["Hvern sigraði Franklin D. Roosevelt í forsetakosningunum 1932?", ["herbert hoover", "hoover"]],
+  ["Í hvaða fylki var Franklin D. Roosevelt ríkisstjóri?", ["new york"]],
+  ["Í hvaða fylki var Jimmy Carter ríkisstjóri?", ["georgíu", "georgía"]],
+  ["Hvern sigraði George H.W. Bush í forsetakosningunum 1988?", ["michael dukakis", "dukakis"]],
+  ["Hvaða leyniþjónustu stýrði George H.W. Bush 1976–1977?", ["cia"]],
+  ["Í hvaða fylki var George W. Bush ríkisstjóri áður en hann varð forseti?", ["texas"]],
+  ["Í hvaða fylki réðust úrslit forsetakosninganna árið 2000?", ["flórída", "florida"]],
+  ["Hvern sigraði Barack Obama í forsetakosningunum 2012?", ["mitt romney", "romney"]],
+];

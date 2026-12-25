@@ -137,4 +137,17 @@ module.exports = [
   ["Hvað nefnist blanda saltpéturssýru og saltsýru sem leysir upp gull?", ["kóngavatn"]],
   ["Hvaða sýra dregur nafn sitt af skordýrum sem nota hana?", ["maurasýra"]],
   ["Hvert er sýrustig (pH) sýru, hærra eða lægra en 7?", ["lægra", "lægra en 7", "undir 7"]],
+  // Viðbót 25.12.2026
+  ["Hvaða efnatákn hefur brennisteinn?", ["s"]],
+  ["Hvernig er brennisteinn á litinn í kristalsformi?", ["gulur"]],
+  ["Hvaða frumefni er næstalgengast í alheiminum?", ["helíum", "helín"]],
+  ["Við hvaða náttúrufyrirbæri uppgötvaðist helíum fyrst?", ["sólmyrkva", "sólmyrkvi"]],
+  ["Hvernig ljóma gefur neon frá sér?", ["rauðan", "rauður", "rauðum"]],
+  ["Hvaða efnatákn hefur bór?", ["b"]],
+  ["Hver er algengasti málmur alheimsins?", ["járn"]],
+  ["Úr hvaða málmi er kjarni jarðar að mestu?", ["járni", "járn"]],
+  ["Hvaða efnatákn hefur gull?", ["au"]],
+  ["Hvaða málmur er fljótandi við stofuhita?", ["kvikasilfur"]],
+  ["Eftir hvaða heimsálfu er frumefni númer 63 nefnt?", ["evrópu", "evrópa"]],
+  ["Hvað eru margir hliðarmálmar í flokkum 3–12, samkvæmt glærunum?", ["38"]],
 ];
