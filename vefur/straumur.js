@@ -35,3 +35,5 @@ export function draga(sofn, { oftar = [], geymd = [], sidast = "" } = {}, tala =
   const l = sofn.filter((s) => s.slug !== sidast || sofn.length === 1), v = l.map((s) => 1 + (oftar.includes(s.slug) ? l.length / 12 : 0) + (geymd.includes(s.slug) ? l.length / 25 : 0));
   let r = tala * v.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) if ((r -= v[i]) < 0) return l[i]; return l[l.length - 1];
 }
+// Breytist textinn á glærunni passar upplesturinn ekki lengur. Þá er myndbandið sýnt án hans.
+export const undirskrift = (senur) => { let a = 5381; for (const c of senur.map((s) => [s.stort, s.heiti, s.texti].join("|")).join("\n")) a = ((a * 33) ^ c.codePointAt(0)) >>> 0; return a.toString(36); };

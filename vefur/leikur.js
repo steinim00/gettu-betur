@@ -20,10 +20,11 @@ let hl;
 const tonn = (f, t, d, k, g = "triangle") => { const o = hl.createOscillator(), v = hl.createGain(); o.type = g; o.frequency.setValueAtTime(f, t); v.gain.setValueAtTime(0.0001, t); v.gain.linearRampToValueAtTime(k, t + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(v).connect(hl.destination); o.start(t); o.stop(t + d + 0.02); };
 // Hljóð af eða á. Geymt sér í vafranum svo það haldist þó demóið sé núllstillt.
 let hljodlaust = false; try { hljodlaust = localStorage.getItem("gb-hljod") === "af"; } catch { /* þá er hljóðið á */ }
+export const erHljodlaust = () => hljodlaust;
 export const mutatakki = () => `<button class="muta" data-muta="1" aria-pressed="${hljodlaust}" aria-label="Slökkva á hljóði" title="${hljodlaust ? "Kveikja á hljóði" : "Slökkva á hljóði"}"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 8h5l7-6v20l-7-6H2z" fill="currentColor"/><path class="bylgjur" d="M18 8a6 6 0 0 1 0 8M21.500 4.500a11 11 0 0 1 0 15"/><path class="kross" d="M18 8.500l7 7M25 8.500l-7 7"/></svg></button>`;
 export function vixlaHljodi() {
   hljodlaust = !hljodlaust; try { localStorage.setItem("gb-hljod", hljodlaust ? "af" : "a"); } catch { /* gildir þá bara núna */ }
-  document.querySelectorAll("[data-muta]").forEach((b) => { b.setAttribute("aria-pressed", hljodlaust); b.title = hljodlaust ? "Kveikja á hljóði" : "Slökkva á hljóði"; }); hljod("rett");
+  document.querySelectorAll("[data-muta]").forEach((b) => { b.setAttribute("aria-pressed", hljodlaust); b.title = hljodlaust ? "Kveikja á hljóði" : "Slökkva á hljóði"; }); hljod("rett"); dispatchEvent(new Event("gb-hljod")); // Skrunið þagnar eða byrjar að lesa
 }
 export const hljod = (teg) => { if (hljodlaust) return; try { hl = hl || new (window.AudioContext || window.webkitAudioContext)(); const t = hl.currentTime;
   if (teg === "rett") [523, 659, 784, 1047].forEach((f, i) => tonn(f, t + i * 0.075, 0.3, 0.12)); else if (teg === "rangt") [196, 147].forEach((f, i) => tonn(f, t + i * 0.14, 0.24, 0.12, "square"));

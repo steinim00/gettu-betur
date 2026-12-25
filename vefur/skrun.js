@@ -2,11 +2,11 @@
 // Spurningarnar eru þær sömu og annars staðar og svörin telja eins (runan, tölurnar og upprifjunin). Hvað kemur næst ræðst í straumur.js.
 // KVÓTI: spurning er ekki sótt fyrr en tvö spjöld eru í hana, og aðeins ein í einu.
 import { eg, saekja, hladaYfirlit, hladaStokk, safnid, spurningar, umferd, svara, fjoldiSp, hondFyrir, runan, falid, myndaslod, blanda } from "./gogn.js";
-import { litur, grafik, hljod, mutatakki, skilabod } from "./leikur.js";
+import { litur, grafik, hljod, erHljodlaust, mutatakki, skilabod } from "./leikur.js";
 import { saekjaMynd } from "./myndir.js";
 import { geislar } from "./teikningar.js";
 import { MARK } from "./runa.js";
-import { tegund, erMoli, erSaga, erSyrpa, sogusenur, syrpusenur, lengd, draga, PASA } from "./straumur.js";
+import { tegund, erMoli, erSaga, erSyrpa, sogusenur, syrpusenur, undirskrift, lengd, draga, PASA } from "./straumur.js";
 
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const TAKN = {
@@ -29,13 +29,20 @@ const nyr = () => { spjold = []; her = 0; svorud = rett = 0; bidur = null; lota+
 const sofnin = async () => (await hladaYfirlit()).filter((s) => s.fjoldi > 3 && (!flokkur || s.flokkur.split("/")[0] === flokkur));
 const lykillGlaeru = (slug, i) => `${slug}/${i}`;
 
+// Myndbönd sem eru til með upplestri: { "safn/nr": { u, t } } og { safn: { u, t, nr } }. Búið til með scripts/skrun.
+let upplesid = {}, upBid = null; const hladaUpplestri = () => (upBid ??= saekja("data/skrun-hljod.json").then((j) => (upplesid = j || {})).catch(() => {}));
 const SIUR = { moli: erMoli, saga: erSaga, syrpa: erSyrpa };
 async function glaera(teg) {
   const l = await sofnin(), oftar = hondFyrir().map((x) => x.slug), geymd = geymt.map(([s]) => s); let sidast = spjold.at(-1)?.slug || "";
+  const medRodd = teg === "moli" ? [] : l.filter((s) => (teg === "syrpa" ? upplesid[s.slug] : Object.keys(upplesid).some((k) => k.startsWith(s.slug + "/"))));
   for (let n = 0; n < 14; n++) {
-    const s = draga(l, { oftar, geymd, sidast }); sidast = s.slug; let g; try { g = await hladaStokk(s.slug); } catch (e) { if (n > 2) throw e; continue; }
+    const s = draga(n < 8 && medRodd.length ? medRodd : l, { oftar, geymd, sidast }); sidast = s.slug; let g; try { g = await hladaStokk(s.slug); } catch (e) { if (n > 2) throw e; continue; }
     const til = g.slides.map((x, i) => [x, i]).filter(([x, i]) => (n > 9 || !sed.has(lykillGlaeru(s.slug, i))) && !spjold.some((y) => y.slug === s.slug && y.i === i) && SIUR[teg](x) && (!x.image || myndaslod(x.image)));
+    const lesid = Math.random() < 0.85 || window.DEMO_PAKKI ? upplesid[s.slug] : null; // tilbúin syrpa með upplestri
+    if (teg === "syrpa" && lesid && !spjold.some((y) => y.lykill === s.slug) && lesid.nr.every((i) => g.slides[i])) { const senur = syrpusenur(s.titill, lesid.nr.map((i) => g.slides[i])); if (undirskrift(senur) === lesid.u) return { teg, slug: s.slug, nrin: lesid.nr, senur, lykill: s.slug, t: lesid.t }; }
+    if (teg === "syrpa" && n < 8) continue; // helst myndbönd sem eru lesin upp
     if (teg === "syrpa") { if (til.length < 4) continue; const v = blanda(til).slice(0, 5).sort((a, b) => a[1] - b[1]); return { teg, slug: s.slug, nrin: v.map((x) => x[1]), senur: syrpusenur(s.titill, v.map((x) => x[0])) }; }
+    if (teg === "saga") { const l2 = til.filter(([, i]) => upplesid[lykillGlaeru(s.slug, i)]), [v] = blanda(l2); if (v) { const senur = sogusenur(v[0]), k = lykillGlaeru(s.slug, v[1]), y = upplesid[k]; if (undirskrift(senur) === y.u) return { teg, slug: s.slug, i: v[1], g: v[0], senur, lykill: k, t: y.t }; } if (n < 8) continue; }
     const medMynd = til.filter(([x]) => x.image), [v] = blanda(medMynd.length && Math.random() < 0.9 ? medMynd : til); if (v) return { teg, slug: s.slug, i: v[1], g: v[0], senur: teg === "saga" ? sogusenur(v[0]) : null };
   }
   return null;
@@ -65,7 +72,7 @@ async function fylla() {
 function villa() { const f = rot?.querySelector(".skflaedi"); if (!f) return; f.querySelector(".skvilla")?.remove(); f.insertAdjacentHTML("beforeend", '<section class="skspj skvilla" style="--c:#4a5560"><div class="skmidja"><h2>Náði ekki í meira</h2><p>Athugaðu netið og reyndu aftur.</p><button class="takki" data-sk="reyna">Reyna aftur</button></div></section>'); }
 
 /* ---------- Spjöldin ---------- */
-const hlid = (x) => `<div class="skhlid">${x.senur && rodd() ? `<button data-sk="lestur" aria-pressed="${lesaUpp}">${takn("rodd")}<span>Hlusta</span></button>` : ""}${x.i === undefined ? "" : `<button data-sk="geyma" aria-pressed="${erGeymt(x)}">${takn("geyma")}<span>${erGeymt(x) ? "Geymt" : "Geyma"}</span></button>`}${safnid(x.slug)?.fjoldi ? `<button data-sk="lesa">${takn("lesa")}<span>Lesefni</span></button>` : ""}${x.teg !== "spurning" && fjoldiSp(x.slug) ? `<button data-spila="${h(x.slug)}">${takn("spyrja")}<span>Spurningar</span></button>` : ""}</div>`;
+const hlid = (x) => `<div class="skhlid">${x.i === undefined ? "" : `<button data-sk="geyma" aria-pressed="${erGeymt(x)}">${takn("geyma")}<span>${erGeymt(x) ? "Geymt" : "Geyma"}</span></button>`}${safnid(x.slug)?.fjoldi ? `<button data-sk="lesa">${takn("lesa")}<span>Lesefni</span></button>` : ""}${x.teg !== "spurning" && fjoldiSp(x.slug) ? `<button data-spila="${h(x.slug)}">${takn("spyrja")}<span>Spurningar</span></button>` : ""}</div>`;
 const myndin = (x, alt) => (x.g.image ? `<img src="${h(myndaslod(x.g.image))}" alt="${h(alt)}" decoding="async">` : grafik(safnid(x.slug)).replace('class="graf"', 'class="graf valid"'));
 const texti = (x) => { const b = (x.g.body || "").trim(); return b ? `<div class="sktexti"><p>${h(b)}</p></div><button class="skmeira" data-sk="meira" hidden>Lesa meira</button>` : ""; };
 const merkimidi = (x) => `<span class="skmidi">${h(safnid(x.slug)?.titill || "Hraðapakki")}</span>`;
@@ -86,33 +93,50 @@ const endurteikna = (x) => { const e = rot?.querySelector(`[data-nr="${x.nr}"]`)
 
 /* ---------- Myndböndin ----------
    Aðeins spjaldið sem er á skjánum spilast. Senan er mynd sem rennur hægt til hliðar og texti sem birtist orð fyrir orð. */
-let virkt = -1, timi = 0, upplestur = 0, stopp = false, lesaUpp = false; const synth = window.speechSynthesis;
-// „Hlusta“ sést aðeins ef íslensk rödd er í tækinu
-const rodd = () => synth?.getVoices().find((v) => /^is\b/i.test(v.lang)); try { synth?.getVoices(); } catch { /* engin rödd */ }
+let virkt = -1, timi = 0, stopp = false;
+/* Upplesturinn: ein skrá með öllu myndbandinu, og t segir hvenær hver sena byrjar. Einn og sami spilarinn er notaður alls staðar, því
+   símar leyfa ekki hljóð fyrr en ýtt hefur verið á skjáinn, og leyfið fylgir spilaranum. */
+const spilari = new Audio(), ROTIN = window.DEMO_PAKKI ? "" : new URL("../", import.meta.url).href; spilari.preload = "auto"; let lyst = "", bannad = false;
+const THOGN = "data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==";
+function opnaHljod() { bannad = false; if (!lyst) { spilari.src = THOGN; spilari.play().catch(() => {}); } }
+addEventListener("click", () => { if (!lyst) opnaHljod(); }, { once: true, capture: true });
+const synaHljodtakka = () => { const b = rot?.querySelector(".skhljod"); if (b) b.hidden = !bannad || erHljodlaust() || !spjold[virkt]?.t; };
+// Skilar true ef upplesturinn ræður ferðinni, annars er tíminn talinn eins og áður
+async function lesaSenu(x) {
+  if (!x.t || erHljodlaust() || bannad) return false; const fra = x.t[x.sena]; try {
+    if (lyst !== x.lykill) { lyst = x.lykill; spilari.src = `${ROTIN}hljod/${x.lykill.replace("/", "-")}.mp3`; }
+    if (Math.abs(spilari.currentTime - fra) > 0.35) spilari.currentTime = fra; if (spilari.paused) await spilari.play(); return true;
+  } catch (v) { if (v.name === "NotAllowedError") bannad = true; if (v.name !== "AbortError") { lyst = ""; return false; } return null; }
+}
 const spjaldid = () => rot?.isConnected && rot.querySelector(`[data-nr="${virkt}"]`);
-function stodva() { clearTimeout(timi); timi = 0; upplestur++; try { synth?.cancel(); } catch { /* engin rödd */ } if (spjaldid()) spjaldid().classList.add("stopp"); }
+function stodva() { clearTimeout(timi); timi = 0; spilari.pause(); if (spjaldid()) spjaldid().classList.add("stopp"); }
 function virkja(nr) {
   if (nr === virkt) return; stodva(); rot.querySelectorAll(".skytr iframe").forEach((y) => y.remove()); virkt = nr; stopp = false; const x = spjold[nr], e = spjaldid(); if (!x || !e) return;
   if (x.senur) { if (x.buid) { x.sena = 0; x.buid = false; } spilaSenu(); }
+  synaHljodtakka();
   if (x.m) e.querySelector(".skytr").innerHTML = window.DEMO_PAKKI ? `<p>${takn("spila")}Hér spilast myndbandið á síðunni sjálfri. YouTube er lokað í prufunni.</p>` : `<iframe src="https://www.youtube-nocookie.com/embed/${x.m.id}?autoplay=1&mute=1&playsinline=1&rel=0" title="${h(x.m.titill)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 }
+const timi_ = (x, n) => (x.t && !erHljodlaust() && !bannad ? Math.max(400, (x.t[n + 1] - x.t[n]) * 1000) : lengd(x.senur[n]));
 function spilaSenu() {
-  clearTimeout(timi); const x = spjold[virkt], e = spjaldid(); if (!x?.senur || !e || stopp || document.hidden) return; x.sena ??= 0; const s = x.senur[x.sena], ms = lengd(s), upp = lesaUpp && rodd(); x.buid = false;
+  clearTimeout(timi); const x = spjold[virkt], e = spjaldid(); if (!x?.senur || !e || stopp || document.hidden) return; x.sena ??= 0; const s = x.senur[x.sena], ms = timi_(x, x.sena); x.buid = false;
   e.classList.remove("stopp"); e.querySelector(".sklok").hidden = true; e.style.setProperty("--ms", ms + "ms");
-  const m = e.querySelector(".skmyndir"), nu = m.lastElementChild; if (nu?.dataset.m !== s.mynd || !x.sena) { const i = new Image(); i.src = myndaslod(s.mynd); i.alt = ""; i.dataset.m = s.mynd; i.className = x.sena % 2 ? "h" : "v"; const l = x.senur.slice(x.sena).findIndex((y) => y.mynd !== s.mynd), n = x.senur.slice(x.sena, l < 0 ? undefined : x.sena + l).reduce((a, y) => a + lengd(y), 0); i.style.animationDuration = `.5s,${n}ms`; m.append(i); while (m.childElementCount > 2) m.firstChild.remove(); }
+  const m = e.querySelector(".skmyndir"), nu = m.lastElementChild; if (nu?.dataset.m !== s.mynd || !x.sena) { const i = new Image(); i.src = myndaslod(s.mynd); i.alt = ""; i.dataset.m = s.mynd; i.className = x.sena % 2 ? "h" : "v"; const l = x.senur.slice(x.sena).findIndex((y) => y.mynd !== s.mynd), n = x.senur.slice(x.sena, l < 0 ? undefined : x.sena + l).reduce((a, y, k) => a + timi_(x, x.sena + k), 0); i.style.animationDuration = `.5s,${n}ms`; m.append(i); while (m.childElementCount > 2) m.firstChild.remove(); }
   e.querySelectorAll(".skstikur i").forEach((b, i) => (b.className = i < x.sena ? "a" : i === x.sena ? "n" : "")); const ord = (s.texti || "").split(" "), t = e.querySelector(".sktal");
   t.innerHTML = `${x.sena ? "" : `<span class="skmidi">${h(x.teg === "syrpa" ? `${x.nrin.length} atriði` : safnid(x.slug).titill)}</span>`}${s.stort || s.heiti ? `<b class="L ${s.stort ? "stort" : ""}">${h(s.stort || s.heiti)}</b>` : ""}${s.texti ? `<span class="skord">${ord.map((o, i) => `<i style="animation-delay:${Math.round((i / ord.length) * ms * 0.55)}ms">${h(o)}</i>`).join(" ")}</span>` : ""}`;
   const afram = () => { if (spjold[virkt] !== x || stopp || !spjaldid()) return; if (x.sena + 1 < x.senur.length) { x.sena++; return spilaSenu(); } x.buid = true; e.querySelectorAll(".skstikur i").forEach((b) => (b.className = "a")); e.querySelector(".sklok").hidden = false; };
-  if (upp) { upplestur++; synth.cancel(); const u = new SpeechSynthesisUtterance([s.stort || s.heiti, s.texti].filter(Boolean).join(". ")); u.voice = upp; u.lang = "is-IS"; const nu = ++upplestur, naest = (b) => nu === upplestur && !stopp && (timi = setTimeout(afram, b)); u.onend = () => naest(350); u.onerror = () => naest(ms); synth.speak(u); } else timi = setTimeout(afram, ms);
+  const sena = x.sena, sami = () => spjold[virkt] === x && x.sena === sena && !stopp && !x.buid;
+  lesaSenu(x).then((les) => { if (!sami()) return; synaHljodtakka(); if (les === null) return; clearTimeout(timi); if (!les) return (timi = setTimeout(afram, timi_(x, sena)));
+    const vakta = () => { if (!sami()) return; if (spilari.currentTime >= x.t[sena + 1] - 0.08 || spilari.ended) { if (sena + 1 >= x.senur.length) spilari.pause(); return afram(); } timi = setTimeout(vakta, 60); }; vakta(); });
 }
-document.addEventListener("visibilitychange", () => (document.hidden ? stodva() : spilaSenu())); addEventListener("hashchange", () => { if (location.hash !== "#skrun") stodva(); });
+addEventListener("gb-hljod", () => { stodva(); if (rot?.isConnected && !stopp && !spjold[virkt]?.buid) spilaSenu(); synaHljodtakka(); });
+document.addEventListener("visibilitychange", () => (document.hidden ? stodva() : spjold[virkt]?.buid || spilaSenu())); addEventListener("hashchange", () => { if (location.hash !== "#skrun") stodva(); });
 
 /* ---------- Haus: flokkar og dagurinn ---------- */
 const dagur = () => { const r = runan(); return r ? (r.buid ? "Dagurinn er kominn" : `${r.idag} af ${MARK} svörum í dag`) : ""; };
 const flokkar = (l) => [["", "Fyrir þig"], ["geymt", "Geymt"], ...[...new Set(l.map((s) => s.flokkur.split("/")[0]))].filter((f) => l.filter((s) => s.flokkur.startsWith(f)).length > 4).map((f) => [f, f.split(" og ")[0]])];
 export async function skrunsida() {
-  const l = await hladaYfirlit(), a = eg?.uid || ""; if (eigandi !== a) { eigandi = a; geymt = lesa(lykill("geymt")); sed = new Set(lesa(lykill("sed"))); flokkur = ""; nyr(); }
-  return `<div id="skrun"><div class="skhaus"><button class="skloka" data-slod="heim" aria-label="Loka, á forsíðu"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="skflokkar" role="group" aria-label="Hvað viltu sjá?">${flokkar(l).map(([i, n]) => `<button data-skfl="${h(i)}" aria-pressed="${i === flokkur}">${h(n)}</button>`).join("")}</div>${mutatakki()}</div><div class="skdagur" role="status">${dagur()}</div><div class="skflaedi" tabindex="-1"></div><div class="skorvar"><button data-sk="upp" aria-label="Fyrra spjald">${takn("upp")}</button><button data-sk="nidur" aria-label="Næsta spjald">${takn("nidur")}</button></div></div>`;
+  const [l] = await Promise.all([hladaYfirlit(), hladaUpplestri()]), a = eg?.uid || ""; if (eigandi !== a) { eigandi = a; geymt = lesa(lykill("geymt")); sed = new Set(lesa(lykill("sed"))); flokkur = ""; nyr(); }
+  return `<div id="skrun"><div class="skhaus"><button class="skloka" data-slod="heim" aria-label="Loka, á forsíðu"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="skflokkar" role="group" aria-label="Hvað viltu sjá?">${flokkar(l).map(([i, n]) => `<button data-skfl="${h(i)}" aria-pressed="${i === flokkur}">${h(n)}</button>`).join("")}</div>${mutatakki()}</div><div class="skdagur" role="status">${dagur()}</div><div class="skflaedi" tabindex="-1"></div><button class="skhljod" data-sk="hljod" hidden>${takn("rodd")}Kveikja á lestri</button><div class="skorvar"><button data-sk="upp" aria-label="Fyrra spjald">${takn("upp")}</button><button data-sk="nidur" aria-label="Næsta spjald">${takn("nidur")}</button></div></div>`;
 }
 // Kallað þegar síðan er komin á skjáinn. Sé komið til baka úr lesefni heldur straumurinn áfram þar sem frá var horfið.
 export function raesaSkrun(sida) {
@@ -142,7 +166,7 @@ export function skrunsmellur(b) {
   if (d.sk === "upp") fletta(-1); if (d.sk === "nidur" || d.sk === "afram") fletta(1); if (d.sk === "reyna") { e.remove(); fylla(); }
   if (d.sk === "stopp") { stopp = !stopp; stopp ? stodva() : spilaSenu(); }
   if (d.sk === "aftur") { x.sena = 0; stopp = false; spilaSenu(); }
-  if (d.sk === "lestur") { lesaUpp = !lesaUpp; rot.querySelectorAll("[data-sk=lestur]").forEach((y) => y.setAttribute("aria-pressed", lesaUpp)); stopp = false; stodva(); spilaSenu(); }
+  if (d.sk === "hljod") { opnaHljod(); stopp = false; spilaSenu(); }
   if (d.sk === "pass") svaraSpjaldi(x, null);
   if (d.sk === "meira") { const o = e.classList.toggle("opid"); b.textContent = o ? "Lesa minna" : "Lesa meira"; if (!o) e.querySelector(".sktexti").scrollTop = 0; }
   if (d.sk === "geyma") { const a = !erGeymt(x); geymt = a ? [...geymt, [x.slug, x.i]] : geymt.filter(([s, i]) => s !== x.slug || i !== x.i); skrifa(lykill("geymt"), geymt); b.setAttribute("aria-pressed", a); b.lastChild.textContent = a ? "Geymt" : "Geyma"; hljod(a ? "rett" : "spil"); }
