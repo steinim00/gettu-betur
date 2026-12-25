@@ -29,8 +29,8 @@ export function dreifa(l, snid, sidasta) { const eftir = [...l], ut = []; let f 
 export function iRod(l, nr) { const a = l.filter((k) => nr(k) !== undefined).sort((x, y) => nr(x) - nr(y)); return l.map((k) => (nr(k) === undefined ? k : a.shift())); }
 
 /* ---------- Leitin: eftir einstaklingum, efni, tímabili og sniði ---------- */
-export const EFNI = [["Efni", ["Leiðtogar", "Herforingjar", "Vísindi", "Myndlist", "Tónlist", "Bókmenntir", "Heimspeki", "Trú", "Landkönnuðir", "Mannréttindi", "Konur", "Goðafræði", "Geimurinn", "Dýr", "Uppfinningar", "Skip og hamfarir", "Borgir og mannvirki", "Tíska og hönnun", "Matur", "Kvikmyndir"]], ["Tímabil", ["Fornöld", "Miðaldir", "1500–1800", "19. öld", "20. öld"]], ["Snið", ["Sögur", "Topp 5", "Tier list", "Getraunir", "Spjall", "Á hraðspólun"]]];
-export const SNID = { saga: "Sögur", listi: "Topp 5", tier: "Tier list", gettu: "Getraunir", spjall: "Spjall", aldur: "Á hraðspólun" };
+export const EFNI = [["Efni", ["Leiðtogar", "Herforingjar", "Vísindi", "Myndlist", "Tónlist", "Bókmenntir", "Heimspeki", "Trú", "Landkönnuðir", "Mannréttindi", "Konur", "Goðafræði", "Geimurinn", "Dýr", "Uppfinningar", "Skip og hamfarir", "Borgir og mannvirki", "Tíska og hönnun", "Matur", "Kvikmyndir"]], ["Tímabil", ["Fornöld", "Miðaldir", "1500–1800", "19. öld", "20. öld"]], ["Snið", ["Sögur", "Topp 5", "Tier list", "Getraunir", "Spjall", "Á hraðspólun", "Hlaðvarp"]]];
+export const SNID = { saga: "Sögur", listi: "Topp 5", tier: "Tier list", gettu: "Getraunir", spjall: "Spjall", aldur: "Á hraðspólun", hlad: "Hlaðvarp" };
 export const einfalda = (t) => String(t ?? "").toLowerCase().replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 // Ein innsláttarvilla: stafur vantar, er of mikið, er rangur, eða tveir hafa víxlast
 export function naerri(a, b) {

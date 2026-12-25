@@ -6,7 +6,7 @@ import { litur, grafik, hljod, erHljodlaust, mutatakki, skilabod } from "./leiku
 import { saekjaMynd } from "./myndir.js";
 import { geislar } from "./teikningar.js";
 import { MARK } from "./runa.js";
-import { takturA, takturAf, vekjaTakt } from "./taktur.js";
+import { takturA, takturAf, vekjaTakt } from "./taktur.js"; import { studio } from "./hladvarp.js";
 import { tegund, erMoli, lengd, skjatexti, merki, dreifa, iRod, leita, EFNI, SNID, PASA } from "./straumur.js";
 
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -34,7 +34,7 @@ const hlada = () => (sotti ??= Promise.all([saekja("data/skrun-handrit.json"), s
 const lykillGlaeru = (slug, i) => `${slug}/${i}`, kljufa = (k) => { const n = k.lastIndexOf("/"); return [k.slice(0, n), parseInt(k.slice(n + 1), 10)]; }; // „39-en“ er sama glæra á ensku
 async function myndband(k) {
   const [slug, i] = kljufa(k), m = handrit[k], g = (await hladaStokk(slug)).slides[i], t = hljodin[k]?.t; if (!g) return null;
-  return { teg: "saga", slug, i, g, lykill: k, krokur: m.krokur, format: m.format || "saga", hinn: m.hinn, titill: m.titill || g.title, efni: m.efni, senur: m.senur, t: t?.length === m.senur.length + 1 ? t : null };
+  return { teg: "saga", slug, i, g, lykill: k, krokur: m.krokur, format: m.format || "saga", hinn: m.hinn, titill: m.titill || g.title, efni: m.efni, folk: m.folk, thattur: m.thattur, senur: m.senur, t: t?.length === m.senur.length + 1 ? t : null };
 }
 // Öll myndböndin í handahófskenndri röð áður en það sama kemur aftur, og aldrei sama sniðið tvisvar í röð. Í fyrsta sinn er FYRST fremst.
 let rod = [];
@@ -83,7 +83,7 @@ function innihald(x) {
   if (x.teg === "spurning") {
     const { q, d } = x, m = myndaslod(q.mynd || (d && q.myndEftir)); return `<div class="skmynd">${m ? `<img src="${h(m)}" alt="${q.mynd ? "Mynd með spurningunni" : ""}">` : grafik(safnid(x.slug))}</div>${hlid(x)}<div class="skblad skspurn">${merkimidi(x)}<h2>${h(q.texti)}</h2>${d ? `<div class="sksvar ${d.rett ? "rett" : ""}" role="status"><span>${d.rett ? "Rétt!" : d.pass ? "Rétt svar er" : "Rangt. Rétt svar er"}</span><b class="L">${h(d.svar)}</b></div>` : `<form autocomplete="off"><label class="sr" for="sk${x.nr}">Svarið þitt</label><input id="sk${x.nr}" placeholder="Svarið þitt" enterkeyhint="send" autocapitalize="off"><button class="takki">Svara</button></form><button class="skmeira" data-sk="pass">Veit ekki, sýna svarið</button>`}</div>`;
   }
-  if (x.senur) return `<button class="skvid" data-sk="stopp" aria-label="Stöðva eða halda áfram"><span class="skmyndir"></span><span class="skskuggi"></span><span class="skstikur">${x.senur.map(() => "<i><b></b></i>").join("")}</span><span class="skspjall"></span><span class="skyfir"></span><span class="sktal"></span><span class="skum"><b>${x.format === "gettu" ? "???" : h(x.titill)}</b><span>${x.format === "spjall" ? spjallheiti(x) : h(safnid(x.slug).titill)} ${h(x.efni.slice(0, x.format === "spjall" ? 1 : 2).map((e) => "#" + e.toLowerCase().replace(/[ .]/g, "")).join(" "))}</span></span><span class="skspila">${takn("spila")}</span></button>${hlid(x)}<div class="sklok" hidden><button class="takki" data-sk="aftur">Horfa aftur</button><button class="lina-takki" data-sk="lesa">Lesa allt</button><button class="sknaest" data-sk="nidur">Næsta kemur</button></div>`;
+  if (x.senur) return `<button class="skvid" data-sk="stopp" aria-label="Stöðva eða halda áfram"><span class="skmyndir"></span><span class="skskuggi"></span>${x.format === "hlad" ? `<span class="skstudio">${studio(x.folk, h(x.thattur))}</span><span class="skkort"></span>` : ""}<span class="skstikur">${x.senur.map(() => "<i><b></b></i>").join("")}</span><span class="skspjall"></span><span class="skyfir"></span><span class="sktal"></span><span class="skum"><b>${x.format === "gettu" ? "???" : h(x.titill)}</b><span>${x.format === "spjall" ? spjallheiti(x) : h(safnid(x.slug).titill)} ${h(x.efni.slice(0, x.format === "spjall" ? 1 : 2).map((e) => "#" + e.toLowerCase().replace(/[ .]/g, "")).join(" "))}</span></span><span class="skspila">${takn("spila")}</span></button>${hlid(x)}<div class="sklok" hidden><button class="takki" data-sk="aftur">Horfa aftur</button><button class="lina-takki" data-sk="lesa">Lesa allt</button><button class="sknaest" data-sk="nidur">Næsta kemur</button></div>`;
   return `<div class="skmynd">${myndin(x, x.g.title)}</div>${hlid(x)}<div class="skblad">${merkimidi(x)}<h2>${h(x.g.title)}</h2>${texti(x)}</div>`;
 }
 const spjald = (x, nr) => { x.nr = nr; return `<section class="skspj sk-${x.teg} ${x.format ? `f-${x.format}` : ""}" data-nr="${nr}" style="--c:${x.slug ? litur(safnid(x.slug) || { slug: x.slug, flokkur: "" }) : "#1d1a16"}">${GEISLAR}<div class="skinni">${innihald(x)}</div></section>`; };
@@ -123,6 +123,12 @@ function yfirlag(e, x, s) {
   if (x.format === "spjall") {
     const l = x.senur.slice(0, x.sena + 1); sp.hidden = !s.fra; if (!s.fra) return;
     sp.innerHTML = `<span class="skspjhaus"><i>${h(x.hinn[0])}</i>${h(x.hinn)}</span><span class="skthradur">${l.map((q, i) => `${q.timi || !i ? `<small>${h(q.timi || x.krokur)}</small>` : ""}<span class="skbola ${q.fra === "G" ? "eg" : ""} ${i === x.sena ? "ny" : ""}">${q.vidhengi ? `<img src="${h(myndaslod(q.vidhengi))}" alt="">` : ""}${h(q.texti)}</span>`).join("")}</span>`; return;
+  }
+  // Hlaðvarp: hver talar, hvernig hinn bregst við og spjöldin sem safnast upp undir
+  if (x.format === "hlad") {
+    const st = e.querySelector(".skstudio"); st.dataset.t = s.hver || ""; st.dataset.s = s.svip || "bros"; st.dataset.m = s.eigin || "";
+    const l = []; for (const q of x.senur.slice(0, x.sena + 1)) if (q.kort) { const i = l.findIndex((z) => z[0] === q.kort[0]); const z = [q.kort[0], q.kort[1] || "", q === s]; if (i < 0) l.push(z); else l[i] = z; }
+    e.querySelector(".skkort").innerHTML = l.map(([n, u, ny]) => `<span class="${ny ? "ny" : ""}"><b>${h(n)}</b>${u ? `<i>${h(u)}</i>` : ""}</span>`).join("");
   }
   if (s.bid) { y.classList.add("bid"); y.innerHTML = `<b>Lock it in</b><span class="skteljari">${s.bid}</span>`; }
   else if (s.nr) { y.classList.add(x.format === "gettu" ? "visbending" : "numer"); y.innerHTML = x.format === "gettu" ? `<b>Clue ${s.nr}</b>` : `<b>${s.nr}</b>`; }
