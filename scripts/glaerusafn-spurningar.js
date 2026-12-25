@@ -26,10 +26,8 @@ const stadla = (t) => (t || "").normalize("NFC").toLowerCase().replace(/\s+/g, "
 
 (async () => {
   const fj = {};
-  (await db.collection("questions").where("active", "==", true).get()).docs.forEach((d) => {
-    const v = d.data().verkefniId;
-    if (v) fj[v] = (fj[v] || 0) + 1;
-  });
+  // Úr yfirlitsskjalinu (1 lestur) en ekki úr öllum spurningunum (~10.000 lestrar í hvert sinn)
+  Object.values((await db.doc("meta/virkarSpurningar").get()).data()?.spurningar || {}).forEach((v) => (fj[v] = (fj[v] || 0) + 1));
   const verkefni = (await db.collection("verkefni").get()).docs
     .map((d) => ({ id: d.id, ...d.data() }))
     .filter((v) => fj[v.id] && v.tegund !== "prof")

@@ -12,4 +12,15 @@ async function skrifaVerkefnayfirlit(db, FieldValue) {
   return snap.size;
 }
 
-module.exports = { ...yfirlit, skrifaVerkefnayfirlit };
+// Eftir að spurningum er bætt við eða þeim breytt: { spurningaID: verkefniID }. Bætir þeim í yfirlitsskjal nemenda og í breytingaskrána
+// sem stjórnborðið les (js/spurningaGeymsla.js), svo það sæki aðeins þessar spurningar en ekki allt safnið. 2 skrif + yfirlit verkefna.
+async function skraNyjar(db, firestore, breyttar) {
+  const ids = Object.keys(breyttar), nu = firestore.FieldValue.serverTimestamp();
+  if (ids.length) {
+    await db.doc("meta/virkarSpurningar").set({ spurningar: breyttar, updatedAt: nu }, { merge: true });
+    await db.doc("meta/spurningaBreytingar").set({ breytt: Object.fromEntries(ids.map((id) => [id, nu])), uppfaert: nu }, { merge: true });
+  }
+  await skrifaVerkefnayfirlit(db, firestore.FieldValue);
+}
+
+module.exports = { ...yfirlit, skrifaVerkefnayfirlit, skraNyjar };

@@ -8,7 +8,9 @@
 // Bætist spurningar við safn sem átti þær fyrir fer það í data/glaerusafn/nyjar.json = { slug: { t, eftir } }: spurningar gs-<slug>-NN
 // með NN > eftir eru nýjar, og nemendur sem voru byrjaðir á þeim gömlu sjá „Nýjar spurningar“ (vefur/nyjar.js).
 // Notkun: NODE_PATH=... node glaerusafn-dagleg.js <slug> [<slug> ...]
-//   (keyrir svo samstilla-spurningayfirlit.js og glaerusafn-spurningar.js)
+//   (uppfærir svo yfirlitsskjölin með skraNyjar og keyrir glaerusafn-spurningar.js)
+// KVÓTI: ekki keyra samstilla-spurningayfirlit.js á eftir. Hún les allan bankann (~10.000 lestrar) og lætur stjórnborðið sækja
+// hann allan upp á nýtt (~20.000 í viðbót). skraNyjar skráir aðeins það sem breyttist.
 const path = require("path");
 const fs = require("fs");
 const { execFileSync } = require("child_process");
@@ -36,6 +38,8 @@ const db = admin.firestore();
 
 const NYJAR = path.join(__dirname, "../data/glaerusafn/nyjar.json");
 const nyttSkra = fs.existsSync(NYJAR) ? JSON.parse(fs.readFileSync(NYJAR, "utf8")) : {};
+const { skraNyjar } = require("./verkefnayfirlit.js");
+const breyttar = {};
 const verkefniSafna = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/glaerusafn/spurningaverkefni.json"), "utf8"));
 
 (async () => {
@@ -62,6 +66,7 @@ const verkefniSafna = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/g
       const f = fyrir.get(qid);
       if (f && f.text === text) return;
       nyjar++;
+      breyttar[qid] = ID;
       batch.set(db.doc(`questions/${qid}`), { text, verkefniId: ID, active: true, createdAt: admin.firestore.Timestamp.fromMillis(grunn + i * 1000) });
       batch.set(db.doc(`answers/${qid}`), { correctAnswers: svor.map((x) => String(x).toLowerCase()) });
     });
@@ -78,7 +83,8 @@ const verkefniSafna = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/g
     for (const u of oskir) await u.ref.update(new admin.firestore.FieldPath("spurningaOskir", slug, "afgreitt"), true);
     console.log(`${deck.titill} (${ID}): ${slides.length} glærur, ${spurningar.length} spurningar (${nyjar} nýjar/breyttar)` + (oskir.length ? `, ${oskir.length} ósk(ir) afgreiddar` : ""));
   }
-  for (const s of ["samstilla-spurningayfirlit.js", "glaerusafn-spurningar.js"]) {
+  await skraNyjar(db, admin.firestore, breyttar);
+  for (const s of ["glaerusafn-spurningar.js"]) {
     const ut = execFileSync(process.execPath, [path.join(__dirname, s)], { env: process.env, encoding: "utf8" });
     console.log(ut.trim().split("\n").slice(0, 2).join("\n"));
   }
