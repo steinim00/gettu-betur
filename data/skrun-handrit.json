@@ -1,7 +1,7 @@
 {
  "50-ahrifamiklir-einstakliingar-i-sogunni/39-en": {
   "krokur": "Won the war. Lost the election.",
-  "rodd": "enska",
+  "rodd": 6,
   "mal": "en",
   "senur": [
    {
@@ -76,294 +76,108 @@
      "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
     ]
    }
-  ]
+  ],
+  "format": "saga"
  },
- "50-ahrifamiklir-einstakliingar-i-sogunni/39": {
-  "krokur": "Tapaði kosningum eftir að vinna stríð",
-  "rodd": "steinn",
+ "50-ahrifamiklir-einstakliingar-i-sogunni/13-en": {
+  "krokur": "Mainz, 1450",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "hinn": "Fust (investor)",
   "senur": [
    {
-    "texti": "Þessi gaur fæddist í höll. Forfaðir hans var hertoginn af Marlborough.",
+    "texti": "Yo. I have an idea.",
+    "fra": "G",
+    "rodd": 10,
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/27.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/15.webp"
     ]
    },
    {
-    "texti": "Í skóla? Ekki beint fyrirmyndarnemandi.",
-    "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp",
-     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
-    ]
+    "texti": "Bro. Last time it was magic mirrors.",
+    "fra": "F",
+    "rodd": 5
    },
    {
-    "texti": "Árið 1915 klúðraðist innrásin við Gallipoli. Atatürk var einn þeirra sem stoppuðu hana, og Churchill missti djobbið.",
-    "myndir": [
-     "glaerusafn/heimsatlasinn-5-evropa/68-2.webp",
-     "glaerusafn/leidtogar-evropu/8.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/68.webp"
-    ]
+    "texti": "Okay, the mirrors flopped. This one's different.",
+    "fra": "G",
+    "rodd": 10
    },
    {
-    "texti": "Seinna varaði hann aftur og aftur við Hitler. Fólk bara: slakaðu á.",
-    "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/2.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
-    ]
+    "texti": "Tiny metal letters. You can reuse them forever.",
+    "fra": "G",
+    "rodd": 10,
+    "vidhengi": "glaerusafn/100-fraegar-uppfinningar/14.webp"
    },
    {
-    "texti": "Í maí 1940 varð hann forsætisráðherra. Versta tímasetning ever.",
-    "myndir": [
-     "glaerusafn/lundunir-i-vinnslu/9.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/17.webp"
-    ]
+    "texti": "So... books, but faster?",
+    "fra": "F",
+    "rodd": 5
    },
    {
-    "texti": "Hann lofaði þjóðinni blóði, striti, tárum og svita.",
-    "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/20.webp",
-     "glaerusafn/lundunir-i-vinnslu/2.webp"
-    ]
+    "texti": "Hundreds of pages a day. I just need 800 guilders.",
+    "fra": "G",
+    "rodd": 10,
+    "lesid": "Hundreds of pages a day. I just need eight hundred guilders."
    },
    {
-    "texti": "Árið 1941 kom hann við í Reykjavík og veifaði af svölunum á Alþingishúsinu. No cap.",
-    "myndir": [
-     "glaerusafn/opinberar-stofnanir/4.webp",
-     "glaerusafn/leidtogar-evropu/5.webp"
-    ]
+    "texti": "Fine. Don't make me regret this.",
+    "fra": "F",
+    "rodd": 5
    },
    {
-    "texti": "Með Roosevelt og Stalín vann hann stríðið.",
-    "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/17.webp",
-     "glaerusafn/forsetar-bandarikjanna/18.webp",
-     "glaerusafn/leidtogar-evropu/7.webp"
-    ]
+    "texti": "Hey bestie. I need 800 more.",
+    "fra": "G",
+    "rodd": 10,
+    "lesid": "Hey bestie. I need eight hundred more.",
+    "timi": "1452"
    },
    {
-    "texti": "Og tapaði svo kosningunum árið 1945. Plot twist.",
-    "myndir": [
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp",
-     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
-    ]
+    "texti": "Johannes. Where are the books?",
+    "fra": "F",
+    "rodd": 5,
+    "lesid": "Yohannes. Where are the books?"
    },
    {
-    "texti": "Árið 1953 fékk hann Nóbelsverðlaun. Í bókmenntum. Tveimur árum á undan Laxness.",
-    "myndir": [
-     "glaerusafn/gjaldmidlar/40.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/31.webp"
-    ]
-   }
-  ]
- },
- "50-ahrifamiklir-einstakliingar-i-sogunni/46": {
-  "krokur": "Maðurinn á peningaseðlinum",
-  "rodd": "salka",
-  "senur": [
-   {
-    "texti": "Maó var bóndasonur sem varð einn valdamesti maður heims.",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp",
-     "glaerusafn/lond-eftir-staerd/4.webp"
-    ]
+    "texti": "The Bible's almost done! 42 lines a page. It's gorgeous.",
+    "fra": "G",
+    "rodd": 10,
+    "lesid": "The Bible's almost done! Forty-two lines a page. It's gorgeous.",
+    "timi": "1455"
    },
    {
-    "texti": "Árið 1934 voru kommúnistar að tapa fyrir Chiang Kai-shek. Svo þeir flúðu, mörg þúsund kílómetra fótgangandi.",
-    "myndir": [
-     "glaerusafn/leidtogar-asiu/5.webp",
-     "glaerusafn/forn-menningarsamfelog/14.webp",
-     "glaerusafn/mannvirki-i/27.webp"
-    ]
+    "texti": "I'm suing you.",
+    "fra": "F",
+    "rodd": 5
    },
    {
-    "texti": "Árið 1949 vann Maó og stofnaði Alþýðulýðveldið Kína.",
-    "myndir": [
-     "glaerusafn/borgir-asiu/12-2.webp",
-     "glaerusafn/heims-atlasinn-1-asia/52.webp"
-    ]
+    "texti": "WHAT",
+    "fra": "G",
+    "rodd": 10,
+    "lesid": "What?!"
    },
    {
-    "texti": "Chiang flúði til Taívans. Það drama er enn þá í gangi.",
-    "myndir": [
-     "glaerusafn/heims-atlasinn-1-asia/55.webp",
-     "glaerusafn/heims-atlasinn-1-asia/55-2.webp"
-    ]
+    "texti": "And I'm keeping the workshop.",
+    "fra": "F",
+    "rodd": 5
    },
    {
-    "texti": "Svo kom Stóra stökkið. Það átti að iðnvæða landið á mettíma.",
-    "myndir": [
-     "glaerusafn/leidtogar-heimsins-si/24.webp",
-     "glaerusafn/heims-atlasinn-1-asia/53.webp"
-    ]
-   },
-   {
-    "texti": "Fólki var sagt að drepa alla spörfugla. Plot twist: fuglarnir átu skordýrin.",
-    "myndir": [
-     "glaerusafn/fuglar-ii-islenskir-varpfuglar/101-2.webp",
-     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/33.webp"
-    ]
-   },
-   {
-    "texti": "Tugir milljóna sultu í hel. Ein versta hungursneyð sögunnar.",
-    "myndir": []
-   },
-   {
-    "texti": "Í Menningarbyltingunni veifuðu unglingar Rauða kverinu og réðust á kennarana sína.",
-    "myndir": [
-     "glaerusafn/hver-sagdi-hvad/11.webp",
-     "glaerusafn/mannvirki-ii/28.webp"
-    ]
-   },
-   {
-    "texti": "Árið 1972 kom Nixon í heimsókn. Enginn sá það fyrir.",
-    "myndir": [
-     "glaerusafn/forsetar-bandarikjanna/23.webp",
-     "glaerusafn/leidtogar-asiu/8.webp"
-    ]
-   },
-   {
-    "texti": "Maó dó árið 1976 og er enn þá á peningaseðlunum.",
-    "myndir": [
-     "glaerusafn/gjaldmidlar/52.webp",
-     "glaerusafn/borgir-asiu/12.webp"
-    ]
-   }
-  ]
- },
- "50-ahrifamiklir-einstakliingar-i-sogunni/16": {
-  "krokur": "Fann Ameríku óvart",
-  "rodd": "salka",
-  "senur": [
-   {
-    "texti": "Kólumbus var með Marco Polo á heilanum og vildi sigla til Asíu.",
-    "myndir": [
-     "glaerusafn/landkonnudir/4.webp",
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
-    ]
-   },
-   {
-    "texti": "Hann var frá Genúa, en Spánn borgaði ferðina.",
-    "myndir": [
-     "glaerusafn/evropskar-borgir-ii-italia/11-2.webp",
-     "glaerusafn/evropskar-borgir-ii-italia/11-3.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/30.webp"
-    ]
-   },
-   {
-    "texti": "Skipin voru þrjú: Nína, Pinta og Santa María.",
-    "myndir": [
-     "glaerusafn/fraeg-skip/3.webp",
-     "glaerusafn/fraeg-skip/6.webp"
-    ]
-   },
-   {
-    "texti": "Þann 12. október 1492 lenti hann á Bahamaeyjum.",
-    "myndir": [
-     "glaerusafn/heimsatlasinn-3-n-amerika/14-2.webp",
-     "glaerusafn/erlend-landafraedi-iii-eyjar/19.webp"
-    ]
-   },
-   {
-    "texti": "Hann hélt að þetta væri Asía. Þess vegna kallaði hann fólkið indíána. Algjör delulu.",
-    "myndir": [
-     "glaerusafn/landkonnudir/9.webp",
-     "glaerusafn/heimsatlasinn-3-n-amerika/15-2.webp"
-    ]
-   },
-   {
-    "texti": "Evrópa fékk kartöflur, tómata, chili og súkkulaði.",
-    "myndir": [
-     "glaerusafn/graenmeti-fleira/2.webp",
-     "glaerusafn/avextir/7.webp",
-     "glaerusafn/krydd/4.webp",
-     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/16.webp"
-    ]
-   },
-   {
-    "texti": "Frumbyggjarnir fengu þrælkun, ofbeldi og sjúkdóma. Það var hryllingur.",
-    "myndir": [
-     "glaerusafn/heimsatlasinn-3-n-amerika/17.webp"
-    ]
-   },
-   {
-    "texti": "Hann er sagður grafinn í dómkirkjunni í Sevilla.",
-    "myndir": [
-     "glaerusafn/evropskar-borgir-iv-spann/6-2.webp",
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
-    ]
-   },
-   {
-    "texti": "Og Leifur heppni var í Ameríku um 500 árum fyrr. Bara að segja það.",
-    "myndir": [
-     "glaerusafn/minnisvardar-og-utilistaverk-si/68.webp",
-     "glaerusafn/landkonnudir/3.webp"
-    ],
-    "lesid": "Og Leifur heppni var í Ameríku um fimm hundruð árum fyrr. Bara að segja það."
-   }
-  ]
- },
- "50-ahrifamiklir-einstakliingar-i-sogunni/13": {
-  "krokur": "Internet 15. aldar",
-  "rodd": "steinn",
-  "senur": [
-   {
-    "texti": "Einu sinni voru bækur skrifaðar í höndunum. Ein í einu. Úff.",
-    "myndir": [
-     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp",
-     "glaerusafn/islensk-hofdingjasetur/38-2.webp"
-    ]
-   },
-   {
-    "texti": "Þá mætti Gutenberg, gullsmiður frá Mainz.",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/15.webp",
-     "glaerusafn/evropskar-borgir-iii-thyskaland/7-2.webp"
-    ]
-   },
-   {
-    "texti": "Trixið hans: lausir stafir úr málmi sem mátti nota aftur og aftur.",
-    "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/14.webp"
-    ]
-   },
-   {
-    "texti": "Um 1455 prentaði hann Gutenberg-biblíuna. Hún er með 42 línum á síðu.",
-    "myndir": [
-     "glaerusafn/visindasaga-2-uppfinningamenn/3.webp",
-     "glaerusafn/evropskar-borgir-i-frakkland/9-2.webp"
-    ],
-    "lesid": "Um 1455 prentaði hann Gutenberg-biblíuna. Hún er með fjörutíu og tveimur línum á síðu."
-   },
-   {
-    "texti": "Fun fact: Kóreumenn prentuðu með málmstöfum áratugum á undan honum.",
-    "myndir": [
-     "glaerusafn/heims-atlasinn-1-asia/59.webp",
-     "glaerusafn/heims-atlasinn-1-asia/59-2.webp"
-    ]
-   },
-   {
-    "texti": "Hann varð samt ekki ríkur. Fjárfestirinn fór í mál og tók græjurnar.",
+    "texti": "True story. Gutenberg lost in court in 1455.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/15.webp",
      "glaerusafn/visindasaga-2-uppfinningamenn/3.webp"
     ]
    },
    {
-    "texti": "Nokkrum áratugum seinna fór Lúther viral, þökk sé prentvélinni.",
+    "texti": "Sixty years later, his invention made Martin Luther go viral.",
     "myndir": [
      "glaerusafn/sidabotamenn/5.webp",
      "glaerusafn/evropskar-borgir-iii-thyskaland/29-2.webp"
     ]
    },
    {
-    "texti": "Á Hólum prentaði Guðbrandur biskup heila biblíu á íslensku árið 1584. Slay.",
-    "myndir": [
-     "glaerusafn/biskupar-a-islandi/26.webp",
-     "glaerusafn/sogufraegir-stadir-a-islandi/43.webp"
-    ]
-   },
-   {
-    "texti": "Bækur, blöð, skólaglósurnar þínar. Þetta byrjaði allt hér.",
+    "texti": "He never got rich. But every book you own started here.",
     "myndir": [
      "glaerusafn/dagblod-timarit/8.webp",
      "glaerusafn/islenskir-arkitektar/31.webp"
@@ -371,83 +185,244 @@
    }
   ]
  },
- "50-ahrifamiklir-einstakliingar-i-sogunni/40": {
-  "krokur": "Maðurinn úr stáli",
-  "rodd": "steinn",
+ "50-ahrifamiklir-einstakliingar-i-sogunni/40-en": {
+  "krokur": "Guess who?",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 9,
   "senur": [
    {
-    "texti": "Þessi lærði til prests. Það fór ekki þannig.",
-    "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/42.webp",
-     "glaerusafn/borgir-evropa/9-3.webp"
-    ]
+    "texti": "Guess who. Five clues. The fewer you need, the smarter you are.",
+    "myndir": []
    },
    {
-    "texti": "Hann hét Jósef Dsjúgasjvílí og var frá Georgíu. Stalín þýðir maður úr stáli.",
+    "texti": "He was born in Georgia. The country, not the state.",
     "myndir": [
      "glaerusafn/heimsatlasinn-5-evropa/70.webp",
      "glaerusafn/heimsatlasinn-5-evropa/70-2.webp"
+    ],
+    "nr": 1
+   },
+   {
+    "texti": "As a teenager, he studied to become a priest.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/9-3.webp"
+    ],
+    "nr": 2
+   },
+   {
+    "texti": "He was a published poet before he turned twenty.",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp"
+    ],
+    "nr": 3
+   },
+   {
+    "texti": "The name he chose for himself means man of steel.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/34.webp"
+    ],
+    "nr": 4
+   },
+   {
+    "texti": "A city was named after him. The battle there turned World War Two.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/72.webp"
+    ],
+    "nr": 5
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Joseph Stalin.",
+    "myndir": [
+     "glaerusafn/leidtogar-evropu/7.webp"
+    ],
+    "svar": "Joseph Stalin"
+   },
+   {
+    "texti": "His rule killed millions of people. Famine, purges and the Gulag.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/99.webp",
+     "glaerusafn/borgir-evropa/6-2.webp"
     ]
    },
    {
-    "texti": "Eftir dauða Leníns bolaði hann öllum keppinautunum út.",
+    "texti": "So. How many clues did you need?",
     "myndir": [
-     "glaerusafn/leidtogar-evropu/4.webp",
      "glaerusafn/leidtogar-evropu/7.webp"
     ]
-   },
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/16-en": {
+  "krokur": "Top 5 Columbus fails",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 1,
+  "senur": [
    {
-    "texti": "Hann iðnvæddi Sovétríkin á ógnarhraða.",
+    "texti": "Top five Columbus fails. And number one is actually dark.",
     "myndir": [
-     "glaerusafn/borgir-evropa/5.webp",
-     "glaerusafn/borgir-evropa/6-3.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
     ]
    },
    {
-    "texti": "Kostnaðurinn var hryllilegur. Milljónir sultu í hel, flestir í Úkraínu.",
+    "texti": "He sold the trip as a shortcut to Asia. There was a whole continent in the way.",
     "myndir": [
-     "glaerusafn/heimsatlasinn-5-evropa/63.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/63-2.webp"
+     "glaerusafn/landkonnudir/4.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/14-2.webp"
+    ],
+    "nr": 5
+   },
+   {
+    "texti": "He thought the Earth was way smaller than it is. The math was not mathing.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/7.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
+    ],
+    "nr": 4
+   },
+   {
+    "texti": "Portugal turned him down. Twice. Then Spain finally paid.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/48.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/30.webp"
+    ],
+    "nr": 3
+   },
+   {
+    "texti": "He called the locals Indians, because he was sure he'd made it. He never admitted he was wrong. Delulu.",
+    "myndir": [
+     "glaerusafn/landkonnudir/9.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/15-2.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
+    ],
+    "nr": 2
+   },
+   {
+    "texti": "As governor he was so brutal that he was arrested and shipped back to Spain in chains.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/17.webp",
+     "glaerusafn/landkonnudir/9.webp"
+    ],
+    "nr": 1
+   },
+   {
+    "texti": "Also, Leif Erikson got there five hundred years earlier. Just saying.",
+    "myndir": [
+     "glaerusafn/minnisvardar-og-utilistaverk-si/68.webp",
+     "glaerusafn/landkonnudir/3.webp"
+    ]
+   }
+  ]
+ },
+ "50-ahrifamiklir-einstakliingar-i-sogunni/46-en": {
+  "krokur": "True or false?",
+  "mal": "en",
+  "format": "satt",
+  "rodd": 7,
+  "senur": [
+   {
+    "texti": "Mao Zedong. True or false? Keep score.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp"
     ]
    },
    {
-    "texti": "Milljónir voru sendar í Gúlagið. Solzhenítsyn lifði það af og skrifaði um það.",
+    "texti": "He told the whole country to kill sparrows.",
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/99.webp"
+     "glaerusafn/fuglar-ii-islenskir-varpfuglar/101-2.webp"
     ]
    },
    {
-    "texti": "Árið 1939 samdi hann við Hitler. Árið 1941 réðst Hitler á hann.",
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. But sparrows eat bugs. So the bugs ate the crops.",
     "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/7.webp",
-     "glaerusafn/seinni-heimsstyrjoldin/2.webp"
+     "glaerusafn/fuglar-ii-islenskir-varpfuglar/101.webp",
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/33.webp"
+    ],
+    "stimpill": "TRUE"
+   },
+   {
+    "texti": "His Great Leap Forward made China rich.",
+    "myndir": [
+     "glaerusafn/heims-atlasinn-1-asia/53.webp",
+     "glaerusafn/lond-eftir-staerd/4.webp"
     ]
    },
    {
-    "texti": "Stríðið snerist við í Stalíngrad. Já, borgin var nefnd eftir honum.",
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. Tens of millions starved. One of the worst famines in history.",
+    "myndir": [],
+    "stimpill": "FALSE"
+   },
+   {
+    "texti": "His Little Red Book is one of the most printed books ever.",
     "myndir": [
-     "glaerusafn/borgir-evropa/72.webp",
-     "glaerusafn/mannvirki-iv/23.webp"
+     "glaerusafn/hver-sagdi-hvad/11.webp"
     ]
    },
    {
-    "texti": "Árið 1945 var rauði fáninn kominn á þinghúsið í Berlín.",
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. Hundreds of millions of copies, at least.",
     "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/18.webp",
-     "glaerusafn/mannvirki-iii-1500-1900/13.webp"
+     "glaerusafn/hver-sagdi-hvad/11.webp",
+     "glaerusafn/borgir-asiu/12-2.webp"
+    ],
+    "stimpill": "TRUE"
+   },
+   {
+    "texti": "He never met an American president.",
+    "myndir": [
+     "glaerusafn/heims-atlasinn-1-asia/52.webp"
     ]
    },
    {
-    "texti": "George Orwell skrifaði Dýrabæ um þetta. Svínið Napóleon er Stalín.",
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. Nixon showed up in 1972. Nobody saw it coming.",
     "myndir": [
-     "glaerusafn/fraegir-rithofundar/71.webp",
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/42.webp"
+     "glaerusafn/forsetar-bandarikjanna/23.webp",
+     "glaerusafn/borgir-asiu/12.webp"
+    ],
+    "stimpill": "FALSE"
+   },
+   {
+    "texti": "His face is still on Chinese money.",
+    "myndir": [
+     "glaerusafn/borgir-asiu/12-2.webp"
     ]
    },
    {
-    "texti": "Hann dó árið 1953. Þremur árum seinna fordæmdi arftaki hans glæpina.",
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. Check any hundred yuan note.",
     "myndir": [
-     "glaerusafn/borgir-evropa/6-2.webp"
+     "glaerusafn/gjaldmidlar/52.webp"
+    ],
+    "stimpill": "TRUE"
+   },
+   {
+    "texti": "What was your score?",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp"
     ]
    }
   ]

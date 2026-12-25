@@ -520,3 +520,25 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skein{position:absolute;inset:0;overflow:hidden;animation:skinn .14s both}.skein img{animation:skrenna var(--l,4s) linear both!important}.skein.breid img:not(.bakmynd){inset:auto;left:0;top:17%;width:100%;height:auto;animation:skstaekka var(--l,4s) linear both!important}.skein .bakmynd{filter:blur(18px) brightness(.55);transform:scale(1.25);animation:none!important}@keyframes skstaekka{from{transform:scale(1)}to{transform:scale(1.1)}}
 .skinni:has(.skmyndir:empty) .skskuggi{background:#1d1a16}
 .skbiti{font-size:min(clamp(34px,11cqw,50px),calc(158cqw/var(--o,1)))}.stopp .skein{animation:none!important}
+/* ===== Snið myndbandanna ===== */
+.skyfir{position:absolute;left:0;right:0;top:calc(112px + env(safe-area-inset-top));display:grid;justify-items:center;gap:10px;font-family:var(--f);font-weight:400;pointer-events:none}.skyfir b{font-weight:400}
+/* Listi: stórt númer */
+.skyfir.numer{justify-items:start;padding-left:18px}.skyfir.numer b{font-size:min(38cqw,170px);line-height:.85;color:var(--gult);-webkit-text-stroke:14px var(--blek);paint-order:stroke fill;transform:rotate(-7deg);animation:skskella .35s cubic-bezier(.2,1.5,.4,1) both}.skyfir.numer b::before{content:"#";font-size:.5em;vertical-align:.5em}
+@keyframes skskella{from{transform:rotate(12deg) scale(2.6);opacity:0}}
+.f-listi .skbiti{color:#fff}.f-listi .skbiti .nu{color:#fff;background:#d22f6c;border-radius:10px;padding:0 .14em;-webkit-text-stroke:0}
+/* Gettu hver: vísbendingar */
+.f-gettu .skvid{background:#2a1450}.skyfir.visbending b{padding:9px 20px;border-radius:14px;background:#fff;color:#2a1450;font-size:28px;animation:skpopp .2s both}.skyfir.spurn b{font-size:230px;line-height:1;color:var(--gult);animation:rugga 1.6s ease-in-out infinite}
+.f-gettu .skbiti .nu{color:#7df0c4}
+/* Niðurtalning */
+.skyfir.bid{top:26%}.skyfir.bid b{font-size:38px;-webkit-text-stroke:8px var(--blek);paint-order:stroke fill}.skteljari{display:grid;place-items:center;width:170px;height:170px;border:12px solid #fff;border-radius:50%;background:var(--blek);color:var(--gult);font-size:100px;line-height:1;animation:skpopp .3s cubic-bezier(.2,1.6,.4,1) both}
+/* Satt eða ósatt */
+.skyfir.stimpill{top:21%}.skyfir.stimpill b{padding:8px 24px 4px;border:9px solid;border-radius:20px;background:#fff;font-size:min(19cqw,84px);line-height:1;transform:rotate(-9deg);animation:skskella .28s cubic-bezier(.2,1.5,.4,1) both}.skyfir.satt b{color:#0b7a4c}.skyfir.osatt b{color:#c62b24}
+.f-satt .skbiti .nu{color:#6fd3ff}
+/* Spjall */
+.skspjall{position:absolute;inset:calc(106px + env(safe-area-inset-top)) 0 calc(84px + env(safe-area-inset-bottom));display:flex;flex-direction:column;margin:0 84px 0 12px;border-radius:24px;background:#f3f1ea;color:var(--blek);overflow:hidden}.skspjall[hidden]{display:none}
+.skspjhaus{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;font-weight:800;font-size:16px;border-bottom:2px solid #e0dccf}.skspjhaus i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7a2f9e;color:#fff;font:400 18px var(--f)}
+.skthradur{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:12px;overflow:hidden}.skthradur small{align-self:center;padding:5px 0 1px;font-size:13px;font-weight:800;color:#6b655a}
+.skbola{align-self:flex-start;flex:none;max-width:86%;padding:9px 14px;border-radius:19px 19px 19px 5px;background:#fff;font-weight:700;font-size:17px;line-height:1.28;box-shadow:0 1px 0 #d9d4c5}.skbola.eg{align-self:flex-end;border-radius:19px 19px 5px 19px;background:#2350d8;color:#fff;box-shadow:none}.skbola.ny{transform-origin:0 100%;animation:skpopp .2s cubic-bezier(.2,1.5,.4,1) both}.skbola.eg.ny{transform-origin:100% 100%}.skbola img{display:block;width:150px;height:130px;margin:2px 0 8px;object-fit:contain;border-radius:12px;background:#fff}
+.skinni:has(.sklok:not([hidden])) .skspjall,.skinni:has(.sklok:not([hidden])) .skyfir{display:none}
+@media(min-width:760px){.skyfir{top:50px}.skspjall{top:48px;bottom:70px}}
+.skspj:not(.f-spjall) .skspjall{display:none}

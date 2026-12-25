@@ -8,7 +8,7 @@ const heitiILagi = (s) => { const t = titill(s); return t.length >= 3 && t.lengt
 export const erMoli = (s) => heitiILagi(s) && (s.body || "").trim().length >= (s.image ? 40 : 90);
 
 // Tími til að lesa hverja línu ef ekkert hljóð er, í ms
-export const lengd = (s) => 900 + s.texti.length * 52;
+export const lengd = (s) => s.bid ? s.bid * 1000 : 900 + s.texti.length * 52;
 
 /* ---------- Skjátextinn: fá orð í einu, og hvenær hvert orð er lesið ---------- */
 // Skilar [{ ord: [{ o, fra }] }] þar sem fra er hlutfall af senunni (0 til 1). Orð fær tíma eftir lengd, og bið er eftir greinarmerkjum.
