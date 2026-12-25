@@ -4249,5 +4249,1939 @@
    "20. öld"
   ],
   "leit": "Orwell Kafka Tolkien Hringadróttinssaga García Márquez Harper Lee bækur bók skáldsögur"
+ },
+ "grisk-romversk-godafraedi/34-en": {
+  "krokur": "Troy, before the war",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 9,
+  "titill": "París og gullna eplið",
+  "efni": [
+   "Goðafræði",
+   "Fornöld"
+  ],
+  "leit": "paris aphrodite afródíta trója trójustríðið helena",
+  "hinn": "Aphrodite",
+  "senur": [
+   {
+    "texti": "Quick question. Who's the fairest of them all?",
+    "fra": "F",
+    "rodd": 7,
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/13.webp"
+    ]
+   },
+   {
+    "texti": "Who is this?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Aphrodite. Goddess of love. There's a golden apple involved.",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "Hera just offered me all of Asia.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Cute.",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "And Athena offered to make me win every war.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "I can get you the most beautiful woman in the world.",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "Deal.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Her name is Helen.",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "Great!",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "She's married. To the king of Sparta.",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "How bad can it be?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Ten years of war. A thousand ships. One wooden horse.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/35.webp"
+    ]
+   },
+   {
+    "texti": "It's a myth, of course. But that's why we still say apple of discord.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/38.webp",
+     "glaerusafn/grisk-romversk-godafraedi/35.webp"
+    ]
+   }
+  ]
+ },
+ "grisk-romversk-godafraedi/38-en": {
+  "krokur": "Why your heel has his name",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 6,
+  "titill": "Akkiles",
+  "efni": [
+   "Goðafræði",
+   "Fornöld"
+  ],
+  "leit": "achilles akkiles hæll trója trójustríðið",
+  "senur": [
+   {
+    "texti": "Did you know that a part of your body is named after a guy in an ancient Greek story?",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/40.webp"
+    ]
+   },
+   {
+    "texti": "Achilles was half god. When he was a baby, his mom dipped him in the river Styx, so nothing could hurt him.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/40.webp"
+    ]
+   },
+   {
+    "texti": "But she held him by the heel. Red flag.",
+    "myndir": []
+   },
+   {
+    "texti": "He became the best fighter in the Trojan War.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/35.webp"
+    ]
+   },
+   {
+    "texti": "Then he got into a fight with his own boss, and just stopped fighting.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/38.webp"
+    ]
+   },
+   {
+    "texti": "So his best friend Patroclus went in his place, and was killed.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/43.webp"
+    ]
+   },
+   {
+    "texti": "Achilles came back. Angry. And took down the prince of Troy.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/39.webp"
+    ]
+   },
+   {
+    "texti": "Then Paris shot an arrow. Right into the heel.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/36.webp"
+    ]
+   },
+   {
+    "texti": "So that one weak spot you have? That's your Achilles heel.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/40.webp"
+    ]
+   }
+  ]
+ },
+ "grisk-romversk-godafraedi/4-en": {
+  "krokur": "Guess who? Greek myths",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 9,
+  "titill": "Prómeþeifur",
+  "efni": [
+   "Goðafræði",
+   "Fornöld"
+  ],
+  "leit": "prometheus eldur títan",
+  "senur": [
+   {
+    "texti": "Guess who. Greek myth edition. Five clues.",
+    "myndir": []
+   },
+   {
+    "texti": "He was a Titan. One of the old gods.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/3.webp"
+    ]
+   },
+   {
+    "texti": "Some say he made the first humans. Out of clay.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/7.webp"
+    ]
+   },
+   {
+    "texti": "He stole something from the gods, and gave it to us.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/10.webp"
+    ]
+   },
+   {
+    "texti": "As punishment, he was chained to a rock.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "Every day, an eagle ate his liver. Every night, it grew back.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/11.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Prometheus.",
+    "svar": "Prometheus",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/6.webp"
+    ]
+   },
+   {
+    "texti": "He stole fire. So your oven, your car, your phone charger? All his fault.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/6.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/6.webp"
+    ]
+   }
+  ]
+ },
+ "grisk-romversk-godafraedi/8-en": {
+  "krokur": "Greek gods tier list",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 5,
+  "titill": "Grísku guðirnir",
+  "efni": [
+   "Goðafræði",
+   "Fornöld"
+  ],
+  "leit": "zeus seifur aþena hermes póseidon ares krónos ólympus",
+  "senur": [
+   {
+    "texti": "Ranking the Greek gods, from S tier to F. Would you want them on your team?",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/10.webp",
+     "glaerusafn/grisk-romversk-godafraedi/11.webp"
+    ]
+   },
+   {
+    "texti": "Athena. Goddess of wisdom. Born fully grown, out of Zeus's head.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/18-2.webp"
+    ]
+   },
+   {
+    "texti": "S tier. Athens is named after her.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/18-2.webp"
+   },
+   {
+    "texti": "Hermes. The messenger. Also the god of travelers, and thieves.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/22.webp"
+    ]
+   },
+   {
+    "texti": "A tier. Always delivers on time.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/22.webp"
+   },
+   {
+    "texti": "Poseidon. The sea, and earthquakes.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/23.webp"
+    ]
+   },
+   {
+    "texti": "B. Powerful, but very moody.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/23.webp"
+   },
+   {
+    "texti": "Ares. God of war, but without the brain.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/16.webp"
+    ]
+   },
+   {
+    "texti": "C. Even his dad couldn't stand him.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/16.webp"
+   },
+   {
+    "texti": "Cronus. He ate his own children.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/5.webp"
+    ]
+   },
+   {
+    "texti": "F. Zeus made him throw them all back up.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/5.webp"
+   },
+   {
+    "texti": "And the Romans? They kept the gods, and changed the names.",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/11.webp"
+    ]
+   }
+  ]
+ },
+ "stjornufraedi-1-stjornur-reikistjornur-og-fleira/8-en": {
+  "krokur": "Planets tier list",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 7,
+  "titill": "Reikistjörnurnar",
+  "efni": [
+   "Geimurinn",
+   "Vísindi"
+  ],
+  "leit": "pláneta plánetur júpíter satúrnus venus neptúnus úranus sólkerfið",
+  "senur": [
+   {
+    "texti": "Ranking the planets, from S tier to F.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/20.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
+    ]
+   },
+   {
+    "texti": "Saturn. Huge rings. And it's so light that it would float in water.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/12.webp"
+    ]
+   },
+   {
+    "texti": "S tier. Main character of the solar system.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/12.webp"
+   },
+   {
+    "texti": "Jupiter. It has a storm bigger than Earth.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
+    ]
+   },
+   {
+    "texti": "A tier. Big guy energy.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
+   },
+   {
+    "texti": "Neptune. Winds of over two thousand kilometers per hour.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/14.webp"
+    ]
+   },
+   {
+    "texti": "B. Bring a jacket.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/14.webp"
+   },
+   {
+    "texti": "Uranus. It got knocked over, and rolls around the Sun on its side.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/13.webp"
+    ]
+   },
+   {
+    "texti": "C. Also, the name.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/13.webp"
+   },
+   {
+    "texti": "Venus. Hot enough to melt lead.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/5.webp"
+    ]
+   },
+   {
+    "texti": "F. Worst vacation ever.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/5.webp"
+   },
+   {
+    "texti": "And Earth? The only one with pizza. S tier, forever.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/7.webp"
+    ]
+   }
+  ]
+ },
+ "stjornufraedi-1-stjornur-reikistjornur-og-fleira/6-en": {
+  "krokur": "Guess the planet",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 10,
+  "titill": "Mars",
+  "efni": [
+   "Geimurinn",
+   "Vísindi"
+  ],
+  "leit": "mars pláneta rauða plánetan",
+  "senur": [
+   {
+    "texti": "Guess the planet. Five clues. Lock in.",
+    "myndir": []
+   },
+   {
+    "texti": "It has two moons. Their names mean fear and panic.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/28.webp"
+    ]
+   },
+   {
+    "texti": "The tallest volcano in the solar system is there.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/20.webp"
+    ]
+   },
+   {
+    "texti": "Sunsets there are blue.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "It's basically covered in rust.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "Robots live there. Only robots.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Mars.",
+    "svar": "Mars",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/8.webp"
+    ]
+   },
+   {
+    "texti": "Named after the Roman god of war, because it's red like blood.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/8.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/8.webp"
+    ]
+   }
+  ]
+ },
+ "stjornufraedi-1-stjornur-reikistjornur-og-fleira/13-en": {
+  "krokur": "They fired Pluto",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 3,
+  "titill": "Plútó",
+  "efni": [
+   "Geimurinn",
+   "Vísindi",
+   "20. öld"
+  ],
+  "leit": "pluto dvergreikistjarna",
+  "senur": [
+   {
+    "texti": "Did you know that Pluto was a planet for seventy-six years, and then got fired?",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/15.webp"
+    ]
+   },
+   {
+    "texti": "It was found in 1930, by a twenty-four-year-old named Clyde Tombaugh.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/28.webp"
+    ]
+   },
+   {
+    "texti": "A girl in England, only eleven, came up with the name.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/15.webp"
+    ]
+   },
+   {
+    "texti": "But then astronomers kept finding more stuff out there. One was almost the same size.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/39.webp"
+    ]
+   },
+   {
+    "texti": "So in 2006 they made a new rule. And Pluto didn't make the cut.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/14.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/39.webp"
+    ]
+   },
+   {
+    "texti": "It never even finished one lap around the Sun as a planet. One lap takes 248 years.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/21.webp"
+    ]
+   },
+   {
+    "texti": "Then in 2015 a probe flew past and took this picture. It has a heart on it.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/15.webp"
+    ]
+   },
+   {
+    "texti": "Justice for Pluto.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/15.webp"
+    ]
+   }
+  ]
+ },
+ "stjornufraedi-2-konnun-geimsins/4-en": {
+  "krokur": "October 1957",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 9,
+  "titill": "Geimkapphlaupið",
+  "efni": [
+   "Geimurinn",
+   "Vísindi",
+   "20. öld"
+  ],
+  "leit": "space race sputnik gagarín laika tunglið apollo sovétríkin bandaríkin",
+  "hinn": "Soviet Union",
+  "senur": [
+   {
+    "texti": "Beep. Beep.",
+    "fra": "F",
+    "rodd": 10,
+    "myndir": [
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/6.webp"
+    ]
+   },
+   {
+    "texti": "What was that?",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "The first satellite ever. You're welcome.",
+    "fra": "F",
+    "rodd": 10,
+    "vidhengi": "glaerusafn/stjornufraedi-2-konnun-geimsins/6.webp"
+   },
+   {
+    "texti": "Also, we sent a dog.",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "November 1957",
+    "vidhengi": "glaerusafn/stjornufraedi-2-konnun-geimsins/10-2.webp"
+   },
+   {
+    "texti": "Is the dog okay?",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "...",
+    "fra": "F",
+    "rodd": 10,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "We're about to send a man up there!",
+    "fra": "G",
+    "rodd": 6,
+    "timi": "April 1961"
+   },
+   {
+    "texti": "Cute. Gagarin already went around the whole planet.",
+    "fra": "F",
+    "rodd": 10,
+    "vidhengi": "glaerusafn/stjornufraedi-2-konnun-geimsins/11.webp"
+   },
+   {
+    "texti": "First woman in space. Done.",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "1963"
+   },
+   {
+    "texti": "First spacewalk. Done.",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "1965"
+   },
+   {
+    "texti": "We're on the Moon.",
+    "fra": "G",
+    "rodd": 6,
+    "timi": "1969",
+    "vidhengi": "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
+   },
+   {
+    "texti": "...",
+    "fra": "F",
+    "rodd": 10,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "Beep. Beep.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "True story. The Soviets won almost every round. Except the last one.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/15.webp",
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
+    ]
+   },
+   {
+    "texti": "And Laika, the dog, never came home. We don't forget her.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/10-2.webp"
+    ]
+   }
+  ]
+ },
+ "spendyr-v-ymis-spendyr/2-en": {
+  "krokur": "Guess the animal",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 1,
+  "titill": "Breiðnefur",
+  "efni": [
+   "Dýr"
+  ],
+  "leit": "platypus breiðnefur ástralía",
+  "senur": [
+   {
+    "texti": "Guess the animal. Five clues. This one gets weird.",
+    "myndir": []
+   },
+   {
+    "texti": "When scientists first saw one, they thought it was fake.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "It lays eggs. But it also makes milk.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "The males are venomous.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "It hunts using electricity. And it glows under UV light.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "Duck bill. Beaver tail. Webbed feet.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "The platypus.",
+    "svar": "The platypus",
+    "myndir": [
+     "glaerusafn/spendyr-v-ymis-spendyr/4.webp"
+    ]
+   },
+   {
+    "texti": "It doesn't even have a stomach. Nature was just freestyling.",
+    "myndir": [
+     "glaerusafn/spendyr-v-ymis-spendyr/4.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/spendyr-v-ymis-spendyr/4.webp"
+    ]
+   }
+  ]
+ },
+ "furdufiskar/16-en": {
+  "krokur": "Top 5 weirdest fish",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 3,
+  "titill": "Furðufiskar",
+  "efni": [
+   "Dýr"
+  ],
+  "leit": "fiskar hákarl sæhestur trúðfiskur nemo lúsifer hvalháfur hrökkáll",
+  "senur": [
+   {
+    "texti": "Did you know that there's a fish where the dad gets pregnant? Top five weirdest fish.",
+    "myndir": [
+     "glaerusafn/furdufiskar/6.webp",
+     "glaerusafn/furdufiskar/17.webp"
+    ]
+   },
+   {
+    "texti": "The electric eel. It's not even an eel. And it can zap you with hundreds of volts.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/furdufiskar/11.webp"
+    ]
+   },
+   {
+    "texti": "The seahorse. That's the one. The dad carries the babies.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/furdufiskar/13.webp"
+    ]
+   },
+   {
+    "texti": "The clownfish. If the female dies, the male turns into a female. Finding Nemo skipped that part.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/furdufiskar/15.webp"
+    ]
+   },
+   {
+    "texti": "The whale shark. The biggest fish in the world. It eats plankton. Zero drama.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/furdufiskar/2.webp"
+    ]
+   },
+   {
+    "texti": "The anglerfish. It has its own lamp. And in some species, the male bites onto the female, and they fuse together. Forever.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/furdufiskar/18.webp"
+    ]
+   },
+   {
+    "texti": "And you thought your ex was clingy.",
+    "myndir": [
+     "glaerusafn/furdufiskar/18.webp"
+    ]
+   }
+  ]
+ },
+ "spendyr-v-ymis-spendyr/29-en": {
+  "krokur": "The savanna and the jungle",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "titill": "Letidýr og blettatígur",
+  "efni": [
+   "Dýr"
+  ],
+  "leit": "sloth cheetah letidýr blettatígur",
+  "hinn": "Cheetah",
+  "senur": [
+   {
+    "texti": "I just ran a hundred kilometers per hour.",
+    "fra": "F",
+    "rodd": 1,
+    "myndir": [
+     "glaerusafn/spendyr-v-ymis-spendyr/31.webp"
+    ]
+   },
+   {
+    "texti": "Nice.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "How fast are you?",
+    "fra": "F",
+    "rodd": 1
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 5,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "Why would I run?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "To catch your food!",
+    "fra": "F",
+    "rodd": 1
+   },
+   {
+    "texti": "My food is leaves. They don't run.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Do you ever leave your tree?",
+    "fra": "F",
+    "rodd": 1
+   },
+   {
+    "texti": "Once a week. To poop.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "ONCE A WEEK?",
+    "fra": "F",
+    "rodd": 1,
+    "lesid": "Once a week?"
+   },
+   {
+    "texti": "How long can you keep up that speed?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "About thirty seconds.",
+    "fra": "F",
+    "rodd": 1
+   },
+   {
+    "texti": "And then?",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Then I have to lie down.",
+    "fra": "F",
+    "rodd": 1
+   },
+   {
+    "texti": "Welcome to my world.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "It's all true. Sloths are so slow that algae grows in their fur.",
+    "myndir": [
+     "glaerusafn/spendyr-v-ymis-spendyr/31.webp"
+    ]
+   },
+   {
+    "texti": "And cheetahs can't roar. They purr, and chirp like birds.",
+    "myndir": [
+     "glaerusafn/spendyr-ii-randyr/20.webp"
+    ]
+   }
+  ]
+ },
+ "spendyr-ii-randyr/14-en": {
+  "krokur": "Big cats tier list",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 9,
+  "titill": "Stóru kattardýrin",
+  "efni": [
+   "Dýr"
+  ],
+  "leit": "tiger lion ljón tígrisdýr jagúar hlébarði snæhlébarði kettir",
+  "senur": [
+   {
+    "texti": "Ranking the big cats, from S tier to F. Sorry in advance.",
+    "myndir": [
+     "glaerusafn/spendyr-ii-randyr/17.webp",
+     "glaerusafn/spendyr-ii-randyr/16.webp"
+    ]
+   },
+   {
+    "texti": "The tiger. The biggest cat in the world. Even its skin has stripes.",
+    "myndir": [
+     "glaerusafn/spendyr-ii-randyr/16.webp"
+    ]
+   },
+   {
+    "texti": "S tier. No debate.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/spendyr-ii-randyr/16.webp"
+   },
+   {
+    "texti": "The jaguar. It bites right through turtle shells.",
+    "myndir": [
+     "glaerusafn/spendyr-ii-randyr/18.webp"
+    ]
+   },
+   {
+    "texti": "A tier. Terrifying.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/spendyr-ii-randyr/18.webp"
+   },
+   {
+    "texti": "The snow leopard. It uses its own tail as a blanket.",
+    "myndir": [
+     "glaerusafn/spendyr-ii-randyr/19-3.webp"
+    ]
+   },
+   {
+    "texti": "A. Cozy.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/spendyr-ii-randyr/19-3.webp"
+   },
+   {
+    "texti": "The leopard. It drags its dinner up into a tree.",
+    "myndir": [
+     "glaerusafn/spendyr-ii-randyr/19.webp"
+    ]
+   },
+   {
+    "texti": "B. Takeout, upstairs.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/spendyr-ii-randyr/19.webp"
+   },
+   {
+    "texti": "The lion. Sleeps up to twenty hours a day. The females do most of the hunting.",
+    "myndir": [
+     "glaerusafn/spendyr-ii-randyr/17.webp"
+    ]
+   },
+   {
+    "texti": "C. King of the naps.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/spendyr-ii-randyr/17.webp"
+   },
+   {
+    "texti": "And the cheetah? Fastest on land. But scientists don't even count it as a big cat.",
+    "myndir": [
+     "glaerusafn/spendyr-ii-randyr/20.webp"
+    ]
+   }
+  ]
+ },
+ "fraeg-skip/16-en": {
+  "krokur": "Six warnings",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 8,
+  "titill": "Titanic",
+  "efni": [
+   "Skip og hamfarir",
+   "20. öld"
+  ],
+  "leit": "titanic skip ísjaki",
+  "taktur": false,
+  "senur": [
+   {
+    "texti": "Did you know that Titanic got six ice warnings, on the same day it hit the iceberg?",
+    "myndir": [
+     "glaerusafn/fraeg-skip/18.webp",
+     "glaerusafn/islensk-landafraedi-iii-austfirdingafjordungur/45.webp"
+    ]
+   },
+   {
+    "texti": "It was the biggest ship in the world, on its very first trip.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/18.webp"
+    ]
+   },
+   {
+    "texti": "It kept going, at almost full speed.",
+    "myndir": [
+     "glaerusafn/islensk-landafraedi-iii-austfirdingafjordungur/45.webp",
+     "glaerusafn/fraeg-skip/18.webp"
+    ]
+   },
+   {
+    "texti": "There were about 2,200 people on board. The lifeboats could hold 1,178.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/18.webp"
+    ]
+   },
+   {
+    "texti": "And that was legal. It was more than the rules required.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/18.webp"
+    ]
+   },
+   {
+    "texti": "Some boats even left half empty. One with room for sixty-five people had about twenty-seven.",
+    "myndir": []
+   },
+   {
+    "texti": "The band kept playing.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/18.webp"
+    ]
+   },
+   {
+    "texti": "About fifteen hundred people died. Around seven hundred survived.",
+    "myndir": []
+   },
+   {
+    "texti": "After that, the rules changed. Lifeboats for everyone.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/18.webp"
+    ]
+   }
+  ]
+ },
+ "fraeg-skip/5-en": {
+  "krokur": "Stockholm, 1628",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 7,
+  "titill": "Vasa-skipið",
+  "efni": [
+   "Skip og hamfarir",
+   "1500–1800"
+  ],
+  "leit": "vasa svíþjóð stokkhólmur gústaf adolf",
+  "hinn": "King Gustav Adolf",
+  "senur": [
+   {
+    "texti": "How's my ship?",
+    "fra": "F",
+    "rodd": 10,
+    "myndir": [
+     "glaerusafn/fraeg-skip/7.webp"
+    ]
+   },
+   {
+    "texti": "Beautiful. Also, it wobbles.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Put more cannons on it.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Your Majesty, we tested it. Thirty men ran from side to side.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "And?",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "We had to stop. It almost tipped over. At the dock.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "So it's ready.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "That's not what I said.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Is it sailing?",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "August 10"
+   },
+   {
+    "texti": "It was.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Was?",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "It made it thirteen hundred meters.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "...",
+    "fra": "F",
+    "rodd": 10,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "True story. A gust of wind, water through the gun ports, and the pride of Sweden sank in front of the whole city.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/7.webp"
+    ]
+   },
+   {
+    "texti": "Around thirty people died.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/7.webp"
+    ]
+   },
+   {
+    "texti": "In 1961 they lifted it back up, almost perfectly preserved. Now it has its own museum.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/7.webp"
+    ]
+   }
+  ]
+ },
+ "eldfjoll/4-en": {
+  "krokur": "Top 5 volcanic eruptions",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 10,
+  "titill": "Eldgosin sem breyttu heiminum",
+  "efni": [
+   "Skip og hamfarir",
+   "Vísindi"
+  ],
+  "leit": "eldfjöll eldgos krakatá tambora vesúvíus",
+  "senur": [
+   {
+    "texti": "Did you know that a volcano made the loudest sound in recorded history? Top five eruptions.",
+    "myndir": [
+     "glaerusafn/eldfjoll/6.webp",
+     "glaerusafn/eldfjoll/5.webp"
+    ]
+   },
+   {
+    "texti": "Mount Saint Helens, 1980. The whole side of the mountain blew off.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/eldfjoll/7.webp"
+    ]
+   },
+   {
+    "texti": "Mount Pelée, 1902. It destroyed a whole town in minutes. One of the few survivors was locked in a jail cell.",
+    "lesid": "Mount Pell-ay, 1902. It destroyed a whole town in minutes. One of the few survivors was locked in a jail cell.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/eldfjoll/9.webp"
+    ]
+   },
+   {
+    "texti": "Vesuvius, in the year 79. It buried Pompeii, and saved it for us at the same time.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/eldfjoll/4.webp"
+    ]
+   },
+   {
+    "texti": "Krakatoa, 1883. That's the loud one. People heard it almost five thousand kilometers away.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/eldfjoll/6.webp"
+    ]
+   },
+   {
+    "texti": "Tambora, 1815. The next year had no summer. Mary Shelley was stuck inside, so she started Frankenstein.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/eldfjoll/5-2.webp"
+    ]
+   },
+   {
+    "texti": "And Laki, 1783. Iceland mentioned. Not in a good way.",
+    "myndir": [
+     "glaerusafn/eldfjoll/18.webp"
+    ]
+   }
+  ]
+ },
+ "eldfjoll/2-en": {
+  "krokur": "The city that froze in time",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 9,
+  "titill": "Pompeii",
+  "efni": [
+   "Skip og hamfarir",
+   "Fornöld"
+  ],
+  "leit": "pompei pompeii vesúvíus ítalía rómverjar",
+  "senur": [
+   {
+    "texti": "Did you know that we can still read the graffiti in Pompeii?",
+    "myndir": [
+     "glaerusafn/jardfraedi/40.webp",
+     "glaerusafn/eldfjoll/4.webp"
+    ]
+   },
+   {
+    "texti": "In the year 79, Vesuvius erupted, and buried the whole city in ash.",
+    "myndir": [
+     "glaerusafn/eldfjoll/4.webp"
+    ]
+   },
+   {
+    "texti": "There was still bread in the ovens.",
+    "myndir": [
+     "glaerusafn/jardfraedi/40.webp"
+    ]
+   },
+   {
+    "texti": "They had fast food counters, election ads, and trash talk on the walls.",
+    "myndir": [
+     "glaerusafn/jardfraedi/40.webp"
+    ]
+   },
+   {
+    "texti": "The people who didn't make it left hollow shapes in the ash. Archaeologists filled them with plaster, so we can still see them.",
+    "myndir": []
+   },
+   {
+    "texti": "Then the world forgot where the city was. For more than sixteen hundred years.",
+    "myndir": [
+     "glaerusafn/eldfjoll/4.webp"
+    ]
+   },
+   {
+    "texti": "It was found again in the seventeen hundreds. About a third of it is still underground.",
+    "myndir": [
+     "glaerusafn/jardfraedi/40.webp"
+    ]
+   },
+   {
+    "texti": "And Vesuvius? Still active. Naples is right next door.",
+    "myndir": [
+     "glaerusafn/eldfjoll/4.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/5-2.webp"
+    ]
+   }
+  ]
+ },
+ "100-fraegar-uppfinningar/86-en": {
+  "krokur": "Top 5 accidental inventions",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 6,
+  "titill": "Uppfinningar fyrir slysni",
+  "efni": [
+   "Uppfinningar",
+   "Vísindi"
+  ],
+  "leit": "örbylgjuofn röntgen eldspýta kók coca cola sakkarín",
+  "senur": [
+   {
+    "texti": "Did you know that your microwave exists because of a chocolate bar? Top five accidental inventions.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/88.webp"
+    ]
+   },
+   {
+    "texti": "The match. In 1826, John Walker scraped a stick with some dried chemicals on it. Boom. Fire.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/39.webp"
+    ]
+   },
+   {
+    "texti": "Coca-Cola. A pharmacist was trying to make medicine.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/62.webp"
+    ]
+   },
+   {
+    "texti": "Saccharin. A chemist forgot to wash his hands before dinner, and his food tasted sweet.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/61.webp"
+    ]
+   },
+   {
+    "texti": "X-rays. Röntgen saw a screen glowing in the dark. One of the first pictures was of his wife's hand.",
+    "lesid": "X-rays. Rent-ghen saw a screen glowing in the dark. One of the first pictures was of his wife's hand.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/64.webp"
+    ]
+   },
+   {
+    "texti": "The microwave oven. Percy Spencer was working on radar, and the chocolate in his pocket melted.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/88.webp"
+    ]
+   },
+   {
+    "texti": "So next time you mess up, just call it research.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/88.webp"
+    ]
+   }
+  ]
+ },
+ "100-fraegar-uppfinningar/46-en": {
+  "krokur": "Guess the invention",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 8,
+  "titill": "Dýnamít",
+  "efni": [
+   "Uppfinningar",
+   "Vísindi",
+   "19. öld"
+  ],
+  "leit": "dynamite nobel alfred",
+  "senur": [
+   {
+    "texti": "Guess the invention. Five clues. The last one is a gift.",
+    "myndir": []
+   },
+   {
+    "texti": "The inventor was Swedish.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "He wanted something safer than what people were using before.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/9.webp"
+    ]
+   },
+   {
+    "texti": "It helped build tunnels, railways and canals.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "It also killed a lot of people, and made him very rich.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "He left the money to a prize. You've definitely heard of it.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Dynamite.",
+    "svar": "Dynamite",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/48.webp"
+    ]
+   },
+   {
+    "texti": "That's Alfred Nobel. The story goes that a newspaper announced his death by mistake, and called him the merchant of death.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/48.webp"
+    ]
+   },
+   {
+    "texti": "So he decided to be remembered for something else. How many clues did you need?",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/48.webp"
+    ]
+   }
+  ]
+ },
+ "100-fraegar-uppfinningar/54-en": {
+  "krokur": "New York, 1888",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "titill": "Edison og Tesla",
+  "efni": [
+   "Uppfinningar",
+   "Vísindi",
+   "19. öld"
+  ],
+  "leit": "edison tesla rafmagn riðstraumur jafnstraumur ljósapera",
+  "hinn": "Thomas Edison",
+  "senur": [
+   {
+    "texti": "Direct current is the future.",
+    "fra": "F",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/56.webp"
+    ]
+   },
+   {
+    "texti": "It barely makes it down the street.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "But it's safe!",
+    "fra": "F",
+    "rodd": 5
+   },
+   {
+    "texti": "Alternating current can cross a whole country.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "It's dangerous. We'll prove it.",
+    "fra": "F",
+    "rodd": 5
+   },
+   {
+    "texti": "How?",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "By shocking animals with it. In front of reporters.",
+    "fra": "F",
+    "rodd": 5
+   },
+   {
+    "texti": "That's not science. That's villain behavior.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Who is lighting up the World's Fair in Chicago?",
+    "fra": "F",
+    "rodd": 5,
+    "timi": "1893"
+   },
+   {
+    "texti": "Westinghouse. With my system.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "...",
+    "fra": "F",
+    "rodd": 5,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "True story. They called it the war of the currents. And what's in your wall? Alternating current.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/56.webp"
+    ]
+   },
+   {
+    "texti": "So Tesla won. But Edison died rich, and Tesla died broke, in a hotel room in New York.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/56.webp"
+    ]
+   }
+  ]
+ },
+ "mannvirki-iii-1500-1900/24-en": {
+  "krokur": "The tower everyone hated",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 8,
+  "titill": "Eiffelturninn",
+  "efni": [
+   "Borgir og mannvirki",
+   "19. öld"
+  ],
+  "leit": "eiffel tower parís frakkland",
+  "senur": [
+   {
+    "texti": "Did you know that the Eiffel Tower was supposed to be torn down after twenty years?",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   },
+   {
+    "texti": "It was built for the World's Fair in 1889. Just temporary.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/15.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   },
+   {
+    "texti": "Famous artists hated it, and wrote an angry letter to the newspaper.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   },
+   {
+    "texti": "One writer supposedly ate lunch in the tower every day. It was the only place where he couldn't see it.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/16-3.webp"
+    ]
+   },
+   {
+    "texti": "What saved it? Radio. It made a perfect giant antenna.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   },
+   {
+    "texti": "Then in 1925, a con man named Victor Lustig sold it. For scrap metal. Twice.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/15-2.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   },
+   {
+    "texti": "And it grows in the summer, because metal expands in the heat.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   },
+   {
+    "texti": "Not bad for something temporary.",
+    "myndir": [
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+    ]
+   }
+  ]
+ },
+ "mannvirki-i/2-en": {
+  "krokur": "Top 5 ancient wonders",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 9,
+  "titill": "Undur veraldar",
+  "efni": [
+   "Borgir og mannvirki",
+   "Fornöld"
+  ],
+  "leit": "sjö undur veraldar pýramídar alexandría babýlon ródos",
+  "senur": [
+   {
+    "texti": "Did you know that only one of the seven wonders of the ancient world is still standing? Top five.",
+    "myndir": [
+     "glaerusafn/mannvirki-i/5.webp",
+     "glaerusafn/mannvirki-i/4.webp"
+    ]
+   },
+   {
+    "texti": "The Lighthouse of Alexandria. Over a hundred meters tall. Earthquakes got it.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/mannvirki-i/22.webp"
+    ]
+   },
+   {
+    "texti": "The Colossus of Rhodes. A giant bronze statue. It fell after only fifty years or so. Earthquake again.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/mannvirki-i/21.webp"
+    ]
+   },
+   {
+    "texti": "The Statue of Zeus at Olympia. Gold and ivory, twelve meters tall. And he was sitting down.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/mannvirki-i/17.webp"
+    ]
+   },
+   {
+    "texti": "The Hanging Gardens of Babylon. Maybe. Nobody has ever found them.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/mannvirki-i/14.webp"
+    ]
+   },
+   {
+    "texti": "The Great Pyramid of Giza. The oldest one, and the only one left. It was the tallest building on Earth for more than three thousand years.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/mannvirki-i/4.webp"
+    ]
+   },
+   {
+    "texti": "The other two? The Temple of Artemis, and the tomb of a king named Mausolus. That's why we say mausoleum.",
+    "myndir": [
+     "glaerusafn/mannvirki-i/19.webp",
+     "glaerusafn/mannvirki-i/20.webp"
+    ]
+   }
+  ]
+ },
+ "borgir-evropa/1-en": {
+  "krokur": "Guess the city",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 10,
+  "titill": "Istanbúl",
+  "efni": [
+   "Borgir og mannvirki"
+  ],
+  "leit": "istanbul miklagarður konstantínópel tyrkland býsans",
+  "senur": [
+   {
+    "texti": "Guess the city. Five clues.",
+    "myndir": []
+   },
+   {
+    "texti": "It has had three famous names.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "It was the capital of huge empires, for almost sixteen hundred years.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "It was conquered in 1453, and Europe freaked out.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "Its most famous building was a church, then a mosque, then a museum, and now it's a mosque again.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/borgir-evropa/4.webp"
+    ]
+   },
+   {
+    "texti": "It's on two continents at the same time.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/borgir-evropa/3-2.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Istanbul.",
+    "svar": "Istanbul",
+    "myndir": [
+     "glaerusafn/borgir-evropa/4-3.webp"
+    ]
+   },
+   {
+    "texti": "First Byzantium, then Constantinople, then Istanbul.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/3.webp",
+     "glaerusafn/borgir-evropa/4.webp"
+    ]
+   },
+   {
+    "texti": "And the Vikings called it Miklagarður. Iceland mentioned! How many clues did you need?",
+    "lesid": "And the Vikings called it Mick-la-garther. Iceland mentioned! How many clues did you need?",
+    "myndir": [
+     "glaerusafn/borgir-evropa/4-2.webp"
+    ]
+   }
+  ]
+ },
+ "mannvirki-iv/19-en": {
+  "krokur": "A wall with a birthday",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 3,
+  "titill": "Berlínarmúrinn",
+  "efni": [
+   "Borgir og mannvirki",
+   "20. öld"
+  ],
+  "leit": "berlin wall berlínarmúrinn þýskaland kalda stríðið",
+  "senur": [
+   {
+    "texti": "The Berlin Wall is born overnight. August 13th, 1961. People wake up, and their city is cut in half.",
+    "aldur": "0",
+    "myndir": [
+     "glaerusafn/borgir-evropa/10.webp"
+    ]
+   },
+   {
+    "texti": "Age 1. John F. Kennedy shows up, and says: Ich bin ein Berliner.",
+    "lesid": "Age 1. John F. Kennedy shows up, and says: ish bin ine Bear-leaner.",
+    "aldur": "1",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/21.webp"
+    ]
+   },
+   {
+    "texti": "About five thousand people make it across. At least a hundred and forty die because of it.",
+    "myndir": [
+     "glaerusafn/mannvirki-iv/21.webp"
+    ]
+   },
+   {
+    "texti": "Age 25. Ronald Reagan stands right next to it, and says: tear down this wall.",
+    "aldur": "25",
+    "myndir": [
+     "glaerusafn/forsetar-bandarikjanna/26.webp",
+     "glaerusafn/borgir-evropa/10.webp"
+    ]
+   },
+   {
+    "texti": "Age 28. November 9th, 1989. An official messes up at a press conference, and says that the border is open. Right now.",
+    "aldur": "28",
+    "myndir": [
+     "glaerusafn/borgir-evropa/10-3.webp"
+    ]
+   },
+   {
+    "texti": "Thousands of people show up. The guards have no idea what to do. So they open the gates.",
+    "myndir": [
+     "glaerusafn/mannvirki-iv/21.webp"
+    ]
+   },
+   {
+    "texti": "By now, the wall has been gone longer than it stood.",
+    "myndir": [
+     "glaerusafn/mannvirki-iv/21.webp"
+    ]
+   }
+  ]
+ },
+ "erlendir-myndlistamenn/66-en": {
+  "krokur": "He never knew",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 8,
+  "titill": "Vincent van Gogh",
+  "efni": [
+   "Listir og tónlist",
+   "19. öld"
+  ],
+  "leit": "van gogh málari stjörnubjört nótt sólblóm",
+  "senur": [
+   {
+    "texti": "Age 16. Vincent van Gogh gets a job selling other people's art.",
+    "aldur": "16",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/68.webp"
+    ]
+   },
+   {
+    "texti": "Age 23. He gets fired.",
+    "aldur": "23",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/68.webp"
+    ]
+   },
+   {
+    "texti": "Age 27. He decides to become an artist. With almost no training.",
+    "aldur": "27",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/69.webp"
+    ]
+   },
+   {
+    "texti": "Age 35. He paints the Sunflowers.",
+    "aldur": "35",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/69-2.webp"
+    ]
+   },
+   {
+    "texti": "Age 36. He's in a mental hospital, and paints the view from his window. The Starry Night.",
+    "aldur": "36",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/70-2.webp"
+    ]
+   },
+   {
+    "texti": "Age 37. He dies. As far as we know, he sold only one or two paintings.",
+    "aldur": "37",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/71-2.webp"
+    ]
+   },
+   {
+    "texti": "He made around nine hundred paintings in ten years. His brother's wife, Jo, made sure that the world saw them.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/71.webp"
+    ]
+   },
+   {
+    "texti": "Today, one can sell for more than a hundred million dollars.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/70-2.webp"
+    ]
+   }
+  ]
+ },
+ "erlendir-myndlistamenn/16-en": {
+  "krokur": "The heist that made her famous",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 6,
+  "titill": "Mona Lisa",
+  "efni": [
+   "Listir og tónlist",
+   "20. öld"
+  ],
+  "leit": "mona lisa louvre picasso leonardo þjófnaður",
+  "senur": [
+   {
+    "texti": "Did you know that the Mona Lisa was once stolen, and that Picasso was questioned by the police?",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/18.webp",
+     "glaerusafn/erlendir-myndlistamenn/82.webp"
+    ]
+   },
+   {
+    "texti": "It was 1911. Vincenzo Peruggia had worked at the Louvre. He took her off the wall, and walked out.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/16.webp"
+    ]
+   },
+   {
+    "texti": "Nobody noticed until the next day.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/18.webp"
+    ]
+   },
+   {
+    "texti": "Then people lined up to look at the empty wall.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/16.webp"
+    ]
+   },
+   {
+    "texti": "The police even talked to Peruggia. Twice. And moved on.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/18.webp"
+    ]
+   },
+   {
+    "texti": "She was in a trunk in his apartment. For two years.",
+    "myndir": []
+   },
+   {
+    "texti": "Then he took her to Florence, tried to sell her, and got caught.",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/22.webp"
+    ]
+   },
+   {
+    "texti": "Art lovers already knew her. The theft made her a superstar.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/18.webp"
+    ]
+   }
+  ]
+ },
+ "erlendir-myndlistamenn/100-en": {
+  "krokur": "Guess the artist",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 7,
+  "titill": "Frida Kahlo",
+  "efni": [
+   "Listir og tónlist",
+   "Konur",
+   "20. öld"
+  ],
+  "leit": "frida kahlo mexíkó diego rivera",
+  "senur": [
+   {
+    "texti": "Guess the artist. Five clues.",
+    "myndir": []
+   },
+   {
+    "texti": "She wanted to be a doctor.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "At eighteen she was in a terrible bus accident, and started painting in bed.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "She married the same man twice.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/90.webp"
+    ]
+   },
+   {
+    "texti": "About a third of her paintings are of herself.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "Flowers in her hair. One very famous eyebrow.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Frida Kahlo.",
+    "svar": "Frida Kahlo",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/102.webp"
+    ]
+   },
+   {
+    "texti": "Her husband, Diego Rivera, was the famous one back then. Not anymore.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/90.webp",
+     "glaerusafn/erlendir-myndlistamenn/102.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/102.webp"
+    ]
+   }
+  ]
  }
 }
