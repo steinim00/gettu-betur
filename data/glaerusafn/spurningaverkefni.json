@@ -59,11 +59,20 @@
  "truarbrogd-almennt-yfirlit": [
   "serverkefni4-julia"
  ],
+ "fanar-i-evropa": [
+  "gs-fanar-i-evropa"
+ ],
+ "riki-i-evropu-herud": [
+  "gs-fanar-i-evropa"
+ ],
  "umhverfis-jordina-a-80-stodum-i": [
   "gs-umhverfis-jordina-a-80-stodum-i"
  ],
  "umhverfis-jordina-a-80-stodum-ii": [
   "gs-umhverfis-jordina-a-80-stodum-ii"
+ ],
+ "gettu-betur-stiklur": [
+  "gs-gettu-betur-stiklur"
  ],
  "islensk-fjoll": [
   "gs-islensk-fjoll"
@@ -156,6 +165,9 @@
  "visindasaga-6-natturufraedi": [
   "wCC28TzKy7aQUGV9zREM"
  ],
+ "bergtegundir-steindir": [
+  "gs-bergtegundir-steindir"
+ ],
  "eldfjoll": [
   "gs-eldfjoll"
  ],
@@ -210,6 +222,9 @@
  "formula-1": [
   "gs-formula-1"
  ],
+ "fraegir-golfarar": [
+  "gs-fraegir-golfarar"
+ ],
  "fraegir-ithrottaleikvangar": [
   "gs-fraegir-ithrottaleikvangar"
  ],
@@ -242,6 +257,9 @@
  ],
  "surt-sykurlaust": [
   "serverkefni5-julia-surt"
+ ],
+ "matur-vin": [
+  "gs-matur-vin"
  ],
  "ordbragd": [
   "serverkefni5-julia-ordbragd"
