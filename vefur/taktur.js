@@ -14,9 +14,11 @@ function semja([bpm, hljomar]) {
     [4, 5.5, 6.5].forEach((b, j) => leggja(t0 + (b / 2) * slag, slag * 0.8, (t, p) => Math.sin(6.2832 * hz(h[(j + k) % 4] + 12) * t) * 0.07 * (1 - p) ** 2));
   }); return d;
 }
+const opna = () => { ctx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== "running") ctx.resume().catch(() => {}); };
+export const vekjaTakt = () => { try { opna(); } catch { /* enginn taktur */ } }; // þarf að gerast um leið og ýtt er á skjáinn
 export function takturA(nr) {
   try {
-    ctx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== "running") ctx.resume().catch(() => {}); nr %= STEF.length; if (!styrkur) { styrkur = ctx.createGain(); styrkur.gain.value = 0; styrkur.connect(ctx.destination); }
+    opna(); nr %= STEF.length; if (!styrkur) { styrkur = ctx.createGain(); styrkur.gain.value = 0; styrkur.connect(ctx.destination); }
     if (nuna !== nr || !spilar) { spilar?.stop(); if (!bufar[nr]) { const d = semja(STEF[nr]); (bufar[nr] = ctx.createBuffer(1, d.length, HZ)).copyToChannel(d, 0); } spilar = ctx.createBufferSource(); spilar.buffer = bufar[nr]; spilar.loop = true; spilar.connect(styrkur); spilar.start(); nuna = nr; }
     styrkur.gain.setTargetAtTime(0.2, ctx.currentTime, 0.15);
   } catch { /* enginn taktur */ }

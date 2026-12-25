@@ -41,7 +41,11 @@ STYTT = [(r"\bf\.\s*Kr\.?", "fyrir Krist"), (r"\be\.\s*Kr\.?", "eftir Krist"), (
          (r"\bskv\.", "samkvæmt"), (r"\bsbr\.", "samanber"), (r"\bca\.?(?=\s)", "um það bil"), (r"\bath\.", "athugið"), (r"\bfrh\.?", ""), (r"\bnr\.", "númer"), (r"\bbls\.", "blaðsíða"), (r"\bfrb\.", "framborið"), (r"\bfrmb\.", "framborið"), (r"\bSt\.", "Sankti"), (r"\bkr\.", "krónur"), (r"\bmín\.", "mínútur"), (r"\bklst\.", "klukkustundir"), (r"\be\.(?=\s)", "eftir"), (r"\bf\.(?=\s*\d)", "fæddur"), (r"\bd\.(?=\s*\d)", "dáinn")]
 EINING = {"km²":"ferkílómetrar","km2":"ferkílómetrar","km":"kílómetrar","m²":"fermetrar","m":"metrar","cm":"sentimetrar","mm":"millimetrar","kg":"kíló","g":"grömm","%":"prósent","°C":"gráður","°":"gráður","ha":"hektarar"}
 
+# Slangur og erlend orð skrifuð eins og á að bera þau fram
+SLANGUR = {"no cap": "nó kapp", "plot twist": "plott tvist", "main character": "mein karakter", "lowkey": "lókí", "delulu": "delúlú", "slay": "slei", "aura": "ára", "pov": "pí ó ví", "goat": "gót", "red flag": "redd flagg", "fun fact": "fönn fakt", "viral": "væral", "ever": "ever", "roast": "róst", "beef": "bíf", "glow up": "gló öpp", "side quest": "sæd kvest", "basically": "beisiklí", "comeback": "kombakk", "speedrun": "spídrönn", "flex": "fleks", "all in": "oll inn", "ick": "ikk", "wifi": "væfæ", "big brain": "bigg brein", "petty": "pettí",
+           "Churchill": "Tsjörtsjill", "Marlborough": "Marlboró", "Gallipoli": "Gallípólí", "Roosevelt": "Rósevelt", "Chiang Kai-shek": "Tsjang Kæ sjekk", "Chiang": "Tsjang", "Nixon": "Nixon", "George Orwell": "Dsjordsj Orvell", "Sevilla": "Sevía", "Marco Polo": "Markó Póló", "Pinta": "Pinta", "chili": "tsjillí", "Mainz": "Mæns", "Solzhenítsyn": "Solsenítsin", "Dsjúgasjvílí": "Dsjúgasvílí", "Stalíngrad": "Stalíngrad"}
 def framburdur(t):
+    for a, b in SLANGUR.items(): t = re.sub(r"(?<!\w)" + re.escape(a) + r"(?!\w)", b, t, flags=re.I)
     t = re.sub(r"[„“”\"«»*]", "", t).replace("&", " og ").replace("…", ".")
     t = re.sub(r"\(\s*(sjá|frb|mynd)[^)]*\)", "", t, flags=re.I)
     t = re.sub(r"(?:(?<=\s)|^)\d\)\s*", "", t); t = re.sub(r"(\d)\s*[-–]\s*(?=\))", r"\1", t)
