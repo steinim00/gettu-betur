@@ -63,6 +63,10 @@
     ]
    },
    {
+    "texti": "I know that I know nothing. That line is credited to him.",
+    "lesid": "I know, that I know nothing. That line is credited to him."
+   },
+   {
     "texti": "How many clues did you need?",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/2.webp"
@@ -77,7 +81,7 @@
   "rodd": 8,
   "senur": [
    {
-    "texti": "Plato was the most famous student of Socrates. Then Athens executed Socrates.",
+    "texti": "Did you know that Plato saw his own teacher sentenced to death? That was Socrates.",
     "myndir": [
      "glaerusafn/heimspeki-heimspekingar/9.webp",
      "glaerusafn/heimspeki-heimspekingar/8.webp"
@@ -145,7 +149,7 @@
     ]
    },
    {
-    "texti": "He wrote the rules of logic. People used them for two thousand years.",
+    "texti": "He wrote the rules of logic. People used them for two thousand years, partly because Arab scholars kept them alive.",
     "nr": 4,
     "myndir": [
      "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp",
@@ -208,10 +212,17 @@
     ]
    },
    {
-    "texti": "Age 22. He invades Persia, the biggest empire on Earth.",
-    "aldur": "22",
+    "texti": "Age 21. He invades Persia, the biggest empire on Earth.",
+    "aldur": "21",
     "myndir": [
      "glaerusafn/forn-menningarsamfelog/12.webp",
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/12.webp"
+    ]
+   },
+   {
+    "texti": "Age 22. Nobody can untie the famous Gordian knot. He just cuts it with his sword.",
+    "aldur": "22",
+    "myndir": [
      "glaerusafn/kongar-keisarar-faroar-til-1000-i/12.webp"
     ]
    },
@@ -262,13 +273,13 @@
   "rodd": 5,
   "senur": [
    {
-    "texti": "The Romans thought the Alps would protect them.",
+    "texti": "Did you know that Hannibal once took war elephants over the Alps?",
     "myndir": [
      "glaerusafn/spendyr-iii-hofdyr/19-2.webp"
     ]
    },
    {
-    "texti": "Hannibal showed up with elephants.",
+    "texti": "The Romans did not see that coming.",
     "myndir": [
      "glaerusafn/spendyr-v-ymis-spendyr/38-2.webp",
      "glaerusafn/merkileg-artol-i-mannkynssogunni-i/4.webp"
@@ -302,11 +313,11 @@
     ]
    },
    {
-    "texti": "So Rome attacked Carthage instead, and beat him at Zama in 202 BC",
-    "lesid": "So Rome attacked Carthage instead, and beat him at Zama in two oh two B.C.",
+    "texti": "So Rome attacked Carthage instead. Scipio beat him at Zama in 202 BC.",
     "myndir": [
      "glaerusafn/mannvirki-i/35.webp"
-    ]
+    ],
+    "lesid": "So Rome attacked Carthage instead. Skippio beat him at Zama in two oh two B.C."
    },
    {
     "texti": "Rome stayed scared of him until the day he died.",
@@ -381,7 +392,7 @@
     ]
    },
    {
-    "texti": "He wrote about his own wars in the third person.",
+    "texti": "He started a civil war by crossing a river.",
     "myndir": [
      "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp"
     ]
@@ -391,7 +402,7 @@
     "bid": 2
    },
    {
-    "texti": "True. Serious main character energy.",
+    "texti": "True. The Rubicon. He supposedly said: the die is cast.",
     "stimpill": "TRUE",
     "myndir": [
      "glaerusafn/keisarar-romar/5.webp",
@@ -410,7 +421,7 @@
     "bid": 2
    },
    {
-    "texti": "False. That line is from Shakespeare.",
+    "texti": "False. He was killed on the Ides of March, but that line is Shakespeare.",
     "stimpill": "FALSE",
     "myndir": [
      "glaerusafn/fraegir-rithofundar/13.webp",
@@ -484,11 +495,12 @@
     ]
    },
    {
-    "texti": "The first Roman emperor. He just refused to call himself one.",
+    "texti": "The first Roman emperor. He started two hundred years of peace, the Pax Romana.",
     "myndir": [
      "glaerusafn/rom-borgin-a-haedunum-sjo/4-2.webp",
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/8.webp"
-    ]
+    ],
+    "lesid": "The first Roman emperor. He started two hundred years of peace, the Pahks Ro-mahna."
    },
    {
     "texti": "How many clues did you need?",
@@ -505,7 +517,7 @@
   "rodd": 8,
   "senur": [
    {
-    "texti": "He never wrote a book and never led an army. We still count our years from him.",
+    "texti": "Did you know that Jesus was probably born a few years before Christ?",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/9.webp"
     ]
@@ -520,6 +532,12 @@
     "texti": "He was baptized by John the Baptist.",
     "myndir": [
      "glaerusafn/biblian-og-kristinfraedi/24.webp"
+    ]
+   },
+   {
+    "texti": "His first miracle, says the Bible: he turned water into wine at a wedding.",
+    "myndir": [
+     "glaerusafn/biblian-og-kristinfraedi/25.webp"
     ]
    },
    {
@@ -549,8 +567,7 @@
     ]
    },
    {
-    "texti": "Plot twist. He was probably born a few years BC",
-    "lesid": "Plot twist. He was probably born a few years B.C.",
+    "texti": "We still count our years from him.",
     "myndir": [
      "glaerusafn/biblian-og-kristinfraedi/14.webp"
     ]
@@ -564,7 +581,7 @@
   "rodd": 9,
   "senur": [
    {
-    "texti": "Age 6. He's born in Mecca around 570. By the age of six, he's an orphan.",
+    "texti": "Age 6. Born in Mecca around 570, and already an orphan.",
     "aldur": "6",
     "myndir": [
      "glaerusafn/truarbrogd-almennt-yfirlit/19.webp"
@@ -601,6 +618,13 @@
     ]
    },
    {
+    "texti": "What was revealed to him became the Quran.",
+    "lesid": "What was revealed to him became the Koran.",
+    "myndir": [
+     "glaerusafn/truarbrogd-almennt-yfirlit/20.webp"
+    ]
+   },
+   {
     "texti": "Age 62. Muhammad dies in Medina, after uniting much of Arabia.",
     "aldur": "62",
     "myndir": [
@@ -624,7 +648,7 @@
   "rodd": 1,
   "senur": [
    {
-    "texti": "Siddhartha Gautama was a prince who had it all.",
+    "texti": "Did you know that the Buddha was born a prince? His name was Siddhartha Gautama.",
     "myndir": [
      "glaerusafn/truarbrogd-almennt-yfirlit/28.webp"
     ]
@@ -739,6 +763,18 @@
    },
    {
     "texti": "Cool. I want half the empire as a wedding gift.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "We just beat you in Gaul. The Catalaunian Plains. Remember?",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "451",
+    "lesid": "We just beat you in Gaul. The Catta-lawnian Plains. Remember?"
+   },
+   {
+    "texti": "That was a warm-up.",
     "fra": "G",
     "rodd": 5
    },
@@ -947,6 +983,12 @@
     ]
    },
    {
+    "texti": "And his grandson, Kublai Khan, became emperor of China.",
+    "myndir": [
+     "glaerusafn/landkonnudir/4.webp"
+    ]
+   },
+   {
     "texti": "How many clues did you need?",
     "myndir": [
      "glaerusafn/forn-menningarsamfelog/21.webp"
@@ -1045,7 +1087,7 @@
     ]
    },
    {
-    "texti": "Sixty years later, his invention made Martin Luther go viral.",
+    "texti": "Movable type already existed in Asia. But his press changed Europe, and made Martin Luther go viral.",
     "myndir": [
      "glaerusafn/sidabotamenn/5.webp",
      "glaerusafn/evropskar-borgir-iii-thyskaland/29-2.webp"
@@ -1074,7 +1116,7 @@
     ]
    },
    {
-    "texti": "Age 17. She convinces the future king to send her with an army. Orléans is free nine days later.",
+    "texti": "Age 17. France is losing the Hundred Years' War. She convinces the future king to give her an army. Orléans is free nine days later.",
     "aldur": "17",
     "myndir": [
      "glaerusafn/strid-atok/15.webp",
@@ -1236,6 +1278,12 @@
      "glaerusafn/minnisvardar-og-utilistaverk-si/68.webp",
      "glaerusafn/landkonnudir/3.webp"
     ]
+   },
+   {
+    "texti": "And America isn't even named after him. It's named after Amerigo Vespucci.",
+    "myndir": [
+     "glaerusafn/landkonnudir/9.webp"
+    ]
    }
   ]
  },
@@ -1260,7 +1308,7 @@
     ]
    },
    {
-    "texti": "He wrote his notes backwards, in mirror writing.",
+    "texti": "He was left-handed, and wrote his notes backwards, in mirror writing.",
     "nr": 4,
     "myndir": [
      "glaerusafn/lista-munasofn/6-2.webp"
@@ -1372,11 +1420,12 @@
     "rodd": 9
    },
    {
-    "texti": "True story. Michelangelo really didn't want the job. He'd already carved David.",
+    "texti": "True story. Michelangelo didn't want the job. He was already famous for David, and the Pietà.",
     "myndir": [
      "glaerusafn/erlendir-myndlistamenn/22.webp",
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/20.webp"
-    ]
+     "glaerusafn/erlendir-myndlistamenn/24.webp"
+    ],
+    "lesid": "True story. Michelangelo didn't want the job. He was already famous for David, and the Pee-eh-ta."
    },
    {
     "texti": "And in his seventies, he took over Saint Peter's Basilica too.",
@@ -1466,6 +1515,12 @@
     ]
    },
    {
+    "texti": "And the monk married a nun. Iconic.",
+    "myndir": [
+     "glaerusafn/sidabotamenn/5.webp"
+    ]
+   },
+   {
     "texti": "The church split in two. And it never got back together.",
     "myndir": [
      "glaerusafn/mannvirki-iii-1500-1900/2.webp",
@@ -1551,10 +1606,10 @@
     "rodd": 9
    },
    {
-    "texti": "True story. Elizabeth the First never married, and the Armada never landed.",
+    "texti": "True story. Elizabeth the First never married. Virginia is named after her, the Virgin Queen.",
     "myndir": [
      "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/13.webp",
-     "glaerusafn/fraeg-skip/6.webp"
+     "glaerusafn/landkonnudir/15.webp"
     ]
    },
    {
@@ -1666,6 +1721,23 @@
     ]
    },
    {
+    "texti": "You can see his finger in a museum.",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. It's in Florence. Weird, but true.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
+    ]
+   },
+   {
     "texti": "What was your score?",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/23.webp"
@@ -1693,7 +1765,7 @@
     ]
    },
    {
-    "texti": "He called himself the Sun King. Very humble.",
+    "texti": "They called him the Sun King. He once danced as the sun, in a ballet.",
     "nr": 4,
     "myndir": [
      "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/21.webp",
@@ -1814,6 +1886,9 @@
     ]
    },
    {
+    "texti": "He also ran the Royal Mint, and hunted down people who made fake coins."
+   },
+   {
     "texti": "Be like Halley. Support your friends.",
     "myndir": [
      "glaerusafn/visindasaga-4-stjornufraedi/13.webp",
@@ -1852,7 +1927,7 @@
     ]
    },
    {
-    "texti": "He beat Sweden, and turned his country into a great power.",
+    "texti": "He beat Sweden at Poltava, and turned his country into a great power.",
     "nr": 4,
     "myndir": []
    },
@@ -1898,7 +1973,7 @@
   "rodd": 3,
   "senur": [
    {
-    "texti": "Catherine the Great was a German princess. Her name wasn't even Catherine.",
+    "texti": "Did you know that Catherine the Great wasn't Russian? She was German, and her name was Sophie.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/27.webp"
     ]
@@ -1939,6 +2014,12 @@
     "myndir": [
      "glaerusafn/heimsatlasinn-3-n-amerika/79-2.webp",
      "glaerusafn/heimsatlasinn-3-n-amerika/79.webp"
+    ]
+   },
+   {
+    "texti": "Her lover Potemkin supposedly built fake villages, just to impress her.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/53.webp"
     ]
    },
    {
@@ -2107,7 +2188,7 @@
     ]
    },
    {
-    "texti": "Age 35. He dies, with his Requiem unfinished.",
+    "texti": "Age 35. The Magic Flute. Weeks later he dies, with his Requiem unfinished.",
     "aldur": "35",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/29.webp"
@@ -2129,13 +2210,13 @@
   "rodd": 9,
   "senur": [
    {
-    "texti": "They called him the Incorruptible. Robespierre.",
+    "texti": "Did you know that Robespierre was called the Incorruptible? He led the Jacobins.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/30.webp"
     ]
    },
    {
-    "texti": "In 1793, King Louis the Sixteenth lost his head.",
+    "texti": "In 1793, the king lost his head. So did the queen, Marie Antoinette.",
     "myndir": [
      "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp"
     ]
@@ -2262,18 +2343,17 @@
     ]
    },
    {
-    "texti": "He saw his Arc de Triomphe finished.",
+    "texti": "He was born in Corsica.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/19.webp"
-    ],
-    "lesid": "He saw his Ark duh Tree omf finished."
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/15.webp"
+    ]
    },
    {
     "texti": "",
     "bid": 2
    },
    {
-    "texti": "False. It was finished fifteen years after he died.",
+    "texti": "True. Just after France took over the island. He died on another one, Saint Helena.",
     "stimpill": "FALSE",
     "myndir": [
      "glaerusafn/mannvirki-iii-1500-1900/19.webp"
@@ -2326,6 +2406,14 @@
    {
     "texti": "Age 38. The Fifth Symphony. Da da da, dum.",
     "aldur": "38",
+    "myndir": [
+     "glaerusafn/hljodfaeri-heimsins/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 39. Für Elise. Nobody knows who Elise was.",
+    "aldur": "39",
+    "lesid": "Age 39. Fur Eleeza. Nobody knows who Eleeza was.",
     "myndir": [
      "glaerusafn/hljodfaeri-heimsins/6.webp"
     ]
@@ -2425,6 +2513,12 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/33.webp",
      "glaerusafn/evropskar-borgir-i-frakkland/7-2.webp"
     ]
+   },
+   {
+    "texti": "And Nottingham Forest play in red because of his red shirts.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-v-bretland/11.webp"
+    ]
    }
   ]
  },
@@ -2507,7 +2601,7 @@
     ]
    },
    {
-    "texti": "And no, we don't come from chimps. We share an ancestor.",
+    "texti": "And survival of the fittest? Not his line. That was Herbert Spencer.",
     "myndir": [
      "glaerusafn/spendyr-i-primatar/24.webp"
     ]
@@ -2566,6 +2660,12 @@
     "texti": "In 1890 the new kaiser pushed him out. That did not end well.",
     "myndir": [
      "glaerusafn/kongafolk-a-20-old/47.webp"
+    ]
+   },
+   {
+    "texti": "The capital of North Dakota is still named after him.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/67.webp"
     ]
    }
   ]
@@ -2667,7 +2767,7 @@
     ]
    },
    {
-    "texti": "She and her husband Pierre discovered polonium and radium.",
+    "texti": "She and her husband Pierre discovered radium and polonium. She named that one after Poland.",
     "nr": 3,
     "myndir": [
      "glaerusafn/100-fraegar-uppfinningar/64.webp"
@@ -2682,7 +2782,7 @@
     ]
    },
    {
-    "texti": "Two Nobel Prizes, in two different sciences. Nobody else has ever done that.",
+    "texti": "Two Nobel Prizes, in two different sciences. Nobody else has ever done that. And her daughter won one too.",
     "nr": 1,
     "myndir": [
      "glaerusafn/visindasaga-1-edlis-og-efnafraedi/44.webp",
@@ -2704,7 +2804,7 @@
   "rodd": 8,
   "senur": [
    {
-    "texti": "Gandhi was a lawyer who trained in London.",
+    "texti": "Did you know that Mahatma wasn't Gandhi's name? It means great soul. He was a lawyer, trained in London.",
     "myndir": [
      "glaerusafn/gjaldmidlar/53.webp"
     ]
@@ -2772,7 +2872,7 @@
     ]
    },
    {
-    "texti": "The name you know him by is fake.",
+    "texti": "The name you know him by is fake. It probably comes from a river in Siberia.",
     "nr": 2,
     "myndir": []
    },
@@ -2784,7 +2884,7 @@
     ]
    },
    {
-    "texti": "He did. His party took power that same year.",
+    "texti": "He did. That was the October Revolution.",
     "nr": 4,
     "myndir": [
      "glaerusafn/mannvirki-iii-1500-1900/11.webp"
@@ -2831,13 +2931,16 @@
   "rodd": 6,
   "senur": [
    {
-    "texti": "Amundsen wanted to be first to the North Pole.",
+    "texti": "Did you know that Amundsen reached both poles?",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/40.webp"
     ]
    },
    {
-    "texti": "Then two Americans said they'd already been there. Plan B.",
+    "texti": "He was already the first to sail the Northwest Passage. Next goal: the North Pole."
+   },
+   {
+    "texti": "But two Americans said they'd already been there. Plan B.",
     "myndir": [
      "glaerusafn/landkonnudir/30.webp"
     ]
@@ -2874,7 +2977,7 @@
     ]
    },
    {
-    "texti": "In 1928 Amundsen disappeared in a plane, trying to save someone else.",
+    "texti": "In 1926 he flew over the North Pole in an airship. Two years later he disappeared in a plane, trying to save someone else.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/40.webp"
     ]
@@ -2882,26 +2985,19 @@
   ]
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/39-en": {
-  "krokur": "Won the war. Lost the election.",
+  "krokur": "The painter who won the war",
   "rodd": 6,
   "mal": "en",
   "senur": [
    {
-    "texti": "This guy was born in an actual palace. His ancestor was the Duke of Marlborough.",
-    "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/27.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
-    ]
-   },
-   {
-    "texti": "In school? Bro was not exactly a star student.",
+    "texti": "Did you know that Winston Churchill painted more than five hundred pictures?",
     "myndir": [
      "glaerusafn/leidtogar-evropu/5.webp",
-     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
+     "glaerusafn/borgir-afriku/16.webp"
     ]
    },
    {
-    "texti": "1915. The Gallipoli invasion flops hard. Atatürk helps stop it, and Churchill loses his job.",
+    "texti": "He picked up a brush in 1915, right after Gallipoli cost him his job.",
     "myndir": [
      "glaerusafn/heimsatlasinn-5-evropa/68-2.webp",
      "glaerusafn/leidtogar-evropu/8.webp",
@@ -2909,24 +3005,49 @@
     ]
    },
    {
-    "texti": "Later he keeps warning everyone about Hitler. Everyone's like: bro, relax.",
+    "texti": "He first showed his art in Paris, under a fake name.",
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/2.webp"
+    ]
+   },
+   {
+    "texti": "In 1943 he painted this mosque in Marrakesh, as a gift for Roosevelt. Angelina Jolie later sold it for over eight million pounds.",
+    "myndir": [
+     "glaerusafn/borgir-afriku/16.webp"
+    ]
+   },
+   {
+    "texti": "And did you know he won a Nobel Prize? Not for peace. For literature.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/40.webp",
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+    ]
+   },
+   {
+    "texti": "Six books on World War Two, biographies, speeches. He even wrote a novel.",
+    "myndir": [
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+    ]
+   },
+   {
+    "texti": "Oh, and his day job. Born in a palace. Captured in the Boer War. Escaped.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/27.webp",
+     "glaerusafn/strid-atok/30.webp"
+    ]
+   },
+   {
+    "texti": "In the thirties he warned everyone about Hitler. Everyone's like: bro, relax.",
     "myndir": [
      "glaerusafn/seinni-heimsstyrjoldin/2.webp",
      "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
     ]
    },
    {
-    "texti": "May 1940. He becomes prime minister. Worst timing ever.",
+    "texti": "May 1940. Prime minister. Worst timing ever. His big pitch? Blood, toil, tears and sweat.",
     "myndir": [
      "glaerusafn/lundunir-i-vinnslu/9.webp",
      "glaerusafn/heimsatlasinn-5-evropa/17.webp"
-    ]
-   },
-   {
-    "texti": "His big pitch? Blood, toil, tears and sweat. That's it. That's the offer.",
-    "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/20.webp",
-     "glaerusafn/lundunir-i-vinnslu/2.webp"
     ]
    },
    {
@@ -2937,7 +3058,7 @@
     ]
    },
    {
-    "texti": "With Roosevelt and Stalin, he wins the war.",
+    "texti": "He wins the war, and then loses the 1945 election. Plot twist.",
     "myndir": [
      "glaerusafn/seinni-heimsstyrjoldin/17.webp",
      "glaerusafn/forsetar-bandarikjanna/18.webp",
@@ -2945,17 +3066,16 @@
     ]
    },
    {
-    "texti": "And then he loses the 1945 election. Plot twist.",
+    "texti": "Then he warned the world about an iron curtain across Europe.",
     "myndir": [
      "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp",
      "glaerusafn/seinni-heimsstyrjoldin/11.webp"
     ]
    },
    {
-    "texti": "1953, he wins a Nobel Prize. For literature. Absolute side quest.",
+    "texti": "And in 1951 he was prime minister again. Bro never logged off.",
     "myndir": [
-     "glaerusafn/gjaldmidlar/40.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+     "glaerusafn/leidtogar-evropu/5.webp"
     ]
    }
   ],
@@ -3027,6 +3147,9 @@
     ]
    },
    {
+    "texti": "After he died, Khrushchev finally said it out loud."
+   },
+   {
     "texti": "So. How many clues did you need?",
     "myndir": [
      "glaerusafn/leidtogar-evropu/7.webp"
@@ -3074,12 +3197,13 @@
     "bid": 2
    },
    {
-    "texti": "True. Four huge papers, all in 1905.",
+    "texti": "True. Four huge papers, all in 1905. One of them gave us E equals M C squared.",
     "stimpill": "TRUE",
     "myndir": [
      "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp",
      "glaerusafn/evropskar-borgir-iii-thyskaland/26.webp"
-    ]
+    ],
+    "lesid": "True. Four huge papers, all in 1905. One of them gave us E equals M C squared."
    },
    {
     "texti": "He won the Nobel Prize for relativity.",
@@ -3135,6 +3259,23 @@
     ]
    },
    {
+    "texti": "He was asked to become president of Israel.",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "True. In 1952. He said no.",
+    "stimpill": "TRUE",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    ]
+   },
+   {
     "texti": "What was your score?",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
@@ -3165,7 +3306,7 @@
     "myndir": []
    },
    {
-    "texti": "He moved to Paris, and was completely broke.",
+    "texti": "He moved to Paris, was completely broke, and painted everything blue.",
     "nr": 3,
     "myndir": [
      "glaerusafn/paris-la-ville-des-lumieres/15-2.webp"
@@ -3219,16 +3360,20 @@
   "rodd": 9,
   "senur": [
    {
-    "texti": "Mussolini started out as a socialist and a journalist.",
+    "texti": "Did you know that Mussolini once wrote a romance novel? It was called The Cardinal's Mistress.",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/45.webp"
     ]
    },
    {
-    "texti": "Then he founded the fascist party.",
+    "texti": "Back then he was a journalist, and a socialist."
+   },
+   {
+    "texti": "Then he founded the fascist party. They called him Il Duce, the leader.",
     "myndir": [
      "glaerusafn/leidtogar-heimsins-si/28.webp"
-    ]
+    ],
+    "lesid": "Then he founded the fascist party. They called him eel doochey. The leader."
    },
    {
     "texti": "In 1922 his Blackshirts marched on Rome.",
@@ -3253,7 +3398,7 @@
     "myndir": [
      "glaerusafn/kongafolk-a-20-old/66-3.webp"
     ],
-    "lesid": "In 1935 he invaded Ethiopia, the country of Highly Selassie."
+    "lesid": "In 1935 he invaded Ethiopia, the country of Highly Suh-lassie."
    },
    {
     "texti": "Then he teamed up with Hitler. Worst duo in history.",
@@ -3283,7 +3428,7 @@
   "rodd": 8,
   "senur": [
    {
-    "texti": "Hitler was rejected by the art academy in Vienna. Twice.",
+    "texti": "Did you know that Hitler never won a majority in a free election?",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/46.webp"
     ]
@@ -3295,10 +3440,11 @@
     ]
    },
    {
-    "texti": "In 1923 he tried to take power by force, and failed.",
+    "texti": "In 1923 he tried to take power by force, in a beer hall in Munich. In prison he wrote Mein Kampf.",
     "myndir": [
      "glaerusafn/seinni-heimsstyrjoldin/2.webp"
-    ]
+    ],
+    "lesid": "In 1923 he tried to take power by force, in a beer hall in Munich. In prison he wrote Mine Kahmpf."
    },
    {
     "texti": "Then came the Depression. He won votes, and in 1933 he was made chancellor.",
@@ -3358,7 +3504,7 @@
     ]
    },
    {
-    "texti": "In 1946 he said no to politics, and quit. Twelve years later he was back in charge.",
+    "texti": "In 1946 he quit politics. Twelve years later he was back, and founded the Fifth Republic.",
     "nr": 4,
     "myndir": [
      "glaerusafn/heimsatlasinn-5-evropa/22.webp",
@@ -3497,6 +3643,23 @@
     "stimpill": "TRUE"
    },
    {
+    "texti": "The Cultural Revolution was good for artists.",
+    "myndir": [
+     "glaerusafn/leidtogar-asiu/8.webp"
+    ]
+   },
+   {
+    "texti": "",
+    "bid": 2
+   },
+   {
+    "texti": "False. Artists and teachers were attacked, and many were killed.",
+    "stimpill": "FALSE",
+    "myndir": [
+     "glaerusafn/leidtogar-asiu/8.webp"
+    ]
+   },
+   {
     "texti": "What was your score?",
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp"
@@ -3527,7 +3690,7 @@
     "bid": 2
    },
    {
-    "texti": "True. He was forty-three.",
+    "texti": "True. He was forty-three, and the first Catholic president.",
     "stimpill": "TRUE",
     "myndir": [
      "glaerusafn/forsetar-bandarikjanna/21.webp",
@@ -3580,10 +3743,10 @@
     "bid": 2
    },
    {
-    "texti": "False. He promised it, but he was killed in 1963. They landed in 1969.",
+    "texti": "False. He promised it, but he was shot in Dallas in 1963. They landed in 1969.",
     "stimpill": "FALSE",
     "myndir": [
-     "glaerusafn/stjornufraedi-2-konnun-geimsins/15.webp",
+     "glaerusafn/borgir-n-ameriku/14.webp",
      "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
     ]
    },
@@ -3640,7 +3803,7 @@
     ]
    },
    {
-    "texti": "Age 45. He's sentenced to life in prison.",
+    "texti": "Age 45. He's sentenced to life in prison. He'll spend 18 years on Robben Island.",
     "aldur": "45",
     "myndir": [
      "glaerusafn/borgir-afriku/9.webp"
@@ -3710,7 +3873,7 @@
     "bid": 2
    },
    {
-    "texti": "False. More than a year. And they won.",
+    "texti": "False. More than a year. It started when Rosa Parks refused to give up her seat.",
     "stimpill": "FALSE",
     "myndir": [
      "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
@@ -3773,6 +3936,116 @@
     "texti": "He was assassinated in Memphis in 1968. He was thirty-nine.",
     "myndir": [
      "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+    ]
+   }
+  ]
+ },
+ "101-ahrifamestu-skaldsogur-sogunnar/0-en": {
+  "krokur": "Top 10 most influential books",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 7,
+  "titill": "Áhrifamestu bókmenntirnar, topp 10",
+  "senur": [
+   {
+    "texti": "Did you know that the oldest story on this list is about four thousand years old? Top ten most influential books ever.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/2.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/18.webp"
+    ]
+   },
+   {
+    "texti": "Fiction only, no holy books. Ready to disagree?",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/69.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/38.webp"
+    ]
+   },
+   {
+    "texti": "Nineteen Eighty-Four, by George Orwell. Big Brother is watching you. That's from here.",
+    "nr": 10,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/78.webp"
+    ]
+   },
+   {
+    "texti": "The Metamorphosis, by Kafka. A man wakes up as a giant insect. Now we say kafkaesque.",
+    "nr": 9,
+    "lesid": "The Metamorphosis, by Kafka. A man wakes up as a giant insect. Now we say Kafka-esk.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/64.webp"
+    ]
+   },
+   {
+    "texti": "Uncle Tom's Cabin, by Harriet Beecher Stowe. It turned millions of people against slavery.",
+    "nr": 8,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/39.webp"
+    ]
+   },
+   {
+    "texti": "Frankenstein. Mary Shelley started it as a teenager, and basically invented science fiction.",
+    "nr": 7,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/30.webp"
+    ]
+   },
+   {
+    "texti": "Ovid's Metamorphoses. Most Greek myths you know? Artists got them from this book.",
+    "nr": 6,
+    "lesid": "Ovid's Metta-morpho-sees. Most Greek myths you know? Artists got them from this book.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/9.webp"
+    ]
+   },
+   {
+    "texti": "Dante's Divine Comedy. When you picture hell, you picture this. It also shaped the Italian language.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/11.webp"
+    ]
+   },
+   {
+    "texti": "The Epic of Gilgamesh. It had a great flood long before the Bible was written.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/2.webp"
+    ]
+   },
+   {
+    "texti": "Hamlet, by Shakespeare. To be or not to be. And The Lion King is basically Hamlet with lions.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/18.webp"
+    ]
+   },
+   {
+    "texti": "Don Quixote, by Cervantes. A guy reads too many books and fights windmills. Often called the first modern novel.",
+    "nr": 2,
+    "lesid": "Don Key-ho-tay, by Servantes. A guy reads too many books and fights windmills. Often called the first modern novel.",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/20.webp"
+    ]
+   },
+   {
+    "texti": "The Iliad and the Odyssey, by Homer. Western literature starts here.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/2.webp",
+     "glaerusafn/grisk-romversk-godafraedi/35.webp"
+    ]
+   },
+   {
+    "texti": "Honorable mention: Snorri's Edda. Without it, we'd barely know Thor. Iceland mentioned!",
+    "lesid": "Honorable mention: Snorry's Edda. Without it, we'd barely know Thor. Iceland mentioned!",
+    "myndir": [
+     "glaerusafn/islensk-bokmennta-landafraedi/11.webp"
+    ]
+   },
+   {
+    "texti": "So. What did I get wrong?",
+    "myndir": [
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/3.webp"
     ]
    }
   ]
