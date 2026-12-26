@@ -3,7 +3,7 @@
 // KVÓTI: spurning er ekki sótt fyrr en tvö spjöld eru í hana, og aðeins ein í einu.
 import { eg, saekja, hladaYfirlit, hladaStokk, safnid, spurningar, umferd, svara, fjoldiSp, runan, falid, myndaslod, blanda } from "./gogn.js";
 import { litur, grafik, hljod, erHljodlaust, mutatakki, skilabod } from "./leikur.js";
-import { saekjaMynd } from "./myndir.js";
+import { saekjaMynd, saekjaBrot, brotaslod, erBrot, kyrrmynd } from "./myndir.js";
 import { geislar } from "./teikningar.js";
 import { MARK } from "./runa.js";
 import { takturA, takturAf, vekjaTakt } from "./taktur.js"; import { studio } from "./hladvarp.js";
@@ -64,7 +64,7 @@ async function naesta() {
 // Alltaf tvö spjöld tilbúin fyrir neðan
 async function fylla() {
   if (flokkur === "geymt" || bidur) return bidur; const min = lota;
-  bidur = (async () => { while (min === lota && spjold.length < her + 3) { const x = await naesta(); if (min !== lota) return; if (!x) break; spjold.push(x); if (x.senur) [...new Set(x.senur.flatMap((s) => s.myndir || []))].slice(0, 12).forEach((m) => saekjaMynd(m)); else if (x.g?.image) saekjaMynd(x.g.image); if (x.q) saekjaMynd(x.q.mynd || x.q.myndEftir); baeta(x, spjold.length - 1); } })();
+  bidur = (async () => { while (min === lota && spjold.length < her + 3) { const x = await naesta(); if (min !== lota) return; if (!x) break; spjold.push(x); if (x.senur) [...new Set(x.senur.flatMap((s) => s.myndir || []))].slice(0, 12).forEach((m) => { saekjaMynd(kyrrmynd(m)); if (erBrot(m)) saekjaBrot(m); }); else if (x.g?.image) saekjaMynd(x.g.image); if (x.q) saekjaMynd(x.q.mynd || x.q.myndEftir); baeta(x, spjold.length - 1); } })();
   try { await bidur; rot?.querySelector(".skvilla")?.remove(); } catch (e) { console.error(e); if (min === lota) villa(); } finally { if (min === lota) bidur = null; }
 }
 function villa() { const f = rot?.querySelector(".skflaedi"); if (!f) return; f.querySelector(".skvilla")?.remove(); f.insertAdjacentHTML("beforeend", '<section class="skspj skvilla" style="--c:#4a5560"><div class="skmidja"><h2>Náði ekki í meira</h2><p>Athugaðu netið og reyndu aftur.</p><button class="takki" data-sk="reyna">Reyna aftur</button></div></section>'); }
@@ -110,7 +110,11 @@ async function lesaSenu(x) {
   } catch (v) { if (v.name === "NotAllowedError") { bannad = true; return null; } if (v.name !== "AbortError") { lyst = ""; return false; } return null; }
 }
 const spjaldid = () => rot?.isConnected && rot.querySelector(`[data-nr="${virkt}"]`);
-function stodva() { clearTimeout(timi); timi = 0; spilari.pause(); takturAf(); if (spjaldid()) spjaldid().classList.add("stopp"); }
+const rolegar = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Hljóðlaust myndbrot sem spilast í hring. Kyrrmyndin sést á meðan það hleðst, og áfram ef síminn vill ekki spila það.
+function myndbrot(s) { const v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.preload = "auto"; v.poster = myndaslod(kyrrmynd(s)); v.disablePictureInPicture = true; v.setAttribute("aria-hidden", "true"); return v; }
+const brotin = (e, spila) => e?.querySelectorAll(".skein video").forEach((v) => (spila && !rolegar() ? v.play().catch(() => {}) : v.pause()));
+function stodva() { clearTimeout(timi); timi = 0; spilari.pause(); takturAf(); if (spjaldid()) { spjaldid().classList.add("stopp"); brotin(spjaldid(), false); } }
 function virkja(nr) {
   if (nr === virkt) return; stodva(); virkt = nr; stopp = false; const x = spjold[nr], e = spjaldid(); if (!x || !e) return;
   if (x.senur) { if (x.buid) { x.sena = 0; x.buid = false; } spilaSenu(); }
@@ -133,20 +137,21 @@ function yfirlag(e, x, s) {
   if (s.bid) { y.classList.add("bid"); y.innerHTML = `<b>Lock it in</b><span class="skteljari">${s.bid}</span>`; }
   else if (s.nr) { y.classList.add(x.format === "gettu" ? "visbending" : "numer"); y.innerHTML = x.format === "gettu" ? `<b>Clue ${s.nr}</b>` : `<b>${s.nr}</b>`; }
   // Taflan fyllist jafnóðum: hvert atriði fær sinn staf, frá S niður í F
-  if (x.format === "tier" && x.sena) { const l = x.senur.slice(0, x.sena + 1).filter((q) => q.tier); y.classList.add("tier"); y.innerHTML = `<span class="sktafla">${[..."SABCF"].map((k) => `<span class="${s.tier === k ? "nu" : ""}"><b>${k}</b>${l.filter((q) => q.tier === k).map((q) => `<img src="${h(myndaslod(q.tierMynd))}" alt="" ${q === s ? 'class="ny"' : ""}>`).join("")}</span>`).join("")}</span>${s.tier ? `<span class="skdomur t${s.tier}">${s.tier}</span>` : ""}`; }
+  if (x.format === "tier" && x.sena) { const l = x.senur.slice(0, x.sena + 1).filter((q) => q.tier); y.classList.add("tier"); y.innerHTML = `<span class="sktafla">${[..."SABCF"].map((k) => `<span class="${s.tier === k ? "nu" : ""}"><b>${k}</b>${l.filter((q) => q.tier === k).map((q) => `<img src="${h(myndaslod(kyrrmynd(q.tierMynd)))}" alt="" ${q === s ? 'class="ny"' : ""}>`).join("")}</span>`).join("")}</span>${s.tier ? `<span class="skdomur t${s.tier}">${s.tier}</span>` : ""}`; }
   if (x.format === "aldur") { const q = x.senur.slice(0, x.sena + 1).findLast((z) => z.aldur !== undefined); if (q) { y.classList.add("aldur"); if (s.aldur !== undefined) y.classList.add("nytt"); y.innerHTML = `<small>AGE</small><b>${h(q.aldur)}</b>`; } }
   if (x.format === "gettu") { const komid = x.senur.slice(0, x.sena + 1).some((q) => q.svar); nafn.textContent = komid ? x.titill : "???"; if (!komid && !s.nr && !s.bid) { y.classList.add("spurn"); y.innerHTML = "<b>?</b>"; } }
 }
 function spilaSenu(afram_ = false) {
   clearTimeout(timi); const x = spjold[virkt], e = spjaldid(); if (!x?.senur || !e || stopp || document.hidden || leitopin()) return; x.sena ??= 0; const s = x.senur[x.sena], ms = timi_(x, x.sena); x.buid = false;
-  e.classList.remove("stopp"); e.querySelector(".sklok").hidden = true; e.style.setProperty("--ms", ms + "ms");
+  e.classList.remove("stopp"); brotin(e, true); e.querySelector(".sklok").hidden = true; e.style.setProperty("--ms", ms + "ms");
   const m = e.querySelector(".skmyndir"), n = s.myndir?.length || 0; let mynd = -1; if (s.myndir && !n) m.innerHTML = ""; // engin „myndir“: sú síðasta stendur áfram
   // Nokkrar myndir við hverja línu.
   // Sama mynd og síðast: hún rennur bara áfram, ekkert stökk. eftir_ er tíminn sem næstu senur nota af síðustu myndinni.
   const eftir_ = () => { let a = 0; for (let i = x.sena + 1; i < x.senur.length; i++) { const l = x.senur[i].myndir; if (l && l[0] !== s.myndir[n - 1]) break; a += timi_(x, i) / (l?.length || 1); if (l?.length > 1) break; } return a; };
   const synaMynd = (k) => {
-    if (k === mynd || !n) return; mynd = k; if (m.lastElementChild?.dataset.m === s.myndir[k]) return; const slod = myndaslod(s.myndir[k]), b = document.createElement("span"), i = new Image(), nr = x.sena * 2 + k; b.className = `skein ${nr % 2 ? "h" : "v"}`; b.dataset.m = s.myndir[k]; b.style.setProperty("--l", ms / n + (k === n - 1 ? eftir_() : 0) + 400 + "ms"); i.alt = ""; i.src = slod;
+    if (k === mynd || !n) return; mynd = k; if (m.lastElementChild?.dataset.m === s.myndir[k]) return; const mynd_ = s.myndir[k], bro = erBrot(mynd_), slod = bro ? brotaslod(mynd_) : myndaslod(mynd_), b = document.createElement("span"), i = bro ? myndbrot(mynd_) : new Image(), nr = x.sena * 2 + k; b.className = `skein ${nr % 2 ? "h" : "v"}`; b.dataset.m = s.myndir[k]; b.style.setProperty("--l", ms / n + (k === n - 1 ? eftir_() : 0) + 400 + "ms"); if (!bro) i.alt = ""; i.src = slod;
     // Myndin fyllir skjáinn. midjur segir hvað á að sjást af breiðri mynd, og hún rennur rétt til hliðar við það.
+    if (bro) { b.classList.add("brot"); b.append(i); m.append(b); if (!rolegar()) i.play().catch(() => {}); while (m.childElementCount > 2) m.firstChild.remove(); return; }
     const laga = () => { const midja = midjur[s.myndir[k]] ?? 50; if (midja < 0) return b.classList.add("teygd"); const hluti = Math.min(1, m.clientWidth / m.clientHeight / (i.naturalWidth / i.naturalHeight)), p = hluti > 0.98 ? 50 : Math.max(0, Math.min(100, ((midja / 100 - hluti / 2) / (1 - hluti)) * 100)), d = nr % 2 ? 7 : -7; b.style.setProperty("--a", Math.max(0, Math.min(100, p - d)) + "%"); b.style.setProperty("--b", Math.max(0, Math.min(100, p + d)) + "%"); }; i.complete && i.naturalWidth ? laga() : (i.onload = laga);
     b.append(i); m.append(b); while (m.childElementCount > 2) m.firstChild.remove();
   }; synaMynd(0);
@@ -197,7 +202,7 @@ const fletta = (d) => { const f = rot.querySelector(".skflaedi"); f.scrollTo({ t
 
 /* ---------- Leitin ---------- */
 let leitrod = [], leitnafn = "", leitfjoldi = 0, leitord = "", valin = [], skra = null, fannst = [];
-const saekjaSkra = async () => (skra ??= await Promise.all(Object.entries(handrit).map(async ([k, m]) => { const [slug, i] = kljufa(k), g = (await hladaStokk(slug)).slides[i]; return { k, nafn: m.titill || g?.title || "", leit: `${m.leit || ""} ${m.krokur}`, efni: [...(m.efni || []), SNID[m.format || "saga"]], format: m.format, krokur: m.krokur, mynd: m.mynd || (!m.titill && g?.image) || m.senur.find((s) => s.myndir?.length)?.myndir[0], texti: m.senur.map((s) => s.texti).join(" ") }; })));
+const saekjaSkra = async () => (skra ??= await Promise.all(Object.entries(handrit).map(async ([k, m]) => { const [slug, i] = kljufa(k), g = (await hladaStokk(slug)).slides[i]; return { k, nafn: m.titill || g?.title || "", leit: `${m.leit || ""} ${m.krokur}`, efni: [...(m.efni || []), SNID[m.format || "saga"]], format: m.format, krokur: m.krokur, mynd: m.mynd || (!m.titill && g?.image) || kyrrmynd(m.senur.flatMap((s) => s.myndir || []).find((y) => !erBrot(y)) || m.senur.find((s) => s.myndir?.length)?.myndir[0]), texti: m.senur.map((s) => s.texti).join(" ") }; })));
 const leitopin = () => rot?.querySelector(".skleit")?.hidden === false;
 async function opnaLeit() {
   const p = rot.querySelector(".skleit"); if (!p.hidden) return; stodva(); stopp = true; p.hidden = false; rot.querySelector(".skflaedi").inert = true;

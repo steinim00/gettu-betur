@@ -4,7 +4,7 @@
 import json, os, sys, numpy as np, cv2
 ROT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../"); FAST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "midja-handvirkt.json")))["fast"]
 and_ = [cv2.CascadeClassifier(cv2.data.haarcascades + f) for f in ("haarcascade_frontalface_alt2.xml", "haarcascade_profileface.xml")]; ut = {}
-for m in sorted({x for v in json.load(open(ROT + "data/skrun-handrit.json")).values() for s in v["senur"] for x in s.get("myndir", [])}):
+for m in sorted({x for v in json.load(open(ROT + "data/skrun-handrit.json")).values() for s in v["senur"] for x in s.get("myndir", []) if not x.endswith(".mp4")}):
     i = cv2.imread(ROT + m); h, w = i.shape[:2]
     if w / h <= 0.75: continue
     if m in FAST: ut[m] = FAST[m]; continue

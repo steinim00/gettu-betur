@@ -18,3 +18,9 @@ test("myndirnar skiptast með textanum og engin sena lengri en þrjár sekúndur
   assert.deepEqual(myndaskipti([], 1), [0]); assert.deepEqual(myndaskipti([], 2), [0, 0.5]);
   const b = [0, 0.3, 0.55, 0.8].map((fra) => ({ ord: [{ fra }] })); assert.deepEqual(myndaskipti(b, 2), [0, 0.55]); const l = myndaskipti(b, 3); assert.equal(l.length, 3); assert.ok(l[0] < l[1] && l[1] < l[2]);
 });
+
+test("hvert myndbrot er til, á sér kyrrmynd og heimild, og er lítið", async () => {
+  const lesa = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8")), h = lesa("skrun-handrit.json"), heim = lesa("skrun-brot.json"), { statSync } = await import("node:fs");
+  const brot = new Set(Object.values(h).flatMap((m) => m.senur.flatMap((s) => s.myndir || [])).filter((m) => m.endsWith(".mp4"))); assert.ok(brot.size > 20);
+  for (const b of brot) { const u = (f) => new URL("../" + f, import.meta.url); assert.ok(statSync(u(b)).size < 800000, b); assert.ok(existsSync(u(b.replace("mp4", "webp"))), b); assert.match(heim[b][1], /^https:\/\/archive\.org\/details\//, b); }
+});

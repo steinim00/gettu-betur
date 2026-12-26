@@ -14,7 +14,8 @@ for s in stokkar:
     myndir |= {x["image"] for x in g["slides"] if x.get("image")}
 myndir |= {m for v in handrit.values() for q in v["senur"] for m in q.get("myndir", []) + ([q["vidhengi"]] if q.get("vidhengi") else [])}
 skrar |= {"data/glaerusafn/index.json": {"stokkar": [{k: s[k] for k in ("slug", "titill", "flokkur", "fjoldi", "mynd") if k in s} for s in stokkar]}, "data/skrun-handrit.json": handrit, "data/skrun-hljod.json": lesa("data/skrun-hljod.json"), "data/skrun-myndir.json": lesa("data/skrun-myndir.json"), "data/biolisti.json": {}, "hver-er.html": ""}
-for m in sorted(myndir):
+brot = {m for m in myndir if m.endswith(".mp4")}; myndir |= {m[:-3] + "webp" for m in brot}; os.makedirs(UT + "myndbrot", exist_ok=True); [shutil.copy(ROT + m, UT + m) for m in brot]
+for m in sorted(myndir - brot):
     os.makedirs(os.path.dirname(UT + m), exist_ok=True); i = Image.open(ROT + m).convert("RGB"); i.thumbnail((900, 900)); i.save(UT + m, "WEBP", quality=76)
 os.makedirs(UT + "hljod"); [shutil.copy(f"{ROT}hljod/{k.replace('/', '-')}.mp3", UT + "hljod/") for k in handrit]
 shutil.copy(ROT + "vefur/demo.css", UT + "demo.css"); shutil.copy(ROT + "vefur/ikon/merki.svg", UT + "merki.svg")
@@ -49,4 +50,4 @@ h = re.sub(r"<script>\n// Beinagrindin.*?</script>", lambda _: UMGJORD, h, count
 h = h.replace("<title>Gettu betur</title>", '<title>Skrun</title>\n<meta name="robots" content="noindex">\n<link rel="icon" type="image/svg+xml" href="merki.svg">\n<link rel="apple-touch-icon" href="ikon-180.png">\n<link rel="manifest" href="manifest.webmanifest">').replace("vefur/ikon/merki.svg", "merki.svg")
 utg = lambda f: f"{f}?v={hashlib.md5(open(UT + f, 'rb').read()).hexdigest()[:8]}"
 h = h.replace("vefur/demo.css", utg("demo.css")).replace('<script type="module" src="vefur/leikur.js">', f'<script src="{utg("pakki.js")}"></script>\n<script type="module" src="{utg("app.js")}">'); assert "pakki.js?" in h and "vefur/" not in h, re.findall(r".*vefur/.*", h)
-open(UT + "index.html", "w").write(h); print(len(handrit), "myndbönd,", len(myndir), "myndir")
+open(UT + "index.html", "w").write(h); print(len(handrit), "myndbönd,", len(myndir) - 2 * len(brot), "myndir,", len(brot), "myndbrot")
