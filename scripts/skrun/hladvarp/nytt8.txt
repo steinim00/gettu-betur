@@ -1,0 +1,515 @@
+## v1/3 | saga | Arkímedes í baði | The most famous bath in history | 9 | Vísindi,Fornöld | arkímedes evreka sýrakúsa hieron kóróna gull bað | 
+v1/3+#1203: Did you know that the most famous bath in history is probably fake?
+v1/3: The story goes like this. The king of Syracuse gets a new crown. It's supposed to be pure gold. But he thinks that the goldsmith cheated, and mixed in some silver.
+v1/3: So he asks Archimedes: can you find out? Without breaking the crown?
+v1/3+#493: He thinks about it for days. Then he gets into the bath. And the water runs over the side. And he gets it. The water that comes out takes up as much space as his body.
+#703+v1/3: Gold is heavier than silver. So a crown with silver in it has to be bigger. And push out more water.
+v1/3+#1203: And he's so happy that he jumps out of the bath, and runs down the street. Naked. Screaming: Eureka! I found it!
+v1/3: But the first one who wrote it down was a Roman. Two hundred years later. And the difference in the water would have been so tiny that you could hardly see it.
+v1/3+#496: What's true: he discovered why ships float. He got really close to pi. And he built giant machines that threw rocks at Roman ships.
+v1/3+hg/8: When the Romans took the city, the general said: don't touch Archimedes. And a soldier found him, drawing circles in the sand.
+v1/3: They say that his last words were: don't disturb my circles.
+#496+v1/3: The soldier did. Worst decision ever.
+## v1/8 | saga | Magdeborgarkúlurnar | 16 horses vs. nothing | 6 | Vísindi,1500–1800 | magdeborgar hálfkúlur otto von guericke lofttæmi loftþrýstingur hestar | 
+v1/8+#250: Did you know that a mayor once made sixteen horses fight against nothing? And nothing won.
+#250+v1/8: Otto von {Guericke|Gair-i-keh} was the mayor of Magdeburg, in Germany. And he had a hobby. He wanted to know if you can make a space with nothing in it. No air. At all.
+v1/8+v1/2: For two thousand years, people had said that it's impossible. Aristotle said: nature hates a vacuum.
+v1/8: So he invented a pump that sucks out air. First he tried it on a wooden barrel. The barrel whistled. Then he tried a copper ball. The copper ball got crushed. Bang.
+#988+v1/8: So he made two strong halves of a ball. Half a meter wide. He put them together. No glue. No screws. Just some grease. And he sucked out the air.
+#985+#988: And then the horses. Eight on this side. Eight on that side. They pull. And pull. And nothing happens.
+v1/8: Then he opens a little valve. The air goes in. And the halves just fall apart. By themselves.
+v1/8+#988: So what held them together? You did. Well, the air. There are kilometers of air on top of you, all the time. And it pushes on everything. With the weight of about ten tons per square meter.
+v1/8: You don't feel it, because you're pushing back.
+#250+v1/8: People loved the show. He did it for the emperor's friends. In front of crowds.
+v1/8: Science fact. With horses. We should bring that back.
+## v1/13 | saga | Hraði ljóssins | He caught the light being late | 10 | Vísindi,Geimurinn,1500–1800 | ole rømer hraði ljóss júpíter íó cassini danmörk | 
+v1/13+?Júpíter: Did you know that a Danish guy measured the speed of light in 1676? With a moon.
+v1/13+v4/7: Back then, most people thought that light has no speed. It's just there. Galileo had tried to measure it. With two lanterns, on two hills. It didn't work. Obviously.
+?Júpíter+v1/13: Ole {Rømer|Rermer} was working in Paris. His job was to look at one of Jupiter's moons. {Io|Eye-oh}. It goes around the planet every forty-two and a half hours. Like a clock.
+v1/13+?Júpíter: But the clock was wrong. When the earth was moving away from Jupiter, the moon was late. When we were moving closer, it was early.
+v1/13: And his boss said: weird. And {Rømer|Rermer} said: no. The moon is on time. It's the light that's late. It just has a longer way to go.
+v4/9+v1/13: So in 1676, he told everybody: on November 9th, the moon will be ten minutes late. And it was.
+v1/13: He thought that light needs eleven minutes from the sun to here. It's really eight minutes and twenty seconds. But come on. He had a telescope and a clock.
+v1/13+v4/9: And his boss, Cassini? He never accepted it. It took fifty years before everybody agreed. {Rømer|Rermer} was already dead.
+?Kaupmanna-höfn+v1/13: He went home, and became the chief of police in Copenhagen. Yes, really. He fixed the street lights.
+v1/13: So the man who measured light... also turned it on.
+## v1/14 | spjall | Celsíus og Fahrenheit | Two guys, one thermometer | 8 | Vísindi,1500–1800 | celsius fahrenheit hitamælir kvarði suðumark frostmark | Fahrenheit | 6 | 10
+G [1724] v1/15: Hey. I need to talk to you about your thermometer.
+F v1/14: What about it? It's the best one in the world.
+G: Water freezes at thirty-two?
+F: Yes.
+G: And boils at two hundred and twelve.
+F: Yes.
+G: WHY?
+F v1/14: Zero is ice, water and salt. The coldest thing that I could make.
+G: Okay.
+F: And ninety-six is a healthy person. Under the arm.
+G: Ninety-six?
+F: It's a nice number. You can divide it by two, a lot.
+G [1742] v1/15: I made a new one. A hundred degrees between freezing and boiling.
+F: Boring.
+G: Zero is when water boils.
+F: ...
+F: You mean when it freezes.
+G: No. Boils. A hundred is ice.
+F: So when it gets hotter, the number goes DOWN?
+G: ...
+G [1744]: I died. And they turned it around.
+F: Thank God.
+G [Today] #1139: Almost the whole world uses mine now.
+F ?New York: America still uses mine.
+G: Of course they do.
+## v1/16 | saga | Franklin og flugdrekinn | He flew a kite in a storm. Don't. | 5 | Vísindi,Uppfinningar,1500–1800 | benjamin franklin flugdreki elding eldingavari philadelphia | 
+v1/16+u/24: Did you know that Benjamin Franklin did NOT discover electricity? But he did something way more dangerous.
+v1/16+?Philadelphia: People already knew about electricity. They used it for party tricks. You could get a shock, or make somebody's hair stand up. Franklin once tried to cook a turkey with it. And knocked himself out.
+v1/16: But he had a crazy idea. What if lightning is the same thing? Just... bigger?
+v1/16: June 1752. Philadelphia. There's a storm coming. He and his son go out with a kite. Made of silk. With a wire on top. And a key on the string.
+v1/16: He stood inside a shed, and held on to a dry silk ribbon. He wasn't waiting for lightning to hit the kite. That would have killed him. He just wanted the electricity that's in the cloud.
+u/24+v1/16: And then he sees the little hairs on the string stand up. He puts his finger close to the key. And: zap. A spark.
+v1/16+?Pétursborg: A year later, a professor in Russia tried something like it. The lightning hit him in the head. He died.
+u/24: So Franklin invented the lightning rod. A piece of metal on the roof, with a wire down to the ground. And he didn't take any money for it.
+v1/16+u/24: Some priests hated it. They thought that lightning was God's punishment. But churches kept burning down. And the ones with a rod didn't.
+#339+v1/16: He also did glasses for near and far, a musical instrument, and helped to start a country. He's on the hundred-dollar bill.
+v1/16: And please. Don't try the kite.
+## v1/18 | gettu | Henry Cavendish | Guess the scientist who weighed the world | 9 | Vísindi,1500–1800 | henry cavendish vetni þyngd jarðar feiminn vísindamaður england | 
+-: Guess who. Five clues. This guy is all of us.
+c -: I was one of the richest men in England. I wore the same old purple suit, and a hat from my grandfather's time.
+c -: I was so shy that I couldn't talk to strangers. If you came up to me at a party, I ran away. With a little scream.
+c -: I was scared of women. I told my housekeeper what I wanted for dinner with notes, on the table. I even built an extra staircase, so I wouldn't meet her.
+c -: I discovered hydrogen. I called it inflammable air.
+c -: And in 1798, I sat outside a dark room, with a telescope, and looked at two lead balls moving. By almost nothing. And from that, I figured out how much the earth weighs.
+! v1/18: Henry Cavendish.
+v1/18+%jordin: He was off by about one percent. In a shed. In his garden.
+v1/18: And he discovered lots of other things, too. But he never told anybody. He just wrote them down. People found them a hundred years later.
+v1/29+v1/18: Other people had discovered them again in the meantime. And got famous.
+v1/18+?Cambridge: The best physics lab in Cambridge has his name. He would have hated the attention.
+## v1/20 | saga | Lavoisier | The father of chemistry lost his head | 9 | Vísindi,1500–1800 | antoine lavoisier súrefni efnafræði marie-anne paulze fallöxi franska byltingin | 
+v1/20+u/28: Did you know that the man who gave oxygen its name died because he had the wrong job?
+v1/20+#500: Antoine Lavoisier. Paris. He weighed everything. Before and after. And he found out that nothing disappears. When something burns, it doesn't go away. It just turns into something else.
+v1/20: Before him, people thought that things burn because they have a magic fire stuff inside. He said: no. They take something from the air. And he called it oxygen.
+#500+v1/20: And his wife, Marie-Anne, was a huge part of it. She translated the English books, drew all of the machines, and wrote down the experiments. She was thirteen when they got married. Yeah. I know.
+#343+v1/20: But experiments are expensive. So he had a day job. He was a tax collector. And everybody hated the tax collectors.
+a1/10+v1/20: Then came the revolution.
+v1/20: He had also once told a journalist that his science was bad. That journalist was {Marat|Mah-rah}. And now Marat was one of the angriest voices in Paris.
+u/28+#32: May 8th, 1794. He was fifty. The trial, the sentence and the guillotine. All on the same day.
+v1/20: A friend said: it took them only a moment to cut off that head. And a hundred years may not be enough to make another one like it.
+#500+v1/20: A year and a half later, his wife got his things back. With a note that said: to the widow of Lavoisier, who was falsely convicted.
+v1/20: So. Oops.
+## v1/23 | saga | Froskar og rafhlöður | Two scientists, one dead frog | 6 | Vísindi,Uppfinningar,1500–1800 | volta galvani froskur rafhlaða frankenstein bologna | 
+u/23+?Froskdýr.1: Did you know that we have batteries because two Italians fought over a dead frog?
+#554+?Froskdýr.1: Bologna, around 1780. Luigi Galvani is cutting up frogs. And one of the legs... kicks. The frog is very dead.
+?Froskdýr.1+v1/23: He finds out that if you touch it with two different metals, it moves. So he says: I've found it! There's electricity inside of animals! It's the power of life!
+v1/23: And Alessandro Volta says: amazing! And then he thinks about it. And says: no. It's not the frog. It's the metals. The frog is just wet.
+v1/23+?Froskdýr.1: They fight about it for years. All of Europe picks a side. Team Frog, or Team Metal.
+u/23+v1/23: So Volta wants to prove it. Without a frog. He takes discs of zinc and copper, with wet cardboard in between. And stacks them up. And there's a current.
+u/23: The year was 1800. It was the first battery in the world. All because he wanted to be right.
+hg/30+v1/23: He showed it to Napoleon. Napoleon loved it so much that he made him a count.
+#1059+u/23: And the volt is named after him.
+?Froskdýr.1+v1/23: But Galvani was a little bit right, too. There IS electricity in your body. It's how your brain talks to your legs.
+v1/23: And his nephew went around Europe, and did it with dead criminals. In public. They opened their eyes. A teenager called Mary Shelley knew about these experiments. And wrote Frankenstein.
+## v1/26 | saga | Hláturgas | The party drug that changed surgery | 5 | Vísindi,19. öld | humphry davy hláturgas nituroxíð deyfing tannlæknir horace wells | 
+v1/26: Did you know that laughing gas was a party drug for forty years, before anybody thought of using it at the dentist?
+v1/26+?Bristol: 1799. Humphry Davy is twenty. He works at a place where they try to cure people with gas. And he's the one who has to test it. On himself.
+v1/26: He breathes it in from a silk bag. And he starts to laugh. And dance around the lab. So he does it again. And again. For months. Sometimes three or four times a day.
+v1/26: He invited his friends. Poets. One of them said that the air in heaven must be made of this.
+v1/26+#177: And then he wrote something really important. He had a bad tooth. And noticed that the gas made the pain go away. He wrote: it could probably be used in surgery.
+v1/26: And then nobody did anything. For more than forty years. People were getting operated on. Awake. And the answer was at every party.
+v1/26+#177: 1844. America. A dentist called Horace Wells is at a laughing gas show. He sees a man hurt his leg, badly, and not feel a thing. The next day, he has his own tooth pulled out. With gas. It works!
+v1/26+?Boston: So he shows it to doctors in Boston. And something goes wrong. The patient screams. They laugh him out of the room.
+#177+v1/26: The patient said later that it hadn't really hurt that much.
+v1/26: Today, it's in hospitals all over the world. And Davy? He went on to discover a bunch of elements. Sober. Mostly.
+## v1/29 | aldur | Michael Faraday | From bookbinder to genius | 7 | Vísindi,Uppfinningar,19. öld | michael faraday rafmagn segulsvið davy bókbindari jólafyrirlestrar | 
+13 v1/29+?London: He's poor. He gets one loaf of bread a week. He hardly went to school. He starts to work for a man who makes books.
+14 #1465+v1/29: He's supposed to put the books together. But he reads them, too. One of them is about electricity.
+20 v1/26+v1/29: Somebody gives him tickets to hear Humphry Davy talk. He writes everything down. Three hundred pages. Makes it into a book. And sends it to Davy.
+21 v1/29+v1/26: Davy hurts his eyes in an explosion. And fires his assistant for fighting. So he needs somebody new. Guess who.
+22 v1/29+?París: He goes on a trip around Europe with Davy. And Davy's wife treats him like a servant. He has to eat in the kitchen.
+29 v1/29: He makes a wire spin around a magnet. With electricity. The first electric motor.
+34 v1/29+?London: He starts science shows for kids. At Christmas. They still do it every year.
+39 v1/29+u/23: He moves a magnet through a ring of wire. And there's power. That's a generator. That's how almost all of the electricity in your house is made.
+56 v1/29: They want to make him the president of the Royal Society. He says no. They want to make him a sir. He says: I must remain plain Michael Faraday to the last.
+62 v1/29+st/24: The government asks him to make poison gas for a war. He says no.
+75 v1/29+v1/45: He dies. And Einstein had a picture of him on his wall. He couldn't do much math. He just saw it.
+## v1/35 | saga | Lotukerfið | He left holes. On purpose. | 10 | Vísindi,19. öld | mendeleev lotukerfið frumefni gallín germaníum rússland | 
+v1/35: Did you know that the periodic table is famous, because of what WASN'T on it?
+v1/35+?Pétursborg: 1869. Saint Petersburg. Dmitri {Mendeleev|Mende-lay-ev} is writing a chemistry book. And there are sixty-three known elements. And they're a mess.
+v1/35: The story goes that he wrote them down on cards, and played with them for days. Like solitaire. And then he fell asleep. And saw the whole thing in a dream. Some historians don't believe it. But it's a good story.
+v1/35: He puts them in order, by weight. And sees that they start to repeat. Every few steps, there's one that acts like the one before.
+v1/35: But some of them don't fit. So he does something that nobody else dared to do. He leaves holes. And says: those haven't been found yet.
+v1/35: And he describes them. How heavy. What color. When they melt. For elements that nobody has ever seen.
+v1/35: People thought that he was crazy. Then in 1875, a Frenchman found gallium. In one of the holes. And {Mendeleev|Mende-lay-ev} wrote to him: your numbers are wrong. Measure again.
+v1/35: He measured again. And {Mendeleev|Mende-lay-ev} was right. About an element that he had never seen.
+v1/35+?Pétursborg: He never got the Nobel Prize. He was close in 1906. Then somebody who didn't like him talked them out of it. He died the next year.
+v1/35: But element number a hundred and one is called mendelevium.
+v1/35: He cut his hair once a year, by the way. You can tell.
+## v1/49 | spjall | Köttur Schrödingers | The most famous cat in physics | 10 | Vísindi,20. öld | schrödinger köttur skammtafræði einstein | The Cat | 6 | 1
+G [1935] v1/49: Hey, kitty. I have an idea.
+F #190: I don't like your voice.
+G: You go into a box.
+F: I love boxes.
+G: There's also a tiny bit of something radioactive.
+F: I don't love that.
+G: If one atom falls apart, a hammer breaks a bottle of poison.
+F: WHAT
+G: If it doesn't, nothing happens. Fifty-fifty. One hour.
+F #190: I'm calling my lawyer.
+G: Relax. It's a thought experiment. Nobody's doing it.
+F: So what's the point?
+G v1/50: Some of my friends say that an atom is both. Broken and not broken. Until somebody looks.
+F: Okay...
+G: So that means that you're both, too. Dead AND alive.
+F: That's stupid.
+G: YES! Thank you! That's what I'm trying to say!
+F: Wait. You were making FUN of it?
+G v1/45: Yes! Einstein loved it.
+F [Today] #190: Everybody thinks that you meant it.
+G: I know. There are T-shirts.
+F: So am I dead?
+G: Open the box and see.
+F: I'm a cat. I've been sleeping. For the whole time.
+## ko/2 | saga | Lise Meitner | They split the atom. Only he got the prize. | 3 | Vísindi,Konur,20. öld | lise meitner otto hahn kjarnaklofnun nóbelsverðlaun berlín svíþjóð | 
+ko/2+v1/56: Did you know that a woman figured out how to split the atom, on a walk in the snow? At Christmas?
+ko/2+?Vín: Lise Meitner was from Vienna. In 1907 she came to Berlin, and started to work with Otto Hahn. She wasn't allowed to be in the lab with the men. So she had to work in the basement. An old wood shop.
+v1/56+ko/2: They worked together for thirty years. She became a professor. Einstein called her: the German Marie Curie.
+?Berlín+ko/2: Then came the Nazis. Her family was Jewish. In July 1938, she had to run. With a small suitcase, ten marks in her purse, and a diamond ring from Hahn. In case she had to bribe the guards.
+ko/2+?Stokkhólmur: She got to Sweden. And in December, she got a letter from Hahn. We shot at uranium. And we got barium. That makes no sense. Do you have an idea?
+ko/2: So she went for a walk in the snow, with her nephew. He was on skis. She wasn't. They sat down on a tree trunk. And did the math on a piece of paper.
+ko/2+v1/45: And they saw it. The atom doesn't just lose a piece. It breaks in two. And the energy? She used Einstein's formula. E equals m c squared. It fit perfectly.
+u/85+ko/2: They wanted her to work on the bomb. She said: I will have nothing to do with a bomb!
+v1/56+ko/2: And in 1945, they announced the Nobel Prize for it. To Otto Hahn. Alone.
+ko/2: She was nominated forty-eight times. And never got it.
+ko/2+v1/35: But element number a hundred and nine is called meitnerium. There's no hahnium.
+## v2/5 | saga | John Harrison og klukkan | A carpenter vs. the ocean | 10 | Vísindi,Uppfinningar,1500–1800 | john harrison lengdargráða klukka h4 greenwich sjóferðir cook | 
+v2/5+u/11: Did you know that a carpenter solved a problem that Newton thought was almost impossible? With a watch.
+#46+v2/5: Ships had a huge problem. They didn't know where they were. North and south? Easy. Look at the sun. But east and west? No idea. So they just crashed into things.
+#1032+v2/5: In 1707, four British warships hit the rocks, on the way home. Around fifteen hundred men or more died. So the government offered a prize. Twenty thousand pounds. That's millions today.
+u/11+v2/5: The answer is a clock. If you know what time it is at home, and what time it is here, you know how far you've gone. But no clock worked on a ship. They shake. They freeze. They get wet.
+v2/5: John Harrison was a carpenter from a small village. He taught himself how to make clocks. His first try weighed over thirty kilos. It was pretty good. He wasn't happy.
+v2/5+u/11: He worked on number three for almost twenty years. And then he thought: wait. It has to be small. A big watch. He finished it when he was sixty-six.
+#1030+v2/5: They sent it to Jamaica. Eighty-one days at sea. It lost five seconds.
+v2/5+v4/11: So he gets the money, right? No. The experts wanted to use the moon and the stars. Not some watch. From some carpenter. They said that it was luck.
+v2/5+k3/9: So he went to the king. And King George tested one himself. And said: by God, Harrison, I will see you righted!
+v2/5: He got his money. He was eighty. He had been working on it for more than forty years.
+lk/17+v2/5: Captain Cook took a copy with him around the world. He called it: our trusty friend, the watch.
+## v2/8 | listi | Orð úr vísindum | Words that are secretly people | 8 | Vísindi,Uppfinningar | hestafl watt volt james watt orð nöfn mælieiningar | 
+v2/8+#985: Did you know that horsepower was made up to sell a machine? Top five science words with a secret.
+5 v2/8+#985: Horsepower. James Watt had a better steam engine. But his customers used horses. So he measured how much a horse can do, and told them: my machine is as good as ten horses. He may have been a bit generous to the horse.
+4 v1/14+v1/15: Fahrenheit and Celsius. Two people. Both of them made thermometers. They were both dead before they turned fifty-one.
+3 v1/23: Volt, watt, amp, ohm. All of them are last names. An Italian, a Scot, a Frenchman, and a German. Your phone charger is basically a football team.
+2 v1/5: Algorithm. That's a person, too. {Al-Khwarizmi|Al Kwa-riz-mee}. A Persian who wrote math books twelve hundred years ago. In Latin his name became Algoritmi. And one of his books gave us the word algebra.
+1 u/4: Gas. A man from Belgium made up the word, around 1650. And he probably got it from the Greek word: chaos.
+v2/8: So when you say, my car has two hundred horsepower: that's a sales trick from the 1780s.
+#985+v2/8: And a real horse? It can do up to about fifteen horsepower. For a few seconds.
+#985: So a horse has fifteen horsepower. Sit with that.
+## v2/16 | saga | Elisha Otis og lyftan | Cut the rope! | 5 | Vísindi,Uppfinningar,19. öld | elisha otis lyfta öryggisbremsa new york 1854 skýjakljúfur | 
+v2/16+u/42: Did you know that skyscrapers exist, because one guy stood on a platform, and told them to cut the rope?
+u/42+v2/16: Elevators are really old. But nobody wanted to get in one. Because ropes break. And then you die.
+v2/16: Elisha Otis worked in a bed factory in New York. And he had to move heavy things up to the next floor. So he built a brake. If the rope breaks, two metal hooks jump out, and grab the rails.
+v2/16+?New York: He thought that it was pretty cool. But nobody bought it. He sold about three. He almost gave up, and went looking for gold in California.
+v2/16+#339: Then came 1854, and a World's Fair in New York. And a showman who knew how to get attention. {P. T.|P T} Barnum. He paid him to do a show.
+v2/16: So Otis stands on the platform. High up in the air. Over the crowd. With barrels and boxes. And there's a man above him, with an axe.
+v2/16: And he says: cut the rope! And they cut the rope. And everybody screams.
+u/42+v2/16: The elevator drops a few centimeters. And stops. And he takes off his hat, and says: all safe, gentlemen. All safe.
+#559+?New York: Before that, rich people lived on the first floor. And the poor people lived at the top. Because of the stairs. After that, it was the other way around. Now it's called a penthouse.
+v2/16+#559: Otis died a few years later. He never saw a skyscraper. But today, his company moves more than two billion people. A day.
+u/42: And the brakes are still there. So you can stop being scared. Mostly.
+## v2/30 | saga | Sjónvarpið | The first TV star was a dummy | 10 | Vísindi,Uppfinningar,20. öld | john logie baird sjónvarp stooky bill 1925 london bbc | 
+v2/30+u/77: Did you know that the first face on TV had no body, and no feelings?
+v2/30+#238: John Logie Baird was a Scottish inventor. He was sick all the time, and broke all the time. He'd tried to make diamonds, and knocked out the power in a part of Glasgow. He'd tried to make socks. The socks sold pretty well.
+v2/30: Then he decided to invent television. And he built it from trash. An old tea chest, a hat box, scissors, needles, lenses from bike lights. And a lot of glue.
+v2/30: The lamps were so hot, and so bright, that nobody could sit in front of the camera. So he used the head of a dummy. His name was Stooky Bill. His hair got burned.
+v2/30+?London: October 2nd, 1925. London. And suddenly, there's a face on the screen in the next room. With eyes. And a nose.
+v2/30: He was so happy that he ran downstairs, and grabbed a young guy from the office. William. And put him in front of the lamps. William was scared. He had to pay him.
+v2/30: So the first person ever on TV had to be bribed.
+#367+v2/30: Before that, he went to a newspaper to tell them about it. And the editor said: get rid of that lunatic downstairs. He says that he's got a machine for seeing by wireless. Watch him, he may have a razor.
+v2/30+?New York: In 1928, he sent a picture all the way from London to New York.
+u/77+v2/30: But his machine was mechanical, with a big spinning disc. The electric version was better. The BBC tried both, and dropped his after three months.
+u/77: So he lost. But he was first. And so was Stooky Bill.
+## v2/34 | saga | Kúlupenninn | Why does the whole world write with a guy's name? | 7 | Vísindi,Uppfinningar,20. öld | lászló bíró kúlupenni bic ungverjaland argentína marcel bich | 
+v2/34+u/83: Did you know that in Britain, a pen is called a biro? And Bíró was a guy.
+v2/34+?Búdapest: {László Bíró|Lass-lo Bee-ro} was a journalist from Hungary. And he was so tired of ink. It was all over his hands. It was all over his paper. It took forever to dry.
+#367+v2/34: But at the printing shop, he saw that the ink on the newspapers dried right away. So he put that ink in his pen. It was too thick. It didn't come out.
+u/83+v2/34: So he thought: a tiny ball. It rolls around, takes the ink from the inside, and puts it on the paper. The story goes that he saw some kids play with marbles, and one of them rolled through water. And left a line.
+v2/34: His brother was good at chemistry, and made the ink. They got the patent in 1938.
+v2/34+?Búdapest: But they were Jewish. And there were new laws in Hungary. So they had to get out.
+v2/34+?Buenos: And a while before, he'd met an old man at a hotel. Who liked his pen. And said: come to Argentina. It turned out that he used to be the president of Argentina.
+#285+v2/34: The first big customer? The British air force. Normal pens leaked, high up in the air. These didn't. They ordered thirty thousand.
+?París+u/83: And then a Frenchman called Marcel Bich bought the rights. And made it cheap. He dropped the H from his name. Bic. They've sold more than a hundred billion.
+u/83: And that hole in the cap? It's so that you can breathe, if you swallow it.
+v2/34+?Buenos: In Argentina, they celebrate the day of the inventor on his birthday. September 29th.
+## v2/37 | saga | Vefurinn | "Vague, but exciting" | 10 | Vísindi,Uppfinningar,20. öld | tim berners-lee veraldarvefurinn cern internet info.cern.ch www | 
+v2/37+v1/59: Did you know that the most important invention of our time got the feedback: vague, but exciting?
+v1/59+v2/37: 1989. Tim Berners-Lee works at {CERN|Sern}, in Switzerland. Thousands of scientists. Everybody has a different computer. And nobody can find anything.
+v2/37: So he writes a proposal. A web of documents, that link to each other. And his boss writes on the front page: vague, but exciting. That's it. That's the review.
+v2/37+#1051: The internet already existed. That's the cables, and the computers. The web is what's on top. Like roads, and cars.
+v2/37: He writes all of it himself. The first browser. The first server. On one computer. And there's a sticker on it. In red ink. This machine is a server. Do not power it down!
+v2/37+v1/59: If somebody had pulled the plug, the whole World Wide Web would have been gone.
+v2/37: The first website was about... the website. It's still online. You can go there. It's very boring. I love it.
+v2/37+#343: And then, in 1993, CERN did something crazy. They gave it away. For free. No patent. No fee. To everybody.
+v2/37+#337: He could have been one of the richest people on earth. He said that if it wasn't free, it wouldn't have worked.
+so/71+v2/37: And at the Olympics in London in 2012, he sat in the middle of the stadium, and typed: this is for everyone.
+v2/37: One regret, though. The two slashes in a web address. He says that they were kind of unnecessary. Sorry, Tim. Too late.
+## v3/4 | saga | Edward Jenner og kúabólan | Why is it called a vaccine? Because: cow. | 9 | Vísindi,1500–1800 | edward jenner bólusetning kúabóla bólusótt james phipps blossom | 
+v3/4+?Nautgripir: Did you know that the word vaccine comes from the word cow?
+v3/4: Smallpox was the worst. It killed around four hundred thousand people in Europe. Every year. And if you survived, your face was full of scars.
+v3/4+?Nautgripir: But people in the country knew something. The women who milked the cows had beautiful skin. They got cowpox. A mild little thing. And then they never got smallpox.
+v3/4: Edward Jenner was a country doctor. And he thought: what if I give people cowpox on purpose?
+v3/4+?Nautgripir: May 14th, 1796. A milkmaid called Sarah has blisters on her hand. From a cow called Blossom. Jenner takes some of it, and scratches it into the arm of his gardener's son. James. Eight years old.
+v3/4: The boy gets a little fever. Then he's fine. And then Jenner gives him real smallpox. Yeah. You could NOT do that today.
+v3/4: And nothing happens. James is safe.
+v3/4+?Nautgripir: The Latin word for cow is {vacca|vack-ah}. So: vaccine. Of course, some people were against it. There are cartoons from back then, with people who grow cow heads out of their arms.
+hg/30+v3/4: Even Napoleon gave it to his soldiers. While he was at war with England. And he let some prisoners go, because Jenner asked. He said: I can't refuse that man anything.
+v3/4: He gave James a house later. Which is the least that you can do.
+v3/4: And in 1980, smallpox was gone. From the whole planet. The only human disease that we've ever wiped out. Thank you, Blossom.
+## v3/8 | saga | Gregor Mendel | The monk who counted 28,000 peas | 10 | Vísindi,19. öld | gregor mendel erfðafræði baunir munkur brno brünn | 
+v3/8+?Ertur: Did you know that a monk discovered how genes work, and nobody noticed for thirty-five years?
+v3/8+?Tékkland: Gregor Mendel. He was a monk in Brno, in what's now the Czech Republic. He wanted to be a teacher. He failed the test. Twice.
+v3/8+?Ertur: So he went to the garden, and started to grow peas. For eight years. About twenty-eight thousand plants. And he counted everything. Yellow or green. Round or wrinkled. Tall or short.
+?Ertur+v3/8: He takes a yellow one and a green one, and makes babies. All of the babies are yellow. So the green is gone, right?
+?Ertur+v3/8: Then the babies have babies. And the green is back. In one out of four. Every time.
+v3/8: So he gets it. You get one part from your mom, and one from your dad. One can hide. And come back later. That's why you can have your grandma's red hair. Even if your parents don't.
+v3/8: In 1865, he told people about it. At a meeting. The story goes that nobody asked a single question. He sent his paper to famous scientists. And one of them told him to try another plant. One that doesn't work like that. At all.
+v3/8: Then he became the boss of the monastery. And spent the rest of his life fighting about taxes.
+v3/8+v6/7: Darwin was looking for the exact same answer, at the exact same time. He never found it.
+v3/8: Mendel died in 1884. And in 1900, three scientists found it again, all on their own. And looked in the library, and saw: oh. A monk already did this.
+v3/8: He used to say: my time will come. It did.
+## v3/10 | saga | Louis Pasteur og hundabitið | The boy, the dog, and the needle | 9 | Vísindi,19. öld | louis pasteur hundaæði joseph meister bóluefni gerilsneyðing | 
+v3/10: Did you know that Louis Pasteur saved a boy's life with a vaccine that he wasn't really allowed to use?
+v3/10+?París: July 1885. Paris. A mother is at the door, with her nine-year-old son. Joseph Meister. A dog bit him. Fourteen times. And the dog had rabies.
+v3/10: And rabies is the scariest disease in the world. Once you feel sick, it's over. Almost always.
+v3/10: Pasteur has been working on a vaccine for years. With dried pieces of rabbit spine. He's only tried it on dogs. And he's not even a doctor. He's a chemist.
+v3/10: If he does it, and the boy dies, they can throw him in jail. If he doesn't do it, the boy will probably die anyway.
+v3/10: So he asks a doctor to give the shots. Thirteen of them. In eleven days. Each one stronger than the last one. And Pasteur can't sleep.
+v3/10+?París: The boy lives. And people come from all over the world. Nineteen Russians, who'd been bitten by a wolf. Four kids from New Jersey.
+v3/10+#501: And he had already saved the milk. If you heat it up a little, the bacteria die. It's on your milk carton. Pasteurized. That's him.
+v3/10: But he wasn't perfect. He asked his family to never show his notebooks to anybody. In the 1970s, they finally did. And it turned out that he hadn't always told the truth.
+v3/10+?París: And Joseph? He grew up, and got a job as the caretaker at the Pasteur Institute.
+v3/10: He took care of the building where Pasteur is buried. For the rest of his life.
+## v3/16 | saga | Blóðflokkarnir | Why you can't just swap blood | 7 | Vísindi,20. öld | karl landsteiner blóðflokkar abo blóðgjöf vín nóbelsverðlaun lamb | 
+v3/16+#169: Did you know that doctors used to give people blood from sheep?
+v3/16+v3/23: 1667. Paris. A doctor gives a sick boy blood from a lamb. And he lives! Probably because he got so little of it. The next ones weren't so lucky. So they banned it. For a hundred and fifty years.
+v3/16: Then they tried with human blood. And sometimes it was a miracle. And sometimes, people died. And nobody understood why. It was like flipping a coin.
+v3/16+?Vín: Vienna, 1900. Karl Landsteiner takes blood from himself, and from five people at work. And mixes it. This one with that one. All of them.
+#169+v3/16: And some of them are fine. And some of them clump together. Like bad milk. So he makes a table. And there's a pattern.
+v3/16: There are different kinds of blood. He calls them A, B, and C. The C became O. And the year after, his students found AB.
+v3/16: If you get the wrong one, your body thinks that it's an attack. And fights back.
+v3/16: So he had basically just solved it. And hardly anybody noticed. It took years before hospitals started to test people.
+st/31+v3/16: Then came the First World War. They found out how to store blood in bottles. And it saved thousands of people.
+v3/16: He got the Nobel Prize in 1930. And his birthday, June 14th, is World Blood Donor Day.
+v3/16+?Vín: So. Do you know your type? If you're O negative, everybody wants to be your friend.
+## v3/19 | saga | Insúlínið | They sold it for one dollar | 6 | Vísindi,20. öld | insúlín sykursýki frederick banting charles best toronto leonard thompson | 
+v3/19+?Toronto: Did you know that the men who discovered insulin sold it for one dollar?
+v3/19: Before 1922, diabetes in kids was a death sentence. The only treatment was to eat almost nothing. So they could live a little longer.
+v3/19: Frederick Banting was a young doctor in Canada. He had hardly any patients. One night, he wakes up at two in the morning, with an idea. And writes it down. He even spells diabetes wrong.
+v3/19+?Toronto: He goes to a professor in Toronto. The professor isn't impressed. But he gives him a hot little lab for the summer, ten dogs, and a student. Charles Best.
+v3/19: They find a way to get insulin out of a pancreas. And a dog called Marjorie, who had no pancreas, stays alive for seventy days.
+v3/19: January 1922. Leonard Thompson is fourteen. He weighs about thirty kilos. He's dying. They give him a shot. It doesn't really work. It's not clean enough.
+v3/19: So another guy on the team, James Collip, works day and night to make it better. Twelve days later, they try again. And this time, it works.
+v3/19: Within weeks, kids who were almost gone were eating, and playing.
+#337+v3/19: And they sold the patent to the university. For one dollar each. Banting said: insulin does not belong to me. It belongs to the world.
+v3/19: He got the Nobel Prize in 1923. He was thirty-two. The youngest ever in medicine. He was angry that Best didn't get it. So he gave him half of the money.
+v3/19+#337: And today, in some countries, it's really expensive. I think that he'd have something to say about that.
+## ko/8 | saga | Ljósmynd 51 | The photo that explained life | 3 | Vísindi,Konur,20. öld | rosalind franklin dna photo 51 watson crick wilkins kjarnsýra | 
+ko/8+v3/21: Did you know that one of the most important photos ever looks like a blurry X?
+ko/8+?London: London, 1952. Rosalind Franklin is an expert at taking pictures with X-rays. Of things that are way too small to see. And now she's looking at DNA.
+ko/8: Her colleague, Maurice Wilkins, thought that she was his assistant. She thought that she had her own project. Nobody had explained it to them. So they basically stopped talking.
+ko/8: In May, she and her student {Raymond Gosling|Raymond Gozling} get the perfect picture. It took more than sixty hours to make. Photo 51. An X. And if you know what you're looking at, it means: a spiral.
+?Cambridge+v3/21: In Cambridge, two guys are building models. James Watson and Francis Crick. And their first one is so wrong that she laughs at it.
+v3/21+ko/8: January 1953. Wilkins shows Watson her photo. Without telling her. And Watson wrote later: my mouth fell open, and my pulse began to race.
+v3/21: A few weeks later, they had it. The double helix. The recipe for everything that lives.
+v3/21+ko/8: In their paper, they wrote that they had been stimulated by the general nature of unpublished results from King's College. That's one way to say it.
+ko/8: She died of cancer in 1958. She was thirty-seven. In 1962, Watson, Crick and Wilkins got the Nobel Prize. You can't get it when you're dead.
+ko/8+v3/21: People still argue about how much was stolen, and how much was shared. But she was really close to solving it herself.
+p/6+ko/8: And now there's a Mars rover with her name on it. Rosalind Franklin. It's supposed to look for life. Of course it is.
+## v3/22 | saga | Fyrsta hjartaígræðslan | The first new heart | 5 | Vísindi,20. öld | christiaan barnard hjarta ígræðsla höfðaborg 1967 washkansky | 
+v3/22+?Höfðaborg: Did you know that the first person who got a new heart was a grocer who was asked if he wanted to take the risk, and said yes right away?
+?Höfðaborg+v3/22: Cape Town, 1967. Louis Washkansky is in his fifties. His heart is done. He has weeks left. Maybe days.
+v3/22: And the surgeon is Christiaan Barnard. The Americans have been practicing for years. On dogs. Everybody thinks that one of them will be first.
+v3/22: On December 2nd, a young woman crosses the street, to buy a cake. Denise Darvall. A car hits her. Her brain is gone. But her heart is still beating.
+v3/22: The doctors ask her dad. He thinks about it for four minutes. And says: if you can't save my daughter, you must try to save this man.
+v3/22: It takes about five hours. Around thirty people. And then the new heart is in there. And it's just quiet. Barnard gives it a shock.
+v3/22: And it starts to beat.
+v3/22+#367: The next day, the whole world knows about it. Reporters, cameras, everywhere. Washkansky talks, and makes jokes. He says that he feels much better.
+v3/22: He lived for eighteen days. He died of pneumonia. Because the medicine that stopped his body from attacking the heart also stopped it from fighting germs. But the heart was strong. To the very end.
+v3/22: The second patient lived for a year and a half.
+v3/22+?Höfðaborg: Today, doctors do thousands of these every year. And people live with them for decades. Because of a cake, and a dad.
+## v3/23 | gettu | Kindin Dollý | Guess the celebrity | 1 | Vísindi,Dýr,20. öld | dollý kind klónun roslin skotland 1996 dolly parton | 
+-: Guess the celebrity. Five clues.
+c -: I was born in Scotland in 1996. But they kept me a secret for seven months.
+c -: I had three mothers. And no father.
+c -: They tried two hundred and seventy-seven times. I was the only one that made it.
+c -: When people found out about me, the whole world went crazy. Presidents talked about me. People thought that they were next.
+c -: They named me after a country singer. Because I was made from a cell from a breast. And they thought that was funny.
+! v3/23: Dolly the sheep.
+v3/23+?Edinborg: The first mammal ever cloned from an adult. She was an exact copy of a sheep that was already dead.
+v3/23: She loved cameras. She got a bit fat, because everybody gave her treats. She had six lambs. The normal way.
+v3/23: She died when she was six. Sheep can live to twelve. So people said: see! Clones get old too fast! But it was a virus. Other sheep in the barn got it, too.
+v3/23+?Edinborg: Later, they made four more from the same cells. They were totally fine. And today, she's in a museum in Edinburgh. On a platform, that spins.
+v3/23: And Dolly Parton? She said that she was honored. And that there's no such thing as bad publicity.
+## v4/2 | saga | Eratosþenes | He measured the earth with a stick | 10 | Vísindi,Geimurinn,Fornöld | eratosþenes ummál jarðar alexandría sýene brunnur sól | 
+v4/2+%jordin: Did you know that somebody measured the whole planet, over two thousand years ago? With a stick.
+v4/2+?Alexandría: {Eratosthenes|Era-toss-the-knees}. He was the boss of the library in Alexandria, in Egypt. The biggest library in the world. Some people called him Beta. Because he was number two in everything.
+?Egyptaland+v4/2: And one day, he reads about a well, far in the south. At noon, on the longest day of the year, the sun shines straight down to the bottom. No shadow.
+?Alexandría+v4/2: But in Alexandria, on the same day, at the same time, a stick has a shadow. Wait. Why?
+v4/2: Because the earth is round. If it was flat, the shadows would be the same everywhere.
+v4/2+%jordin: So he measures the angle of the shadow. About seven degrees. That's one fiftieth of a circle.
+#510+v4/2: So now he only has to know how far it is to the well. And multiply it by fifty. It was about eight hundred kilometers. They may have had people whose job it was to count their own steps.
+v4/2+%jordin: And his answer was somewhere around forty thousand kilometers. We don't know exactly how long his units were. But he was close. Maybe insanely close.
+lk/7+v4/2: And seventeen hundred years later, Columbus had a different number. A much smaller one. If America hadn't been in the way, he would have starved.
+v4/2: And no. People in the Middle Ages didn't think that the earth was flat. Educated people knew. The whole time.
+v4/2: Because of a guy with a stick, who asked: wait, why?
+## v4/11 | saga | Halastjarna Halleys | He knew when. He just didn't live to see it. | 9 | Vísindi,Geimurinn,1500–1800 | edmond halley halastjarna mark twain 1910 1986 2061 newton | 
+p/36+v4/11: Did you know that Mark Twain was born with a comet, said that he'd go out with it, and then did?
+v4/11: But first: Edmond Halley. 1680s. Everybody's scared of comets. They come out of nowhere. Kings die. Milk goes bad.
+v4/11+v1/11: And Halley is friends with Isaac Newton. He's the one who got Newton to write his famous book. He even paid for it. The Royal Society had spent all its money on a book about fish.
+v4/11+p/36: So Halley uses Newton's math, and looks at old comets. 1531. 1607. 1682. They look really similar. And there are about seventy-six years between them.
+v4/11: And he thinks: that's not three comets. That's one. And it keeps coming back.
+p/36+v4/11: So he says: it'll be here again, around the end of 1758. And he knows that he won't be alive. So he just asks people to remember that an Englishman said it first.
+v4/11+p/36: He died in 1742. And on Christmas night, 1758, a farmer in Germany looks up. And there it is.
+st/9+p/36: It's been here the whole time. It's on the Bayeux Tapestry, from 1066.
+p/36+#367: In 1910, people panicked. They thought that the tail was poison. You could buy anti-comet pills. And comet umbrellas.
+#1539+p/36: And that's when Mark Twain died. The day after the comet was closest to the sun. He was born in 1835. The last time that it was here.
+p/36+v4/11: The next time is 2061. So. How old will you be?
+## v4/12 | saga | Herschel-systkinin | They found a planet in the garden | 8 | Vísindi,Konur,Geimurinn,1500–1800 | william herschel caroline herschel úranus georg bath stjörnusjónauki | 
+v4/12+p/11: Did you know that the planet Uranus was almost called George?
+v4/12+#1211: William Herschel was a musician from Germany. He moved to Bath, in England. He played the organ, and gave music lessons. And at night, he looked at the stars.
+v4/12: But the telescopes were bad. So he made his own. Hundreds of mirrors. One time, he had to polish one for sixteen hours without letting go. So his sister had to put the food into his mouth.
+v4/12: His sister was Caroline. She was a hundred and thirty centimeters tall. Her mother wanted her to be a maid. William came and got her.
+v4/12+p/11: March 13th, 1781. He's in the garden. And he sees something weird. He thinks that it's a comet. It wasn't. It was a planet. The first one that anybody had ever discovered.
+p/11+v4/12: The solar system was suddenly twice as big.
+k3/9+v4/12: So he named it after the king. George's Star. And the king gave him a job. The French were not going to call a planet George. So in the end, it was Uranus. And kids have been laughing ever since.
+v4/12: And Caroline? She wrote down everything that he saw. All night. In the cold. And when he was away, she looked herself. She found eight comets.
+v4/12+#343: The king paid her too. Fifty pounds a year. She was one of the first women ever who got paid to do science.
+v4/12: She got a gold medal when she was seventy-seven. And sang a song for the prince of Prussia when she was ninety-seven.
+p/11: So yes. It could have been George. George is a gas giant. Well. An ice giant.
+## v4/15 | saga | Pendúll Foucaults | You are cordially invited to see the earth turn | 9 | Vísindi,19. öld | léon foucault pendúll panthéon parís 1851 snúningur jarðar | 
+v4/15+?París: Did you know that the coolest party invitation in history said: come and see the earth turn?
+v4/15+%jordin: In 1851, everybody knew that the earth is spinning. But nobody had ever seen it. You can't feel it. You can only look at the sky, and believe it.
+v4/15: Léon Foucault wasn't a real scientist. That's what the real ones thought, anyway. He'd dropped out of medical school, because he couldn't look at blood. He worked at home. And he wrote about science for a newspaper.
+v4/15: So he's in his basement. At two in the morning. And he has a heavy ball on a wire, hanging from the ceiling. He lets it swing. Back and forth.
+v4/15: And very slowly, it starts to turn. But nobody's touching it. It's not the ball that's turning. It's the room. With the whole house. And Paris. And the planet.
+v4/15+?París: So he sent out a card to all the scientists. You are invited to come and see the earth turn. Tomorrow. From three to five.
+v4/15: And Napoleon's nephew heard about it, and said: do it bigger. So he hung it up in the {Panthéon|Pan-tay-ohn}. A ball of twenty-eight kilos, on a wire that was sixty-seven meters long.
+v4/15: There was sand on the floor. And every time the ball came back, it drew a new line. Just a few millimeters next to the last one.
+v4/15+?París: Thousands of people came. And then every city wanted one.
+v4/15+%jordin: At the North Pole, it goes all the way around in a day. At the equator, it doesn't turn at all. In Paris, it takes almost thirty-two hours.
+v4/15: So a guy who couldn't look at blood made the earth visible. From his basement.
+## v4/16 | saga | Skurðirnir á Mars | One wrong word, and there were Martians | 6 | Vísindi,Geimurinn,19. öld | schiaparelli mars skurðir canali percival lowell marsbúar innrásin frá mars | 
+v4/16+p/6: Did you know that we thought that there were people on Mars, because of a bad translation?
+v4/16+?Mílanó: Milan, 1877. An Italian astronomer looks at Mars. And he sees thin lines. He calls them {canali|kah-nah-lee}. That means channels. Something natural. Like a river.
+p/6+v4/16: And in English, it became: canals. And a canal is something that somebody digs. So. Who's digging?
+p/6+?Arizona: An American called Percival Lowell went all in. He was rich. So he built his own observatory, in Arizona. And he sat there for years, and drew hundreds of canals.
+p/6: And he had a whole story. Mars is drying out. And the Martians are really smart. So they built canals, to bring water from the poles.
+p/6+#367: And people loved it. It was in all of the newspapers. In 1900, there was a prize in France. A hundred thousand francs, for the first one who talks to somebody from another planet. Mars didn't count. That was too easy.
+#47+p/6: And then H. G. Wells wrote The War of the Worlds. So basically, every alien movie ever comes from this.
+p/6: But other astronomers had better telescopes. And they said: we don't see any lines. In one test, they showed schoolboys a picture with random dots. And from far away, they drew lines between them.
+p/6+#176: Our brains just love lines.
+p/6: In 1965, a spaceship flew by, and took the first photos. No canals. No cities. Only craters.
+p/6: So there was intelligent life at only one end of the telescope. And even that was a maybe.
+## v4/18 | saga | Hubble-sjónaukinn | The $1.5 billion telescope that needed glasses | 5 | Vísindi,Geimurinn,20. öld | hubble geimsjónauki spegill 1990 nasa viðgerð endeavour deep field | 
+v4/23+%jordin-2: Did you know that the most famous telescope in the world couldn't see straight?
+v4/23+%eldflaug: April 1990. NASA sends up Hubble. It cost one and a half billion dollars, and it was years late. But now we're going to see everything.
+v4/23: And then the first pictures come. And they're blurry.
+v4/23: The mirror is wrong. It's two point four meters wide, and it's polished so perfectly that it's one of the smoothest things ever made. And it's exactly the wrong shape.
+v4/23: By how much? About one fiftieth of a human hair. That's it. One tool in the factory was put together wrong, by one point three millimeters.
+v4/23+#367: And nobody caught it. They had other tests that said that something was off. They thought that the tests were broken. The newspapers destroyed them. People made jokes about it on every show.
+v4/23+%geimfari-blod: But Hubble was built so that astronauts can fix it. So they made it a pair of glasses. Well, small mirrors. The story goes that one of the engineers got the idea in the shower. In a hotel in Germany.
+%geimfari-blod+v4/23: December 1993. Seven astronauts. Five spacewalks. Ten days. If they mess up, it's all over.
+v4/23: And then the new pictures come. And they're perfect. People cried.
+v4/23+#874: In 1995, they pointed it at a tiny spot in the sky where there was nothing. For ten days. And there were around three thousand galaxies. In nothing.
+v4/23: So if you ever feel like you messed up at work: at least you didn't do it with a one point five billion dollar mirror.
+## v4/20 | aldur | Stephen Hawking | They gave him two years | 9 | Vísindi,Geimurinn,20. öld | stephen hawking svarthol als cambridge tímaflakk partý | 
+0 v4/20+?Oxford: He's born on January 8th. Exactly three hundred years after Galileo died.
+12 v4/20: His friends call him Einstein. But he's not even close to being the best in his class.
+17 ?Oxford+v4/20: He starts at Oxford. He thinks that it's way too easy. He says later that he studied for about an hour a day.
+21 v4/20+?Cambridge: He keeps falling. The doctors tell him that it's {ALS|A L S}. And that he has about two years left.
+23 v4/20: He gets married to Jane. And now he has something to live for. So he starts to work. For real.
+32 v4/20+#881: He shows that black holes aren't completely black. They leak. And in the end, they disappear. Nobody believed it. Then they checked the math.
+43 v4/20: He gets very sick, and loses his voice. Then he gets a computer that talks. With an American accent. Later, they offered him a better voice. He said no. This one's me.
+46 v4/20: He writes a book about the universe. It sells about ten million copies. A lot of people never finished it. He knew.
+65 v4/20: He goes on a plane that makes you weightless. For the first time in forty years, he's floating without his wheelchair. He's smiling. All the way.
+67 v4/20+?Cambridge: He throws a party for time travelers. Champagne, balloons, everything. And he sends out the invitations... the day after. Nobody came. He said that it was proof.
+76 v4/20: He dies. March 14th, 2018. Einstein's birthday. And Pi Day. Of course.
+v4/20: They gave him two years. He took fifty-five.
+## v5/9 | saga | Síðasta setning Fermats | The meanest note in math | 10 | Vísindi,1500–1800,20. öld | fermat andrew wiles síðasta setning stærðfræði cambridge 1994 | 
+v5/9+v5/17: Did you know that one small note in a book drove people crazy for three hundred and fifty years?
+v5/9: Pierre de Fermat was a lawyer in France. And math was his hobby. Around 1637, he's reading an old Greek book. And he writes something in the margin.
+v5/2+v5/9: You know this one from school: a squared plus b squared is c squared. Three, four, five. It works. And he says: but if it's cubed, or anything higher, it never works. Ever.
+v5/9: And then: I have found a truly wonderful proof of this. But the margin is too small to contain it.
+v5/9: And then he died. BRO.
+v5/10: So for more than three hundred years, the smartest people in the world tried. {Euler|Oiler} solved a small part of it. {Sophie Germain|So-fee Zher-man} did another part. A rich German left a hundred thousand marks to whoever could do it.
+v5/17+?Cambridge: 1963. Andrew Wiles is ten. He finds the problem in a library in Cambridge. And he thinks: I understand this. I have to solve it.
+v5/17: Twenty-three years later, he sees a way. And he goes up to his attic. For seven years. He told nobody. Except his wife. On their honeymoon.
+v5/17+?Cambridge: June 1993. He gives a talk. He writes the last line on the board. And says: I think I'll stop here. And the whole room explodes.
+v5/17: And then somebody finds a mistake. For more than a year, he tries to fix it. He's about to give up. And one morning, he just sees it. He said: it was so indescribably beautiful. And cried.
+v5/9+v5/17: The proof is over a hundred pages long. And it uses math that didn't exist in 1637. So did Fermat really have one? Almost certainly not. The margin wasn't too small. He was wrong. Or trolling.
+## v5/18 | saga | Grigori Perelman | He said no to a million dollars | 7 | Vísindi,20. öld | grigori perelman poincaré milljón dollarar fields pétursborg | 
+v5/18+#337: Did you know that a man solved one of the hardest problems in the world, won a million dollars, and said: no, thanks?
+v5/18: In 1904, a Frenchman asked a question. It's about shapes. It goes kind of like this. How do you know if something is really a ball? When you can only see it from the inside?
+v5/18: For a hundred years, nobody could prove it. In 2000, they put it on a list. The seven hardest problems in math. One million dollars for each.
+v5/18+?Pétursborg: And in Saint Petersburg, there's a quiet man called Grigori Perelman. In 2002, he puts a paper on the internet. No press. No big title. He just uploads it. And writes to a few people: you might be interested.
+v5/18: It took other mathematicians about three years to check it. Hundreds of pages. And it was right.
+?Madrid+v5/18: 2006. They want to give him the Fields Medal. It's like the Nobel Prize for math. The king of Spain is there. And Perelman doesn't show up. He's the only one who's ever said no.
+v5/18: He said: if the proof is correct, no other recognition is needed.
+v5/18+#337: 2010. Now they want to give him the million. And he says no again. He says that it's not fair. Another mathematician, Richard Hamilton, did just as much.
+v5/18+?Pétursborg: He'd quit his job. He lived with his mom, in a small apartment. And when a reporter called him, he said: you are disturbing me. I am picking mushrooms.
+v5/18: Out of the seven problems, that's still the only one that's been solved. So there are six million dollars left. If you're bored.
+v5/18: But he would say: do it for the mushrooms.
+## v5/2 | listi | Pýþagóras var skrítinn | Top 5 rules of the triangle guy | 9 | Vísindi,Fornöld,Heimspeki | pýþagóras baunir setning þríhyrningur hippasos kroton tónlist | 
+v5/2+?Baunir: Did you know that the triangle guy from school had a secret club? And that beans were forbidden? Top five weird things about Pythagoras.
+5 v5/2+?Baunir: No beans. You couldn't eat them. You couldn't even touch them. Nobody knows why. Some said that they have souls in them. Some said: gas.
+4 v5/2: More rules. Don't pick up what you've dropped. Don't poke a fire with a knife. Always put on your right shoe first.
+3 v5/2: He believed that we're born again. He once told a man to stop hitting a dog. Because he recognized the voice. It was an old friend.
+2 v5/2: The theorem? Not really his. The people of Babylon knew it, more than a thousand years before he was born. We have it on clay tablets.
+1 v5/2+?Baunir: And how did he die? One story says that people were chasing him. And he got to a field. A field of beans. And he stopped. He would rather die than walk through it.
+v5/2+?Harpa: He also found out that music is math. If you make a string half as long, you get the same note, just higher.
+v5/2: And he didn't write down anything. Everything we know was written by other people. Much later. So maybe none of this is true.
+v5/2: But they say that he was the first one who called himself a philosopher. Somebody who loves wisdom. And hates beans.
+## v6/8 | saga | Wegener og landrekið | He was right. They laughed for 50 years. | 10 | Vísindi,20. öld | alfred wegener landrek pangea grænland flekakenning ísland | 
+v6/8+%jordin: Did you know that somebody figured out that the continents are moving, by looking at a map? Like a puzzle?
+v6/8: Alfred Wegener was German. He worked with weather. So when he came up with a theory about rocks, the rock people were not happy.
+v6/8+%jordin: He looks at South America, and Africa. And they fit. Look at it. They FIT.
+v6/8+#1278: And then he finds out that there are the same fossils on both sides of the ocean. The same small reptile. It couldn't swim across the Atlantic. And the mountains fit, too. It's like a page that somebody tore in half.
+v6/8: So in 1912, he says: it was all one big continent. He called it Pangaea. And then it broke apart. And it's still moving.
+v6/8: And everybody laughed. One American professor said: utter, damned rot! Another one said that if they believed this, they'd have to forget everything they'd learned in the last seventy years, and start all over again.
+v6/8: And there was one problem. He couldn't explain how. What's strong enough to push a continent? He didn't know.
+v6/8+?Grænland: November 1930. He's in Greenland. He brings food to two men at a research station in the middle of the ice. It's minus fifty. He turns fifty. And he goes back out. And never makes it home.
+v6/8+?Grænland: His friends found him the next spring. They buried him right there. And he's still there. Under a hundred meters of ice. Moving about two centimeters further from Europe. Every year.
+?Þingvellir+v6/8: In the 1960s, they mapped the bottom of the ocean. And saw it. New ground coming up in the middle, and pushing everything apart. And you can stand on it. In Iceland.
+v6/8: He was right. About almost everything. It just took fifty years.
+## tol/9 | saga | Grace Hopper | The first computer bug was a bug | 3 | Vísindi,Konur,Uppfinningar,20. öld | grace hopper tölvur villa mölfluga harvard mark cobol sjóher | 
+tol/9+ko/6: Did you know that the first computer bug was an actual bug?
+tol/9+#1052: September 9th, 1947. Harvard. A computer as big as a room stops working. So they open it up. And there's a moth in there. Stuck in a switch.
+tol/9: They tape it into the logbook, and write: first actual case of bug being found. It's still there. In a museum. With the moth.
+ko/6+tol/9: Engineers already used the word bug for problems. That's why it was funny. And the one who told the story for the rest of her life was Grace Hopper.
+ko/6: When she was seven, she took apart seven alarm clocks. To see how they work. Her mother said: okay. You can have one.
+ko/6+#1052: She was a math professor. Then came the war, and she wanted to join the navy. They said that she was too old, and too thin. She got in anyway.
+tol/9+#1053: And she had an idea. Why do we have to talk to computers with numbers? Why can't they learn English? And they told her: computers don't understand English. She built it anyway. And nobody would touch it for three years.
+ko/6+tol/9: That became {COBOL|Koh-ball}. And a lot of banks still run on it today.
+ko/6: She used to hand out pieces of wire. Thirty centimeters long. And say: this is how far electricity can go in one nanosecond. So that admirals would understand why satellites are slow.
+ko/6: She retired when she was sixty. The navy called her back. She retired again. They called her back again. She was a rear admiral when she left. Seventy-nine years old.
+ko/6: And she had a clock on the wall that went backwards. Because the most dangerous thing that you can say is: we've always done it this way.
+## ko/5 | saga | Úr hverju er sólin? | She was right. He told her to delete it. | 1 | Vísindi,Konur,Geimurinn,20. öld | cecilia payne-gaposchkin sól vetni harvard russell stjörnur | 
+ko/5+#881: Did you know that a twenty-five-year-old woman found out what the stars are made of? And a man told her to take it back?
+ko/5+?Cambridge: Cecilia Payne was from England. She studied at Cambridge. Did everything. But they didn't give degrees to women. So she went to America.
+ko/5+?Boston: Harvard had a huge collection of photos of starlight. On glass. And she sat there day and night, and looked at them. Sometimes for three days without sleep. She smoked. A lot.
+ko/5+#874: Back then, everybody thought that the sun is made of the same stuff as the earth. Iron. Rocks. Just really hot.
+ko/5: And in 1925, she writes in her thesis: no. It's hydrogen. Almost all of it. Hydrogen and helium. A million times more than people think.
+ko/5: And the most famous star expert in America reads it. Henry Norris Russell. And he says: that's clearly impossible.
+ko/5: So she had to add a line. That her own result was almost certainly not real.
+ko/5: Four years later, Russell found out the same thing in another way. And told the world. He did mention her. But for years, people gave him the credit.
+ko/5+?Boston: Harvard let her work and teach for years. But her classes weren't in the catalog. And they paid her as equipment.
+ko/5: In 1956, she became the first woman there who worked her way up to full professor. And she ran the whole department.
+ko/5+#881: She said: there is no joy more intense than that of coming upon a fact that cannot be understood in terms of currently accepted ideas. So yes. She was right about the sun.
+## v3/13 | saga | Hundar Pavlovs | It wasn't really a bell | 6 | Vísindi,Dýr | ivan pavlov hundar bjalla skilyrðing slef nóbelsverðlaun | 
+v3/13: Did you know that Pavlov's bell... was mostly not a bell?
+v3/13+?Pétursborg: Ivan Pavlov was Russian. And he wasn't even interested in how dogs think. He was interested in spit.
+v3/13+#1322: He wanted to know how the stomach works. So he measured how much dogs drool, when they get food. He got the Nobel Prize for that. In 1904. For stomachs.
+v3/13: But then something weird happened. The dogs started to drool before the food came. When they saw the bowl. Or just when they heard the guy who brings the food. In the hallway.
+v3/13: And most people would say: aww. He said: that's ruining my experiment. And then he said: wait. That IS the experiment.
+v3/13: So he makes a sound. And gives them food. Sound, food. Sound, food. And then just: sound. And they drool. Over nothing.
+v3/13: And it was usually a metronome. Or a buzzer. Or a light. He may have used a bell sometimes. But he wanted to control it exactly.
+v3/13+#343: He had a side business, by the way. He sold the stomach juice from the dogs. As medicine. Thousands of bottles a year.
+v3/13: He was super strict. During the Russian Revolution, there was shooting in the streets. And the story goes that one of his guys came ten minutes late. And he said: next time there's a revolution, get up earlier.
+u/96+v3/13: And you think that you're smarter than the dogs. But when your phone makes that sound...
+u/96+v3/13: Yeah. I saw that. You looked.

@@ -24,6 +24,17 @@ export function skjatexti(s) {
 export function myndaskipti(bitar, n) {
   const ut = [0]; for (let k = 1; k < n; k++) { const jafnt = k / n, naest = bitar.map((b) => b.ord[0].fra).filter((f) => f > ut[k - 1] + 0.08 && Math.abs(f - jafnt) < 0.6 / n).sort((a, b) => Math.abs(a - jafnt) - Math.abs(b - jafnt))[0]; ut.push(naest ?? Math.max(jafnt, ut[k - 1] + 0.08)); } return ut;
 }
+/* ---------- Útlit skjátextans: leturgerð eftir efni, og staðurinn færist til á nokkurra sena fresti ---------- */
+export const LETUR = { lilita: "Lilita One", anton: "Anton", bangers: "Bangers", cinzel: "Cinzel", russo: "Russo One", abril: "Abril Fatface", titan: "Titan One", ritvel: "Courier Prime", kassi: "Poppins" };
+const EFTIR_EFNI = [[/Íþróttir/, ["bangers", "bangers", "anton"]], [/Vísindi|Geimurinn|Uppfinningar/, ["russo", "russo"]], [/Fornöld|Goðafræði|Trú/, ["cinzel", "cinzel"]], [/Myndlist|Tónlist|Bókmenntir|Tíska|Heimspeki/, ["abril", "abril"]], [/Miðaldir|1500|19\. öld/, ["abril"]], [/20\. öld|Herforingjar/, ["ritvel"]], [/Dýr|Matur|Kvikmyndir/, ["titan", "titan"]]];
+// Alltaf eins fyrir sama myndband. Neðst sést andlitið best; efst er aðeins laust þar sem ekkert yfirlag er; tómur skjár fær textann í miðjuna.
+export function utlit(lykill, format, efni, senur, folk) {
+  let t = [...lykill].reduce((a, c) => Math.imul(a ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261); const kast = (n) => ((t = Math.imul(t ^ (t >>> 15), 2246822507) >>> 0) >>> 8) % n;
+  if (format === "hlad") return { letur: folk === "gaurar" ? "anton" : "titan", stadir: senur.map(() => "") };
+  const l = ["kassi", "anton", "lilita"]; for (const [r, x] of EFTIR_EFNI) if (efni.some((e) => r.test(e))) l.push(...x);
+  const letur = l[kast(l.length)], lausir = ["listi", "aldur", "tier", "gettu"].includes(format) ? ["nidri", "midja"] : ["nidri", "uppi", "midja"]; let nu = kast(3) ? "nidri" : "midja", eftir = 2 + kast(3), mynd = false;
+  return { letur, stadir: senur.map((s) => { if (s.stadur) return s.stadur; if (s.myndir) mynd = s.myndir.length > 0; if (!eftir--) { nu = nu !== "nidri" ? "nidri" : lausir[1 + kast(lausir.length - 1)]; eftir = (nu === "nidri" ? 2 : 1) + kast(2); } return mynd ? nu : "midja"; }) };
+}
 export const merki = (flokkur) => flokkur.split("/").map((f) => "#" + f.toLowerCase().replace(/[^\p{L}\d]+/gu, "")).filter((x, i, l) => x.length > 1 && x !== "#annað" && l.indexOf(x) === i).join(" ");
 
 // Raðar svo sama sniðið komi ekki tvisvar í röð, sé þess kostur. snid(k) skilar sniðinu, sidasta er sniðið sem var síðast á skjánum.
@@ -33,7 +44,7 @@ export function dreifa(l, snid, sidasta) { const eftir = [...l], ut = []; let f 
 export function iRod(l, nr) { const a = l.filter((k) => nr(k) !== undefined).sort((x, y) => nr(x) - nr(y)); return l.map((k) => (nr(k) === undefined ? k : a.shift())); }
 
 /* ---------- Leitin: eftir einstaklingum, efni, tímabili og sniði ---------- */
-export const EFNI = [["Efni", ["Leiðtogar", "Herforingjar", "Vísindi", "Myndlist", "Tónlist", "Bókmenntir", "Heimspeki", "Trú", "Landkönnuðir", "Mannréttindi", "Konur", "Goðafræði", "Geimurinn", "Dýr", "Uppfinningar", "Skip og hamfarir", "Borgir og mannvirki", "Tíska og hönnun", "Matur", "Kvikmyndir", "Mannkynssaga", "Súrt og sykurlaust"]], ["Tímabil", ["Fornöld", "Miðaldir", "1500–1800", "19. öld", "20. öld"]], ["Snið", ["Sögur", "Topp 5", "Tier list", "Getraunir", "Spjall", "Á hraðspólun", "Hlaðvarp"]]];
+export const EFNI = [["Efni", ["Leiðtogar", "Herforingjar", "Vísindi", "Myndlist", "Tónlist", "Bókmenntir", "Heimspeki", "Trú", "Landkönnuðir", "Mannréttindi", "Konur", "Goðafræði", "Geimurinn", "Dýr", "Uppfinningar", "Skip og hamfarir", "Borgir og mannvirki", "Tíska og hönnun", "Matur", "Kvikmyndir", "Mannkynssaga", "Súrt og sykurlaust", "Íþróttir"]], ["Tímabil", ["Fornöld", "Miðaldir", "1500–1800", "19. öld", "20. öld"]], ["Snið", ["Sögur", "Topp 5", "Tier list", "Getraunir", "Spjall", "Á hraðspólun", "Hlaðvarp"]]];
 export const SNID = { saga: "Sögur", listi: "Topp 5", tier: "Tier list", gettu: "Getraunir", spjall: "Spjall", aldur: "Á hraðspólun", hlad: "Hlaðvarp" };
 export const einfalda = (t) => String(t ?? "").toLowerCase().replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 // Ein innsláttarvilla: stafur vantar, er of mikið, er rangur, eða tveir hafa víxlast
