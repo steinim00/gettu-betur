@@ -586,3 +586,6 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skkort{position:absolute;left:14px;right:98px;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:5px}.skkort span{display:flex;align-items:center;gap:8px;max-width:100%;padding:4px 5px 4px 11px;border-radius:10px;background:rgb(20 12 34/.82);color:#fff;font:800 14px/1.25 "Nunito Sans",sans-serif}.skkort i{padding:2px 8px;border-radius:7px;background:var(--gult);color:var(--blek);font-style:normal}.skkort .ny{animation:skpopp .2s cubic-bezier(.2,1.6,.4,1) both}
 .stopp .skstudio *{animation-play-state:paused!important}@media(prefers-reduced-motion:reduce){.skstudio *{animation:none!important}}@container (max-height:640px){.skkort span:not(.ny){display:none}}
 .f-hlad .skein{--ya:0%;--yb:5%}.f-hlad .skein img{transform-origin:50% 0}
+
+/* Milljónin fyllir skjáinn, leikurinn er í eigin ramma */
+#milljonin{position:fixed;inset:0;z-index:36;width:100%;height:100%;border:0;background:#07062a}

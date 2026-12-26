@@ -43,6 +43,9 @@ export const opin = () => tenging === "syni" || tenging === "tengt";
 // serSkrun(uid): sér þessi nemandi það? serSkrun(): sér sá sem er innskráður það?
 const SKRUN_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
 export const SKRUN_OPID = false, serSkrun = (uid) => SKRUN_OPID || (uid || eg ? SKRUN_NEMENDUR.includes(uid || eg.uid) : opin() || varThjalfari());
+// Milljónin (milljon/) er á sama hátt aðeins fyrir þjálfarann og þá sem eru taldir upp hér
+const MILLJON_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
+export const serMilljon = () => (eg ? MILLJON_NEMENDUR.includes(eg.uid) : opin() || varThjalfari());
 // Það sem þarf ekki notandaskjalið er sótt um leið og innskráningin er staðfest, ekki á eftir skjalinu
 async function flyta() {
   const [m, { auth }] = await Promise.all([varThjalfari() ? import("./alvoru.js") : import("./nemandi.js"), import("../js/firebase-config.js")]);
