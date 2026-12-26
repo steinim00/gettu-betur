@@ -39,6 +39,8 @@ const minnug = () => { try { return Object.keys(localStorage).some((k) => k.star
 const HLUTVERK = "gb-hlutverk"; export const varThjalfari = () => { try { return localStorage.getItem(HLUTVERK) === "thjalfari"; } catch { return false; } };
 export let tenging = pakki ? "syni" : varInni ? "saeki" : "oinnskradur"; // syni | saeki | tengt | oinnskradur | villa
 export const opin = () => tenging === "syni" || tenging === "tengt";
+// Skrunið er falið fyrir nemendum: aðeins þjálfarinn sér það. SKRUN_OPID = true opnar það fyrir alla.
+export const SKRUN_OPID = false, serSkrun = () => SKRUN_OPID || (opin() ? !eg : varThjalfari());
 // Það sem þarf ekki notandaskjalið er sótt um leið og innskráningin er staðfest, ekki á eftir skjalinu
 async function flyta() {
   const [m, { auth }] = await Promise.all([varThjalfari() ? import("./alvoru.js") : import("./nemandi.js"), import("../js/firebase-config.js")]);

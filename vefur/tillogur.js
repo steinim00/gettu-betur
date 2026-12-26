@@ -44,7 +44,7 @@ export function reiknaHond({ sofn, virkni = {}, valin = {}, uthlutad = [], fjold
 export const SOFN_A_FORSIDU = 1;
 export function thrjuSpil(rod, { eigin = [], fylla = eigin, falin = {}, nu = Date.now() }) {
   const sjast = rod.filter((x) => eigin.includes(x.slug) || !falin[x.slug]), mitt = sjast.filter((x) => eigin.includes(x.slug));
-  const nyfalin = Object.entries(falin).filter(([s, t]) => s !== "hradapakki" && s !== "app" && nu - t < 86400000).length;
+  const nyfalin = Object.entries(falin).filter(([s, t]) => s !== "hradapakki" && s !== "app" && s !== "skrun" && nu - t < 86400000).length;
   const laust = Math.max(0, SOFN_A_FORSIDU - mitt.filter((x) => fylla.includes(x.slug)).length - nyfalin), fyllt = new Set(sjast.filter((x) => !eigin.includes(x.slug)).slice(0, laust));
   return sjast.filter((x) => eigin.includes(x.slug) || fyllt.has(x));
 }

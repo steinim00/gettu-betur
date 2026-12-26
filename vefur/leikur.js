@@ -5,7 +5,7 @@ import { SAFNAMYNDIR, SOFN } from "./safnateikningar.js";
 import { EINSTAKAR } from "./einstakar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
-import { stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, fjoldiNyrra, profspil, myndaslod } from "./gogn.js";
+import { serSkrun, stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, runan, framvindaISafni, fjoldiNyrra, profspil, myndaslod } from "./gogn.js";
 import { stillaSidur } from "./sidur.js";
 import { synaHlid } from "./innskraning.js";
 import { MARK, AFANGAR } from "./runa.js";
@@ -69,7 +69,7 @@ export function fyllaHond() {
   B0 = hond.clientWidth; H0 = hond.clientHeight;
   if (sem.id && !nemandi(sem.id)) sem.id = ""; const rodin = hondFyrir(sem.id), n = nemandi(sem.id), falin = n ? n.falin || {} : stada.falin;
   if (!falin.hradapakki) rodin.splice(Math.min(1, rodin.length), 0, { slug: "hradapakki", astaeda: "Blandaðar spurningar" });
-  if (!falin.skrun) rodin.splice(Math.min(2, rodin.length), 0, { slug: "skrun", astaeda: "Endalaus fróðleikur" });
+  if (!falin.skrun && serSkrun() && !sem.id) rodin.splice(Math.min(2, rodin.length), 0, { slug: "skrun", astaeda: "Endalaus fróðleikur" });
   // Á síðu nemanda sést spilið eins og hjá honum: ekki ef hann tók það af eða er þegar með appið í eins tæki
   if (!falin.app && !(n ? appid(n)[innerWidth < 760 ? "simi" : "tolva"] : uppsett())) rodin.unshift({ slug: "app", astaeda: "Beint á heimaskjáinn" }); // fremst, og það fyrsta sem sést í síma
   if (!sem.id) rodin.unshift(...profspil().map((s) => ({ slug: s.slug, astaeda: "Prófið er opið" }))); // opið próf er á undan öllu

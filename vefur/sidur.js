@@ -1,6 +1,6 @@
 // Síðurnar: Verkefni, Glærur, Glósur, Áhugavert, Bíólisti og Hver er. Slóðin (#glaerur/eldfjoll) ræður hvað sést,
 // svo til baka-hnappurinn og hlekkir virka.
-import { tenging, varThjalfari, stada, ferill, sem, eg, alvoru, opin, ROT, skraUt, fjoldiSp, framvinda, framvindaISafni, fjoldiNyrra, verkefnin, falid, skodadi, setjaAftur, erLesid, merkjaLesid, vista, nullstilla, hladaYfirlit, medSpurningum, fjoldiGlaera, safnid, hladaStokk, spurningar, biolisti, hverEr, myndaslod } from "./gogn.js";
+import { tenging, varThjalfari, serSkrun, stada, ferill, sem, eg, alvoru, opin, ROT, skraUt, fjoldiSp, framvinda, framvindaISafni, fjoldiNyrra, verkefnin, falid, skodadi, setjaAftur, erLesid, merkjaLesid, vista, nullstilla, hladaYfirlit, medSpurningum, fjoldiGlaera, safnid, hladaStokk, spurningar, biolisti, hverEr, myndaslod } from "./gogn.js";
 import { ros } from "./teikningar.js";
 import { vaktaVirkni, synaSkref, stjorninntak, stjornbord, stjornsmellur, stjornleit, teiknaUthlutun } from "./stjorn.js";
 import { aefingSmellur, aefingInntak, nyttMinnis, lokaUpplestri } from "./aefing.js";
@@ -21,7 +21,7 @@ const TAKN = {
 const MERKI = `<img src="${window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.merki || "" : new URL("ikon/merki.svg", import.meta.url).href}" alt="" width="40" height="40">`;
 const takn = (n) => `<svg class="takn" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${TAKN[n]}</svg>`;
 const SIDUR = [["heim", "Heim"], ["skrun", "Skrun"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["glosur", "Glósur"], ["ahugavert", "Áhugavert"], ["bio", "Bíólisti"], ["hverer", "Hver er"], ["stjorn", "Stjórnborð"]];
-const sjaanlegar = () => SIDUR.filter(([i]) => i !== "stjorn" || (opin() ? !eg : varThjalfari())); // stjórnborðið er aðeins fyrir þjálfarann
+const sjaanlegar = () => SIDUR.filter(([i]) => (i !== "skrun" || serSkrun()) && (i !== "stjorn" || (opin() ? !eg : varThjalfari()))); // stjórnborðið er aðeins fyrir þjálfarann
 const gamli = () => (window.DEMO_PAKKI ? "https://steinim00.github.io/gettu-betur/leikur.html" : ROT + "leikur.html");
 const LITIR = ["#0b7a4c", "#2350d8", "#c62b24", "#7a2f9e", "#d22f6c", "#c4500a", "#0a7280"], lit = (i) => LITIR[i % LITIR.length];
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -168,11 +168,11 @@ export function stillaSidur(app) {
     const rot = document.documentElement; heim.inert = !opin();
     if (!opin()) {
       if (tenging !== "saeki") { delete rot.dataset.bid; heim.hidden = sida.hidden = true; return; }
-      const n = decodeURIComponent(location.hash.slice(1) || "heim").split("/")[0], v = S[n] ? n : "heim"; rot.dataset.bid = v === "heim" ? "heim" : "sida"; valm.hidden = true; heim.hidden = v !== "heim"; sida.hidden = !heim.hidden;
+      const n = decodeURIComponent(location.hash.slice(1) || "heim").split("/")[0], v = S[n] && (n !== "skrun" || serSkrun()) ? n : "heim"; rot.dataset.bid = v === "heim" ? "heim" : "sida"; valm.hidden = true; heim.hidden = v !== "heim"; sida.hidden = !heim.hidden;
       if (v === "heim") q(".haus", heim).innerHTML = haus("heim"); else sida.innerHTML = `<div class="haus">${haus(v)}</div><main class="efni s-${v}">${beinagrind}</main>`; return;
     } delete rot.dataset.bid; q(".haus", heim).innerHTML = haus("heim"); // valmyndin ræðst af því hver er innskráður
     kyrr = kyrr === true; const skrun = sida.scrollTop;
-    const [n, undir] = decodeURIComponent(location.hash.slice(1) || "heim").split("/"), v = S[n] && !(n === "stjorn" && eg) && !(n === "prof" && !eg) ? n : "heim", min = ++beidni, her = undir ? `${v}/${undir}` : v; if (her !== nuna) { if (nuna && !nuna.startsWith("glaerur/")) fyrri = nuna; nuna = her; } valm.hidden = true; app.dataset.sida = v; vaktaVirkni(sida, v === "stjorn"); gl = null; if (eg) { if (v !== "glaerur" || !undir) eg.haettiAdLesa(); if (!kyrr) { eg.flipi(v); if (her !== sidastiFerill) ferill("s", (sidastiFerill = her)); } } lokaSpurningu(); if (!kyrr) lokaUpplestri();
+    const [n, undir] = decodeURIComponent(location.hash.slice(1) || "heim").split("/"), v = S[n] && !(n === "skrun" && !serSkrun()) && !(n === "stjorn" && eg) && !(n === "prof" && !eg) ? n : "heim", min = ++beidni, her = undir ? `${v}/${undir}` : v; if (her !== nuna) { if (nuna && !nuna.startsWith("glaerur/")) fyrri = nuna; nuna = her; } valm.hidden = true; app.dataset.sida = v; vaktaVirkni(sida, v === "stjorn"); gl = null; if (eg) { if (v !== "glaerur" || !undir) eg.haettiAdLesa(); if (!kyrr) { eg.flipi(v); if (her !== sidastiFerill) ferill("s", (sidastiFerill = her)); } } lokaSpurningu(); if (!kyrr) lokaUpplestri();
     const nidur = rennsli.nidur && v === "glaerur" && !undir, upp = v === "heim" && sida.dataset.renndi && !sida.hidden; rennsli.nidur = false; if (nidur) { siad = { ...siad, leit: "", flokkur: "Allt", fjoldi: 24 }; stada.adeinsSp = false; } else if (upp) { renna(false); }
     nidur ? (sida.dataset.renndi = 1) : v !== "glaerur" && delete sida.dataset.renndi;
     heim.hidden = v !== "heim"; sida.hidden = v === "heim" && !upp; if (v === "heim") { document.title = "Gettu betur"; synaHeim(); return haldaAfram(); }
