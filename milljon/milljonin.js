@@ -29,16 +29,32 @@ function byrjaMilljon(f) {
   const sott = [0, 1, 2].map((e) => nyjarSidast(flokkar(MILLJON, f).flatMap((k) => MILLJON[k].split("\n\n")[e].split("\n"))));
   m = { f, sott, nr: 0, hjalp: { helm: 1, skipta: 1, lid: 1 } }; naestaSpurning(); scrollTo(0, 0);
 }
-function naestaSpurning() { const [q, ...s] = m.sott[Math.floor(m.nr / 5)].pop().split("|"); Object.assign(m, { q, rett: s[0], svor: stokka(s), ut: [], valid: null, stada: "", lid: "", ny: true }); merkja(q); teiknaMilljon(); segja(q); }
+// Klukkan gengur á fyrstu fimm spurningunum. Hún stoppar þegar svarið er læst og meðan síðan er falin.
+const TIMI = 30; let tif = 0;
+function klukka() {
+  clearInterval(tif); if (!m || m.nr > 4) return; m.eftir = TIMI + 1.5; const nu = m, q = m.q; let t = performance.now();
+  tif = setInterval(() => { const n = performance.now(), d = (n - t) / 1000; t = n; if (m !== nu || m.q !== q || m.stada) return clearInterval(tif); if (document.hidden || d > 2) return;
+    const adur = Math.ceil(m.eftir); m.eftir -= d; const s = Math.max(0, Math.ceil(m.eftir)), k = document.getElementById("klukka"); if (k) { k.textContent = Math.min(TIMI, s); k.style.setProperty("--e", Math.min(1, m.eftir / TIMI)); k.classList.toggle("naumt", s <= 10); }
+    if (s < adur && s <= 10 && s) HLJOD.tif(); if (m.eftir <= 0) { clearInterval(tif); HLJOD.rangt(); lok("Tíminn rann út", tryggt(), `Rétt svar var ${m.rett}.`); } }, 200);
+}
+// Gyllt pappírsregn, meira eftir því sem áfanginn er stærri
+function regn(n) { if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; const r = document.createElement("div"); r.className = "regn"; r.innerHTML = Array.from({ length: n }, () => `<i style="left:${Math.random() * 100}%;--t:${2.4 + Math.random() * 2.2}s;--b:${Math.random() * 1.4}s;--s:${Math.random() * 900 - 450}deg;--x:${Math.random() * 120 - 60}px;--l:${["#ffc53d", "#fff", "#6f8cff", "#a77bff"][Math.floor(Math.random() * 4)]}"></i>`).join(""); document.body.append(r); setTimeout(() => r.remove(), 6200); }
+// Ljósin kvikna eitt af öðru áður en leikurinn byrjar. Ýtt á skjáinn til að sleppa
+function kynning(f) {
+  flokkur = f; ljos("kynning"); m = null; clearInterval(tif);
+  syna(`<button class="kynning" data-sleppa><span class="kl k1"></span><span class="kl k2"></span><span class="kl k3"></span><small>${f === "Allt" ? "Allir flokkar" : f}</small><strong>15 spurningar</strong><strong>1.000.000 kr.</strong><em>Ýttu til að byrja strax</em></button>`); scrollTo(0, 0); HLJOD.kynning(); segja(`${f}. Leikurinn byrjar.`);
+  clearTimeout(kynning.t); kynning.t = setTimeout(() => svid.querySelector(".kynning") && byrjaMilljon(f), 3600);
+}
+function naestaSpurning() { const [q, ...s] = m.sott[Math.floor(m.nr / 5)].pop().split("|"); Object.assign(m, { q, rett: s[0], svor: stokka(s), ut: [], valid: null, stada: "", lid: "", ny: true }); merkja(q); teiknaMilljon(); klukka(); segja(q); }
 const tryggt = () => { const o = ORYGGI.filter((x) => x <= m.nr).pop(); return o ? UPPH[o - 1] : 0; };
 function teiknaMilljon() {
   ljos(m.stada);
   const h = (k, n) => `<button data-hjalp="${k}" ${m.hjalp[k] && !m.stada ? "" : "disabled"}>${n}</button>`;
   syna(`<div class="stada"><span>Spurning ${m.nr + 1} af 15</span><button class="hljodtakki" data-hljod aria-pressed="${!hljodAf()}">${hljodAf() ? "Hljóð af" : "Hljóð á"}</button><span class="upphaed">${kr(UPPH[m.nr])}</span></div>
 <div class="threp" aria-hidden="true">${UPPH.map((_, i) => `<i class="${i < m.nr ? "b" : i === m.nr ? "n" : ""}${ORYGGI.includes(i + 1) ? " o" : ""}"></i>`).join("")}</div>
-<div class="salur" aria-hidden="true"></div>
+<div class="salur" aria-hidden="true">${m.nr < 5 && !m.stada ? `<b id="klukka" style="--e:${Math.min(1, (m.eftir ?? TIMI) / TIMI)}">${Math.min(TIMI, Math.ceil(m.eftir ?? TIMI))}</b>` : ""}</div>
 <div class="spurn${m.ny ? " ny" : ""}"><h2>${m.q}</h2></div>
-<div class="svor">${m.svor.map((s, i) => `<button class="svar${m.ut.includes(s) ? " ut" : ""}${m.stada === "laest" ? (s === m.valid ? " laest" : "") : m.stada && s === m.rett ? " rett" : m.stada && s === m.valid ? " rangt" : ""}" data-svar="${i}" aria-pressed="${s === m.valid}" ${m.stada ? "disabled" : ""}><b>${"ABCD"[i]}</b>${s}</button>`).join("")}</div>
+<div class="svor${m.ny ? " nyju" : ""}">${m.svor.map((s, i) => `<button class="svar${m.ut.includes(s) ? " ut" : ""}${m.stada === "laest" ? (s === m.valid ? " laest" : "") : m.stada && s === m.rett ? " rett" : m.stada && s === m.valid ? " rangt" : ""}" data-svar="${i}" aria-pressed="${s === m.valid}" ${m.stada ? "disabled" : ""}><b>${"ABCD"[i]}</b>${s}</button>`).join("")}</div>
 ${m.lid ? `<div class="lid">${m.lid}</div>` : ""}
 <div class="hjalp">${h("helm", "50:50")}${h("lid", "Spyrja liðið")}${h("skipta", "Ný spurning")}</div>
 <div class="nedst">${m.stada === "laest" ? "" : m.stada ? `<button class="takki" data-afram>Áfram</button>` : m.valid ? `<button class="takki" data-laesa>Læsa svari</button>` : m.nr ? `<button class="lina" data-haetta>Hætta með ${kr(UPPH[m.nr - 1])}</button>` : ""}</div>`); m.ny = false;
@@ -61,6 +77,9 @@ function tonn(tidni, byrjun, lengd, styrkur = 0.12, tegund = "triangle", endar =
 const HLJOD = {
   laest: () => { for (let i = 0; i < 4; i++) { tonn(62, i * 0.42, 0.16, 0.5, "sine", 44); tonn(58, i * 0.42 + 0.15, 0.14, 0.35, "sine", 42); } tonn(147, 0, 1.7, 0.05, "sawtooth", 165); },
   rett: () => [392, 494, 587, 784].forEach((x, i) => tonn(x, i * 0.09, 0.5)), rangt: () => { tonn(196, 0, 0.5, 0.14, "sawtooth", 110); tonn(139, 0.05, 0.9, 0.16, "sawtooth", 62); },
+  tif: () => tonn(880, 0, 0.07, 0.06, "square"),
+  kynning: () => { [[110, 0], [139, 0.7], [165, 1.4]].forEach(([x, b]) => { tonn(x, b, 2.6 - b * 0.6, 0.09, "sawtooth"); tonn(x * 4, b, 0.5, 0.06); }); [440, 554, 659, 880].forEach((x) => tonn(x, 2.3, 1.3, 0.05)); },
+  sigur: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((x, i) => { tonn(x, i * 0.16, i === 6 ? 2 : 0.35, 0.1); tonn(x / 2, i * 0.16, 0.4, 0.07, "sawtooth"); }),
   threp: () => [523, 659, 784, 1047].forEach((x, i) => tonn(x, i * 0.13, i === 3 ? 1.1 : 0.3, 0.1)),
 };
 const ljos = (x) => { document.documentElement.dataset.s = x; };
@@ -70,20 +89,21 @@ function laesa() {
   setTimeout(() => { if (m !== nu || m.q !== q || !svid.querySelector(".svor")) return; m.stada = m.valid === m.rett ? "rett" : "rangt"; HLJOD[m.stada](); teiknaMilljon(); segja(m.stada === "rett" ? "Rétt!" : `Rangt. Rétt svar er ${m.rett}.`); svid.querySelector("[data-afram]").focus({ preventScroll: true }); }, 1600);
 }
 function stigi() {
-  ljos(""); if (ORYGGI.includes(m.nr + 1)) HLJOD.threp();
-  syna(`<h1 class="stigaheiti">${kr(UPPH[m.nr])}</h1><ol class="stigi">${UPPH.map((u, i) => `<li class="${i === m.nr ? "her" : i < m.nr ? "buid" : ""}${ORYGGI.includes(i + 1) ? " oruggt" : ""}"><span>${i + 1}</span>${kr(u)}</li>`).reverse().join("")}</ol><div class="nedst"><button class="takki" data-naesta>Næsta spurning</button></div>`);
+  const afangi = ORYGGI.includes(m.nr + 1); ljos(afangi ? "afangi" : ""); if (afangi) { HLJOD.threp(); regn(70); }
+  syna(`<h1 class="stigaheiti">${kr(UPPH[m.nr])}${afangi ? "<small>Þessi upphæð er örugg</small>" : ""}</h1><ol class="stigi">${UPPH.map((u, i) => `<li class="${i === m.nr ? "her" : i < m.nr ? "buid" : ""}${ORYGGI.includes(i + 1) ? " oruggt" : ""}"><span>${i + 1}</span>${kr(u)}</li>`).reverse().join("")}</ol><div class="nedst"><button class="takki" data-naesta>Næsta spurning</button></div>`);
   segja(`Þú ert með ${kr(UPPH[m.nr])}`); scrollTo(0, 0); svid.querySelector("[data-naesta]").focus({ preventScroll: true });
 }
 function afram() {
-  if (m.stada === "rett") { if (m.nr < 14) return stigi(); return lok("Milljónin er þín!", 1000000, "Þú svaraðir öllum 15 spurningunum rétt."); }
+  if (m.stada === "rett") { if (m.nr < 14) return stigi(); { lok("Milljónin er þín!", 1000000, "Þú svaraðir öllum 15 spurningunum rétt."); ljos("afangi"); HLJOD.sigur(); regn(160); setTimeout(() => regn(120), 2600); return; } }
   lok("Leik lokið", tryggt(), `Rétt svar var ${m.rett}.`);
 }
 
 
-document.getElementById("heim").onclick = () => { if (m) velja(); else parent.location.hash = "heim"; };
+document.getElementById("heim").onclick = () => { clearInterval(tif); clearTimeout(kynning.t); if (m || svid.querySelector(".kynning")) velja(); else parent.location.hash = "heim"; };
 svid.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return; const d = b.dataset;
-  if (d.flokkur) byrjaMilljon((flokkur = d.flokkur));
+  if (d.flokkur) kynning(d.flokkur);
+  else if ("sleppa" in d) { clearTimeout(kynning.t); byrjaMilljon(flokkur); }
   else if ("aftur" in d) byrjaMilljon(flokkur);
   else if ("velja" in d) velja();
   else if (d.svar) { m.valid = m.svor[+d.svar]; teiknaMilljon(); svid.querySelector("[data-laesa]").scrollIntoView({ block: "nearest" }); svid.querySelector(`[data-svar="${d.svar}"]`).focus({ preventScroll: true }); }
