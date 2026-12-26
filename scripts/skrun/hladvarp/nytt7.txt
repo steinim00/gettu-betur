@@ -1,0 +1,515 @@
+## S/1 | saga | Andrókles og ljónið | The lion remembered him | 7 | Súrt og sykurlaust,Dýr,Fornöld | andrókles ljón þyrnir róm hringleikahús | 
+S/1+ki/18: Did you know that the best friendship in ancient Rome was between a man and a lion?
+S/1+?Karþagó: Androcles is a slave, in Africa. His master beats him. So he runs away, and hides in a cave.
+S/1+k/15: And who lives in the cave? A lion. Great. But the lion doesn't attack him. It's crying. And it holds up its paw.
+S/1: There's a huge thorn in it. So Androcles, who has nothing to lose, pulls it out. And cleans the wound.
+S/1+k/15: And then they're roommates. For three years. The lion hunts, and brings him meat. He cooks it in the sun. Because he has no fire.
+#221+S/1: But he gets caught, and sent to Rome. The punishment: he gets thrown to the wild animals. In front of everybody.
+S/1+ki/18: The gate opens. The biggest lion comes running. Everybody's screaming. And then it stops. And starts to lick his hands. Like a dog.
+S/1: It's the same lion.
+ki/18+S/1: The emperor wants to know what's going on. Androcles tells him everything. And the people vote: let them go. Both of them.
+S/1+?Róm: After that, he walked around Rome with the lion on a leash. And people threw flowers at them.
+S/1: The man who wrote it down said that he had it from somebody who was there. Is it true? I don't care. Be nice to lions.
+## S/10 | listi | Breski fáninn | Your flag is upside down | 8 | Súrt og sykurlaust,Mannkynssaga,1500–1800 | union jack breski fáninn england skotland írland wales georg andrés patrekur | 
+S/10+#1139: Did you know that you can hang the British flag upside down? And almost nobody notices? Top five facts about the Union Jack.
+5 #1139+S/10: It's three flags on top of each other. The red cross is England. The white X on blue is Scotland. And the red X is Ireland.
+4 #242+#1141: The first one was made in 1606. The same man was king of both England and Scotland. And the Scots complained. Because the English cross was on top.
+3 ?Dyflin+S/10: The Irish part came in 1801. Most of Ireland left in the 1920s. The flag? Nobody changed it.
+2 ?Cardiff+#242: Wales isn't on it. At all. When they made it, Wales was already seen as a part of England. The Welsh flag has a DRAGON on it. Imagine what we missed.
+1 S/10+#1139: And yes, you can get it wrong. The white stripes aren't the same size. Next to the pole, the wide white stripe has to be on top.
+S/10: If it's upside down, it can be a signal that you're in danger. Or that you didn't check.
+?Hawaii+#1139: And there's one American state that has it on its flag. Hawaii. Even though it was never a British colony.
+#242+S/10: So which flag needs a dragon the most? All of them.
+## S/17 | saga | Esperanto | He invented a language to end all wars | 10 | Súrt og sykurlaust,19. öld | esperanto zamenhof tungumál bialystok pólland alþjóðamál | 
+fa/52+u/0+#1378: Did you know that a teenager once invented a language, because he was tired of people fighting?
+?Pólland+fa/52+u/0: His name was {Zamenhof|Zah-men-hoff}. He grew up in a town that's in Poland today. People spoke Polish, Russian, German and Yiddish there. And they all hated each other.
+fa/52+u/0: And he thought: what if everybody had one more language? One that doesn't belong to anybody?
+fa/52+u/0+#579: He was still in school when he had the first version. His friends sang songs in it on his birthday. Then he went away to study. And the story goes that his dad burned all the notes.
+fa/52+u/0: So he did it again. From scratch. In 1887, he printed the book. He used a fake name: Doctor Esperanto. It means: a person who hopes.
+fa/52+u/0+#368: It has sixteen rules. No exceptions. Every noun ends with an O. You can learn it many times faster than French.
+fa/52+u/0+#1378: And people did. There were clubs, books, and big meetings. {Saluton|Sah-loo-tohn}! That's hello.
+sh2/0+fa/52+u/0: But dictators hate it when people can talk to each other. Hitler attacked it in his book. Stalin sent speakers to prison camps. Zamenhof's three children were all killed by the Nazis.
+fa/52+u/0: And it survived. Today, there are maybe a hundred thousand people who speak it. Or two million. Nobody really knows.
+fa/52+u/0: One or two thousand of them learned it as their first language. From their parents.
+fa/52+u/0+#1378: And you can learn it on Duolingo. The owl is waiting.
+## S/28 | saga | Gull úr hlandi | He boiled 1,500 liters of pee | 9 | Súrt og sykurlaust,Vísindi,1500–1800 | gullgerðarlist alkemía hennig brand fosfór hland hamborg viskusteinninn | 
+?Hamborg: Did you know that one of the elements was discovered in a bucket of old pee?
+?Hamborg: For hundreds of years, alchemists tried to turn cheap metal into gold. They thought that there was a magic stone that could do it.
+?Hamborg: Hamburg, 1669. {Hennig|Hen-nig} Brand has a theory. Gold is golden. Pee is golden. So...
+?Hamborg: Yeah. He collects pee. A lot of it. Around fifteen hundred liters.
+?Hamborg: He lets it stand for days, until it smells horrible. Then he boils it. And boils it. Until it's a paste. And then he heats it until it almost burns.
+?Hamborg: And something starts to drip out. And it glows. In the dark. By itself.
+#1282: He thinks that he's found the magic stone. He keeps it a secret, and tries for years to make gold with it. It doesn't work.
+?Hamborg: But he had found phosphorus. The first element that we know who discovered. The name means: the one who brings light.
+?Hamborg: Then he sold the secret. And soon they were showing it to kings and queens at parties. Look at my glowing pee!
+#1282+#170: Today we use it for matches, and to make food grow.
+#1282: And the worst part? He threw away the salty stuff at the bottom. That's where most of the phosphorus was. Bro did it in hard mode.
+## S/32 | saga | Hermannaveikin | The hotel that made people sick | 3 | Súrt og sykurlaust,Vísindi,20. öld | hermannaveiki legionella philadelphia 1976 bakteria loftræsting joseph mcdade | 
+?Philadelphia: Did you know that a deadly disease was discovered because of a party at a hotel?
+?Philadelphia: July 1976. Philadelphia. America is turning two hundred, and about two thousand veterans meet at a fancy hotel. The Bellevue-Stratford.
+?Philadelphia+#1337: They go home. And within a few days, they start to get sick. Fever. Coughing. Then some of them die.
+?Philadelphia: About two hundred people get sick. Around thirty of them die. And nobody knows why.
+?Philadelphia: The whole country is scared. Is it a new flu? Poison? Terrorists? The government sends its best people. They test everything. The food, the water, the ice. Nothing.
+?Philadelphia: The guests stop coming. In November, the hotel closes.
+#1337+?Philadelphia: Then it's Christmas. And a scientist called Joseph McDade can't stop thinking about it. At a party, somebody had told him how disappointed people were.
+?Philadelphia: So he goes back to work between Christmas and New Year. And looks at his old samples again. For hours. And there it is. A tiny group of bacteria, that nobody had seen before.
+?Philadelphia+#888: It lives in water. And the hotel's cooling system had sprayed it over everybody who walked by.
+?Philadelphia: They named it after the victims. Legionnaires' disease. That's why people clean air conditioners today.
+?Philadelphia: So the lesson is: sometimes you have to look at the same thing twice. Even at Christmas.
+## S/37 | listi | Jóhannesarriddarar | A country with no country | 8 | Súrt og sykurlaust,Mannkynssaga,Miðaldir | jóhannesarriddarar mölturiddarar malta krossferðir jerúsalem ródos fálki napóleon | 
+st/10+?Malta: Did you know that there's a country with stamps and passports, but no land? Top five facts about the Knights of Malta.
+5 st/10+?Jerúsalem: They didn't start as knights. They started as a hospital. In Jerusalem, almost a thousand years ago. They took care of sick pilgrims.
+4 st/10: Then they got swords. Doctors, but dangerous. They became some of the best soldiers in the crusades.
+3 m/19+hg/22: They lost Jerusalem, so they moved to an island. Rhodes. They lived there for two hundred years. Then the Ottomans came. They fought so well that the sultan let them leave with their weapons.
+2 ?Malta+#688: So the emperor gave them Malta. And the rent was one falcon. A year. That's it. That's the rent.
+1 st/10+?Malta: And in 1565 the Ottomans came again. With a giant army. The knights held out for almost four months. And won.
+k3/13+?Malta: Then came Napoleon. In 1798 he asked if his ships could get some water. And took the whole island.
+st/10+?Róm: And they still exist. They have two buildings in Rome, and they have ambassadors in more than a hundred countries.
+st/10+?Malta: They print their own stamps, coins and passports. And they still run hospitals and ambulances.
+st/10: Nine hundred years later. Same job.
+## S/61 | saga | Risinn á Ródos | It stood for 54 years. They talked about it for 2,000. | 9 | Súrt og sykurlaust,Borgir og mannvirki,Fornöld | ródosrisinn kólossos helíos undur veraldar jarðskjálfti demetríos | 
+m/19+S/64: Did you know that one of the seven wonders of the world was built from trash?
+m/19: Rhodes, 305 before Christ. A huge army attacks the island. With a tower on wheels, as tall as a ten-floor building. Or more.
+m/19: They fight for a year. And then the army just gives up. And leaves. And they leave all of their stuff on the beach.
+m/19: So the people of Rhodes do the most petty thing ever. They sell the weapons. And with the money, they build a giant statue of their god. The sun god. Helios.
+m/19+u/2: It takes twelve years. It's made of bronze, with iron and stones inside. More than thirty meters tall. About two thirds of the Statue of Liberty.
+m/19: And no. It didn't stand over the harbor with one leg on each side. Ships did not sail between his legs. That's from a much later story. It would have fallen over.
+#180+m/19: Well. It fell over anyway. After fifty-four years. An earthquake. It broke at the knees.
+m/19: The king of Egypt offered to pay for a new one. But an oracle said that they had made the god angry. So they left it there.
+m/19: For hundreds of years, tourists came to see the pieces. One Roman wrote that most people couldn't get their arms around the thumb.
+#510+m/19: And in the end, somebody sold it. To a merchant, who needed nine hundred camels to carry it away. So the story goes.
+m/19: From trash, to a wonder of the world, to trash. The most honest statue ever.
+## S/73 | saga | Venus frá Míló | Where are her arms? | 1 | Súrt og sykurlaust,Myndlist,Fornöld | venus frá míló milos louvre afródíta styttur hendur bóndi 1820 | 
+S/73+#1009: Did you know that the world's most famous statue was found by a farmer who was looking for stones?
+#1009+S/73: 1820. A Greek island called {Milos|Mee-loss}. A farmer is digging in an old ruin. And there's half a woman in the ground.
+S/73+?Grikkland: A French sailor happens to be right next to him, looking for old stuff. He tells him: keep digging. And there's the other half.
+S/73: So the French want to buy her. But another buyer shows up. And when the French ship comes to get her, she's already on her way to a different boat.
+S/73+#1013: They manage to buy her anyway. She ends up in Paris. And the king gives her to the Louvre.
+#1013+S/73: The Louvre is happy. They'd just had to give back a lot of art that Napoleon had stolen. They needed a star.
+S/73: So they told everybody that she was from the best period of Greek art. There was just one problem. The base had the name of the artist on it. And it said that she was much younger.
+#1009: And the base? It disappeared. Weird, right?
+#1013+S/73: And the arms? People love the story that they broke off in a fight on the beach. But they were probably gone long before. They did find a hand. Holding an apple.
+?Grikkland+S/73: The apple makes sense. In the myth, Venus wins an apple in a beauty contest. And {milos|mee-loss} sounds like the Greek word for apple.
+#1009: So, not broken. Just mysterious.
+## S/74 | saga | Voltaire og lottóið | He hacked the lottery | 9 | Súrt og sykurlaust,Bókmenntir,Heimspeki,1500–1800 | voltaire lottó parís kaffi bastillan birtíngur la condamine | 
+S/74: Did you know that the philosopher Voltaire got rich because he broke the lottery?
+S/74+?París: Voltaire was the funniest man in France. And that's dangerous. He made jokes about the wrong people, and ended up in prison. Twice.
+S/74: 1729. He's at a dinner. And sits next to a math genius. {La Condamine|La Con-da-meen}. And they talk about the new lottery.
+#343+S/74: The French government needs money. So they made a lottery. But somebody has messed up the math. If you buy the right tickets, you win more than you pay. Every time.
+S/74: So they put together a group. And they buy. And win. Every month. For about a year.
+S/74: And how did they get caught? Voltaire couldn't shut up. You were supposed to write a little message on the ticket, for luck. And they wrote jokes about the minister.
+#317+S/74: The minister took them to court. And lost. They hadn't broken any rules. It was just a really stupid lottery.
+S/74: So Voltaire was set for life. He never had to be nice to a rich person again. And he wasn't.
+S/74+#365: He wrote thousands of letters, plays, and books. And the story goes that he drank forty or fifty cups of coffee a day.
+S/74: And that quote? I disapprove of what you say, but I will defend to the death your right to say it? He never said it. A woman wrote it in a book about him. In 1906.
+S/74: But he would have taken the credit.
+## S/77 | saga | Tveir snákar eða einn? | Doctors use the wrong snake | 3 | Súrt og sykurlaust,Vísindi,Goðafræði | æskulápsstafur asklepíos hermes snákur caduceus læknatákn | 
+S/77+?Slöngur: Did you know that a lot of hospitals have the wrong snake on the wall? And it's kind of embarrassing.
+S/77: One stick, one snake, no wings. That's the real one. It belongs to {Asclepius|Ass-klee-pee-us}. The Greek god of medicine.
+S/77+g/8: He was so good at his job that he could bring dead people back to life. Then Hades complained, because nobody was dying. So Zeus killed him with lightning.
+S/77: If you were sick, you went to his temple, and slept there. On the floor. With snakes crawling around you. They weren't dangerous. They were part of the treatment.
+S/77+?Slöngur: Why a snake? Maybe because it changes its skin, and looks brand new. Or because of a worm that doctors used to pull out of people. By rolling it around a stick. Slowly. For days.
+S/77: And the other one? Two snakes, and wings on top? That's the stick of Hermes. He's the god of messengers, and merchants. And thieves.
+S/77+#1139: So how did it happen? In 1902, the American army put it on the uniforms of its doctors. One officer liked how it looked. People told him that it was wrong.
+S/77: And everybody copied it. One study found that two out of three medical organizations in America had the right one. But three out of four companies had the wrong one.
+S/77: So: one snake, health. Two snakes, somebody wants your money.
+S/77+#1337: Check your local hospital. And tell me.
+## S/72 | saga | Úlfynjan í Róm | The wolf that raised Rome | 7 | Súrt og sykurlaust,Fornöld,Goðafræði | rómúlus remus úlfynjan róm stofnun rómar kapitól | 
+S/72+?Róm: Did you know that Rome started with twin babies, a wolf, and a really bad fight?
+S/72: The story goes like this. A king takes the throne from his brother. And he's scared of his brother's grandsons. Twins. So he orders: throw them in the river.
+S/72+?Tíber: But the basket floats. And gets stuck by a fig tree. And a wolf finds them.
+S/72: And instead of eating them, she feeds them. A bird brings them food too. Then a shepherd finds them, and takes them home.
+S/72+?Róm: They grow up. They kill the bad king. And they decide to build their own city. But where?
+?Róm+S/72: Romulus wants this hill. Remus wants that hill. So they ask the gods, by counting birds. Remus sees six, first. Romulus sees twelve, later. And both say: I won.
+S/72: Romulus starts to build a wall. Remus laughs at it. And jumps over it. And Romulus kills him.
+?Róm+S/72: So it's called Rome. And not {Reme|Reem}. April 21st, 753 before Christ. Rome still celebrates its birthday.
+S/72: And the famous statue? Everybody thought that it was ancient. Then they tested it. And it looks like the wolf is from the Middle Ages. More than a thousand years younger.
+S/72: And the babies? They were added in the fifteenth century. The wolf was there first. With nobody.
+S/72+?Róm: So the symbol of ancient Rome isn't ancient. And the babies are adopted. Twice.
+## S/7 | listi | Betlehemsstjarnan | What WAS that star? | 3 | Súrt og sykurlaust,Trú,Geimurinn,Fornöld | betlehemsstjarnan jólastjarnan vitringarnir halley halastjarna júpíter satúrnus kepler jól | 
+#1121: Did you know that astronomers have been arguing about one star for four hundred years? Top five theories about the star of Bethlehem.
+5 p/36+#1121: Halley's Comet. It looks right. But it came in the year 12 before Christ. Too early. And back then, comets meant bad news.
+4 #881+#1121: A star that explodes. Chinese astronomers wrote about a new star in the year 5 before Christ. It was there for more than seventy days. Interesting.
+3 p/8+#1121: Two planets. Jupiter and Saturn came close together three times in the year 7 before Christ. The famous astronomer Kepler loved this idea.
+2 ?Júpíter+#1121: Jupiter alone. It moved in front of a star called {Regulus|Regg-you-lus}. That means: little king. If you're into astrology, that's a big deal.
+1 #1121: It's a story. A lot of historians think that it's just that. Kings in the old days always got a star. It was basically the blue check.
+#1121: By the way. The Bible doesn't say how many wise men there were. It only says three gifts.
+#1121: And it doesn't say that they were kings. Or that they came on the same night.
+#510+#1121: So your nativity scene? Mostly fan fiction. Still pretty, though.
+#1121: And yes. If he was born when Herod was king, Jesus was probably born before Christ. Think about that one tonight.
+## st/9 | saga | Hastings 1066 | One year. Three kings. | 10 | Mannkynssaga,Miðaldir,Herforingjar | hastings 1066 vilhjálmur bastarður harald harðráði stamford bridge bayeux | 
+st/9+hg/14: Did you know that in 1066, one man had to fight two invasions in three weeks?
+st/9: January. The king of England dies. No kids. So {Harold Godwinson|Harold Godwin-son} gets the crown. And two guys are very angry about it.
+hg/14+?Noreg: Number one: Harald Hardrada, the king of Norway. The last great Viking. Number two: William, from Normandy. People call him the Bastard. Not to his face.
+p/36+st/9: In April, there's a comet in the sky. People think that it's a bad sign. Good instinct.
+st/7+?York: September. The Vikings land in the north. Harold runs up there with his army. Three hundred kilometers, in about four days. And surprises them. It's so hot that they've left their armor on the ships.
+st/7: Hardrada gets an arrow in the throat. They came with three hundred ships. They needed about twenty-four to go home.
+hg/14+st/9: Harold wins! Party! And three days later, William lands in the south.
+st/9: So he has to run all the way back. October 14th. Hastings. They fight all day. Harold's men stand on a hill, like a wall. Nothing works.
+st/9+hg/14: Then William's men run away. Or pretend to. The English run after them. And the wall is broken.
+st/9: Harold dies. Maybe with an arrow in his eye. And William the Bastard is William the Conqueror. Best rebrand in history.
+st/9+?Stóra-Bretland: And the English language? That's when it got thousands of French words. So if you think that spelling is hard: thank William.
+## st/25 | saga | Ópíumstríðin | A war to sell drugs | 7 | Mannkynssaga,19. öld | ópíumstríðið kína bretland hong kong lin zexu te viktoría | 
+st/25+?Hong Kong: Did you know that Britain once went to war, because China didn't want to buy its drugs?
+?Kína: The British were addicted to tea. And the tea came from China. But China didn't want anything from Britain. Only silver.
+st/25+?Indland: So British merchants found something that people would come back for. Opium. They grew it in India, and smuggled it into China.
+st/25+?Kína: Soon there were millions of addicts. And now the silver went the other way.
+st/25: In 1839, the emperor had enough. He sent Lin {Zexu|Zuh-shoo}. A man who couldn't be bribed. He took more than a thousand tons of opium. And destroyed it. In public. With salt, lime and water. It took three weeks.
+st/25+k3/17: And he wrote a letter to Queen Victoria. He said: it's illegal in your country. So why do you send it to ours? She probably never got it.
+k3/17+#1034: Britain sent warships instead. Steamships, with modern guns. China had no chance.
+?Hong Kong+st/25: In 1842, China had to sign a treaty. They had to pay for the opium. Open five ports. And give Hong Kong to Britain.
+#1130+st/25: Not everybody was proud of it. One young politician said that he didn't know a more unjust war. He later became prime minister. Four times.
+?Hong Kong+st/25: Hong Kong went back to China in 1997.
+st/25+?Kína: In China, they still talk about a hundred years of humiliation. And it starts right here. With tea.
+## ki/13 | gettu | Míþradates VI | Guess the king. Don't drink the wine. | 10 | Mannkynssaga,Fornöld,Leiðtogar | míþradates pontus eitur móteitur róm pompeius svartahaf | 
+-: Guess the king. Five clues. One of them is poison.
+c -: When I was a boy, somebody poisoned my father. At a dinner. And I was pretty sure that I was next.
+c -: So I started to take a little poison. Every day. Until nothing worked on me anymore.
+c -: People say that I spoke twenty-two languages. One for each people in my kingdom.
+c -: I hated Rome. I fought three wars against them. It took them more than twenty-five years to get rid of me.
+c -: In the end, my own son turned against me. So I took poison, because I didn't want to be a prisoner. And guess what. It didn't work.
+! ki/13: Mithridates the Sixth, king of Pontus.
+ki/13+?Tyrkland: By the Black Sea, where Turkey is today. In the end, he had to ask one of his soldiers to do it.
+ki/13: The Romans loved the story. For almost two thousand years, people bought a medicine called {mithridate|mith-ri-date}. With more than fifty ingredients. It was supposed to work against every poison.
+#1307+ki/13: Did it? No. But great marketing.
+ki/13: And if you've seen The Princess Bride: yes. Same trick.
+## ki/20 | tier | Neró: satt eða logið? | Nero myths tier list | 9 | Mannkynssaga,Fornöld,Leiðtogar | neró róm bruni fiðla ólympíuleikar agrippína domus aurea | 
+ki/20+?Róm: Nero. The worst emperor of Rome? Let's rank the stories. S means true and crazy. F means fake.
+F ki/20+?Róm: He played the fiddle while Rome burned. | F. The fiddle wasn't invented for another thousand years. And he wasn't even in town. He came back, and opened his gardens for people who had lost their homes.
+C ki/20+#1282: He started the fire himself. | C. Nobody knows. But he did build a giant golden palace on the land afterwards. So it didn't look great.
+B ki/20: He was a singer, and nobody could leave while he was on stage. | B. One writer says that people jumped from the walls, or pretended to be dead, to get out. I've been to concerts like that.
+A ki/20+?Aþena: He went to the Olympics, and won everything. | A. He drove a chariot with ten horses. He fell out. He didn't finish. And they still gave him the prize.
+S #1034+ki/20: He tried to kill his mother with a boat that falls apart. | S tier. Really. The roof fell down, the boat sank, and she just swam home. So he sent soldiers instead.
+ki/20+?Róm: In the end, everybody left him. Even his guards. He was thirty.
+ki/20: And before he died, he said: what an artist dies in me.
+ki/20: And for years after, people showed up and said that they were Nero. At least three of them. That's how famous he was.
+## ki/27 | saga | Knútur ríki og sjórinn | The king who yelled at the sea | 7 | Mannkynssaga,Miðaldir,Leiðtogar | knútur ríki sjór flóð danmörk england noregur víkingar | 
+ki/27+KYRR: Did you know that everybody tells the story about the king and the sea completely wrong?
+ki/27+?Danmörk: {Cnut|Kanoot} was a Viking. And around the year 1030, he was the king of England, Denmark and Norway. At the same time. Basically, he owned the North Sea.
+ki/27: And the story goes like this. He puts his throne on the beach. He sits down. And he tells the waves: stop. You're on my land. Don't you dare make my feet wet.
+KYRR+ki/27: And the sea does what the sea does. It makes his feet wet.
+ki/27: So people say: haha, what a stupid king. He thought that he could stop the ocean.
+ki/27: But that's not the story! In the oldest version, he does it on purpose. Everybody around him was telling him how great he was. All day.
+ki/27+KYRR: So when his feet are wet, he jumps up, and says: now you see how empty the power of kings is. Only God can tell the sea what to do.
+ki/27: And then he took off his crown. Hung it up in a church. And never wore it again.
+ki/27: So he wasn't the idiot. He was the only one on the beach who got it.
+ki/27+#1130: And still, every time that a politician tries to do something impossible, somebody says that he's like King {Cnut|Kanoot}.
+ki/27: Imagine making the best point of your life. And for a thousand years, people think that you just didn't understand water.
+## ki/11 | spjall | Pýrrhosarsigur | Italy, 280 BC | 9 | Mannkynssaga,Fornöld,Herforingjar | pýrrhos epírus róm fílar pýrrhosarsigur asculum heraclea | Pyrrhus | 6 | 10
+F [280 BC] ki/11: Greetings from Italy. I brought elephants.
+G ?Róm: Elephants?
+F ?Fílar: Twenty. The Romans have never seen one.
+G: And?
+F ki/11: Their horses ran away. I won!
+G: Congratulations! How many men did you lose?
+F: ...
+F: A lot. Including my friends.
+G [279 BC] ki/11: How's the war?
+F: I won again!
+G: Amazing! How many men did you lose THIS time?
+F: If I win like this one more time, I'm going home alone.
+G: So... did you win?
+F: Technically.
+G: And the Romans?
+F: They just get new soldiers. It's like a fountain. It's very annoying.
+G [275 BC] ki/11: And now?
+F: The elephants got scared. And ran over us.
+G: They turned around?
+F: One of them was looking for its kid.
+G: You know that they're going to name this after you, right? When you win, but it costs too much.
+F: A Pyrrhic victory?
+G: Yes.
+F ki/11: Finally. I'm famous.
+G [272 BC]: How's Greece?
+F: An old woman just threw a roof tile at my head.
+G: Did you win?
+F: No.
+## hg/1 | saga | Leónídas og Laugaskörð | 300? Not exactly. | 5 | Mannkynssaga,Fornöld,Herforingjar | leónídas sparta laugaskörð þermópýla persar xerxes 300 efíaltes | 
+hg/1+st/0: Did you know that the three hundred Spartans had about seven thousand friends with them?
+st/0+ki/8: 480 before Christ. {Xerxes|Zerk-sees}, the king of Persia, wants to take over Greece. He has one of the biggest armies that anybody has ever seen.
+hg/1+st/0: The Greeks choose a place called {Thermopylae|Ther-mop-pill-ee}. The hot gates. Mountains on one side, the sea on the other. It's so narrow that a big army doesn't help.
+hg/1: Leonidas comes with three hundred Spartans. He only picked men who had sons. Because he knew.
+ki/8+hg/1: The Persians say: give us your weapons. He says: come and get them.
+hg/1: And somebody says that the Persians have so many arrows that they hide the sun. And a Spartan answers: good. Then we'll fight in the shade. These guys had bars.
+st/0+hg/1: Two days. Nothing works. Not even the king's best soldiers. They call them the Immortals.
+hg/1+st/0: Then a Greek man sells them out. He shows the Persians a path over the mountain.
+hg/1: Leonidas sends most of the army home. But the three hundred stay. And seven hundred men from another city stay with them. The {Thespians|Thes-pee-ans}. Nobody made a movie about them.
+hg/1+?Aþena: They all died. The Persians burned Athens. But later that year they lost their fleet. And the next year, they went home for good.
+hg/1: So: three hundred is a great movie title. A thousand is the truth. Respect to the Thespians.
+## k3/11 | saga | Flóttinn til Varennes | The king who got caught because of a banknote | 9 | Mannkynssaga,Leiðtogar,1500–1800 | loðvík xvi marie antoinette varennes flótti franska byltingin drouet | 
+k3/11+?París: Did you know that the king of France was caught, because his face was on the money?
+k3/11+a1/10: June 1791. The revolution. The king and the queen are basically prisoners in Paris. So they plan a secret escape.
+k3/11: The kids' governess plays a Russian baroness. The king plays her servant. And the queen, Marie Antoinette, plays the nanny. Good plan. Bad actors.
+#985+k3/11: They could have used two small, fast coaches. But they want to be together. So they take one. A huge, heavy one. Pulled by six horses. With a wine cellar, a stove, and a leather toilet.
+k3/11+?París: They leave after midnight. And the queen gets lost in the streets.
+k3/11: They're hours late. The soldiers who were supposed to wait for them think that it's cancelled. And go home.
+k3/11: And the king is relaxed. He gets out at the stops, and chats with people. About the harvest.
+k3/11+#339: Then a postmaster looks at him. And looks at his money. And looks at him. That's the KING.
+#985+k3/11: So he jumps on a horse, and takes a shortcut. And when the coach gets to a small town called {Varennes|Va-ren}, the bridge is blocked.
+k3/11+a1/10: They were fifty kilometers from safety. They have to drive all the way back to Paris. In the heat. And the people are silent.
+#32+k3/11: And after that, nobody trusted him anymore. A year and a half later, he lost his head.
+k3/11: So. Two small cars. Always take two small cars.
+## k3/17 | aldur | Viktoría drottning | She married her cousin. And ruled forever. | 7 | Mannkynssaga,Konur,Leiðtogar,19. öld | viktoría drottning albert england breska heimsveldið abdul karim | 
+0 k3/17+#1132: She's born fifth in line. Nobody thinks that she'll ever be queen.
+10 k3/17: She looks at a family tree, and sees that she's next. She says: I will be good.
+17 k3/17: She's never slept alone in a room. Her mother won't allow it. She isn't even allowed to walk down the stairs without holding somebody's hand.
+18 k3/17: They wake her up at six in the morning. The king is dead. She's the queen. First thing she does? She moves her bed out of her mother's room.
+20 k3/17: She proposes to her cousin Albert. She has to do it, because nobody can propose to a queen. She gets married in white. And now everybody does that.
+21 k3/17: Somebody shoots at her, in her carriage. He misses. It'll happen again. At least seven attempts. She keeps going out.
+37 k3/17: She has her ninth child. She hates being pregnant, by the way. And thinks that newborn babies look like frogs.
+42 k3/17: Albert dies. She's broken. She wears black for the rest of her life. That's forty years. And they still put out hot water for him, every morning.
+68 k3/17+?Indland: She becomes friends with an Indian servant, Abdul Karim. He teaches her Urdu. Her family hates it.
+78 k3/17: Sixty years on the throne. A quarter of the people on earth live in her empire. Not all of them asked for it.
+81 k3/17+#1132: She dies. Her grandchildren are all over the royal houses of Europe. And some of them are about to go to war with each other.
+## k3/20 | saga | Leópold II og Kongó | The king who owned a country | 7 | Mannkynssaga,Mannréttindi,Leiðtogar,19. öld | leópold kongó belgía gúmmí nýlendur morel casement joseph conrad | 
+k3/20+?Belgía: Did you know that one man once owned a whole country? Seventy-six times bigger than his own.
+k3/20: Leopold the Second was the king of Belgium. He wanted a colony. The Belgians didn't. So he got one for himself. As private property.
+?Kinshasa+k3/20: 1885. The Congo. He told the world that he wanted to help. End slavery. Bring science. And the world said: sounds great.
+k3/20+#1066: Then somebody invented the rubber tire. And everybody wanted rubber. And the Congo was full of it.
+k3/20: So he made people collect it. Every village had to bring a certain amount. If they didn't, soldiers came. They took hostages. They burned villages. They cut off hands.
+k3/20: He never went there. Not once.
+#1034+k3/20: Then a young man who worked for a shipping company looked at the lists. Edmund Morel. Ships came in full of rubber. And went back with only guns and bullets. And he understood: nobody's getting paid.
+k3/20+?Belgía: He quit his job, and spent years telling the world. Missionaries took photos. Mark Twain wrote about it. In 1908, Belgium took the colony away from the king.
+k3/20: Before that, he burned the papers. It took about eight days. He said: they have no right to know what I did there.
+k3/20+?Kinshasa: Nobody knows how many people died. Many historians say millions. Some say ten.
+k3/20: He died a very rich man. There are still statues of him. And people are still taking them down.
+## k3/6 | saga | Kartöflukóngurinn | How to make people eat a potato | 9 | Mannkynssaga,Matur,Leiðtogar,1500–1800 | friðrik mikli prússland kartafla kartöflur parmentier potsdam | 
+k3/6+?Kartafla: Did you know that people leave potatoes on a king's grave? And there's a really good reason.
+?Kartafla+?Perú: Potatoes came from South America. And Europeans were not impressed. It grows under the ground. It's not in the Bible. Some people thought that it gave you leprosy.
+k3/6: Then came Frederick the Great, the king of Prussia. His people were hungry, every time that the grain failed. And he thought: potato.
+k3/6+?Kartafla: So in 1756, he sent out an order. Everybody has to plant them. And one town answered: these things don't smell, they don't taste like anything, and not even the dogs want them.
+k3/6: So the story goes that he tried something else. He planted a royal potato field. And put soldiers around it. To guard it.
+k3/6+?Kartafla: And people thought: wait. If the king is guarding it, it must be good. And the soldiers were told to look the other way.
+?Kartafla: So at night, people came and stole them. And planted them at home. Exactly like he wanted.
+k3/6: Is it true? Historians think that it's probably a legend. They tell the same story about a man in France, {Parmentier|Par-mon-tyay}. He handed out potato flowers to the queen, for her hair.
+?Kartafla+?Berlín: But the order is real. And in the end, it worked. Germany fell in love.
+k3/6+?Potsdam: Frederick wanted to be buried next to his dogs. It took two hundred and five years before he got his wish. In 1991.
+?Kartafla+k3/6: And today, his grave is covered with potatoes. From strangers. Legend behavior.
+## hg/29 | aldur | Horatio Nelson | One eye, one arm, no fear | 8 | Mannkynssaga,Herforingjar,1500–1800 | nelson trafalgar emma hamilton victory aðmíráll kaupmannahöfn | 
+12 hg/29+#1032: He joins the navy. He gets seasick. He'll be seasick for the rest of his life.
+14 hg/29+k/26: He goes on a trip to the Arctic. The story goes that he walked away from the ship to fight a polar bear. With a gun that doesn't work. He says that he wanted the skin for his dad.
+20 hg/29: He has his own ship.
+35 hg/29+#1032: In a fight on Corsica, a cannonball hits the ground in front of him. He loses the sight in his right eye. No, he never wore an eye patch.
+38 hg/29+#20: He gets shot in the arm in the Canary Islands. They cut it off, on the ship. Half an hour later, he's giving orders again.
+39 hg/29+?Níl: He destroys Napoleon's fleet in Egypt. He gets hit in the head, and thinks that he's dying. He's fine.
+42 ?Kaupmanna-höfn+hg/29: Copenhagen. His boss sends a signal: stop fighting. Nelson puts the telescope up to his blind eye, and says: I really don't see the signal. And wins.
+47 #1032+hg/29: Trafalgar. He sends the message: England expects that every man will do his duty. He's wearing all of his medals. He's easy to see. And a French sniper sees him.
+47 hg/29+#1032: He lives just long enough to hear that they won. Britain rules the sea for the next hundred years.
+#152+hg/29: And how do you bring an admiral home? They put him in a barrel. Full of brandy.
+hg/29+#152: Today he's standing on top of a column in London, fifty meters up in the air. Covered in pigeons.
+## hg/11 | saga | Arminíus | The Roman who betrayed Rome | 5 | Mannkynssaga,Fornöld,Herforingjar | arminíus hermann varus teutoburg germanar rómverjar ágústus | 
+hg/11+ki/16: Did you know that the emperor of Rome used to bang his head against the door, and scream a dead man's name?
+hg/11: Let's go back. Arminius was the son of a Germanic chief. The Romans took him when he was a kid. He grew up with them. Learned Latin. Became an officer. Even a Roman knight.
+hg/11+st/4: Then they sent him back to Germany. To help a governor called Varus. And Varus trusted him completely.
+hg/11: Bad idea. Arminius was secretly putting together an army. Tribes that usually hated each other.
+hg/11+#574: September, the year nine. Varus is on the way home, with three legions. And Arminius says: there's a rebellion over there. I know a shortcut. Through the forest.
+#574+hg/11: Somebody warned Varus the night before. The father of the woman that Arminius ran away with. Varus didn't believe him.
+#578+hg/11: The road gets narrow. It rains. The Romans are stretched out over many kilometers. And then the forest starts to scream.
+hg/11: Three days. Fifteen to twenty thousand Romans died. It's one of the worst days in the history of Rome.
+ki/16+hg/11: And the emperor, Augustus, stopped cutting his hair. And walked around the palace, shouting: {Varus|Vah-roos}! Give me back my legions!
+ki/16+?Róm: Rome never used those three numbers again. Seventeen. Eighteen. Nineteen.
+hg/11: And the border of the empire stayed at the Rhine. That's one reason why France speaks a Latin language. And Germany doesn't.
+## hg/31 | saga | Franski kóngurinn í Svíþjóð | They picked a king by mail | 9 | Mannkynssaga,Leiðtogar,Herforingjar,19. öld | karl xiv jóhann bernadotte svíþjóð napóleon noregur konungsætt | 
+hg/31+?Svíþjóð: Did you know that the kings of Sweden come from a French soldier, who couldn't speak Swedish?
+hg/31+va/10: {Bernadotte|Ber-na-dot} was the son of a lawyer, in the south of France. He joined the army. Then came the revolution. And suddenly, anybody could become a general.
+k3/13+hg/31: So he did. He worked for Napoleon. And they couldn't stand each other. He also married Napoleon's ex. {Désirée|Day-zee-ray}. Awkward.
+?Svíþjóð+hg/31: And now Sweden has a problem. It's 1810. The king is old, and has no kids. And the crown prince just fell off his horse, and died.
+hg/31+?Svíþjóð: A young Swedish officer goes to Paris. And, completely on his own, he asks Bernadotte: do you want to be our king?
+?Stokkhólmur+hg/31: The government put him under arrest when he came home. And then they thought about it. A real general. Rich. He'd been nice to Swedish prisoners. Okay. Why not.
+hg/31+k3/13: So he moves to Sweden. And a few years later, he goes to war. Against Napoleon. And wins.
+hg/31+?Noreg: Then he gets Norway, too. And in 1818, he's the king of both.
+hg/31: He never learned Swedish. The first time that he tried to give a speech, people laughed so much that he never did it again.
+?Stokkhólmur+hg/31: His wife came to visit. She thought that Stockholm was cold and boring. So she went back to Paris. For twelve years.
+hg/31+?Svíþjóð: And there's a legend that he had a tattoo from the revolution. That said: death to kings. Nobody's proved it. But his family is still on the throne.
+## old/11 | saga | Hindenburg | 34 seconds | 6 | Mannkynssaga,Skip og hamfarir,20. öld | hindenburg loftskip new jersey 1937 vetni herbert morrison zeppelin | 
+old/10+#946: Did you know that the biggest thing that ever flew had a smoking room? Inside a giant bag of explosive gas.
+#946+old/10: The Hindenburg. A German airship. Two hundred and forty-five meters long. That's three jumbo jets. In a row.
+old/10+u/39: From Europe to America in two and a half days. By ship, it took about five. There was a restaurant, a bar, and a really light piano. Made of aluminum.
+#946: It was supposed to use helium. That doesn't burn. But almost all of the helium was in America. And America wouldn't sell it to the Nazis. So they used hydrogen. That does burn.
+#1282+old/10: You had to hand in your matches when you came on board. And the smoking room had one lighter. On a chain.
+old/10+?New York: May 6th, 1937. New Jersey. They're hours late, because of the thunder. They throw down the ropes. And then there's a flame, at the back.
+old/10: Thirty-four seconds. That's how long it took. And then it was all gone.
+old/10: Thirty-six people died. But sixty-two of the ninety-seven on board survived. They jumped, and ran.
+#494+old/10: A radio reporter was there, and he recorded everything. Herbert Morrison. He was crying. He said: oh, the humanity. And people still say that today.
+old/10+#1282: What started it? Probably a spark, from static electricity. Some people say sabotage. We don't know for sure.
+#285+old/10: But we know what it ended. Nobody wanted to travel in a balloon after that.
+## old/1 | saga | Wright-bræður | 12 seconds that changed everything | 10 | Mannkynssaga,Uppfinningar,20. öld | wright bræður flugvél kitty hawk 1903 orville wilbur reiðhjól | 
+old/0+#1067: Did you know that the first airplane was built by two guys who fixed bikes?
+v2/27+#1067: Orville and Wilbur Wright. They had a bike shop in Ohio. They didn't go to college. They didn't even finish high school. Technically.
+#1233+v2/27: They tested everything. They built a small wind tunnel, and tried about two hundred different wings. Because the numbers in the books were wrong.
+old/0+v2/27: And they found a windy beach in North Carolina. Sand. So it's soft when you crash. And they crashed.
+v2/27: December 1903. Who goes first? They toss a coin. Wilbur wins. He tries. And breaks the plane.
+old/0: December 17th. Now it's Orville's turn. Twelve seconds. Thirty-six and a half meters. That's shorter than a jumbo jet.
+old/0+#1233: But it flew. With an engine, and a person. And one guy from the beach took the photo. He'd never used a camera before. It's one of the most famous photos in the world.
+#1233+old/0: They flew three more times that day. The last one was fifty-nine seconds. Then the wind took the plane, and rolled it over the beach. It never flew again.
+#368+v2/27: And the newspapers? Hardly anybody cared. For years, people didn't believe them. One newspaper in Paris asked if they were flyers, or liars.
+v2/27: The two of them had promised their dad never to fly together. So that he wouldn't lose both. They only did it once.
+old/26+old/0: Sixty-six years later, Neil Armstrong went to the moon. And he had a small piece of that plane with him.
+## old/23 | saga | Dewey sigrar Truman | The worst headline ever | 6 | Mannkynssaga,Leiðtogar,20. öld | truman dewey 1948 chicago tribune forsetakosningar forsíða | 
+old/22+?Chicago: Did you know that a newspaper once got the president wrong? In giant letters?
+old/22: 1948. America is voting. President Truman against Thomas Dewey. And everybody knows that Dewey is going to win. Everybody.
+old/22+#367: Magazines had asked fifty political experts. All fifty of them said Dewey. One big polling company stopped asking people in September. Why bother?
+old/22: Truman didn't care. He got on a train, and gave hundreds of speeches. From the back of the train. People shouted: give 'em hell, Harry!
+?Chicago+#369: Election night. The printers at the Chicago Tribune are on strike. So the paper has to be ready hours earlier than usual. They don't have the results.
+#369+old/22: And the boss has to decide. His expert says: it's Dewey. He's only been wrong once in twenty years.
+old/22: So they print it. Dewey Defeats Truman. About a hundred and fifty thousand copies.
+old/22+?Chicago: And Truman? He had a sandwich, a glass of milk, and went to bed. He woke up in the middle of the night. And he was winning.
+old/22: Two days later, he's on the train to Washington. Somebody hands him the paper. And he holds it up, with the biggest smile in American history.
+old/22+#367: That's the photo. And he said: this is one for the books.
+old/22: So the next time that all the experts agree... maybe wait for the results.
+## lk/32 | saga | Kon-Tiki | Across the Pacific on a pile of logs | 9 | Landkönnuðir,Mannkynssaga,20. öld | thor heyerdahl kon-tiki fleki kyrrahaf perú pólýnesía | 
+lk/32+?Noreg: Did you know that a guy who couldn't swim well, and was scared of water, sailed over the Pacific on a raft?
+lk/32: Thor Heyerdahl was from Norway. And he had a theory. That people from South America had sailed to the islands in the Pacific. A long time ago.
+lk/32+?Perú: The experts laughed. One of them said: sure. Try it yourself. On a raft. So he did.
+lk/32: Peru, 1947. Nine big logs of balsa wood. Tied together with rope. No nails. No engine. Everybody told him that the ropes would break after two weeks.
+lk/32+?Páfagaukar.1: Six men. And a parrot. The parrot got washed overboard. The men survived.
+lk/32+KYRR: The current pushed them west. Flying fish landed on the deck at night. The cook just picked up breakfast in the morning.
+?Hákarl+lk/32: They caught sharks. With their hands. By the tail. Because they were bored.
+lk/32: One day, a whale shark swam under them. It was so big that they could see it on both sides of the raft. They were laughing, they were so scared.
+KYRR+lk/32: A hundred and one days. Almost seven thousand kilometers. And then they crashed into a reef. Everybody lived.
+lk/32: He wrote a book. It sold millions. And the movie won an Oscar.
+lk/32+ey/21: And was he right? Mostly not. The people of the Pacific came from Asia. But in 2020, a DNA study found that some of them did meet people from South America. Around the year 1200. So: a little bit right. Legend.
+## lk/33 | spjall | Everest 1953 | Mount Everest, 1953 | 10 | Landkönnuðir,20. öld | everest hillary tenzing norgay nepal 1953 fjallganga sherpi | Tenzing Norgay | 9 | 6
+F [May 28, 1953] lk/33: We made it to 8,500 meters. I put up the tent.
+G: I took my boots off.
+F: Outside?
+G: Outside.
+G [May 29, 4 a.m.] lk/33: They're frozen solid.
+F: ...
+G: Give me two hours. I'm cooking them on the stove.
+F [9 a.m.] lk/33: There's a wall of rock. Twelve meters.
+G: I'll squeeze into the crack.
+F: What if the snow breaks off?
+G: Then it was nice to meet you.
+F [11:30 a.m.] lk/33: There's nothing above us.
+G: We're there! Let's shake hands.
+F: No. Come here. I'm hugging you.
+G: Smile! I'll take a photo of you.
+F ?Nepal: Now I'll take one of you.
+G: No, thanks.
+F: What? You're on top of the WORLD.
+G: You've never used a camera. This isn't the place to learn.
+F: I left some chocolate in the snow. For the gods.
+G: I peed.
+F: Edmund.
+G [Down again] #1130: Everybody's asking who was first.
+F: We were a team.
+G: That's what I said.
+F [1955]: Fine. It was him. I wrote it in my book.
+## lk/35 | listi | Dýr í geimnum | Top 5 animals in space | 1 | Dýr,Geimurinn,20. öld | geimdýr laika félicette ham simpansi skjaldbökur ávaxtaflugur sputnik | 
+lk/35+%jordin: Did you know that a cat, two tortoises and a bunch of flies have been in space? Top five animals in space.
+5 %eldflaug: Fruit flies. 1947. The very first animals in space. Inside an old Nazi rocket. They came back alive. No parade.
+4 ?Skjaldbökur.1+%tunglfani: Two tortoises. In 1968, they flew around the moon, three months before any human did. They lost some weight. But they were fine. And hungry.
+3 ?París+#190: {Félicette|Fay-lee-set}. A street cat from Paris. 1963. Thirteen minutes, and she came back. The only cat that's ever been in space. She got a statue in 2019.
+2 lk/35: Ham. A chimpanzee. In 1961 he had to pull levers in space, and got a banana if he did it right. He did it right. When he came back, they gave him an apple. And he shook hands.
+1 %sputnik+hu/70+?Moskva: Laika. A street dog from Moscow. 1957. The first animal that went around the earth. And everybody knew that she wasn't coming back. There was no way to bring her down.
+%sputnik+p/36: For years, they said that she lived for days up there. In 2002, the truth came out. It was only a few hours. It got too hot.
+hu/70+?Moskva: One of the scientists took her home to play with his kids, before the trip. He wanted to do something nice for her.
+%jordin: And another one said, many years later: we did not learn enough from this mission to justify the death of the dog.
+hu/70: So. This one's for Laika.
+## lk/3 | saga | Gíraffinn í Kína | The admiral who brought home a giraffe | 10 | Landkönnuðir,Mannkynssaga,Miðaldir | zheng he tsjeng he kína ming gíraffi fjársjóðsskip | 
+lk/3+?Gíraffi: Did you know that an emperor of China once got a giraffe as a present? And thought that it was a unicorn?
+lk/3+va/6: {Zheng He|Jung Huh}. He was a Muslim boy from the mountains. The army killed his dad, took him prisoner, and castrated him. He was about ten.
+lk/3+?Kína: They gave him to a prince as a servant. And they became friends. And then the prince became the emperor.
+lk/3: So in 1405, Zheng He got the biggest fleet in the world. More than two hundred ships. Almost twenty-eight thousand people.
+lk/3+#7: Some of the ships may have been over a hundred meters long. When Columbus went to America, almost ninety years later, his biggest one was about twenty.
+lk/3+?Indland: He sailed seven times. To India. Arabia. All the way to Africa. He didn't go there to take land. He went to show off. And to trade.
+?Gíraffi+lk/3: And in 1414, a giraffe came to China. People had never seen anything like it. They have an old story about a magic animal, the {qilin|chee-lin}. It only shows up when the emperor is a really good one.
+?Gíraffi+va/6: So of course everybody said: yes! It's a {qilin|chee-lin}! You're so good, Your Majesty! There's a painting of it.
+lk/3+?Kína: And then it all stopped. New emperors thought that it was too expensive. And the ships rotted in the harbor.
+S/40+lk/3: Sixty years later, the Europeans came sailing from the other side.
+lk/3: Imagine if they had met in the middle. With the giraffe.
+## lk/23 | spjall | Stanley og Livingstone | Africa, 1871 | 9 | Landkönnuðir,19. öld | stanley livingstone tanganyika ujiji presume níl afríka | Dr. Livingstone | 6 | 9
+G [1871] lk/23: Hi. You don't know me. I'm a reporter from New York. Where are you?
+F: ...
+G: Everybody thinks that you're dead.
+F: ...
+G [Eight months later] lk/23: I've lost most of my people, my dog, and about twenty kilos. WHERE ARE YOU?
+F lk/21: In a village. By a big lake. Feeling terrible.
+G [November 1871] lk/23: I see you! You're the only other white man here!
+G: I want to run and hug you. But everybody's watching.
+F: So what are you going to say?
+G: Dr. Livingstone, I presume?
+F: Yes. And I took off my hat.
+G: That sounded cooler in my head.
+F lk/21: You brought four meals a day. You brought me new life.
+G: Come home with me!
+F: No. I have to find the source of the Nile.
+G ?Níl: Did you find it?
+F: No. I was looking at the wrong river.
+G [1872] #367: Everybody's laughing at my line.
+F: It's a good line.
+G: I ripped the page out of my diary. So nobody can check if I really said it.
+F: Smart.
+G [1874] lk/21: They buried you in London. I helped to carry you.
+F: My heart is still in Africa.
+G: That's beautiful.
+F: No. Really. My friends buried it under a tree.
+## lk/27 | saga | Scott á suðurpólnum | Second place | 10 | Landkönnuðir,Mannkynssaga,20. öld | robert falcon scott suðurpóllinn amundsen terra nova oates bowers 1912 | 
+lk/27+lk/28: Did you know that one of the most famous explorers ever is famous for coming in second?
+lk/27+lk/28: January 17th, 1912. Robert Scott and four other men have walked for eleven weeks. Over ice. Pulling their own sleds. And they're almost at the South Pole.
+lk/27: And then they see something black, far away. It's a flag.
+lk/28+lk/27: Amundsen, from Norway. He was there five weeks before them. With dogs. He'd left a tent, and a letter. For the king of Norway. Could you please mail this for me?
+lk/27: Scott wrote in his diary: great God, this is an awful place.
+lk/27: They took a photo. It's the saddest selfie in history. And then they had to walk back. Thirteen hundred kilometers.
+lk/27+lk/28: And they still stopped to collect rocks. Sixteen kilos of fossils. For science.
+lk/27: Edgar Evans fell, and died. Then Captain Oates's feet were so frozen that he was slowing them down. One morning he said: I am just going outside, and may be some time. And walked out into the storm. Without his boots.
+lk/27: The other three put up their tent. A storm came, and it didn't stop. There was food just twenty kilometers away.
+lk/27+lk/28: They found them eight months later. With the diaries. And the rocks.
+lk/27: And the rocks? They helped to prove that Antarctica was once warm. And covered with trees. So he did bring something home.
+## fm/22 | listi | Tenochtitlan | The city on the lake | 8 | Mannkynssaga,Borgir og mannvirki,1500–1800 | astekar tenochtitlan mexíkó cortés moctezuma kakó chinampa | 
+fm/22+?Mexíkóborg: Did you know that Mexico City is built on top of a lake? And on top of another city? Top five facts about the Aztec capital.
+5 fm/22: It started with an eagle. The gods told them: build your city where you see an eagle on a cactus. They saw it. On a small island, in a swamp. It's on the Mexican flag today.
+4 fm/22: They built floating gardens. Well, almost. Small islands of mud and plants. You could get several harvests a year.
+3 fm/22+?Mexíkóborg: In 1519, around two hundred thousand people lived there. That's more than in London. There were a thousand people who only cleaned the streets.
+2 z/13+fm/22: They paid with chocolate. Cocoa beans. A rabbit cost around ten. A turkey, about a hundred. And people made fake ones. With clay.
+1 lk/10+fm/22: When the Spanish soldiers saw it, some of them asked if they were dreaming.
+fm/22+lk/10: Two years later, they had destroyed it. With steel, horses, tens of thousands of local people who hated the Aztecs, and smallpox. That was the worst one.
+?Mexíkóborg+fm/22: They built a new city on top, and drained the lake. And now Mexico City is sinking. In some places, up to fifty centimeters. Every year.
+fm/22+?Mexíkóborg: In 1978, some electricians were digging, and hit a giant stone. A goddess. They'd found the great temple. Right next to the cathedral.
+fm/22: The city is still there. Under the city.
+## fm/20 | listi | Inkaríkið | No wheels, no writing, no problem | 1 | Mannkynssaga,Borgir og mannvirki,1500–1800 | inkar perú cusco machu picchu quipu pizarro atahualpa | 
+fm/20+?Perú: Did you know that the biggest empire in America had no money, no wheels, and no alphabet? Top five facts about the Incas.
+5 fm/20+?Kartafla: They invented freeze-dried food. They left potatoes out in the frost at night, and stepped on them in the morning. You could keep them for years. Astronaut food. With feet.
+4 fm/20+?Perú: They built roads. About forty thousand kilometers. That's once around the earth. Over some of the highest mountains in the world.
+3 fm/20: They had a postal service. With runners. A message could travel two hundred and forty kilometers a day. The king could get fresh fish from the sea. In the mountains.
+2 fm/20: They wrote with knots. Strings with different colors and knots. For numbers, and maybe for stories. And we still can't read all of them.
+1 ?Machu+fm/20: They built walls without cement. The stones fit so well that you can't get a knife between them. When there's an earthquake, they dance a little. And fall back in place.
+fm/20+lk/9: And then the Spanish came. Less than two hundred men. {Pizarro|Pih-zar-roh} took the king prisoner.
+lk/9+fm/20: The king said: I'll fill this room with gold, if you let me go. And he did. And they killed him anyway.
+fm/20+?Perú: Millions of people still speak their language. {Quechua|Ketch-wah}. And you know some of it too. Puma. Condor. Llama. Jerky.
+fm/20: Yes. Jerky. You're welcome.
+## ki/18 | tier | Kalígúla: satt eða logið? | Caligula myths tier list | 5 | Mannkynssaga,Fornöld,Leiðtogar | kalígúla róm hestur incitatus skeljar ræðismaður brú keisari | 
+ki/18+?Róm: Caligula. The craziest emperor of Rome? Let's rank the stories. S means true. F means fake.
+F ki/18+#985: He made his horse a consul. That's like president. | F. The old books only say that he planned to. It was probably a joke, to insult the politicians. Like: my horse could do your job.
+C #985+ki/18: But the horse had a house, with a marble stable, and servants. | C. One writer says so. He wrote it eighty years later. He loved gossip.
+B KYRR+ki/18: He declared war on the sea. And his soldiers had to collect seashells. | B. Something weird happened on that beach. Maybe they refused to sail to Britain, and it was a punishment.
+A ki/18+#1034: He built a bridge of boats. Three kilometers long. And rode over it. | A. Many writers tell it. A fortune teller had once said that he'd become emperor when he rides a horse over the bay. So he did.
+S ki/18: The name. Caligula isn't his real name. It means: little boot. | S tier. True. He grew up in an army camp, and wore tiny soldier boots. He was really called Gaius. And he hated the nickname.
+ki/18+?Róm: He ruled for less than four years. His own guards killed him. He'd made fun of one of them every single day.
+ki/19+ki/18: And then they found his uncle, Claudius. Hiding behind a curtain. And made him emperor.
+ki/18: The people who wrote about him all hated him. So was he crazy? Or did he just have really bad reviews?
+## sm/4 | saga | Höfuðið á Cromwell | They killed him. After he was dead. | 9 | Mannkynssaga,Leiðtogar,1500–1800 | oliver cromwell höfuð karl i westminster cambridge england borgarastríð | 
+sm/4+hg/24: Did you know that Oliver Cromwell was executed more than two years after he died?
+k3/2+sm/4: England, 1649. The king and the parliament have been at war. The king loses. And they cut off his head. In public.
+sm/4: Now there's no king. There's only Cromwell. He ruled for five years. Closed the theaters. And people remember him as the man who cancelled Christmas. That was actually the parliament. But he didn't help.
+hg/24+#1126: 1658. He dies. In bed. And gets a huge funeral, like a king.
+#1126+sm/4: And then people miss having a king. So they bring back the dead king's son. Charles the Second. And he's angry.
+sm/4: January 30th, 1661. Exactly twelve years after his father was killed. They dig Cromwell up. They hang him. And they cut off his head.
+#1123+sm/4: And put it on a pole. On the roof of Westminster Hall. For more than twenty years. Then the story goes that a storm knocked it down. And a guard took it home, under his coat.
+sm/4: After that, the head has a career. It gets sold. It's in a museum. People pass it around at parties.
+sm/4+?Cambridge: In 1935, scientists look at it, and say: yes. It's him. The hole is right. The wart is right.
+?Cambridge+sm/4: In 1960, it finally gets buried. At his old college in Cambridge. In a secret spot. They only tell you that it's somewhere near the chapel.
+sm/4: So that nobody steals it. Again.
+## H/8 | saga | Flotinn ósigrandi | The worst cruise ever | 8 | Mannkynssaga,Skip og hamfarir,1500–1800 | spænski flotinn armada 1588 drake elísabet filippus calais írland | 
+H/9+#571: Did you know that the Spanish king put a guy in charge of the biggest fleet in the world, who begged him not to?
+H/9+H/11: 1588. King Philip of Spain wants to invade England. Queen Elizabeth is a Protestant, she helps his enemies, and her pirates steal his gold.
+lk/12+?Cádiz: The year before, Francis Drake had already burned a lot of his ships. In the harbor. He said that he'd singed the king of Spain's beard.
+H/9: Then the admiral died. So the king picked a duke. And the duke wrote: please don't. I know nothing about the sea. And I get seasick. The king said: you're going.
+#1028+H/9: A hundred and thirty ships. About thirty thousand men. It was so big that it took two days to get out of the harbor.
+lk/12+#1139: The story goes that Drake was bowling when they saw the Spanish. And he said: there's time to finish the game. We don't know if it's true. But it's very British.
+#1282+H/9: The Spanish stop in France. And at midnight, eight ships come floating towards them. On fire. The Spanish panic, and cut their anchors.
+H/9+#248: Now they can't go back. The wind pushes them north. So they have to sail home all the way around Scotland and Ireland.
+#46+H/9: And there are storms. And they have no anchors. Dozens of ships crash on the rocks. Only about sixty or seventy came home.
+H/11+H/9: And Elizabeth got the best speech of her life. She said: I know I have the body of a weak and feeble woman. But I have the heart and stomach of a king.
+H/9: So. When somebody tells you that he's not right for the job? Maybe listen.

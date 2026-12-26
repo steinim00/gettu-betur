@@ -1,0 +1,420 @@
+## so/35 | aldur | Muhammad Ali | It started with a stolen bike | 6 | Íþróttir,Mannréttindi,20. öld | muhammad ali cassius clay box hnefaleikar liston frazier víetnam kinshasa | 
+12 so/35+#1067: Somebody steals his bike. He tells a police officer that he's going to beat up the thief. The officer says: then learn how to box first.
+18 so/35+?Róm: Cassius Clay wins Olympic gold in Rome.
+22 so/35+#1554: He fights Sonny Liston, the scariest boxer alive. Almost nobody thinks that he can win. He wins. And screams: I shook up the world!
+22 so/35: Then he changes his name. Now he's Muhammad Ali.
+25 n/12+so/35: The army calls. Vietnam. He says no. They take his title, and his license to box. For more than three years, he can't fight. In his best years.
+29 so/35+ath/16: The Supreme Court says that he was right. Eight to zero. That same year he loses to Joe Frazier. His first loss ever.
+32 ath/18+?Kinshasa: He goes to Africa, to fight George Foreman. Everybody is scared for him. He knocks Foreman out.
+33 ath/19+#1554: The Philippines, and Frazier again. The heat is crazy. After fourteen rounds, it's over. Ali says that it was the closest thing to dying.
+42 so/35: The doctors say that he has Parkinson's.
+54 so/35+so/64: Atlanta, 1996. The whole world is waiting to see who lights the Olympic fire. It's him. His hands are shaking. And he does it.
+74 so/35: He dies in 2016. He called himself The Greatest. Good luck arguing with that.
+## ath/18 | saga | Rumble in the Jungle | The smartest bad idea ever | 5 | Íþróttir,20. öld | muhammad ali george foreman kinshasa zaire mobutu box rope-a-dope | 
+ath/18+?Kinshasa: Did you know that Muhammad Ali won his biggest fight by letting the other guy hit him?
+?Kinshasa+ath/18: It's 1974. Kinshasa, in Africa. The president wants the whole world to see his country. So he pays for the fight. Five million dollars. For each of them.
+#1557+#1554: George Foreman is twenty-five. He's never lost. He destroys people in two rounds.
+so/35+ath/18: Ali is thirty-two. His own team is scared for him.
+#1554: Then Foreman gets cut in training. The fight has to wait for more than a month. And Ali just... hangs out. He runs in the streets, and everybody falls in love with him.
+?Kinshasa+#1557: They shout: Ali, {bomaye|boma yay}! Ali, kill him! No pressure, George.
+ath/18: Four in the morning. Sixty thousand people. Round two, and Ali leans back on the ropes. And stays there.
+#1554+#1557: Foreman hits him. And hits him. And hits him. And Ali whispers: is that all you got, George?
+ath/18: By round eight, Foreman can hardly lift his arms. And now Ali starts to hit.
+#1557+ath/18: Knockout. He's the champion of the world again.
+so/35: He called it the rope-a-dope. Which means: the plan was to get punched. Until it wasn't.
+## ath/14 | saga | Bob Beamon | The jump that broke the machine | 9 | Íþróttir,20. öld | bob beamon langstökk mexíkó 1968 heimsmet ólympíuleikar mike powell | 
+ath/14+so/39: Did you know that one jump was so long that the measuring machine couldn't measure it?
+?Mexíkóborg+so/39: Mexico City, 1968. The Olympics. And the city is really high up, so the air is thin. Good for jumping.
+so/40+ath/14: Bob Beamon almost doesn't make it to the final. He messes up his first two tries. He has one left. And he makes it.
+#1048+so/40: Final. First jump. He runs. He flies. He lands almost outside the sand.
+so/40: The judges have a new, fancy machine that slides along a rail. It slides... and falls off the end. He jumped too far.
+ath/14+#1048: So they have to find an old tape measure. It takes about twenty minutes.
+so/40+so/39: Eight meters and ninety. But Beamon is American. He doesn't know what that means.
+ath/14: Then somebody tells him. He's broken the world record by fifty-five centimeters. His legs just stop working. He falls down.
+so/40+#1048: Usually, a record like that gets broken by a few centimeters. The reigning champion told him: you have destroyed this event.
+so/40+ath/14: The world record stayed for almost twenty-three years. It's still the Olympic record today.
+ath/14: One jump. Six seconds of work. Legend for life.
+## so/42 | saga | Fosbury-stökkið | He did it backwards. And won. | 10 | Íþróttir,20. öld | dick fosbury flop hástökk mexíkó 1968 ólympíuleikar | 
+so/42+so/39: Did you know that everybody used to do the high jump completely wrong?
+#1048+so/42: Back then, you jumped over the bar face down, or with a kind of scissor kick. Those were the rules of cool.
+so/42: Dick Fosbury was a tall kid from Oregon. And he was really bad at it. He couldn't even qualify for his school's meets.
+#1048+so/42: So he started to experiment. One day he leaned back a little. Then a little more. And in the end he was going over the bar backwards. Head first.
+so/42+#1048: People laughed. One newspaper called him the world's laziest high jumper. Another one said that he looked like a fish flopping in a boat.
+so/42: So they called it the Fosbury Flop. And he loved it.
+?Mexíkóborg+so/39: 1968. The Olympics in Mexico City. Eighty thousand people see this guy fall over the bar on his back.
+so/42+#1048: He makes every height on the first try. All the way to two meters twenty-two.
+so/42: And then two twenty-four. Gold medal. Olympic record.
+#1048+so/42: Four years later, twenty-eight of the forty jumpers at the Olympics did the flop.
+so/42: And today? Everybody does it. So the next time that somebody laughs at your weird idea... flop harder.
+## ath/11 | gettu | Abebe Bikila | Guess the runner | 7 | Íþróttir,20. öld | abebe bikila maraþon róm 1960 berfættur eþíópía tókýó | 
+-: Guess who. Five clues. And clue three is insane.
+c -: I was a soldier. I guarded the emperor of my country.
+c -: In 1960, I went to the Olympics in Rome. Nobody knew who I was. One guy who was supposed to go got hurt, so I got a seat on the plane.
+c -: I tried on new running shoes, but they hurt my feet. So I ran the marathon without shoes. Forty-two kilometers.
+c -: I won. With a new world record. I was the first person from my part of Africa to win Olympic gold.
+c -: Four years later in Tokyo, I had surgery just weeks before the race. I won again. And then I did stretching exercises on the grass, because I wasn't tired.
+! so/34: Abebe Bikila.
+ath/11+?Eþíópía: From Ethiopia. He was the first person to win the Olympic marathon twice.
+so/34+?Róm: And in Rome, the finish line was right by the Arch of Constantine. The city that had tried to conquer Ethiopia watched an Ethiopian win. Barefoot.
+ath/11+so/34: In 1969 he was in a car accident, and he never walked again. So he started to compete in archery instead.
+so/34: Some people just don't know how to stop.
+## ath/6 | saga | Jesse Owens | Four golds. Wrong audience. | 6 | Íþróttir,Mannréttindi,20. öld | jesse owens berlín 1936 hitler luz long ólympíuleikar | 
+so/26+so/25: Did you know that Jesse Owens once broke three world records in less than an hour? With a bad back.
+so/26+ath/6: May 1935. He had fallen down the stairs, and he could hardly bend over. Then the race started. Forty-five minutes later, he had tied one world record and broken three.
+so/25+?Berlín: A year later: Berlin. The Olympics. Hitler wants to show the world that his people are the best.
+ath/6: And then a Black guy from Alabama, whose grandparents were enslaved, comes to town.
+so/26+ath/6: A hundred meters. Gold.
+#1048+so/26: Long jump. Gold. And the first one to congratulate him is a German. {Luz Long|Lutz Long}. They walk around the stadium, arm in arm. In front of Hitler.
+ath/6+so/25: Two hundred meters. Gold.
+so/26: And the relay. Gold. Four golds in one week.
+ath/6+so/26: So he goes home a hero, right? New York gives him a parade. Then there's a party for him, in a fancy hotel. And he has to use the freight elevator.
+n/12+so/26: And the president never invited him to the White House. He never even sent him a telegram.
+ath/6: Later he raced against horses, to make money. He said: I had four gold medals, but you can't eat four gold medals.
+## ath/9 | saga | Míla á fjórum mínútum | Everybody said it was impossible | 9 | Íþróttir,20. öld | roger bannister míla fjórar mínútur oxford 1954 hlaup læknir | 
+ath/9+?Oxford: Did you know that the most famous mile in history was run by a guy who went to work that morning?
+ath/9: Roger Bannister was a medical student. He trained during his lunch breaks. Sometimes only half an hour a day.
+#1096+ath/9: And there was this wall. The four-minute mile. People had been so close, for years. And the record had been stuck since 1945.
+?Oxford+ath/9: May 6th, 1954. In the morning he works at the hospital in London. He sharpens his spikes in the lab. Then he takes the train to Oxford.
+#1139+?Oxford: And it's windy. Really windy. He almost says no. Then the flag on the church goes quiet. Okay. Let's go.
+ath/9: Two friends run in front of him, to keep up the speed. On the last lap, he goes.
+ath/9+#1096: He falls over the line, and almost passes out.
+ath/9: And the announcer, who knows exactly what he's doing, reads it out very, very slowly. The time... was three...
+ath/9: And nobody heard the rest. Three minutes, fifty-nine point four seconds.
+#1096+ath/9: The record lasted for forty-six days. Once somebody had done it, it wasn't impossible anymore.
+ath/9: And Bannister? He quit running that same year. And became a brain doctor. He said that he was more proud of that.
+## ath/13 | saga | Kathrine Switzer | They tried to pull her out of the race | 1 | Íþróttir,Konur,Mannréttindi,20. öld | kathrine switzer boston maraþon 1967 konur jock semple bobbi gibb | 
+ath/13+?Boston: Did you know that a man once tried to throw a woman out of the Boston Marathon? While she was running it?
+#1092+ath/13: 1967. A lot of people really thought that women couldn't run that far. Some said that your uterus would fall out. I'm not joking.
+ath/13+#1092: Kathrine Switzer was twenty, and studied journalism. Her coach didn't believe it either. So they ran fifty kilometers in training. He passed out. She didn't.
+ath/13: So she signed up. She wrote K. V. Switzer. And she got a number. 261.
+?Boston+ath/13: A few miles into the race, a car full of journalists drives next to her. And a man in a suit jumps off, and runs after her.
+ath/13: It's one of the race officials. He grabs her, and screams: get the hell out of my race, and give me those numbers!
+#1092+ath/13: And then her boyfriend, who throws the hammer, and weighs over a hundred kilos, sends the man flying.
+ath/13: The cameras got everything. The photos went around the world.
+ath/13+?Boston: She finished. Four hours and twenty minutes. With bloody feet.
+#1092: And one more thing. Another woman, Bobbi Gibb, had finished almost an hour before her. Without a number. And she did it the year before, too.
+ath/13+#1092: In 1972, women could finally sign up. And in 2017, Switzer ran it again. She was seventy. Number 261.
+## so/11 | saga | Dorando Pietri | He won. Then he lost. Then he won. | 10 | Íþróttir,20. öld | dorando pietri maraþon london 1908 ólympíuleikar alexandra drottning johnny hayes ítalía | 
+so/11+so/10: Did you know that the most famous marathon runner of 1908 was the guy who got disqualified?
+so/10+#1122: London. The Olympics. It's a hot day. And {Dorando Pietri|Doe-rahn-doe Pyay-tree}, a small Italian who makes candy for a living, is leading the marathon.
+so/11: He comes into the stadium first. Seventy-five thousand people go wild. And then he turns... the wrong way.
+so/11+so/10: They turn him around. He falls down. They help him up. He falls again. And again. Four or five times.
+so/11: The last three hundred and fifty meters take him about ten minutes.
+#1096+so/11: And behind him, an American comes running into the stadium. So the officials basically carry Pietri over the line.
+so/10+so/11: He wins! And the Americans say: excuse me? You can't CARRY him.
+so/11: They're right. He's out. Johnny Hayes gets the gold.
+#1132+so/11: But the whole country is crying about Pietri. So the next day, Queen Alexandra gives him a silver cup. Bigger than a medal.
+#1540+so/11: And Arthur Conan Doyle, the Sherlock Holmes guy, starts a collection, so that Pietri can open a bakery at home.
+so/11: Then he went to America, and beat Hayes. Twice. Nobody remembers who won in 1908. Everybody remembers who fell.
+## ath/20 | saga | Nadia Comaneci | 1.00 out of 10? | 3 | Íþróttir,Konur,20. öld | nadia comaneci fimleikar montreal 1976 tía rúmenía | 
+ath/20+so/48: Did you know that the most perfect score in Olympic history looked like a total disaster on the scoreboard?
+ath/20+?Rúmenía: Nadia {Comaneci|Coma-netch} was from Romania. A coach saw her when she was six, doing cartwheels in the schoolyard.
+so/48+so/49: Montreal, 1976. She's fourteen. One meter fifty. Forty kilos. And she starts on the uneven bars.
+it/13.1+it/13: No mistakes. Not one. She lands like she's glued to the floor.
+so/49: And then the score comes up. One. Point. Zero. Zero.
+ath/20+so/48: The crowd is confused. One out of ten? What?
+so/49+ath/20: Well. Before the Games, the company that made the scoreboard had asked: do we need space for four digits? For a ten? And they were told: no. Nobody ever gets a ten.
+#847+so/49: So the board couldn't show it. Then the announcer explains. And the place explodes.
+ath/20+it/13.1: And she wasn't done. Seven perfect tens that week. Three gold medals.
+so/49+?Rúmenía: Back home, she was a national hero. But the secret police watched her all the time. In 1989, she walked across the border at night, just weeks before the regime fell.
+ath/20: So if your score looks bad today... maybe the scoreboard is just too small.
+## ath/24 | saga | Hönd Guðs | Two goals. Four minutes. | 5 | Íþróttir,20. öld | maradona hönd guðs mexíkó 1986 argentína england falklandseyjar shilton | 
+ath/24+sg/16: Did you know that the most hated goal and the most beautiful goal in history were scored by the same guy? Four minutes apart?
+sg/15+?Mexíkóborg: June 22nd, 1986. The World Cup in Mexico. Argentina against England.
+st/40+ath/24: And it's not just football. Four years before, the two countries were at war over the Falkland Islands.
+sg/16+ath/24: Fifty-one minutes. The ball goes high up in the air. The keeper is twenty centimeters taller than Maradona. But Maradona gets there first.
+ath/24: With his fist.
+sg/16+ath/24: The English go crazy. The referee didn't see it. Goal. And Maradona tells his teammates: come and hug me, or they won't allow it.
+ath/24: Then, four minutes later, he gets the ball on his own half. And he just... goes.
+sg/15+#1139: One Englishman. Two. Three. Four. Then the keeper. Sixty meters in ten seconds. In 2002, people voted for it as the goal of the century.
+ath/24+sg/16: After the game, they asked him about the first one. He said that it was a little with the head of Maradona, and a little with the hand of God.
+sg/15+?Buenos: Argentina won the World Cup.
+sg/16: And in 2022, the ball was sold for about two million pounds. The seller? The referee. The one who didn't see it.
+## sg/4 | saga | Maracanazo | The quietest stadium in history | 6 | Íþróttir,20. öld | maracanazo brasilía úrúgvæ 1950 heimsmeistaramót ghiggia barbosa maracana | 
+sg/4+lv/18: Did you know that one goal made a hundred and seventy thousand people go completely silent?
+lv/18+?Rio_de: Rio, 1950. The World Cup. Brazil has built the biggest stadium in the world, just for this.
+sg/4: The last game is against Uruguay. Brazil only needs a draw. And they've just won seven to one, and six to one.
+sg/4+lv/18: That morning, a newspaper prints a photo of the team, and writes: these are the world champions. The captain of Uruguay buys a pile of them. And tells his team to pee on them.
+sg/4: The gold medals already have the names on them. There's a victory song, ready to go.
+lv/18+sg/4: And Brazil scores! One zero. Party.
+sg/4: Then Uruguay scores. One one. Okay. Still fine.
+sg/4+#223: And then, eleven minutes before the end, {Ghiggia|Ghee-ja} shoots. Two one. Uruguay.
+lv/18: Silence. Later he said: only three people have ever silenced the {Maracanã|Mara-ka-nah}. The Pope, Frank Sinatra, and me.
+sg/4+lv/18: The president of FIFA had a speech ready. In Portuguese. For Brazil. He just put it away, and gave the cup to Uruguay in the middle of the chaos.
+sg/4: And Brazil stopped wearing white. They had a competition for a new kit. The winner? Yellow and green. You may have seen it.
+## sg/1 | listi | Fyrsta HM 1930 | The first World Cup was chaos | 9 | Íþróttir,20. öld | hm 1930 úrúgvæ montevideo argentína fyrsta heimsmeistaramótið castro langenus | 
+sg/1+#222: Did you know that the first World Cup final was played with two different balls? Top five weird things about 1930.
+5 sg/1: Hardly anybody wanted to go. Uruguay was far away. By ship, it took about two weeks. Only four teams came from Europe.
+4 #1034+sg/1: Three of them were on the same boat. The teams, the referees, and the cup. They trained on deck.
+3 ?Rúmenía+sg/1: The king of Romania picked his team himself. And he called their bosses, and told them to give the players time off.
+2 #222+sg/1: The referee in the final wanted a boat ready in the harbor, in case he had to run. He also wore a tie, and golf pants.
+1 sg/1+?Buenos: And the ball. Argentina wanted to use their ball. Uruguay wanted to use their ball. So they played one half with each.
+sg/1: First half, with Argentina's ball: Argentina is leading, two one. Second half, with Uruguay's ball: Uruguay wins, four two.
+#222+sg/1: And the last goal? Scored by {Héctor|Heck-tor} Castro. He had only one hand. He'd lost the other one in an accident with a saw, when he was a kid.
+sg/1+#222: Uruguay made the next day a national holiday. In Buenos Aires, people threw stones at the embassy.
+sg/1: So yes. Football was always like this.
+## ath/12 | saga | 100 stiga maðurinn | 100 points. And no video. | 5 | Íþróttir,20. öld | wilt chamberlain 100 stig körfubolti nba hershey 1962 philadelphia | 
+ath/12+it/30: Did you know that the craziest game in NBA history was hardly seen by anybody?
+ath/12: March 2nd, 1962. Wilt Chamberlain is two meters sixteen. He's already scoring fifty points a game. That's his average.
+it/30+ath/12: The game is in Hershey, Pennsylvania. The chocolate town. About four thousand people show up. The place is half empty. And it's not on TV.
+?New York+ath/12: He'd been out all night in New York. He took the train in the morning. No sleep.
+ath/12+it/30: First quarter: twenty-three points. Half time: forty-one. Then people start to notice.
+ath/12: The crowd screams: give it to Wilt! The other team starts to foul everybody else, so that he won't get the ball.
+it/30+ath/12: And he was famous for being terrible at free throws. That night, he made twenty-eight out of thirty-two. Underhand. Like a grandma.
+ath/12: Forty-six seconds left. He gets the ball under the basket. A hundred.
+it/30: The kids run onto the court. And there's no video. Only a piece of the radio, that somebody taped at home.
+ath/12+it/30: The famous photo? Somebody just wrote a hundred on a piece of paper, and he held it up.
+ath/12: Nobody has ever beaten it. And then he got a ride home with some of the guys he had just destroyed. They played for New York.
+## ath/30 | aldur | Michael Jordan | He didn't make the team | 6 | Íþróttir,20. öld | michael jordan air jordan chicago bulls körfubolti nba nike space jam | 
+15 ath/30+it/30: He wants to play for his school. He gets put on the junior team. Too short. Only one meter seventy-eight. So he trains like crazy. And he grows ten centimeters.
+19 ath/30: The college final. He takes the winning shot. He says later that it changed everything.
+21 ath/30+?Chicago: He goes to the NBA. Two teams picked somebody else before him. One of them has been hearing about it for forty years.
+21 ath/30+?Chicago: Nike makes him a shoe. They hope to sell for three million dollars in three years. They sell for a hundred and twenty-six million. In one.
+28 it/30+ath/30: Champion, for the first time. He hugs the trophy and cries. Then he does it again. And again.
+30 ath/30: His dad has died. And he quits basketball. Now he plays baseball. In the minor leagues. He's... okay.
+32 ath/30+?Chicago: Two words, in a press release. I'm back.
+33 it/30+ath/30: Champion. On Father's Day. He lies on the floor of the locker room, with the ball, and cries.
+34 ath/30: The flu game. He's so sick that he can hardly stand. He scores thirty-eight.
+35 ath/30+it/30: The last shot for Chicago. Five seconds left. It goes in. Title number six.
+ath/30: Six finals. Six wins. Zero losses. And it all started with a kid who didn't make the team.
+## ath/25 | saga | Ben Johnson 1988 | The dirtiest race in history | 9 | Íþróttir,20. öld | ben johnson carl lewis seoul 1988 lyfjamisnotkun 100 metra hlaup sterar | 
+ath/25+so/56: Did you know that the fastest man in the world was only champion for three days?
+so/57+?Seoul: Seoul, 1988. A hundred meters. Ben Johnson from Canada, against Carl Lewis from America. And they really don't like each other.
+ath/25+#1096: Bang. Johnson flies out of the blocks. And he never looks back.
+ath/25+so/57: Well. He does. Right at the end, he looks at Lewis, and puts his finger in the air. Before the line. And still...
+so/57: Nine seventy-nine. World record. Canada goes crazy.
+ath/23+so/57: Johnson says that nobody can take it away from him. A record can be broken. A gold medal, never.
+so/56+ath/25: And three days later? They take it away from him. They found steroids.
+#1100+ath/23: Carl Lewis gets the gold. But hold on.
+so/57+ath/25: It turns out that Lewis had failed tests earlier that same summer. The American officials let him go. They said that it was by accident.
+#1096+so/57: In the end, six of the eight runners in that final were connected to drugs at some point in their careers.
+ath/25: That's why they call it the dirtiest race in history. Bro, even the guy who came in last wants a word.
+## f1/8 | saga | Niki Lauda 1976 | Six weeks after the fire | 10 | Íþróttir,20. öld | niki lauda james hunt nürburgring 1976 formúla 1 ferrari rush | 
+f1/7+?Vín: Did you know that Niki {Lauda|Louda} was back in his race car just forty days after a priest came to say goodbye?
+ok/3+#110: 1976. He's the world champion, he drives a Ferrari, and he's winning everything.
+f1/7: Then they go to the {Nürburgring|Noor-burg-ring}. Twenty-three kilometers, through the forest. {Lauda|Louda} says that it's too dangerous. He asks the other drivers to skip the race. They vote. He loses.
+ath/27+f1/7: Second lap. His car hits the wall, and explodes. Four other drivers jump out of their cars, and pull him from the fire.
+f1/7+ok/3: His face is burned. His lungs are full of smoke. He's in a coma. A priest gives him the last rites.
+f1/7: He's awake. And he's angry. He wants to go back.
+f1/7+#110: Six weeks later. Italy. He gets in the car, with bandages full of blood. He's so scared that he's shaking. And he finishes fourth.
+?Japan+f1/7: The last race is in Japan. It's between him and James Hunt. And the rain is so bad that you can't see. After two laps, {Lauda|Louda} stops. He says that his life is more important than a title.
+f1/7: He loses the championship. By one point.
+ok/3+#110: And the next year? World champion again.
+f1/7: He always wore a red cap to hide the scars. And he sold the space on it to advertisers. Because of course he did.
+## f1/14 | tier | Ayrton Senna og Prost | Senna vs. Prost, ranked by drama | 10 | Íþróttir,20. öld | ayrton senna alain prost mclaren suzuka mónakó formúla 1 imola | 
+f1/13+f1/11: Ayrton Senna and Alain Prost. The best rivalry in Formula One. Let's rank the drama.
+C ok/7+f1/13: 1988. They're on the same team. They win fifteen of sixteen races. And they're almost polite. | C tier. Boring. Too many trophies.
+B f1/13+?Mónakó: Monaco, 1988. In qualifying, Senna is one point four seconds faster than Prost. In the same car. He said that it felt like he was in a tunnel, and not even driving anymore. | B tier. Not drama. But I got chills.
+A f1/11+?Japan: Japan, 1989. They crash into each other. Prost gets out. Senna keeps going, and wins. And then they disqualify him. Prost is the champion. | A tier. Paris, we have a problem.
+S f1/13+ok/9: Japan, 1990. This time Senna needs Prost to crash. First corner, he just drives straight into him. On purpose. He admitted it a year later. | S tier. Absolutely insane. Please don't do this.
+f1/11+f1/13: Then Prost quit. On the podium, Senna pulled him up on the top step with him.
+ath/27+f1/13: And on May 1st, 1994, before a race in Italy, Senna said on TV: I miss you, Alain. Hours later he crashed. And he died.
+f1/13+?Sao: Millions of people came out on the streets in {São Paulo|Sow Pow-lo}. And one of the men who carried his coffin was Alain Prost.
+## te/2 | saga | René Lacoste | Why is there a crocodile on your shirt? | 9 | Íþróttir,Tíska og hönnun,20. öld | rené lacoste krókódíll pólóbolur tennis davis cup musketeers | 
+te/1+?Krókódílar: Did you know that the crocodile on your shirt started with a bet about a suitcase?
+te/1+it/47: The 1920s. René Lacoste is one of the best tennis players in the world. He wins Wimbledon twice, the French Open three times, and the US championships twice.
+?Boston+te/1: He's in Boston, for the Davis Cup. He sees a suitcase in a shop window. Crocodile leather. And his captain says: if you win, I'll buy it for you.
+te/1: So does he get it? The stories don't agree. He probably lost.
+?Krókódílar+te/1: But a journalist hears the story. And writes that the young man fights like a real crocodile.
+te/1+?Krókódílar: Nickname for life. So a friend draws him a crocodile, and he puts it on his jacket.
+it/47+te/1: Also: tennis players had to wear stiff white shirts with long sleeves. In the sun. So he made something better. Short sleeves. Soft cotton. A little collar.
+te/1+?París: In 1933 he started to sell them. With the crocodile. One of the first logos ever on the outside of a piece of clothing.
+te/1: So every logo that you're wearing right now? Kind of his fault.
+it/47+te/1: And he wasn't done. He also invented a tennis ball machine, and one of the first steel rackets.
+?Krókódílar: All of this, because of a suitcase.
+## sk/17 | saga | Kasparov og Deep Blue | The day the computer won | 10 | Íþróttir,Uppfinningar,20. öld | garry kasparov deep blue ibm skák tölva 1997 gervigreind | 
+sk/17+sk/15: Did you know that the best chess player in the world may have lost to a computer because of a bug?
+sk/15+#889: Garry Kasparov had been world champion since he was twenty-two. In 1989, he played against a computer from IBM. And destroyed it.
+sk/17+sk/15: 1996. A new computer. Deep Blue. And it wins the first game. That had never happened before. But Kasparov wins the match, four to two. And IBM says: see you next year.
+?New York+sk/17: May 1997. New York. Now it can look at two hundred million positions. In one second. A human can look at maybe three.
+sk/17+sk/15: Kasparov wins game one. But near the end, the computer makes a really strange move. And he can't stop thinking about it. Is it smarter than I thought?
+#889+sk/17: Fifteen years later, one of the engineers said: that was a bug. It got stuck, and picked a random move.
+sk/15+sk/17: Game two. Now the computer plays beautifully. Like a human. Kasparov gives up. And later, people find out that he could probably have gotten a draw.
+sk/17: He's angry. He wants to see the logs. He thinks that something is going on. IBM says no, there's nothing.
+sk/15+sk/17: Game six. The last one. It's over after nineteen moves. The computer wins the match.
+sk/17+#1052: He asks for a rematch. IBM says no. They take Deep Blue apart. One half is in a museum in Washington.
+u/96+sk/15: And today? The phone in your pocket would beat both of them.
+## sk/20 | aldur | Magnus Carlsen | He got bored of being champion | 7 | Íþróttir,20. öld | magnus carlsen skák noregur kasparov heimsmeistari | 
+5 sk/20+?Noreg: His dad teaches him chess. He doesn't really care. He likes Lego more.
+8 sk/20: Now he cares. Because he wants to beat his big sister.
+13 sk/20+sk/15: He plays Garry Kasparov. The best player of all time. In Reykjavík. And it's a draw. Kasparov looks like he's seen a ghost.
+13 sk/20+?Reykjavík: That same spring, he becomes a grandmaster. One of the youngest ever.
+19 sk/20: Number one in the world. Nobody that young had ever done it before.
+22 sk/20+?Indland: World champion. He beats {Anand|Ah-nund}. In Anand's hometown.
+23 sk/20: The highest rating in history. Two thousand eight hundred and eighty-two.
+27 sk/20+?London: The final in London. Twelve games. Twelve draws. Then they play fast chess. And he destroys the other guy. Three to zero.
+31 sk/20+?Noreg: And then he just... says no. He doesn't want to play for the title anymore. He's not motivated. So he gives it up. And he's still number one.
+34 ?New York+sk/20: He gets kicked out of a round in New York. Because of his pants. He's wearing jeans. He says no thanks, and goes home.
+sk/20: Imagine being so good that the only one who can beat you is the dress code.
+## so/21 | gettu | Johnny Weissmuller | Guess the swimmer | 3 | Íþróttir,Kvikmyndir,20. öld | johnny weissmuller tarzan sund ólympíuleikar 1924 1928 | 
+-: Guess who. Five clues. The last one gives it away.
+c -: I was born in 1904, in a small town that's in Romania today. But I told people that I was born in America. So that I could swim for the American team.
+c -: As a kid, I had polio. The doctor told me to swim.
+c -: I was the first person to swim a hundred meters in less than a minute.
+c -: I won five gold medals at the Olympics. Three in Paris, and two in Amsterdam.
+c -: And then I went to Hollywood. I got almost no lines. Just a small piece of clothing, a chimpanzee, and one very famous scream.
+! so/21: Johnny Weissmuller.
+so/21+so/19: Better known as Tarzan. He played him in twelve movies.
+so/21: And there's a story that he was playing golf in Cuba during the revolution. Soldiers stopped his car. So he beat his chest, and did the scream.
+so/21+?Havana: And they shouted: Tarzan! Welcome! Is it true? Nobody knows. But I choose to believe it.
+## so/24 | saga | Nishi barón | The baron and his horse | 9 | Íþróttir,Dýr,20. öld | nishi takeichi uranus hestur los angeles 1932 iwo jima japan | 
+so/24+so/23: Did you know that a Japanese baron once became the coolest guy in Hollywood? Because of a horse.
+so/24+?Japan: Takeichi Nishi was rich, handsome, and a soldier. He liked fast cars and whiskey. And nobody could control him.
+so/24+#985: In Italy, he found a horse that nobody could control either. Uranus. The army wouldn't pay for it. So he paid for it himself.
+so/23+?Los Angeles: Los Angeles, 1932. The last event of the Olympics. Show jumping. The stadium is full.
+so/24: And the course is so hard that most of the teams can't even finish. Then Nishi and Uranus come in. And Uranus just floats.
+so/24+so/23: Gold. The only Japanese gold in riding. Ever. Until today.
+?Los Angeles+so/24: The city goes crazy for him. He gets to know the movie stars, and drives around in a big American car. They call him Baron Nishi.
+old/18+so/24: And then the world changes. In 1944, the army sends him to a small island. {Iwo Jima|Ee-wo Jeema}. His opponents are Americans.
+so/24+old/18: The story goes that the Americans knew that he was there. And called out to him over a loudspeaker: Baron Nishi, the world will miss you! Nobody knows if it's true.
+so/24: He never came home. He had a piece of Uranus's mane with him. And about a week later, in Tokyo, the horse died too.
+## so/5 | listi | Skrítnustu Ólympíuleikarnir | The weirdest Olympics ever | 8 | Íþróttir,20. öld | parís 1900 ólympíuleikar dúfur skotfimi charlotte cooper maraþon heimssýning | 
+so/5+?París: Did you know that some people died without ever finding out that they'd been to the Olympics? Top five weird things about Paris, 1900.
+5 ?París+so/5: It lasted for five months. The Games were hidden inside the World's Fair. So a lot of the athletes just thought that it was some random tournament.
+4 so/5+#153: The swimming was in the river. The Seine. With the current. So the times were amazing. And there was an obstacle race, where you had to climb over boats.
+3 #1246+so/5: Live pigeon shooting. They used real birds. Almost three hundred of them died. The Olympics never did it again.
+2 so/5+#1096: The marathon. The streets were full of cars, bikes and animals. Some runners got lost. The Americans said that the winner took a shortcut. Which he probably didn't.
+1 #1067+so/5: The mystery kid. The Dutch rowers thought that their guy was too heavy. So they grabbed a French boy from the crowd. They won. And took a photo with him.
+so/5: And nobody wrote down his name. He may be the youngest gold medalist ever. And we still don't know for sure who he was.
+it/47+so/5: But one great thing: it was the first time that women could compete. And Charlotte Cooper won the tennis.
+so/5: Honestly? Bring back the obstacle race.
+## so/46 | gettu | Mark Spitz | Guess the swimmer, part two | 6 | Íþróttir,20. öld | mark spitz münchen 1972 sund sjö gull yfirvaraskegg phelps | 
+-: Guess the swimmer. Five clues. One of them is a mustache.
+c -: Before my first Olympics, I told everybody that I was going to win six gold medals. I won two. In the relays. Awkward.
+c -: Four years later, I came back. In Munich.
+c -: I grew a mustache, because my coach had told me that I couldn't. Everybody else shaved everything.
+c -: A Russian coach asked me if it slowed me down. I said no. It keeps the water out of my mouth, and makes me faster. The next year, every Russian man had one.
+c -: I won seven gold medals. In seven races. With seven world records.
+! so/46: Mark Spitz.
+so/46+so/44: And then he quit. He was twenty-two.
+so/46: He thought about skipping the seventh race. He said: if I swim six and win six, I'm a hero. If I swim seven and win six, I'm a failure.
+so/44+so/46: Nobody beat the seven until 2008. Then Michael Phelps won eight. In Beijing.
+so/46: But did Phelps have the mustache? Exactly.
+## so/73 | aldur | Michael Phelps | 23 gold medals. And he was scared of the water. | 5 | Íþróttir,20. öld | michael phelps sund peking 2008 átta gull ólympíuleikar baltimore adhd | 
+7 so/73: He starts to swim, because his big sisters do it. But he hates to put his face in the water. So he learns to swim on his back.
+9 so/73+n/12: He has ADHD. One teacher says that he'll never be able to focus on anything. In the pool, he's calm.
+11 so/73: He gets a new coach. Bob Bowman. And the coach tells his parents that this kid could go to the Olympics.
+15 ?Sydney+so/73: Sydney. The Olympics. The youngest man on the American swim team in sixty-eight years. He comes in fifth. A few months later, he has a world record.
+19 ?Aþena+so/73: Athens. Six golds, and two bronzes.
+23 so/69+?Peking: Beijing. In one race, his goggles fill with water. He can't see anything. So he counts his strokes. And wins. With a world record. Blind.
+23 so/73+so/69: In another race, he wins by one hundredth of a second. One. You can't even blink that fast.
+23 so/73+so/44: Eight races. Eight golds. He beats Mark Spitz's record from 1972.
+27 so/71+?London: London. Four more. And he says: that's it. I'm done.
+29 so/73: He falls apart. He can't get out of bed for days. Then he gets help. Today, he talks about depression all the time. So that others dare to ask for help, too.
+31 so/72+?Rio_de: Rio. One more time. Five golds. His baby son is in the stands.
+so/73: Twenty-three Olympic golds. If he was a country, he'd be ahead of a lot of countries.
+so/73: And remember: he started on his back. Because he didn't want to get his face wet.
+## vo/9 | aldur | Sonja Henie | From the ice to Hollywood | 1 | Íþróttir,Konur,20. öld | sonja henie noregur skautar listhlaup ólympíuleikar hollywood hitler | 
+6 vo/9+?Osló: She gets her first real skates.
+11 vo/9+?Noreg: Her first Olympics. She's so small that she runs over to her coach in the middle of it, to ask what comes next. She comes in last. Of eight.
+14 vo/9: World champion.
+15 vo/9: Olympic gold. With a short skirt, white boots, and dancing. Before her, women skated in long, dark clothes. Now everybody wants to look like her.
+23 vo/9+?Berlín: Third Olympic gold. Ten world titles in a row. Nobody has beaten that.
+24 vo/9+?Los Angeles: Hollywood. She makes a movie. It's a huge hit. She becomes one of the best-paid stars in the world.
+28 vo/9+?Osló: And here comes the ugly part. The Germans take over Norway. In her house, there's a signed photo of Hitler. She'd met him, and had lunch with him. The Germans see it, and leave the house alone.
+28 vo/9+?Noreg: In Norway, people never forgot. They asked her for help, and she stayed quiet.
+56 vo/9+?Osló: She gives Norway a whole museum of modern art.
+57 vo/9: She dies on a plane. On the way home to Oslo.
+vo/9: So. Legend, or traitor? In Norway, they still argue about it.
+## it/30 | saga | Uppruni körfuboltans | Basketball was made for bored teenagers | 6 | Íþróttir,Uppfinningar,19. öld | james naismith körfubolti springfield 1891 ferskjukarfa uppfinning | 
+it/30+ath/30: Did you know that in the first basketball game, somebody had to climb a ladder every time that they scored?
+it/30+#1067: Massachusetts, December 1891. It's cold outside. A class of young men is stuck in the gym, and they hate it. Two teachers have already given up.
+it/30: So the boss tells James Naismith: you have two weeks. Invent a game. Inside. And nobody can get hurt.
+it/30+#1096: He thinks: people get hurt when they run with the ball. So: no running with the ball. And they get hurt when they shoot hard at a goal. So: put the goal up high.
+it/30: He asks the janitor for two boxes. The janitor doesn't have boxes. He has peach baskets.
+it/30+ath/12: They nail them up, about three meters high. And it's still three meters and five centimeters today.
+it/30: Nine against nine. Everybody forgets the rules, and there's a huge fight. One black eye, and somebody's shoulder.
+it/30+ath/12: Final score? One to zero.
+it/30: And they loved it. A student wanted to call it Naismith-ball. He laughed, and said no. So: basket ball.
+so/25+it/30: In 1936, he got to see it at the Olympics. In Berlin. He threw up the first ball.
+it/30+ath/30: And he was a coach, too. He's the only one at his university, in Kansas, who lost more games than he won. The inventor. Of basketball.
+## so/30 | saga | Emil Zátopek | Is this too slow? | 10 | Íþróttir,20. öld | emil zátopek dana zátopková helsinki 1952 maraþon tékkóslóvakía ron clarke | 
+so/30+so/29: Did you know that a guy won the Olympic marathon the very first time that he ran one?
+so/30+?Prag: Emil Zátopek was from Czechoslovakia. When he ran, he looked like he was dying. His face, his arms, everything. He said: I'm not talented enough to run and smile at the same time.
+#1098+so/30: He trained in army boots. In the snow. Sometimes with his wife on his back.
+so/29+?Helsink: Helsinki, 1952. He wins the ten thousand meters. Then he wins the five thousand.
+so/30: Within an hour, his wife Dana wins gold too. In the javelin. They were born on the same day, by the way. The same year.
+so/30+so/29: So he thinks: why not? And he signs up for the marathon. He's never run one.
+#1096+so/30: He stays next to the favorite, a guy from England. And after a while he asks him: is this too fast? The guy wants to trick him. So he says: no. Too slow.
+so/30: So Zátopek runs faster. The other guy gets cramps, and never finishes.
+so/29+so/30: Gold. By two and a half minutes. Three gold medals in eight days. Nobody has ever done that again.
+#1098+so/30: And in 1966, the great Australian runner Ron Clarke visited him. Clarke never won Olympic gold. At the airport, Zátopek gave him a small package.
+so/30: He opened it on the plane. It was one of the gold medals.
+## ath/4 | saga | Bölvun Babe Ruth | The curse that lasted 86 years | 5 | Íþróttir,20. öld | babe ruth boston red sox yankees bölvun hafnabolti 1918 2004 | 
+ath/4+?Boston: Did you know that a baseball team was cursed for eighty-six years? Because they sold one guy.
+ath/4: The Boston Red Sox had won five titles. In 1918, they won with Babe Ruth. The best player in the world.
+?New York+ath/4: And then the owner sold him. To New York. For a hundred thousand dollars. He also needed money for his theater shows.
+ath/4+lv/56: The Yankees had never won anything. With Ruth, they became the biggest team on the planet. He hit more home runs than whole teams.
+?Boston+ath/4: And Boston? Nothing. For decades. They got to the final four times. And lost the last game. All four times.
+lv/56: 1986. They need one more strike. One. And they mess it up. A ball rolls right through a guy's legs.
+ath/4+?Boston: So people tried everything. Somebody put a Red Sox cap on top of Mount Everest. They looked for Ruth's old piano, at the bottom of a pond.
+lv/56+?Boston: 2004. The semifinal. Against the Yankees. Of course. They're losing three to zero. Nobody has ever come back from that.
+lv/56+?Boston: And they win four in a row. And then they win the title. On the night of a lunar eclipse. The moon was red.
+ath/4: People drove to cemeteries, and left newspapers and flags on graves. For dads and grandpas who'd waited all their lives.
+## ath/10 | aldur | Pelé | He promised his dad | 9 | Íþróttir,20. öld | pelé brasilía svíþjóð 1958 mexíkó 1970 santos fótbolti | 
+9 ath/10+sg/4: Brazil loses the World Cup at home. He sees his dad cry for the first time. He says: don't cry. I'll win it for you.
+15 ath/10+?Sao: He gets a job at a football club called Santos. He scores in his first game.
+17 sg/6+ath/10: Sweden. He's the youngest player who's ever been in a World Cup final. He kicks the ball over a defender's head, and scores. Two goals. Brazil wins. And he faints on the field.
+17 ath/10: Promise kept.
+21 sg/8+ath/10: World champion again. But he got hurt in the second game.
+25 sg/9+ath/10: England. The other teams kick him to pieces. He says that he'll never play a World Cup again.
+29 ath/10+sg/10: He changed his mind. Mexico, 1970. Many people say that it's the best team ever. World champion, number three. Nobody else has done that.
+29 lv/18+ath/10: The same season he scores his goal number one thousand. The game stops for about twenty minutes.
+34 ath/10+?New York: He goes to New York, to teach Americans about football.
+36 ath/10+?New York: His last game. New York against Santos. He plays one half for each team.
+ath/10+?Sao: He died in 2022. He was eighty-two. His coffin was in the middle of the field at Santos, and more than two hundred thousand people came to say goodbye.
+## lv/1 | listi | Frægustu leikvangarnir | Top 5 stadiums with a story | 10 | Íþróttir,Borgir og mannvirki | leikvangar wembley maracana azteca camp nou pyongyang san siro | 
+lv/6+lv/18: Did you know that the biggest stadium in the world is in North Korea? Top five stadiums with a story.
+5 lv/16+?Mílanó: San Siro, in Milan. Two teams that hate each other share the same home. When one of them plays, that's the name on the door. Awkward roommates.
+4 lv/8+lv/6: Wembley. In 1923, about two hundred thousand people showed up for the first final. They were standing on the grass. One policeman on a white horse helped to clear the field.
+3 lv/4+sg/10: The Azteca, in Mexico City. The first stadium that had two World Cup finals. {Pelé|Pel-ay} won there. And Maradona won there. In 2026, it opened a third World Cup.
+2 lv/18+sg/4: The Maracanã, in Rio. The World Cup in 1950. Around two hundred thousand people. And they all went home crying.
+1 lv/0: The Rungrado 1st of May Stadium, in North Korea. They say that it holds more than a hundred thousand people. It's built for giant shows, where thousands of kids make pictures, by turning pages in big books. At the same time.
+lv/0+lv/6: Which one would you go to?
+## ath/29 | saga | Bitið í eyrað | What did he just BITE? | 5 | Íþróttir,20. öld | mike tyson evander holyfield eyra box las vegas 1997 | 
+ath/29+?Las Vegas: Did you know that the most expensive snack in boxing history cost three million dollars?
+ath/29+#1554: Las Vegas, June 28th, 1997. Mike Tyson against Evander Holyfield. Tyson lost to him seven months before. Now he wants revenge.
+ath/29: But Holyfield is winning again. And their heads keep crashing together. Tyson gets a cut over his eye. He's furious.
+#1554+ath/29: Round three. Tyson comes out without his mouthguard. They send him back to get it.
+ath/29: Forty seconds left. They're holding each other. And Tyson spits out the mouthguard, and bites off a piece of Holyfield's right ear.
+ath/29+?Las Vegas: Holyfield jumps up in the air, and spins around. The referee wants to stop it. The doctor says that he can go on. So they go on!
+ath/29: And Tyson bites the OTHER ear.
+#1554+ath/29: Okay. That's enough. Disqualified. There's total chaos in the ring.
+ath/29: Somebody finds the piece of the ear on the floor, and they put it on ice. On the way to the hospital, it gets lost.
+ath/29+?Las Vegas: Tyson lost his license for more than a year, and paid three million dollars.
+ath/29: And today? They're friends. In 2022, they started selling candy together. Shaped like an ear. With a bite taken out of it. I can't make this up.
+## f1/2 | saga | Jackie Stewart | The champion who hated dying | 9 | Íþróttir,20. öld | jackie stewart formúla 1 öryggi spa 1966 nürburgring lesblinda | 
+f1/1+ath/27: Did you know that one of the fastest drivers ever drove with a wrench taped to his steering wheel?
+ok/1+f1/1: Jackie Stewart was from Scotland. In school, they called him stupid. He found out when he was forty-one that he was dyslexic.
+f1/1+ath/27: Belgium, 1966. It starts to rain, and his car flies off the road at two hundred and sixty-five kilometers an hour. It lands on a farm.
+f1/1: He's stuck in the car. With a broken shoulder. And gasoline is running all over him. One spark, and it's over.
+ok/1+f1/1: There are no track workers. No doctors. No tools. Two other drivers stop to help him. And they have to borrow a wrench from somebody in the crowd.
+f1/1: It takes twenty-five minutes. Then the ambulance gets lost on the way to the hospital.
+f1/1+ath/27: So from then on, he always had a wrench in the car. And he started to fight. For seat belts, helmets, barriers, and real doctors.
+ok/1: People hated it. They said that he was killing the romance. He said: I would have been a much more popular world champion, if I had always said what people wanted to hear.
+f1/1+ok/1: He was world champion three times. He quit one race too early. Because his friend and teammate had been killed the day before.
+f1/1: He once said that if you raced for five years back then, there was a two out of three chance that you'd die. Today, drivers walk away from crashes that look like bombs. Thank Jackie.
+## so/59 | saga | Derek Redmond | The slowest race anybody remembers | 10 | Íþróttir,20. öld | derek redmond barcelona 1992 400 metra hlaup pabbi ólympíuleikar | 
+so/59+so/60: Did you know that one of the most famous moments of the 1992 Olympics was a guy who came in last?
+so/59+?Barcelona: Barcelona. Derek Redmond from Britain is one of the favorites in the four hundred meters. Four years earlier, he had to quit ninety seconds before his race. Then he had surgery. Again, and again.
+#1096+so/59: Now he's finally healthy. It's the semifinal. He gets a great start.
+so/59: And then. A hundred and fifty meters. He grabs the back of his leg. He falls down on his knees.
+#1096+so/59: The others finish. The doctors come running. He pushes them away, and gets up. And starts to jump on one leg.
+so/59+?Barcelona: And a man in a cap comes running down from the stands. Security tries to stop him. He pushes them all away.
+so/59: It's his dad.
+so/59+so/60: He puts his arms around him, and says: you don't have to do this. And Derek says: yes, I do. And his dad says: then we'll finish it together.
+#1096+so/59: And they do. Sixty-five thousand people stand up.
+so/59: In the results, it only says: did not finish. Because he got help.
+so/59+?London: Twenty years later, before the Olympics in London, his dad carried the Olympic torch. Yeah. I'm not crying. You're crying.
+## go/33 | aldur | Tiger Woods | On TV at age two | 6 | Íþróttir,20. öld | tiger woods golf masters augusta 1997 2019 | 
+2 go/32+it/37: He's on national TV. Playing golf. Against a famous comedian.
+3 go/32: He plays nine holes in forty-eight strokes. Most adults can't do that. I can't do that.
+15 go/32+it/37: The youngest winner ever of the US junior championship. Then he wins it again. And again.
+20 go/32: He goes pro. He says: hello, world. And signs for about forty million dollars.
+21 go/32+?Georgía: The Masters. He wins by twelve strokes. The youngest ever. At a club that didn't have a Black member until seven years before.
+25 it/37+go/32: He's the champion of all four big tournaments. At the same time. No one else has done it in modern golf.
+32 go/32: He wins the US Open on a broken leg. Ninety-one holes. Two days later, he tells everybody, and has surgery.
+33 go/32: It all falls apart. His private life is in every newspaper. Then his back breaks down. Four operations. He drops to number one thousand one hundred and ninety-nine in the world.
+43 go/32+?Georgía: And then. The Masters, 2019. He wins. Eleven years after the last one. And his son is waiting for him, right where his dad was in 1997.
+45 go/32: A terrible car crash. The doctors almost take his leg. One year later, he walks all eighteen holes at the Masters.
+go/32: Love him or not. Nobody does a comeback like that.
