@@ -3,6 +3,8 @@ A H/6: Zoe. I need to talk about the worst boyfriend ever.
 B hissa ~.1: Kyle?
 A hlaer ~.1: No! Henry the Eighth.
 B hlaer: [laugh] Oh, he's so much worse than Kyle.
+B: Okay. Spill the tea!
+A hlaer ~.1: Oh, it's HOT.
 A <Catherine of Aragon>: Wife number one. Catherine of Aragon. Almost twenty-four years together.
 B: Okay. So that's a real marriage.
 A leid: But he wants a son. And they only have a daughter.
@@ -49,6 +51,7 @@ A: Queen for forty-four years.
 B hlaer: So the girl won.
 A hlaer: The girl won!
 B hlaer ^: And Kyle still can't find a job. [laugh]
+A hlaer: And that's the tea!
 ## girls-just-wanna-have-fun/1-en | bella | emma
 A gi/1: Zoe. Quick question. The first woman to run for president of the United States.
 B gi/19: Easy. Hillary Clinton.
@@ -59,7 +62,7 @@ B: And what did she do? Was she a lawyer?
 A <First job|Talks to ghosts> gi/1: She talked to ghosts.
 B hissa _.45: I'm sorry. She WHAT?
 A hlaer ~.1: [laugh] For money!
-B hlaer: Okay. Now I'm listening.
+B hlaer: Okay. Spill ALL the tea.
 A <Vanderbilt|Big fan>: And her biggest fan was Vanderbilt. One of the richest men in America.
 B ~.1: Let me guess. The ghosts told him to give her money.
 A hlaer <1870|Wall Street> %gata-new-york: Kind of! He helped her and her sister open an office. On Wall Street.
@@ -91,9 +94,12 @@ B leid _.3: Okay. That's not funny. That's just long.
 A leid: Yeah.
 B hlaer _.4: Do you think the ghosts saw that coming?
 A hlaer ~.1: [laugh] Zoe!
+B hlaer: What? That's the tea!
 ## fraegir-rithofundar/59-en | bella | emma
 A fr/59: Okay, Zoe. A true crime story. But nobody dies.
 B: That's not how true crime works.
+A: Do you want the tea, or not?
+B hlaer ~.1: Spill it!
 A <Agatha Christie|1926> #1122: Agatha Christie. The queen of murder mysteries. In 1926, she disappears.
 B hissa fr/59: Wait. The mystery writer is the mystery?
 A hlaer ~.15: The mystery writer is the MYSTERY!
@@ -134,46 +140,119 @@ A fr/59: And she sold more than two billion books.
 B: So it WAS the husband.
 A hlaer ~.1: Nobody died, Zoe!
 B hlaer ^: His reputation died.
-## jurtir-og-blom-ii-i-mannkynssogunni-og-listum/2-en | adam | lewis
-A ju/2: Sam. I have a business idea.
+A hlaer: [laugh] And that's the tea.
+## jurtir-og-blom-ii-i-mannkynssogunni-og-listum/2-en | leo | sam | NO RESEARCH | gaurar | Túlípanaæðið | They paid HOW much for a flower? | Mannkynssaga,Súrt og sykurlaust,1500–1800 | tulip mania túlípanar túlípanaæði holland amsterdam haarlem bóla rafmynt podcast hlaðvarp
+A ju/2: Right. Tulips. I've done no research.
+B: You never do.
+A hlaer ~.1: And that's why people love me.
+B <The Netherlands|1630s> #1388: The Netherlands. Sixteen thirties. Something goes very wrong. Guess what.
+A: Is it the plague?
+B _.2: It's not ALWAYS the plague, Leo.
+A: It's USUALLY the plague.
+B leid _.3: [sigh] There was also some plague.
+A hlaer ~.1: [laugh] YES! One nil!
+B ju/2: But the story is flowers. Suddenly, everybody wants tulips.
+A: Like when everybody got an air fryer.
+B <One bulb|10 years of work> #1425: Except that one bulb could cost ten times what a craftsman made in a YEAR.
+A hissa #1400: For an ONION?
+B ~.1: It's not an onion.
+A: It's an onion with a good agent.
+B hlaer <Semper Augustus|10,000 guilders> ju/2: [laugh] The best one went for ten thousand guilders. White, with red flames.
+A: For that money, I'd want it to do a trick.
+B <The flames|A virus> #169: It did. The flames came from a virus.
+A hissa ju/2: [gasp] They paid extra for a SICK one?
+B: Limited edition.
+A: My cousin sells cars like that.
+B <The wind trade|No flowers> #1415: And most of the time, there WAS no flower. They sat in a pub, and sold each other bits of paper.
+A: So far, that's just a normal Thursday.
+B <February 1637|Crash> #1388: Then, February 1637. An auction in Haarlem. And the story goes that nobody buys.
+A leid ju/2: And everybody loses everything. And they jump in the canals.
 B ~.1: No.
-A hlaer ~.05: You haven't heard it yet!
-B: Is it crypto?
-A: It's flowers.
-B _.5: Go on.
-A <The Netherlands|1630s> #1388: The Netherlands. Sixteen thirties. Everybody wants tulips.
-A hissa <One bulb|10 years of work> ju/2+#1425: And one bulb could cost ten times what a craftsman made in a YEAR.
-B #1400: For an onion.
-A hlaer ~.1: It's not an onion, bro!
-B hlaer ^: It's a very confident onion.
-A hlaer <Semper Augustus|10,000 guilders> ju/2: [laugh] The best one went for ten thousand guilders. White, with red flames!
-B: Oh, I know about the flames. You're going to hate this.
-A: What?
-B <The flames|A virus> #169: It was a virus. The flower was sick.
-A hissa ju/2: [gasp] They paid EXTRA for a sick flower?
-B hlaer: Limited edition.
-A <The wind trade|No flowers> #1415: Okay, but listen. Most of the time, they didn't even HAVE the flowers. They sat in bars, and sold each other pieces of paper.
-B: So they were drunk...
-A ~.15: Yeah.
-B ~.05: Buying onions that they'd never seen...
-A hlaer ~.15: Yeah!
-B hlaer ~.05 ^: From a guy in a bar.
-A hlaer ^: It sounds bad when YOU say it!
-B: Leo. How much crypto do you have?
-A leid _.5: We're not talking about me.
-B hlaer: [laugh] Oh no.
-A leid <February 1637|Crash> #1388: So! February 1637. An auction in Haarlem. And the story goes that nobody buys.
-A leid ju/2: The prices crash. Everybody's poor. Everybody's crying...
-B ~.2: No, they're not.
-A hissa: What do you mean, no?
-B <The myth|1841> #1425: That story comes from a book. Two hundred years later.
-A: So who lost everything?
-B <The truth|Almost nobody> #1417: A historian checked. Almost nobody.
-A leid: I've been telling that story at parties for YEARS!
-B hlaer ^: I know. I was there.
-A _.3: So the real scam was the story about the scam.
-B hissa: Okay. That's a good line.
-A hlaer ju/2 ~.1: Yeah? I'll sell it to you.
-B: How much?
-A hlaer: Ten thousand guilders.
-B #1400 _.2 ^: I'll give you an onion.
+A _.2: No?
+B <The myth|1841> #1425: That's from a book. Two hundred years later.
+A hissa: Somebody LIED? In a HISTORY book?
+B <The truth|Almost nobody> #1417: A historian checked. She found almost nobody who went broke.
+A _.5: So nothing happened.
+B: Basically.
+A hlaer: We've done a whole episode about NOTHING?
+B hlaer: [laugh] About onions.
+A hlaer ~.15 ju/2: You said it! You said ONIONS!
+B #1400 _.4: We're cutting that.
+## svipmyndir-af-sumar-olympium/8-en | leo | sam | NO RESEARCH | gaurar | Maraþonið í St. Louis 1904 | The worst race in history | Íþróttir,Mannkynssaga,20. öld | st louis 1904 maraþon ólympíuleikar fred lorz thomas hicks carvajal strýknín rottueitur podcast hlaðvarp
+B so/7: Right. The Olympics. 1904. St. Louis. Guess what goes wrong.
+A: Is it the plague?
+B: It's 1904, Leo.
+A _.3: So... yes?
+B <The marathon|32 runners> #1096: The marathon. Thirty-two men. It's boiling hot. And the roads are full of dust.
+A: Lovely. And there's water, right?
+B <Water|One well>: One well. Halfway.
+A hlaer: [laugh] That's not a race. That's a hostage situation.
+B so/7: First man back in the stadium is Fred Lorz.
+A: Good for Fred!
+B <Fred Lorz|Took a car> #96: Fred took a car.
+A hissa _.5: He did WHAT?
+B: He got cramps. So he got a lift. For about eleven miles.
+A hlaer: That's not cheating. That's public transport.
+B: And everybody cheers. The president's daughter puts a wreath on his head.
+A hlaer ~.1: I love Fred. Fred is my king.
+B <Thomas Hicks|Rat poison> so/8: Then there's Thomas Hicks. He can hardly stand. So his trainers give him strychnine.
+A: What's that?
+B _.2: Rat poison.
+A hissa ~.1: [gasp] As a SNACK?
+B: With raw eggs. And brandy.
+A: That's just a wedding breakfast.
+B hlaer ^: He starts to see things. They almost have to carry him over the line. And he WINS.
+A hissa: On rat poison! And Fred's out, because of a CAR?
+B <Carvajal|Had a nap> ?Havana: And my favorite. Andarín Carvajal. A postman, from Cuba. On the way, he lost all of his money gambling.
+A hlaer: [laugh] I like him already.
+B av/15: So he's starving. He finds some apples. They're rotten. He gets sick. So he lies down, and has a nap.
+A: In the middle of the race?
+B ~.1: In the middle of the race.
+A: And comes last.
+B _.4: Fourth.
+A hissa ~.1: FOURTH?
+B <Mashiani|Chased by a dog> hu/23.1: And a runner from South Africa got chased a mile off the road. By a dog.
+A so/7 _.3: Can I ask you something?
+B: Go on.
+A hlaer: Why did we ever CHANGE it?
+B hlaer: Only fourteen people finished, Leo!
+A hlaer ~.15 #96: Fifteen, with Fred!
+## visindasaga-4-stjornufraedi/6-en | leo | sam | NO RESEARCH | gaurar | Tycho Brahe | He had a metal nose and a pet elk | Vísindi,Geimurinn,1500–1800 | tycho brahe stjörnufræði nef einvígi elgur kepler prag danmörk hven podcast hlaðvarp
+B v4/6: Tycho Brahe. Danish. Fifteen hundreds. An astronomer.
+A: What did he do? Look up?
+B r/0: For his whole life. With just his eyes. There were no telescopes yet.
+A: So... he looked up.
+B leid _.3: [sigh] Yes, Leo. He looked up.
+A hlaer: One nil.
+B <The nose|Gone> v4/6: When he's twenty, he loses a part of his nose.
+A: Is it the plague?
+B ~.1: It's a sword.
+A hissa: [gasp] In a WAR?
+B: In a fight with his cousin. The story goes that it was about maths.
+A hlaer _.4: [laugh] Who was right?
+B: Nobody knows.
+A hlaer: Then what was the POINT?
+B: So he gets a metal one. And he glues it on.
+A: Please say gold.
+B <The nose|Brass>: Everybody SAID gold. Then they dug him up, and checked. It was brass.
+A hlaer: He LIED about his own NOSE?
+B <The island|From the king> ?Danmörk: The king gives him an island. With a castle. So that he can look at the stars.
+A: I look at the stars. Nobody's ever given me a shed.
+B v4/6: And he had a pet elk.
+A hissa _.4: Go on.
+B <The elk|Loved beer> sd/10.1: The story goes that it went to a dinner party. Drank a lot of beer. And fell down the stairs.
+A leid: No.
+B leid _.2: Dead.
+A _.4: That's the most Danish thing I've ever heard.
+B <The end|Too polite> ?Prag: And then he's at a big dinner, in Prague. And he needs the toilet. But it's rude to leave the table. So he stays.
+A: Good man. And?
+B _.4: He dies.
+A hissa: Of WEE?
+B hlaer: Of MANNERS. Eleven days later.
+A hlaer v4/6: [laugh] I've been twice during this episode!
+B hlaer ^: We KNOW, Leo.
+B <Kepler|Got the notes> v4/8: But his notes went to his assistant. Johannes Kepler. And Kepler used them to work out how all of the planets move.
+A: So, no Tycho, no space travel.
+B: Sort of. Yes.
+A _.4 sd/10.1: To the elk.
+B: To the elk.

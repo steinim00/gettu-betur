@@ -7,7 +7,7 @@ import { saekjaMynd, saekjaBrot, brotaslod, erBrot, kyrrmynd } from "./myndir.js
 import { geislar } from "./teikningar.js";
 import { MARK } from "./runa.js";
 import { takturA, takturAf, vekjaTakt } from "./taktur.js"; import { studio } from "./hladvarp.js";
-import { tegund, erMoli, lengd, skjatexti, myndaskipti, merki, dreifa, iRod, leita, EFNI, SNID, PASA } from "./straumur.js";
+import { tegund, erMoli, lengd, skjatexti, myndaskipti, merki, dreifa, iRod, leita, utlit, LETUR, EFNI, SNID, PASA } from "./straumur.js";
 
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const TAKN = {
@@ -30,7 +30,7 @@ const nyr = () => { spjold = []; her = 0; svorud = rett = 0; bidur = null; lota+
 // Byrjað er á einu safni og fáum myndböndum með eigin handriti, svo hægt sé að slípa þau áður en fleiri bætast við.
 // data/skrun-handrit.json: { "safn/nr": { krokur, rodd, senur: [{ texti, myndir }] } }, data/skrun-hljod.json: { "safn/nr": { t } } (scripts/skrun/lesa.py)
 let handrit = {}, hljodin = {}, midjur = {}, sotti = null; const FYRST = "50-ahrifamiklir-einstakliingar-i-sogunni/39-list-en";
-const hlada = () => (sotti ??= Promise.all([saekja("data/skrun-handrit.json"), saekja("data/skrun-hljod.json").catch(() => ({})), saekja("data/skrun-myndir.json").catch(() => ({}))]).then(([a, b, c]) => { handrit = a; hljodin = b; midjur = c || {}; }).catch((e) => { sotti = null; throw e; }));
+const hlada = () => (sotti ??= Promise.all([saekja("data/skrun-handrit.json"), saekja("data/skrun-hljod.json").catch(() => ({})), saekja("data/skrun-myndir.json").catch(() => ({}))]).then(([a, b, c]) => { handrit = a; hljodin = b; midjur = c || {}; Object.values(LETUR).forEach((l) => document.fonts?.load(`800 40px "${l}"`).catch(() => {})); }).catch((e) => { sotti = null; throw e; }));
 const lykillGlaeru = (slug, i) => `${slug}/${i}`, kljufa = (k) => { const n = k.lastIndexOf("/"); return [k.slice(0, n), parseInt(k.slice(n + 1), 10)]; }; // „39-en“ er sama glæra á ensku
 async function myndband(k) {
   const [slug, i] = kljufa(k), m = handrit[k], g = (await hladaStokk(slug)).slides[i], t = hljodin[k]?.t; if (!g) return null;
@@ -130,7 +130,7 @@ function yfirlag(e, x, s) {
   }
   // Hlaðvarp: hver talar, hvernig hinn bregst við og spjöldin sem safnast upp undir
   if (x.format === "hlad") {
-    const st = e.querySelector(".skstudio"); st.dataset.t = s.hver || ""; st.dataset.s = s.svip || "bros"; st.dataset.m = s.eigin || "";
+    const st = e.querySelector(".skstudio"); st.dataset.t = s.hver || ""; st.dataset.s = s.svip || "bros"; st.dataset.m = s.eigin || ""; st.toggleAttribute("data-te", !!s.te);
     const l = []; for (const q of x.senur.slice(0, x.sena + 1)) if (q.kort) { const i = l.findIndex((z) => z[0] === q.kort[0]); const z = [q.kort[0], q.kort[1] || "", q === s]; if (i < 0) l.push(z); else l[i] = z; }
     const ollkort = new Set(x.senur.filter((q) => q.kort).map((q) => q.kort[0])).size; // mörg spjöld: aðeins þau nýjustu, svo myndin sjáist
     e.querySelector(".skkort").innerHTML = l.slice(ollkort > 6 ? -3 : 0).map(([n, u, ny]) => `<span class="${ny ? "ny" : ""}"><b>${h(n)}</b>${u ? `<i>${h(u)}</i>` : ""}</span>`).join("");
@@ -156,7 +156,7 @@ function spilaSenu(afram_ = false) {
     const laga = () => { const midja = midjur[s.myndir[k]] ?? 50; if (midja < 0) return b.classList.add("teygd"); const hluti = Math.min(1, m.clientWidth / m.clientHeight / (i.naturalWidth / i.naturalHeight)), p = hluti > 0.98 ? 50 : Math.max(0, Math.min(100, ((midja / 100 - hluti / 2) / (1 - hluti)) * 100)), d = nr % 2 ? 7 : -7; b.style.setProperty("--a", Math.max(0, Math.min(100, p - d)) + "%"); b.style.setProperty("--b", Math.max(0, Math.min(100, p + d)) + "%"); }; i.complete && i.naturalWidth ? laga() : (i.onload = laga);
     b.append(i); m.append(b); while (m.childElementCount > 2) m.firstChild.remove();
   }; synaMynd(0);
-  e.querySelectorAll(".skstikur i").forEach((b, i) => (b.className = i < x.sena ? "a" : i === x.sena ? "n" : "")); const tal = e.querySelector(".sktal"), bitar = s.fra ? [] : skjatexti(s); if (!bitar.length) tal.innerHTML = ""; yfirlag(e, x, s); let biti = -1, ord = -1; synaHjarta(x);
+  e.querySelectorAll(".skstikur i").forEach((b, i) => (b.className = i < x.sena ? "a" : i === x.sena ? "n" : "")); const tal = e.querySelector(".sktal"), bitar = s.fra ? [] : skjatexti(s); if (!bitar.length) tal.innerHTML = ""; yfirlag(e, x, s); let biti = -1, ord = -1; synaHjarta(x); const ut_ = (x.utlit ??= utlit(x.lykill, x.format, x.efni || [], x.senur, x.folk));
   // Orðið sem er verið að lesa er gult, og ný mynd kemur um leið og nýr biti
   const skipti = myndaskipti(bitar, n);
   const fors = x.t && !erHljodlaust() ? +x.fors?.[x.sena] || 0 : 0, st = e.querySelector(".skstudio"); // hlátur eða andköf á undan orðunum: textinn bíður
@@ -165,7 +165,7 @@ function spilaSenu(afram_ = false) {
     if (n) synaMynd(skipti.findLastIndex((y) => y <= Math.max(0, p)));
     const tel = e.querySelector(".skteljari"); if (tel && s.bid) { const c = String(Math.max(1, Math.ceil((1 - p) * s.bid))); if (tel.textContent !== c) { tel.textContent = c; tel.style.animation = "none"; void tel.offsetWidth; tel.style.animation = ""; } }
     if (!bitar.length) return; let b = bitar.findLastIndex((y) => y.ord[0].fra <= p); if (b < 0) b = 0; const o = bitar[b].ord.findLastIndex((y) => y.fra <= p); if (b === biti && o === ord) return;
-    if (b !== biti) { tal.className = `sktal ${bitar[b].titill ? "titill" : ""}`; tal.innerHTML = `${!x.sena && x.format !== "spjall" ? `<span class="skkrokur">${h(x.krokur)}</span>` : ""}<span class="skbiti" style="--o:${Math.max(...bitar[b].ord.map((y) => y.o.length))}">${bitar[b].ord.map((y) => `<i>${h(y.o)}</i>`).join(" ")}</span>`; }
+    if (b !== biti) { tal.className = `sktal l-${ut_.letur} s-${ut_.stadir[x.sena]} ${bitar[b].titill ? "titill" : ""}`; tal.innerHTML = `${!x.sena && x.format !== "spjall" ? `<span class="skkrokur">${h(x.krokur)}</span>` : ""}<span class="skbiti" style="--o:${Math.max(...bitar[b].ord.map((y) => y.o.length))}">${bitar[b].ord.map((y) => `<i>${h(y.o)}</i>`).join(" ")}</span>`; }
     biti = b; ord = o; tal.querySelectorAll(".skbiti i").forEach((y, k) => (y.className = k === o ? "nu" : k < o ? "a" : ""));
   }; synaOrd(0);
   const afram = () => { if (spjold[virkt] !== x || stopp || !spjaldid()) return; if (x.sena + 1 < x.senur.length) { x.sena++; return spilaSenu(); } x.buid = true; e.querySelectorAll(".skstikur i").forEach((b) => (b.className = "a")); e.querySelector(".sklok").hidden = false; takturAf(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timi = setTimeout(() => spjold[virkt] === x && x.buid && fletta(1), 2500); };

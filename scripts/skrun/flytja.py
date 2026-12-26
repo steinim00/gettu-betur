@@ -18,7 +18,7 @@ brot = {m for m in myndir if m.endswith(".mp4")}; myndir |= {m[:-3] + "webp" for
 for m in sorted(myndir - brot):
     os.makedirs(os.path.dirname(UT + m), exist_ok=True); i = Image.open(ROT + m).convert("RGB"); i.thumbnail((900, 900)); i.save(UT + m, "WEBP", quality=76)
 os.makedirs(UT + "hljod"); [shutil.copy(f"{ROT}hljod/{k.replace('/', '-')}.mp3", UT + "hljod/") for k in handrit]
-shutil.copy(ROT + "vefur/demo.css", UT + "demo.css"); shutil.copy(ROT + "vefur/ikon/merki.svg", UT + "merki.svg")
+shutil.copy(ROT + "vefur/demo.css", UT + "demo.css"); shutil.copytree(ROT + "vefur/letur", UT + "letur"); shutil.copy(ROT + "vefur/ikon/merki.svg", UT + "merki.svg")
 # Sé síðan sett á heimaskjáinn opnast Skrunið á öllum skjánum
 for n in ("ikon-180", "ikon-192", "ikon-512"): shutil.copy(f"{ROT}vefur/ikon/{n}.png", UT)
 json.dump({"name": "Skrun", "short_name": "Skrun", "lang": "is", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#1d1a16", "theme_color": "#1d1a16", "icons": [{"src": f"ikon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png"} for n in (192, 512)]}, open(UT + "manifest.webmanifest", "w"))

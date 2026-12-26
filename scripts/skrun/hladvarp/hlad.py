@@ -1,10 +1,13 @@
 """Hlaðvörpin: hlad.txt -> skrun-handrit.json. Keyra á eftir nytt4/nytt5 ef þau eru keyrð aftur.
 A|B [hissa|hlaer|leid] [~s grípur fram í] [_s þögn á undan] [^ hinn hlær undir] [<Kort|undir>] [mynd]: texti með [laugh] o.fl."""
 import re
-src=open('/home/claude/verk/nytt5.py').read().split('im=lambda')[0];exec(src)
+import sys;sys.path.insert(0,'/home/claude/verk')
+src=open('/home/claude/verk/nytt6.py').read().split('im=lambda')[0];exec(src)
 im=lambda k:[I(y) for y in k.split('+')]
 for b in open('/home/claude/verk/hlad.txt').read().split('## ')[1:]:
-    h,*l=b.strip().split('\n');key,rA,rB=[x.strip() for x in h.split('|')];v=d[key];s=[]
+    h,*l=b.strip().split('\n');key,rA,rB,*meta=[x.strip() for x in h.split('|')];v=d.get(key) or {'mal':'en','format':'hlad'};s=[]
+    if meta:v.update(thattur=meta[0],folk=meta[1],titill=meta[2],krokur=meta[3],efni=meta[4].split(','),leit=meta[5])
+    d[key]=v
     for x in l:
         k,t=x.split(': ',1);w=k[0];r=k[1:];q={'texti':re.sub(r'\[[^\]]*\]\s*','',t).strip(),'hver':w,'talar':rA if w=='A' else rB,'lesid':t}
         if m:=re.search(r'<([^>]*)>',r):q['kort']=m[1].split('|');r=r.replace(m[0],'')
@@ -18,6 +21,8 @@ for b in open('/home/claude/verk/hlad.txt').read().split('## ')[1:]:
     for q,n in zip(s,s[1:]+[{}]):  # hinn bregst við um leið: hlær með, eða er kominn með svipinn sem fylgir næstu línu hans
         z='hlaer' if q.get('hlatur') else n.get('eigin') if n.get('hver')!=q['hver'] else None
         if z:q['svip']=z
+    for q in s:
+        if v['folk']=='gellur' and re.search(r'\btea\b|spill',q['texti'],re.I):q['te']=1
     v['senur']=s;v['rodd']=0
     print(key,len(s))
 json.dump(d,open(p,'w'),ensure_ascii=False,indent=1)

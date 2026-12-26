@@ -8542,6 +8542,22 @@
     "eigin": "hlaer"
    },
    {
+    "texti": "Okay. Spill the tea!",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Okay. Spill the tea!",
+    "svip": "hlaer",
+    "te": 1
+   },
+   {
+    "texti": "Oh, it's HOT.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Oh, it's HOT.",
+    "eigin": "hlaer",
+    "bil": -0.1
+   },
+   {
     "texti": "Wife number one. Catherine of Aragon. Almost twenty-four years together.",
     "hver": "A",
     "talar": "bella",
@@ -8956,6 +8972,14 @@
     "eigin": "hlaer",
     "hlatur": "bella",
     "svip": "hlaer"
+   },
+   {
+    "texti": "And that's the tea!",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "And that's the tea!",
+    "eigin": "hlaer",
+    "te": 1
    }
   ]
  },
@@ -12617,7 +12641,7 @@
   ]
  },
  "jurtir-og-blom-ii-i-mannkynssogunni-og-listum/2-en": {
-  "krokur": "Would you sell your house for a flower?",
+  "krokur": "They paid HOW much for a flower?",
   "mal": "en",
   "format": "hlad",
   "rodd": 0,
@@ -12628,58 +12652,38 @@
    "1500–1800"
   ],
   "leit": "tulip mania túlípanar túlípanaæði holland amsterdam haarlem bóla rafmynt podcast hlaðvarp",
-  "thattur": "BRO, HISTORY",
+  "thattur": "NO RESEARCH",
   "folk": "gaurar",
   "senur": [
    {
-    "texti": "Sam. I have a business idea.",
+    "texti": "Right. Tulips. I've done no research.",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "Sam. I have a business idea.",
+    "talar": "leo",
+    "lesid": "Right. Tulips. I've done no research.",
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
     ]
    },
    {
-    "texti": "No.",
+    "texti": "You never do.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "No.",
-    "bil": -0.1,
+    "talar": "sam",
+    "lesid": "You never do.",
     "svip": "hlaer"
    },
    {
-    "texti": "You haven't heard it yet!",
+    "texti": "And that's why people love me.",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "You haven't heard it yet!",
+    "talar": "leo",
+    "lesid": "And that's why people love me.",
     "eigin": "hlaer",
-    "bil": -0.05
+    "bil": -0.1
    },
    {
-    "texti": "Is it crypto?",
+    "texti": "The Netherlands. Sixteen thirties. Something goes very wrong. Guess what.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "Is it crypto?"
-   },
-   {
-    "texti": "It's flowers.",
-    "hver": "A",
-    "talar": "adam",
-    "lesid": "It's flowers."
-   },
-   {
-    "texti": "Go on.",
-    "hver": "B",
-    "talar": "lewis",
-    "lesid": "Go on.",
-    "bil": 0.5
-   },
-   {
-    "texti": "The Netherlands. Sixteen thirties. Everybody wants tulips.",
-    "hver": "A",
-    "talar": "adam",
-    "lesid": "The Netherlands. Sixteen thirties. Everybody wants tulips.",
+    "talar": "sam",
+    "lesid": "The Netherlands. Sixteen thirties. Something goes very wrong. Guess what.",
     "kort": [
      "The Netherlands",
      "1630s"
@@ -12689,53 +12693,100 @@
     ]
    },
    {
-    "texti": "And one bulb could cost ten times what a craftsman made in a YEAR.",
+    "texti": "Is it the plague?",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "And one bulb could cost ten times what a craftsman made in a YEAR.",
+    "talar": "leo",
+    "lesid": "Is it the plague?"
+   },
+   {
+    "texti": "It's not ALWAYS the plague, Leo.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "It's not ALWAYS the plague, Leo.",
+    "bil": 0.2
+   },
+   {
+    "texti": "It's USUALLY the plague.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "It's USUALLY the plague.",
+    "svip": "leid"
+   },
+   {
+    "texti": "There was also some plague.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "[sigh] There was also some plague.",
+    "eigin": "leid",
+    "bil": 0.3,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "YES! One nil!",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "[laugh] YES! One nil!",
+    "eigin": "hlaer",
+    "bil": -0.1
+   },
+   {
+    "texti": "But the story is flowers. Suddenly, everybody wants tulips.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "But the story is flowers. Suddenly, everybody wants tulips.",
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
+    ]
+   },
+   {
+    "texti": "Like when everybody got an air fryer.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Like when everybody got an air fryer."
+   },
+   {
+    "texti": "Except that one bulb could cost ten times what a craftsman made in a YEAR.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Except that one bulb could cost ten times what a craftsman made in a YEAR.",
     "kort": [
      "One bulb",
      "10 years of work"
     ],
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/42.webp"
+    ],
+    "svip": "hissa"
+   },
+   {
+    "texti": "For an ONION?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "For an ONION?",
     "eigin": "hissa",
     "myndir": [
-     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp",
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/42.webp"
+     "glaerusafn/graenmeti-fleira/8.webp"
     ]
    },
    {
-    "texti": "For an onion.",
+    "texti": "It's not an onion.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "For an onion.",
-    "myndir": [
-     "glaerusafn/graenmeti-fleira/8.webp"
-    ],
-    "svip": "hlaer"
+    "talar": "sam",
+    "lesid": "It's not an onion.",
+    "bil": -0.1
    },
    {
-    "texti": "It's not an onion, bro!",
+    "texti": "It's an onion with a good agent.",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "It's not an onion, bro!",
-    "eigin": "hlaer",
-    "bil": -0.1,
+    "talar": "leo",
+    "lesid": "It's an onion with a good agent.",
     "svip": "hlaer"
    },
    {
-    "texti": "It's a very confident onion.",
+    "texti": "The best one went for ten thousand guilders. White, with red flames.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "It's a very confident onion.",
-    "eigin": "hlaer",
-    "hlatur": "adam",
-    "svip": "hlaer"
-   },
-   {
-    "texti": "The best one went for ten thousand guilders. White, with red flames!",
-    "hver": "A",
-    "talar": "adam",
-    "lesid": "[laugh] The best one went for ten thousand guilders. White, with red flames!",
+    "talar": "sam",
+    "lesid": "[laugh] The best one went for ten thousand guilders. White, with red flames.",
     "kort": [
      "Semper Augustus",
      "10,000 guilders"
@@ -12746,22 +12797,16 @@
     ]
    },
    {
-    "texti": "Oh, I know about the flames. You're going to hate this.",
-    "hver": "B",
-    "talar": "lewis",
-    "lesid": "Oh, I know about the flames. You're going to hate this."
-   },
-   {
-    "texti": "What?",
+    "texti": "For that money, I'd want it to do a trick.",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "What?"
+    "talar": "leo",
+    "lesid": "For that money, I'd want it to do a trick."
    },
    {
-    "texti": "It was a virus. The flower was sick.",
+    "texti": "It did. The flames came from a virus.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "It was a virus. The flower was sick.",
+    "talar": "sam",
+    "lesid": "It did. The flames came from a virus.",
     "kort": [
      "The flames",
      "A virus"
@@ -12772,28 +12817,32 @@
     "svip": "hissa"
    },
    {
-    "texti": "They paid EXTRA for a sick flower?",
+    "texti": "They paid extra for a SICK one?",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "[gasp] They paid EXTRA for a sick flower?",
+    "talar": "leo",
+    "lesid": "[gasp] They paid extra for a SICK one?",
     "eigin": "hissa",
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
-    ],
-    "svip": "hlaer"
+    ]
    },
    {
     "texti": "Limited edition.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "Limited edition.",
-    "eigin": "hlaer"
+    "talar": "sam",
+    "lesid": "Limited edition."
    },
    {
-    "texti": "Okay, but listen. Most of the time, they didn't even HAVE the flowers. They sat in bars, and sold each other pieces of paper.",
+    "texti": "My cousin sells cars like that.",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "Okay, but listen. Most of the time, they didn't even HAVE the flowers. They sat in bars, and sold each other pieces of paper.",
+    "talar": "leo",
+    "lesid": "My cousin sells cars like that."
+   },
+   {
+    "texti": "And most of the time, there WAS no flower. They sat in a pub, and sold each other bits of paper.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "And most of the time, there WAS no flower. They sat in a pub, and sold each other bits of paper.",
     "kort": [
      "The wind trade",
      "No flowers"
@@ -12803,219 +12852,133 @@
     ]
    },
    {
-    "texti": "So they were drunk...",
-    "hver": "B",
-    "talar": "lewis",
-    "lesid": "So they were drunk..."
-   },
-   {
-    "texti": "Yeah.",
+    "texti": "So far, that's just a normal Thursday.",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "Yeah.",
-    "bil": -0.15
+    "talar": "leo",
+    "lesid": "So far, that's just a normal Thursday."
    },
    {
-    "texti": "Buying onions that they'd never seen...",
+    "texti": "Then, February 1637. An auction in Haarlem. And the story goes that nobody buys.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "Buying onions that they'd never seen...",
-    "bil": -0.05,
-    "svip": "hlaer"
-   },
-   {
-    "texti": "Yeah!",
-    "hver": "A",
-    "talar": "adam",
-    "lesid": "Yeah!",
-    "eigin": "hlaer",
-    "bil": -0.15,
-    "svip": "hlaer"
-   },
-   {
-    "texti": "From a guy in a bar.",
-    "hver": "B",
-    "talar": "lewis",
-    "lesid": "From a guy in a bar.",
-    "eigin": "hlaer",
-    "bil": -0.05,
-    "hlatur": "adam",
-    "svip": "hlaer"
-   },
-   {
-    "texti": "It sounds bad when YOU say it!",
-    "hver": "A",
-    "talar": "adam",
-    "lesid": "It sounds bad when YOU say it!",
-    "eigin": "hlaer",
-    "hlatur": "lewis",
-    "svip": "hlaer"
-   },
-   {
-    "texti": "Leo. How much crypto do you have?",
-    "hver": "B",
-    "talar": "lewis",
-    "lesid": "Leo. How much crypto do you have?",
-    "svip": "leid"
-   },
-   {
-    "texti": "We're not talking about me.",
-    "hver": "A",
-    "talar": "adam",
-    "lesid": "We're not talking about me.",
-    "eigin": "leid",
-    "bil": 0.5,
-    "svip": "hlaer"
-   },
-   {
-    "texti": "Oh no.",
-    "hver": "B",
-    "talar": "lewis",
-    "lesid": "[laugh] Oh no.",
-    "eigin": "hlaer",
-    "svip": "leid"
-   },
-   {
-    "texti": "So! February 1637. An auction in Haarlem. And the story goes that nobody buys.",
-    "hver": "A",
-    "talar": "adam",
-    "lesid": "So! February 1637. An auction in Haarlem. And the story goes that nobody buys.",
+    "talar": "sam",
+    "lesid": "Then, February 1637. An auction in Haarlem. And the story goes that nobody buys.",
     "kort": [
      "February 1637",
      "Crash"
     ],
-    "eigin": "leid",
     "myndir": [
      "glaerusafn/borgir-evropa/20.webp"
-    ]
+    ],
+    "svip": "leid"
    },
    {
-    "texti": "The prices crash. Everybody's poor. Everybody's crying...",
+    "texti": "And everybody loses everything. And they jump in the canals.",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "The prices crash. Everybody's poor. Everybody's crying...",
+    "talar": "leo",
+    "lesid": "And everybody loses everything. And they jump in the canals.",
     "eigin": "leid",
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
     ]
    },
    {
-    "texti": "No, they're not.",
+    "texti": "No.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "No, they're not.",
-    "bil": -0.2,
-    "svip": "hissa"
+    "talar": "sam",
+    "lesid": "No.",
+    "bil": -0.1
    },
    {
-    "texti": "What do you mean, no?",
+    "texti": "No?",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "What do you mean, no?",
-    "eigin": "hissa"
+    "talar": "leo",
+    "lesid": "No?",
+    "bil": 0.2
    },
    {
-    "texti": "That story comes from a book. Two hundred years later.",
+    "texti": "That's from a book. Two hundred years later.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "That story comes from a book. Two hundred years later.",
+    "talar": "sam",
+    "lesid": "That's from a book. Two hundred years later.",
     "kort": [
      "The myth",
      "1841"
     ],
     "myndir": [
      "glaerusafn/51-fraegustu-listaverk-sogunnar/42.webp"
-    ]
+    ],
+    "svip": "hissa"
    },
    {
-    "texti": "So who lost everything?",
+    "texti": "Somebody LIED? In a HISTORY book?",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "So who lost everything?"
+    "talar": "leo",
+    "lesid": "Somebody LIED? In a HISTORY book?",
+    "eigin": "hissa"
    },
    {
-    "texti": "A historian checked. Almost nobody.",
+    "texti": "A historian checked. She found almost nobody who went broke.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "A historian checked. Almost nobody.",
+    "talar": "sam",
+    "lesid": "A historian checked. She found almost nobody who went broke.",
     "kort": [
      "The truth",
      "Almost nobody"
     ],
     "myndir": [
      "glaerusafn/erlendir-myndlistamenn/39.webp"
-    ],
-    "svip": "leid"
+    ]
    },
    {
-    "texti": "I've been telling that story at parties for YEARS!",
+    "texti": "So nothing happened.",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "I've been telling that story at parties for YEARS!",
-    "eigin": "leid",
-    "svip": "hlaer"
+    "talar": "leo",
+    "lesid": "So nothing happened.",
+    "bil": 0.5
    },
    {
-    "texti": "I know. I was there.",
+    "texti": "Basically.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "I know. I was there.",
-    "eigin": "hlaer",
-    "hlatur": "adam",
+    "talar": "sam",
+    "lesid": "Basically.",
     "svip": "hlaer"
    },
    {
-    "texti": "So the real scam was the story about the scam.",
+    "texti": "We've done a whole episode about NOTHING?",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "So the real scam was the story about the scam.",
-    "bil": 0.3,
-    "svip": "hissa"
+    "talar": "leo",
+    "lesid": "We've done a whole episode about NOTHING?",
+    "eigin": "hlaer",
+    "svip": "hlaer"
    },
    {
-    "texti": "Okay. That's a good line.",
+    "texti": "About onions.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "Okay. That's a good line.",
-    "eigin": "hissa",
+    "talar": "sam",
+    "lesid": "[laugh] About onions.",
+    "eigin": "hlaer",
     "svip": "hlaer"
    },
    {
-    "texti": "Yeah? I'll sell it to you.",
+    "texti": "You said it! You said ONIONS!",
     "hver": "A",
-    "talar": "adam",
-    "lesid": "Yeah? I'll sell it to you.",
+    "talar": "leo",
+    "lesid": "You said it! You said ONIONS!",
     "eigin": "hlaer",
+    "bil": -0.15,
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
-    ],
-    "bil": -0.1
+    ]
    },
    {
-    "texti": "How much?",
+    "texti": "We're cutting that.",
     "hver": "B",
-    "talar": "lewis",
-    "lesid": "How much?",
-    "svip": "hlaer"
-   },
-   {
-    "texti": "Ten thousand guilders.",
-    "hver": "A",
-    "talar": "adam",
-    "lesid": "Ten thousand guilders.",
-    "eigin": "hlaer"
-   },
-   {
-    "texti": "I'll give you an onion.",
-    "hver": "B",
-    "talar": "lewis",
-    "lesid": "I'll give you an onion.",
+    "talar": "sam",
+    "lesid": "We're cutting that.",
     "myndir": [
      "glaerusafn/graenmeti-fleira/8.webp"
     ],
-    "bil": 0.2,
-    "hlatur": "adam",
-    "svip": "hlaer"
+    "bil": 0.4
    }
   ]
  },
@@ -13048,6 +13011,23 @@
     "hver": "B",
     "talar": "emma",
     "lesid": "That's not how true crime works."
+   },
+   {
+    "texti": "Do you want the tea, or not?",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Do you want the tea, or not?",
+    "svip": "hlaer",
+    "te": 1
+   },
+   {
+    "texti": "Spill it!",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Spill it!",
+    "eigin": "hlaer",
+    "bil": -0.1,
+    "te": 1
    },
    {
     "texti": "Agatha Christie. The queen of murder mysteries. In 1926, she disappears.",
@@ -13421,6 +13401,14 @@
     "eigin": "hlaer",
     "hlatur": "bella",
     "svip": "hlaer"
+   },
+   {
+    "texti": "And that's the tea.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "[laugh] And that's the tea.",
+    "eigin": "hlaer",
+    "te": 1
    }
   ]
  },
@@ -13605,11 +13593,12 @@
     "svip": "hlaer"
    },
    {
-    "texti": "Okay. Now I'm listening.",
+    "texti": "Okay. Spill ALL the tea.",
     "hver": "B",
     "talar": "emma",
-    "lesid": "Okay. Now I'm listening.",
-    "eigin": "hlaer"
+    "lesid": "Okay. Spill ALL the tea.",
+    "eigin": "hlaer",
+    "te": 1
    },
    {
     "texti": "And her biggest fan was Vanderbilt. One of the richest men in America.",
@@ -13827,7 +13816,8 @@
     "lesid": "She went to jail for TEA? This is my hero.",
     "eigin": "hlaer",
     "hlatur": "bella",
-    "svip": "hlaer"
+    "svip": "hlaer",
+    "te": 1
    },
    {
     "texti": "Also, she was too young to be president.",
@@ -13888,7 +13878,16 @@
     "talar": "bella",
     "lesid": "[laugh] Zoe!",
     "eigin": "hlaer",
-    "bil": -0.1
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "What? That's the tea!",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "What? That's the tea!",
+    "eigin": "hlaer",
+    "te": 1
    }
   ]
  },
@@ -25989,5 +25988,674 @@
     ]
    }
   ]
+ },
+ "svipmyndir-af-sumar-olympium/8-en": {
+  "mal": "en",
+  "format": "hlad",
+  "thattur": "NO RESEARCH",
+  "folk": "gaurar",
+  "titill": "Maraþonið í St. Louis 1904",
+  "krokur": "The worst race in history",
+  "efni": [
+   "Íþróttir",
+   "Mannkynssaga",
+   "20. öld"
+  ],
+  "leit": "st louis 1904 maraþon ólympíuleikar fred lorz thomas hicks carvajal strýknín rottueitur podcast hlaðvarp",
+  "senur": [
+   {
+    "texti": "Right. The Olympics. 1904. St. Louis. Guess what goes wrong.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Right. The Olympics. 1904. St. Louis. Guess what goes wrong.",
+    "myndir": [
+     "glaerusafn/svipmyndir-af-sumar-olympium/9.webp"
+    ]
+   },
+   {
+    "texti": "Is it the plague?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Is it the plague?"
+   },
+   {
+    "texti": "It's 1904, Leo.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "It's 1904, Leo."
+   },
+   {
+    "texti": "So... yes?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "So... yes?",
+    "bil": 0.3
+   },
+   {
+    "texti": "The marathon. Thirty-two men. It's boiling hot. And the roads are full of dust.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "The marathon. Thirty-two men. It's boiling hot. And the roads are full of dust.",
+    "kort": [
+     "The marathon",
+     "32 runners"
+    ],
+    "myndir": [
+     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/24.webp"
+    ]
+   },
+   {
+    "texti": "Lovely. And there's water, right?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Lovely. And there's water, right?"
+   },
+   {
+    "texti": "One well. Halfway.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "One well. Halfway.",
+    "kort": [
+     "Water",
+     "One well"
+    ],
+    "svip": "hlaer"
+   },
+   {
+    "texti": "That's not a race. That's a hostage situation.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "[laugh] That's not a race. That's a hostage situation.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "First man back in the stadium is Fred Lorz.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "First man back in the stadium is Fred Lorz.",
+    "myndir": [
+     "glaerusafn/svipmyndir-af-sumar-olympium/9.webp"
+    ]
+   },
+   {
+    "texti": "Good for Fred!",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Good for Fred!"
+   },
+   {
+    "texti": "Fred took a car.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Fred took a car.",
+    "kort": [
+     "Fred Lorz",
+     "Took a car"
+    ],
+    "myndir": [
+     "glaerusafn/fraegir-bilar/3.webp"
+    ],
+    "svip": "hissa"
+   },
+   {
+    "texti": "He did WHAT?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "He did WHAT?",
+    "eigin": "hissa",
+    "bil": 0.5
+   },
+   {
+    "texti": "He got cramps. So he got a lift. For about eleven miles.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "He got cramps. So he got a lift. For about eleven miles.",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "That's not cheating. That's public transport.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "That's not cheating. That's public transport.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "And everybody cheers. The president's daughter puts a wreath on his head.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "And everybody cheers. The president's daughter puts a wreath on his head.",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "I love Fred. Fred is my king.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "I love Fred. Fred is my king.",
+    "eigin": "hlaer",
+    "bil": -0.1
+   },
+   {
+    "texti": "Then there's Thomas Hicks. He can hardly stand. So his trainers give him strychnine.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Then there's Thomas Hicks. He can hardly stand. So his trainers give him strychnine.",
+    "kort": [
+     "Thomas Hicks",
+     "Rat poison"
+    ],
+    "myndir": [
+     "glaerusafn/svipmyndir-af-sumar-olympium/10.webp"
+    ]
+   },
+   {
+    "texti": "What's that?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "What's that?"
+   },
+   {
+    "texti": "Rat poison.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Rat poison.",
+    "bil": 0.2,
+    "svip": "hissa"
+   },
+   {
+    "texti": "As a SNACK?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "[gasp] As a SNACK?",
+    "eigin": "hissa",
+    "bil": -0.1
+   },
+   {
+    "texti": "With raw eggs. And brandy.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "With raw eggs. And brandy."
+   },
+   {
+    "texti": "That's just a wedding breakfast.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "That's just a wedding breakfast.",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "He starts to see things. They almost have to carry him over the line. And he WINS.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "He starts to see things. They almost have to carry him over the line. And he WINS.",
+    "eigin": "hlaer",
+    "hlatur": "leo",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "On rat poison! And Fred's out, because of a CAR?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "On rat poison! And Fred's out, because of a CAR?",
+    "eigin": "hissa"
+   },
+   {
+    "texti": "And my favorite. Andarín Carvajal. A postman, from Cuba. On the way, he lost all of his money gambling.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "And my favorite. Andarín Carvajal. A postman, from Cuba. On the way, he lost all of his money gambling.",
+    "kort": [
+     "Carvajal",
+     "Had a nap"
+    ],
+    "myndir": [
+     "glaerusafn/borgir-n-ameriku/8.webp"
+    ],
+    "svip": "hlaer"
+   },
+   {
+    "texti": "I like him already.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "[laugh] I like him already.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "So he's starving. He finds some apples. They're rotten. He gets sick. So he lies down, and has a nap.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "So he's starving. He finds some apples. They're rotten. He gets sick. So he lies down, and has a nap.",
+    "myndir": [
+     "glaerusafn/avextir/17.webp"
+    ]
+   },
+   {
+    "texti": "In the middle of the race?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "In the middle of the race?"
+   },
+   {
+    "texti": "In the middle of the race.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "In the middle of the race.",
+    "bil": -0.1
+   },
+   {
+    "texti": "And comes last.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "And comes last."
+   },
+   {
+    "texti": "Fourth.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Fourth.",
+    "bil": 0.4,
+    "svip": "hissa"
+   },
+   {
+    "texti": "FOURTH?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "FOURTH?",
+    "eigin": "hissa",
+    "bil": -0.1
+   },
+   {
+    "texti": "And a runner from South Africa got chased a mile off the road. By a dog.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "And a runner from South Africa got chased a mile off the road. By a dog.",
+    "kort": [
+     "Mashiani",
+     "Chased by a dog"
+    ],
+    "myndir": [
+     "glaerusafn/hundategundir/25-2.webp"
+    ]
+   },
+   {
+    "texti": "Can I ask you something?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Can I ask you something?",
+    "myndir": [
+     "glaerusafn/svipmyndir-af-sumar-olympium/9.webp"
+    ],
+    "bil": 0.3
+   },
+   {
+    "texti": "Go on.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Go on.",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Why did we ever CHANGE it?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Why did we ever CHANGE it?",
+    "eigin": "hlaer",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Only fourteen people finished, Leo!",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Only fourteen people finished, Leo!",
+    "eigin": "hlaer",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Fifteen, with Fred!",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Fifteen, with Fred!",
+    "eigin": "hlaer",
+    "bil": -0.15,
+    "myndir": [
+     "glaerusafn/fraegir-bilar/3.webp"
+    ]
+   }
+  ],
+  "rodd": 0
+ },
+ "visindasaga-4-stjornufraedi/6-en": {
+  "mal": "en",
+  "format": "hlad",
+  "thattur": "NO RESEARCH",
+  "folk": "gaurar",
+  "titill": "Tycho Brahe",
+  "krokur": "He had a metal nose and a pet elk",
+  "efni": [
+   "Vísindi",
+   "Geimurinn",
+   "1500–1800"
+  ],
+  "leit": "tycho brahe stjörnufræði nef einvígi elgur kepler prag danmörk hven podcast hlaðvarp",
+  "senur": [
+   {
+    "texti": "Tycho Brahe. Danish. Fifteen hundreds. An astronomer.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Tycho Brahe. Danish. Fifteen hundreds. An astronomer.",
+    "myndir": [
+     "glaerusafn/visindasaga-4-stjornufraedi/8.webp"
+    ]
+   },
+   {
+    "texti": "What did he do? Look up?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "What did he do? Look up?"
+   },
+   {
+    "texti": "For his whole life. With just his eyes. There were no telescopes yet.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "For his whole life. With just his eyes. There were no telescopes yet.",
+    "myndir": [
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/2.webp"
+    ]
+   },
+   {
+    "texti": "So... he looked up.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "So... he looked up.",
+    "svip": "leid"
+   },
+   {
+    "texti": "Yes, Leo. He looked up.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "[sigh] Yes, Leo. He looked up.",
+    "eigin": "leid",
+    "bil": 0.3,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "One nil.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "One nil.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "When he's twenty, he loses a part of his nose.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "When he's twenty, he loses a part of his nose.",
+    "kort": [
+     "The nose",
+     "Gone"
+    ],
+    "myndir": [
+     "glaerusafn/visindasaga-4-stjornufraedi/8.webp"
+    ]
+   },
+   {
+    "texti": "Is it the plague?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Is it the plague?"
+   },
+   {
+    "texti": "It's a sword.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "It's a sword.",
+    "bil": -0.1,
+    "svip": "hissa"
+   },
+   {
+    "texti": "In a WAR?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "[gasp] In a WAR?",
+    "eigin": "hissa"
+   },
+   {
+    "texti": "In a fight with his cousin. The story goes that it was about maths.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "In a fight with his cousin. The story goes that it was about maths.",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Who was right?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "[laugh] Who was right?",
+    "eigin": "hlaer",
+    "bil": 0.4
+   },
+   {
+    "texti": "Nobody knows.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Nobody knows.",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Then what was the POINT?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Then what was the POINT?",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "So he gets a metal one. And he glues it on.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "So he gets a metal one. And he glues it on."
+   },
+   {
+    "texti": "Please say gold.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Please say gold."
+   },
+   {
+    "texti": "Everybody SAID gold. Then they dug him up, and checked. It was brass.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Everybody SAID gold. Then they dug him up, and checked. It was brass.",
+    "kort": [
+     "The nose",
+     "Brass"
+    ],
+    "svip": "hlaer"
+   },
+   {
+    "texti": "He LIED about his own NOSE?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "He LIED about his own NOSE?",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "The king gives him an island. With a castle. So that he can look at the stars.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "The king gives him an island. With a castle. So that he can look at the stars.",
+    "kort": [
+     "The island",
+     "From the king"
+    ],
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/7.webp"
+    ]
+   },
+   {
+    "texti": "I look at the stars. Nobody's ever given me a shed.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "I look at the stars. Nobody's ever given me a shed."
+   },
+   {
+    "texti": "And he had a pet elk.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "And he had a pet elk.",
+    "myndir": [
+     "glaerusafn/visindasaga-4-stjornufraedi/8.webp"
+    ],
+    "svip": "hissa"
+   },
+   {
+    "texti": "Go on.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Go on.",
+    "eigin": "hissa",
+    "bil": 0.4
+   },
+   {
+    "texti": "The story goes that it went to a dinner party. Drank a lot of beer. And fell down the stairs.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "The story goes that it went to a dinner party. Drank a lot of beer. And fell down the stairs.",
+    "kort": [
+     "The elk",
+     "Loved beer"
+    ],
+    "myndir": [
+     "glaerusafn/spendyr-iii-hofdyr/12-2.webp"
+    ],
+    "svip": "leid"
+   },
+   {
+    "texti": "No.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "No.",
+    "eigin": "leid",
+    "svip": "leid"
+   },
+   {
+    "texti": "Dead.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Dead.",
+    "eigin": "leid",
+    "bil": 0.2
+   },
+   {
+    "texti": "That's the most Danish thing I've ever heard.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "That's the most Danish thing I've ever heard.",
+    "bil": 0.4
+   },
+   {
+    "texti": "And then he's at a big dinner, in Prague. And he needs the toilet. But it's rude to leave the table. So he stays.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "And then he's at a big dinner, in Prague. And he needs the toilet. But it's rude to leave the table. So he stays.",
+    "kort": [
+     "The end",
+     "Too polite"
+    ],
+    "myndir": [
+     "glaerusafn/borgir-evropa/57.webp"
+    ]
+   },
+   {
+    "texti": "Good man. And?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Good man. And?"
+   },
+   {
+    "texti": "He dies.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "He dies.",
+    "bil": 0.4,
+    "svip": "hissa"
+   },
+   {
+    "texti": "Of WEE?",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Of WEE?",
+    "eigin": "hissa",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Of MANNERS. Eleven days later.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Of MANNERS. Eleven days later.",
+    "eigin": "hlaer",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "I've been twice during this episode!",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "[laugh] I've been twice during this episode!",
+    "eigin": "hlaer",
+    "myndir": [
+     "glaerusafn/visindasaga-4-stjornufraedi/8.webp"
+    ],
+    "svip": "hlaer"
+   },
+   {
+    "texti": "We KNOW, Leo.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "We KNOW, Leo.",
+    "eigin": "hlaer",
+    "hlatur": "leo",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "But his notes went to his assistant. Johannes Kepler. And Kepler used them to work out how all of the planets move.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "But his notes went to his assistant. Johannes Kepler. And Kepler used them to work out how all of the planets move.",
+    "kort": [
+     "Kepler",
+     "Got the notes"
+    ],
+    "myndir": [
+     "glaerusafn/visindasaga-4-stjornufraedi/10.webp"
+    ]
+   },
+   {
+    "texti": "So, no Tycho, no space travel.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "So, no Tycho, no space travel."
+   },
+   {
+    "texti": "Sort of. Yes.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Sort of. Yes."
+   },
+   {
+    "texti": "To the elk.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "To the elk.",
+    "bil": 0.4,
+    "myndir": [
+     "glaerusafn/spendyr-iii-hofdyr/12-2.webp"
+    ]
+   },
+   {
+    "texti": "To the elk.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "To the elk."
+   }
+  ],
+  "rodd": 0
  }
 }

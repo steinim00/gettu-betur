@@ -13,7 +13,7 @@ def villa(a,texti):
 lykill=lambda r,t:C+hashlib.md5(f'{r}|{t}'.encode()).hexdigest()+'.npy'
 if __name__=='__main__':
     for b in open('/home/claude/verk/hlad.txt').read().split('## ')[1:]:
-        h,*l=b.strip().split('\n');k,rA,rB=[x.strip() for x in h.split('|')]
+        h,*l=b.strip().split('\n');k,rA,rB=[x.strip() for x in h.split('|')][:3]
         for x in l:
             q,t=x.split(': ',1);r=rA if q[0]=='A' else rB;f=lykill(r,t)
             if os.path.exists(f):continue
@@ -25,7 +25,7 @@ if __name__=='__main__':
                 if bestur is None or stig<bestur[0]:bestur=(stig,a,e,p,d,hh)
                 if bestur[2]<0.06 and (fr>=1 or bestur[3][2]>8) and max(0,bestur[4]-(1.6+0.5*o))<.2:break
             np.save(f,bestur[1].astype(np.float32));print(q[0],r,f'{bestur[4]:.1f}s v{bestur[2]:.2f} f{bestur[3]} | {t} || {bestur[5].strip()} {T2-T1:.1f} {time.time()-t0:.0f}',flush=True)
-    for r in ('bella','emma','adam','lewis'):
+    for r in ('bella','emma','leo','sam'):
         for i in range(5):
             f=C+f'hlatur-{r}-{i}.npy'
             if not os.path.exists(f):a=tala.segja(['[laugh]','[laugh] [laugh]','[chuckle]','[laugh] Oh my God.','[laugh]'][i],tala.rodd(r,None),10+i,.8,hamark=70);np.save(f,a.astype(np.float32));print('hlátur',r,i,round(len(a)/24000,1),villa(a,'x')[1],flush=True)

@@ -19,7 +19,7 @@ KLIPP = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__))
 # Aðeins það sem breyttist er lesið aftur: h er fingrafar af því sem heyrist
 lesnar = lambda m: [s.get("lesid") or s["texti"] for s in m["senur"]]
 SKIPTI = json.loads(subprocess.run(["node", ROT + "scripts/skrun/skipti.mjs"], capture_output=True, check=True, text=True).stdout)
-fingrafar = lambda m, skipti: hashlib.md5(json.dumps([m["rodd"], [[s.get(q) for q in ("texti", "lesid", "bid", "rodd", "fra", "svar", "tier", "nr", "aldur") + (("talar", "bil", "hlatur") if m["format"] == "hlad" else ())] + [y["ny"], y["hve"]] for s, y in zip(m["senur"], skipti)], m["krokur"], m["format"], m.get("taktur"), KLIPP] + [enska(t) for t in lesnar(m) if m.get("mal") == "en" and enska(t) != t]).encode()).hexdigest()[:8]
+fingrafar = lambda m, skipti: hashlib.md5(json.dumps([m["rodd"], [[s.get(q) for q in ("texti", "lesid", "bid", "rodd", "fra", "svar", "tier", "nr", "aldur") + (("talar", "bil", "hlatur") + (("te",) if any(z.get("te") for z in m["senur"]) else ()) if m["format"] == "hlad" else ())] + [y["ny"], y["hve"]] for s, y in zip(m["senur"], skipti)], m["krokur"], m["format"], m.get("taktur"), KLIPP] + [enska(t) for t in lesnar(m) if m.get("mal") == "en" and enska(t) != t]).encode()).hexdigest()[:8]
 def lina(tts, texti, sid, hradi, rodd="en"):  # hver lína er geymd í raddmöppunni, svo aðeins nýjar línur séu lesnar
     f = f"{mappa}/linur/{hashlib.md5(json.dumps([rodd, texti, sid, hradi]).encode()).hexdigest()}.npy"
     if not os.path.exists(f): os.makedirs(os.path.dirname(f), exist_ok=True); np.save(f, np.array(tts.generate(texti, sid=sid, speed=hradi).samples, dtype=np.float32))
@@ -52,9 +52,12 @@ def samtal(senur, sr, hradi=1.12):
         if x > 0.05: fors[i] = x
         if s.get("hlatur"):
             v = s["hlatur"]; nr = hl[v] = hl.get(v, -1) + 1; val = HLATRAR[v]; y = jafna(hradar(snyrta(np.load(f"{mappa}/hlad/hlatur-{v}-{val[nr % len(val)]}.npy"), sr), sr, hradi)) * 0.5; j = a + int(len(r) * 0.62); y = y[:int(sr * 1.6)].copy(); e = min(len(y), sr // 4); y[-e:] *= np.linspace(1, 0, e); ut[j:j + len(y)] += y
+        if s.get("te"):  # bollinn glamrar
+            g = np.arange(int(sr * 0.5)) / sr; g = sum(np.sin(2 * np.pi * f * g) * np.exp(-g * q) * h for f, q, h in ((3140, 11, 1), (4710, 15, 0.6), (6890, 22, 0.35))) * 0.07
+            for w in (0.05, 0.19): j = a + int(sr * w); ut[j:j + len(g)] += g * (1 if w < 0.1 else 0.6)
         n = a + len(r)
     t[0] = 0.0; t = [round(x, 2) for x in t] + [round(n / sr + 0.35, 2)]; return ut[:int(sr * t[-1])], t, fors
-HLATRAR = {"bella": [0, 1, 2], "emma": [0, 1, 2], "adam": [0, 1, 2], "lewis": [0, 1, 2]}
+HLATRAR = {"bella": [0, 1, 2], "emma": [0, 1, 2], "adam": [0, 1, 2], "lewis": [0, 1, 2], "leo": [0, 1, 2], "sam": [0, 1, 2]}
 def vista(skra, a, m, t, sr, k, f, en, fors=None):
     a = a * 1.5; a = setja_hljod(a, m, t, sr, SKIPTI[k]) if en else a; a = np.tanh(a * 0.9) * 0.98; a = (a * 32767).astype(np.int16)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-", "-b:a", "48k", skra], input=a.tobytes(), check=True)
