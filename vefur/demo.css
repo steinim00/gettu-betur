@@ -494,14 +494,13 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skmyndir,.skskuggi{position:absolute;inset:0;overflow:hidden}.skmyndir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:skinn .5s both,skrenna 6s linear both}.skmyndir .v{--a:12%;--b:88%}.skmyndir .h{--a:88%;--b:12%}
 @keyframes skinn{from{opacity:0}}@keyframes skrenna{from{object-position:var(--a) var(--ya,20%);transform:scale(1.03)}to{object-position:var(--b) var(--yb,45%);transform:scale(1.09)}}
 .skskuggi{background:linear-gradient(rgb(0 0 0/.55),transparent 22%,transparent 38%,rgb(0 0 0/.86) 82%)}
-.skstikur{position:absolute;left:16px;right:16px;top:calc(94px + env(safe-area-inset-top));display:flex;gap:4px}.skstikur i{flex:1;height:4px;border-radius:2px;background:rgb(255 255 255/.4);overflow:hidden}.skstikur b{display:block;height:100%;width:0;background:#fff}.skstikur .a b{width:100%}.skstikur .n b{width:100%;transform-origin:0 0;animation:skstika var(--ms) linear both}@keyframes skstika{from{transform:scaleX(0)}}
+.sklina{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:3px;background:rgb(255 255 255/.28)}.sklina i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0;transition:transform .1s linear}@keyframes skstika{from{transform:scaleX(0)}}
 .sktal{position:absolute;left:0;right:0;bottom:0;display:grid;justify-items:start;gap:12px;padding:0 88px calc(44px + env(safe-area-inset-bottom)) 20px}.sktal .L{font-size:32px;line-height:1.05;color:var(--gult);overflow-wrap:anywhere}.sktal .stort{font-size:clamp(38px,13cqw,60px);color:#fff}
 .skord{font-size:clamp(21px,6cqw,27px);font-weight:800;line-height:1.3}.skord i{font-style:normal;animation:skord .25s both}@keyframes skord{from{opacity:.25}}
 .skspila{position:absolute;left:50%;top:42%;display:none;place-items:center;width:84px;height:84px;border-radius:50%;background:rgb(0 0 0/.6);transform:translate(-50%,-50%)}.skspila svg{width:40px;height:40px;margin-left:5px}
 .stopp .skspila{display:grid}.stopp .skvid *{animation-play-state:paused!important}.sklok:not([hidden])~*,.skinni:has(.sklok:not([hidden])) .skspila{display:none}
 .sk-saga .skhlid,.sk-syrpa .skhlid{top:auto;bottom:calc(40px + env(safe-area-inset-bottom))}
 .sklok{position:absolute;left:50%;top:38%;display:grid;gap:12px;width:min(260px,70%);transform:translate(-50%,-50%)}.sklok .lina-takki{background:var(--blek);border-color:var(--blek)}
-@media(min-width:760px){.skstikur{top:36px}}
 .skhljod{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:16px;border:0;background:rgb(0 0 0/.45);font:400 28px/1 var(--f)}.skhljod span{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--gult);color:var(--blek)}.skhljod svg{width:50px;height:50px;margin-left:6px}.skhljod:not([hidden])~*,#skrun:has(.skhljod:not([hidden])) .skspila{display:none}@media(min-width:760px){.skhljod{inset:16px 0;width:var(--kb);margin:0 auto;border-radius:26px}}
 /* Skjátexti, hjarta og hnappar í myndböndunum */
 .skvid{touch-action:manipulation}
