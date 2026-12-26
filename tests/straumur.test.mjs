@@ -12,3 +12,9 @@ test("leitin finnur nöfn, efni og innihald, þolir eina villu, og öll myndbön
   assert.ok(nr("Churchill").slice(0, 2).every((k) => k.startsWith("39-"))); assert.equal(nr("einstien")[0], "41-en"); assert.equal(nr("caesar")[0], "5-en"); assert.equal(nr("rúbíkon").length, 0); assert.ok(nr("rubicon").includes("5-en")); assert.ok(nr("tolkien").includes("62-en")); assert.deepEqual(nr("", ["Bókmenntir", "Fornöld"]), ["0-en"]); assert.equal(nr("xyzxyz").length, 0); assert.equal(nr("").length, l.length);
   assert.ok(naerri("einstien", "einstein") && naerri("darwn", "darwin") && !naerri("mozart", "picasso"));
 });
+
+test("myndirnar skiptast með textanum og engin sena lengri en þrjár sekúndur stendur á einni mynd að óþörfu", async () => {
+  const { myndaskipti } = await import("../vefur/straumur.js");
+  assert.deepEqual(myndaskipti([], 1), [0]); assert.deepEqual(myndaskipti([], 2), [0, 0.5]);
+  const b = [0, 0.3, 0.55, 0.8].map((fra) => ({ ord: [{ fra }] })); assert.deepEqual(myndaskipti(b, 2), [0, 0.55]); const l = myndaskipti(b, 3); assert.equal(l.length, 3); assert.ok(l[0] < l[1] && l[1] < l[2]);
+});

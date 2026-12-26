@@ -7,7 +7,7 @@ import { saekjaMynd } from "./myndir.js";
 import { geislar } from "./teikningar.js";
 import { MARK } from "./runa.js";
 import { takturA, takturAf, vekjaTakt } from "./taktur.js"; import { studio } from "./hladvarp.js";
-import { tegund, erMoli, lengd, skjatexti, merki, dreifa, iRod, leita, EFNI, SNID, PASA } from "./straumur.js";
+import { tegund, erMoli, lengd, skjatexti, myndaskipti, merki, dreifa, iRod, leita, EFNI, SNID, PASA } from "./straumur.js";
 
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const TAKN = {
@@ -142,19 +142,22 @@ function spilaSenu(afram_ = false) {
   e.classList.remove("stopp"); e.querySelector(".sklok").hidden = true; e.style.setProperty("--ms", ms + "ms");
   const m = e.querySelector(".skmyndir"), n = s.myndir?.length || 0; let mynd = -1; if (s.myndir && !n) m.innerHTML = ""; // engin „myndir“: sú síðasta stendur áfram
   // Nokkrar myndir við hverja línu.
+  // Sama mynd og síðast: hún rennur bara áfram, ekkert stökk. eftir_ er tíminn sem næstu senur nota af síðustu myndinni.
+  const eftir_ = () => { let a = 0; for (let i = x.sena + 1; i < x.senur.length; i++) { const l = x.senur[i].myndir; if (l && l[0] !== s.myndir[n - 1]) break; a += timi_(x, i) / (l?.length || 1); if (l?.length > 1) break; } return a; };
   const synaMynd = (k) => {
-    if (k === mynd || !n) return; mynd = k; const slod = myndaslod(s.myndir[k]), b = document.createElement("span"), i = new Image(), nr = x.sena * 2 + k; b.className = `skein ${nr % 2 ? "h" : "v"}`; b.style.setProperty("--l", ms / n + 400 + "ms"); i.alt = ""; i.src = slod;
+    if (k === mynd || !n) return; mynd = k; if (m.lastElementChild?.dataset.m === s.myndir[k]) return; const slod = myndaslod(s.myndir[k]), b = document.createElement("span"), i = new Image(), nr = x.sena * 2 + k; b.className = `skein ${nr % 2 ? "h" : "v"}`; b.dataset.m = s.myndir[k]; b.style.setProperty("--l", ms / n + (k === n - 1 ? eftir_() : 0) + 400 + "ms"); i.alt = ""; i.src = slod;
     // Myndin fyllir skjáinn. midjur segir hvað á að sjást af breiðri mynd, og hún rennur rétt til hliðar við það.
     const laga = () => { const midja = midjur[s.myndir[k]] ?? 50; if (midja < 0) return b.classList.add("teygd"); const hluti = Math.min(1, m.clientWidth / m.clientHeight / (i.naturalWidth / i.naturalHeight)), p = hluti > 0.98 ? 50 : Math.max(0, Math.min(100, ((midja / 100 - hluti / 2) / (1 - hluti)) * 100)), d = nr % 2 ? 7 : -7; b.style.setProperty("--a", Math.max(0, Math.min(100, p - d)) + "%"); b.style.setProperty("--b", Math.max(0, Math.min(100, p + d)) + "%"); }; i.complete && i.naturalWidth ? laga() : (i.onload = laga);
     b.append(i); m.append(b); while (m.childElementCount > 2) m.firstChild.remove();
   }; synaMynd(0);
   e.querySelectorAll(".skstikur i").forEach((b, i) => (b.className = i < x.sena ? "a" : i === x.sena ? "n" : "")); const tal = e.querySelector(".sktal"), bitar = s.fra ? [] : skjatexti(s); if (!bitar.length) tal.innerHTML = ""; yfirlag(e, x, s); let biti = -1, ord = -1; synaHjarta(x);
-  // Orðið sem er verið að lesa er gult, og myndin stekkur nær eða fjær við annan hvern bita
+  // Orðið sem er verið að lesa er gult, og ný mynd kemur um leið og nýr biti
+  const skipti = myndaskipti(bitar, n);
   const synaOrd = (p) => {
-    if (n) synaMynd(Math.max(0, Math.min(n - 1, Math.floor(p * n))));
+    if (n) synaMynd(skipti.findLastIndex((y) => y <= Math.max(0, p)));
     const tel = e.querySelector(".skteljari"); if (tel && s.bid) { const c = String(Math.max(1, Math.ceil((1 - p) * s.bid))); if (tel.textContent !== c) { tel.textContent = c; tel.style.animation = "none"; void tel.offsetWidth; tel.style.animation = ""; } }
     if (!bitar.length) return; let b = bitar.findLastIndex((y) => y.ord[0].fra <= p); if (b < 0) b = 0; const o = bitar[b].ord.findLastIndex((y) => y.fra <= p); if (b === biti && o === ord) return;
-    if (b !== biti) { tal.className = `sktal ${bitar[b].titill ? "titill" : ""}`; tal.innerHTML = `${!x.sena && x.format !== "spjall" ? `<span class="skkrokur">${h(x.krokur)}</span>` : ""}<span class="skbiti" style="--o:${Math.max(...bitar[b].ord.map((y) => y.o.length))}">${bitar[b].ord.map((y) => `<i>${h(y.o)}</i>`).join(" ")}</span>`; e.querySelector(".skmyndir").classList.toggle("naer", (x.sena + b) % 2 > 0); }
+    if (b !== biti) { tal.className = `sktal ${bitar[b].titill ? "titill" : ""}`; tal.innerHTML = `${!x.sena && x.format !== "spjall" ? `<span class="skkrokur">${h(x.krokur)}</span>` : ""}<span class="skbiti" style="--o:${Math.max(...bitar[b].ord.map((y) => y.o.length))}">${bitar[b].ord.map((y) => `<i>${h(y.o)}</i>`).join(" ")}</span>`; }
     biti = b; ord = o; tal.querySelectorAll(".skbiti i").forEach((y, k) => (y.className = k === o ? "nu" : k < o ? "a" : ""));
   }; synaOrd(0);
   const afram = () => { if (spjold[virkt] !== x || stopp || !spjaldid()) return; if (x.sena + 1 < x.senur.length) { x.sena++; return spilaSenu(); } x.buid = true; e.querySelectorAll(".skstikur i").forEach((b) => (b.className = "a")); e.querySelector(".sklok").hidden = false; takturAf(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timi = setTimeout(() => spjold[virkt] === x && x.buid && fletta(1), 2500); };

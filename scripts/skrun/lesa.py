@@ -18,14 +18,15 @@ fyrri = json.load(open(ROT + "data/skrun-hljod.json")) if os.path.exists(ROT + "
 KLIPP = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "klippihljod.py"), "rb").read()).hexdigest()  # breytist hljóðin er allt blandað upp á nýtt
 # Aðeins það sem breyttist er lesið aftur: h er fingrafar af því sem heyrist
 lesnar = lambda m: [s.get("lesid") or s["texti"] for s in m["senur"]]
-fingrafar = lambda m: hashlib.md5(json.dumps([m["rodd"], [[s.get(q) for q in ("texti", "lesid", "bid", "rodd", "fra", "svar", "tier", "nr", "aldur")] + [len(s.get("myndir") or [])] for s in m["senur"]], m["krokur"], m["format"], m.get("taktur"), KLIPP] + [enska(t) for t in lesnar(m) if m.get("mal") == "en" and enska(t) != t]).encode()).hexdigest()[:8]
+SKIPTI = json.loads(subprocess.run(["node", ROT + "scripts/skrun/skipti.mjs"], capture_output=True, check=True, text=True).stdout)
+fingrafar = lambda m, skipti: hashlib.md5(json.dumps([m["rodd"], [[s.get(q) for q in ("texti", "lesid", "bid", "rodd", "fra", "svar", "tier", "nr", "aldur")] + [y["ny"], y["hve"]] for s, y in zip(m["senur"], skipti)], m["krokur"], m["format"], m.get("taktur"), KLIPP] + [enska(t) for t in lesnar(m) if m.get("mal") == "en" and enska(t) != t]).encode()).hexdigest()[:8]
 def lina(tts, texti, sid, hradi, rodd="en"):  # hver lína er geymd í raddmöppunni, svo aðeins nýjar línur séu lesnar
     f = f"{mappa}/linur/{hashlib.md5(json.dumps([rodd, texti, sid, hradi]).encode()).hexdigest()}.npy"
     if not os.path.exists(f): os.makedirs(os.path.dirname(f), exist_ok=True); np.save(f, np.array(tts.generate(texti, sid=sid, speed=hradi).samples, dtype=np.float32))
     return np.load(f)
 raddir, til = {}, {}; os.makedirs(ROT + "hljod", exist_ok=True)
 for k, m in json.load(open(ROT + "data/skrun-handrit.json")).items():
-    skra, f = f"{ROT}hljod/{k.replace('/', '-')}.mp3", fingrafar(m)
+    skra, f = f"{ROT}hljod/{k.replace('/', '-')}.mp3", fingrafar(m, SKIPTI[k])
     if fyrri.get(k, {}).get("h") == f and os.path.exists(skra): til[k] = fyrri[k]; continue
     en = m.get("mal") == "en"; n0 = "enska" if en else m["rodd"]
     if n0 not in raddir: raddir[n0] = rodd(n0)
@@ -37,7 +38,7 @@ for k, m in json.load(open(ROT + "data/skrun-handrit.json")).items():
             r = lina(tts, enska(texti), s.get("rodd", m["rodd"]), HRADI_EN) if en else lina(tts, framburdur(texti), 0, HRADI, n0)
             b = [np.zeros(int(sr * lidur(s, m)), np.float32), jafna(snyrta(r, sr)), np.zeros(int(sr * (0.22 if s.get("fra") else BIL)), np.float32)]
         hl += b; n += sum(map(len, b))
-    t.append(round(n / sr, 2)); a = np.concatenate(hl) * 1.5; a = setja_hljod(a, m, t, sr) if en else a; a = np.tanh(a * 0.9) * 0.98; a = (a * 32767).astype(np.int16)
+    t.append(round(n / sr, 2)); a = np.concatenate(hl) * 1.5; a = setja_hljod(a, m, t, sr, SKIPTI[k]) if en else a; a = np.tanh(a * 0.9) * 0.98; a = (a * 32767).astype(np.int16)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-", "-b:a", "48k", skra], input=a.tobytes(), check=True)
     til[k] = {"t": t, "h": f}; print(k, t[-1], "sek", flush=True)
     json.dump({**fyrri, **til}, open(ROT + "data/skrun-hljod.json", "w"), separators=(",", ":"))

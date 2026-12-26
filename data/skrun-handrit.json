@@ -59,12 +59,16 @@
    {
     "texti": "He could have escaped. He stayed and drank it anyway. Infinite aura.",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/26.webp"
+     "glaerusafn/erlendir-myndlistamenn/26.webp",
+     "glaerusafn/mannvirki-i/23.webp"
     ]
    },
    {
     "texti": "I know that I know nothing. That line is credited to him.",
-    "lesid": "I know, that I know nothing. That line is credited to him."
+    "lesid": "I know, that I know nothing. That line is credited to him.",
+    "myndir": [
+     "glaerusafn/forn-menningarsamfelog/10.webp"
+    ]
    },
    {
     "texti": "How many clues did you need?",
@@ -102,7 +106,8 @@
    {
     "texti": "The Republic. The Symposium. The Apology. Absolute classics.",
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/7.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/7.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/3.webp"
     ]
    },
    {
@@ -121,7 +126,8 @@
    {
     "texti": "He also wrote about Atlantis. People are still looking for it.",
     "myndir": [
-     "glaerusafn/heimspeki-heimspekingar/12.webp"
+     "glaerusafn/heimspeki-heimspekingar/12.webp",
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/22.webp"
     ]
    },
    {
@@ -147,7 +153,8 @@
    {
     "texti": "Top five Aristotle moments. Number one is a crazy side job.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/4.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/4.webp",
+     "glaerusafn/strid-atok/4.webp"
     ]
    },
    {
@@ -163,7 +170,8 @@
     "nr": 4,
     "myndir": [
      "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp",
-     "glaerusafn/erlendir-myndlistamenn/26.webp"
+     "glaerusafn/erlendir-myndlistamenn/26.webp",
+     "glaerusafn/fornar-menningarborgir/32.webp"
     ]
    },
    {
@@ -239,7 +247,8 @@
     "texti": "Age 22. Nobody can untie the famous Gordian knot. He just cuts it with his sword.",
     "aldur": "22",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/12.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/12.webp",
+     "glaerusafn/fraegir-hestar/2.webp"
     ]
    },
    {
@@ -271,7 +280,8 @@
     "texti": "Age 32. He dies in Babylon. He never lost a major battle.",
     "aldur": "32",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/5.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/5.webp",
+     "glaerusafn/forn-menningarsamfelog/4.webp"
     ]
    },
    {
@@ -325,7 +335,8 @@
    {
     "texti": "At Cannae he surrounded a much bigger Roman army and destroyed it. People still study that battle.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/6.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/6.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/4-2.webp"
     ]
    },
    {
@@ -338,7 +349,8 @@
    {
     "texti": "So Rome attacked Carthage instead. Scipio beat him at Zama in 202 BC.",
     "myndir": [
-     "glaerusafn/mannvirki-i/35.webp"
+     "glaerusafn/mannvirki-i/35.webp",
+     "glaerusafn/fraegir-hershofdingjar/10.webp"
     ],
     "lesid": "So Rome attacked Carthage instead. Skippio beat him at Zama in two oh two B.C."
    },
@@ -364,30 +376,41 @@
    {
     "texti": "Ranking Julius Caesar, from S tier all the way down to F.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/7.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/7.webp",
+     "glaerusafn/rom-borgin-a-haedunum-sjo/3.webp"
     ]
    },
    {
     "texti": "He fixed the calendar. We still use basically the same one.",
     "myndir": [
-     "glaerusafn/keisarar-romar/5.webp"
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/surt-sykurlaust/25.webp"
     ]
    },
    {
     "texti": "S tier. You used it today.",
     "tier": "S",
-    "tierMynd": "glaerusafn/keisarar-romar/5.webp"
+    "tierMynd": "glaerusafn/keisarar-romar/5.webp",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/11.webp",
+     "glaerusafn/forn-menningarsamfelog/17.webp"
+    ]
    },
    {
     "texti": "He crossed the Rubicon with an army, said the die is cast, and started a civil war.",
     "myndir": [
-     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp"
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/4.webp"
     ]
    },
    {
     "texti": "A tier. Iconic line. Messy result.",
     "tier": "A",
-    "tierMynd": "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp"
+    "tierMynd": "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp",
+    "myndir": [
+     "glaerusafn/strid-atok/7.webp",
+     "glaerusafn/fraegir-hershofdingjar/11.webp"
+    ]
    },
    {
     "texti": "He wrote about his own wars, in the third person.",
@@ -398,18 +421,26 @@
    {
     "texti": "B. Main character energy.",
     "tier": "B",
-    "tierMynd": "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/7.webp"
+    "tierMynd": "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/7.webp",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/16.webp",
+     "glaerusafn/forn-menningarsamfelog/17.webp"
+    ]
    },
    {
     "texti": "Cleopatra. She said he was the father of her son, Caesarion.",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp",
+     "glaerusafn/borgir-afriku/6.webp"
     ]
    },
    {
     "texti": "C. He already had a wife.",
     "tier": "C",
-    "tierMynd": "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+    "tierMynd": "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/11.webp"
+    ]
    },
    {
     "texti": "Making himself dictator for life.",
@@ -420,12 +451,16 @@
    {
     "texti": "F tier. It lasted about a month.",
     "tier": "F",
-    "tierMynd": "glaerusafn/strid-atok/7.webp"
+    "tierMynd": "glaerusafn/strid-atok/7.webp",
+    "myndir": [
+     "glaerusafn/rom-borgin-a-haedunum-sjo/3.webp"
+    ]
    },
    {
     "texti": "They killed him on the Ides of March. And no, he was never emperor. That was Augustus.",
     "myndir": [
-     "glaerusafn/keisarar-romar/6.webp"
+     "glaerusafn/keisarar-romar/6.webp",
+     "glaerusafn/strid-atok/7.webp"
     ]
    }
   ],
@@ -524,7 +559,8 @@
    {
     "texti": "Did you know that Jesus was probably born a few years before Christ?",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/9.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/9.webp",
+     "glaerusafn/erlendir-myndlistamenn/49-3.webp"
     ]
    },
    {
@@ -542,13 +578,15 @@
    {
     "texti": "His first miracle, says the Bible: he turned water into wine at a wedding.",
     "myndir": [
-     "glaerusafn/biblian-og-kristinfraedi/25.webp"
+     "glaerusafn/biblian-og-kristinfraedi/25.webp",
+     "glaerusafn/erlendir-myndlistamenn/19.webp"
     ]
    },
    {
     "texti": "In the Sermon on the Mount he told people to love their enemies.",
     "myndir": [
-     "glaerusafn/biblian-og-kristinfraedi/30.webp"
+     "glaerusafn/biblian-og-kristinfraedi/30.webp",
+     "glaerusafn/erlendir-myndlistamenn/49-2.webp"
     ]
    },
    {
@@ -561,7 +599,8 @@
    {
     "texti": "He was crucified in Jerusalem, around the year 30, under Pontius Pilate.",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/32-2.webp"
+     "glaerusafn/erlendir-myndlistamenn/32-2.webp",
+     "glaerusafn/borgir-asiu/23-2.webp"
     ]
    },
    {
@@ -594,7 +633,8 @@
     "texti": "Age 6. Born in Mecca around 570, and already an orphan.",
     "aldur": "6",
     "myndir": [
-     "glaerusafn/truarbrogd-almennt-yfirlit/19.webp"
+     "glaerusafn/truarbrogd-almennt-yfirlit/19.webp",
+     "glaerusafn/heims-atlasinn-1-asia/6-2.webp"
     ]
    },
    {
@@ -609,14 +649,17 @@
     "texti": "Age 40. Muslims believe the angel Gabriel speaks to him, in a cave near Mecca.",
     "aldur": "40",
     "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/20.webp"
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/20.webp",
+     "glaerusafn/surt-sykurlaust/39.webp"
     ]
    },
    {
     "texti": "Age 52. Mecca turns against him, so he leaves for Medina. The Islamic calendar starts here.",
     "aldur": "52",
     "myndir": [
-     "glaerusafn/truarbrogd-almennt-yfirlit/20.webp"
+     "glaerusafn/truarbrogd-almennt-yfirlit/20.webp",
+     "glaerusafn/heims-atlasinn-1-asia/6.webp",
+     "glaerusafn/heims-atlasinn-1-asia/6-2.webp"
     ]
    },
    {
@@ -624,7 +667,8 @@
     "aldur": "60",
     "myndir": [
      "glaerusafn/borgir-asiu/25.webp",
-     "glaerusafn/mannvirki-ii/3.webp"
+     "glaerusafn/mannvirki-ii/3.webp",
+     "glaerusafn/fornar-menningarborgir/34.webp"
     ]
    },
    {
@@ -638,7 +682,8 @@
     "texti": "Age 62. Muhammad dies in Medina, after uniting much of Arabia.",
     "aldur": "62",
     "myndir": [
-     "glaerusafn/truarbrogd-almennt-yfirlit/20.webp"
+     "glaerusafn/truarbrogd-almennt-yfirlit/20.webp",
+     "glaerusafn/heims-atlasinn-1-asia/6-2.webp"
     ]
    },
    {
@@ -667,7 +712,8 @@
    {
     "texti": "Did you know that the Buddha was born a prince? His name was Siddhartha Gautama.",
     "myndir": [
-     "glaerusafn/truarbrogd-almennt-yfirlit/28.webp"
+     "glaerusafn/truarbrogd-almennt-yfirlit/28.webp",
+     "glaerusafn/heims-atlasinn-1-asia/35-2.webp"
     ]
    },
    {
@@ -846,19 +892,25 @@
    {
     "texti": "Ranking Charlemagne, from S tier to F. King of the Franks, father of Europe.",
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/15.webp"
+     "glaerusafn/fraegir-hershofdingjar/15.webp",
+     "glaerusafn/evropskar-borgir-iii-thyskaland/17-2.webp"
     ]
    },
    {
     "texti": "The Pope crowned him emperor. On Christmas Day, in the year 800.",
     "myndir": [
-     "glaerusafn/surt-sykurlaust/7.webp"
+     "glaerusafn/surt-sykurlaust/7.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/50.webp"
     ]
    },
    {
     "texti": "S tier. Best Christmas present ever.",
     "tier": "S",
-    "tierMynd": "glaerusafn/surt-sykurlaust/7.webp"
+    "tierMynd": "glaerusafn/surt-sykurlaust/7.webp",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/17-2.webp",
+     "glaerusafn/fraegir-hershofdingjar/15.webp"
+    ]
    },
    {
     "texti": "He brought scholars to Aachen, and they copied tons of ancient books.",
@@ -870,18 +922,25 @@
    {
     "texti": "A tier. A lot of Latin books survived because of that.",
     "tier": "A",
-    "tierMynd": "glaerusafn/evropskar-borgir-iii-thyskaland/17-3.webp"
+    "tierMynd": "glaerusafn/evropskar-borgir-iii-thyskaland/17-3.webp",
+    "myndir": [
+     "glaerusafn/biblian-og-kristinfraedi/55.webp"
+    ]
    },
    {
     "texti": "He tried to learn to write as an adult. He kept tablets under his pillow.",
     "myndir": [
-     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp"
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp",
+     "glaerusafn/fraegir-hershofdingjar/15.webp"
     ]
    },
    {
     "texti": "B for effort. It never really worked out.",
     "tier": "B",
-    "tierMynd": "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp"
+    "tierMynd": "glaerusafn/merkileg-artol-i-mannkynssogunni-i/7.webp",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/13.webp"
+    ]
    },
    {
     "texti": "His grandsons split the empire in three.",
@@ -892,12 +951,17 @@
    {
     "texti": "C. But that's roughly how France and Germany began.",
     "tier": "C",
-    "tierMynd": "glaerusafn/evropskar-borgir-iii-thyskaland/17-2.webp"
+    "tierMynd": "glaerusafn/evropskar-borgir-iii-thyskaland/17-2.webp",
+    "myndir": [
+     "glaerusafn/lond-eftir-staerd/43.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/34.webp"
+    ]
    },
    {
     "texti": "He spent thirty years forcing the Saxons to become Christian.",
     "myndir": [
-     "glaerusafn/evropskar-borgir-iii-thyskaland/27-2.webp"
+     "glaerusafn/evropskar-borgir-iii-thyskaland/27-2.webp",
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/26.webp"
     ]
    },
    {
@@ -1124,7 +1188,8 @@
     "texti": "Age 13. Joan starts hearing voices. She believes they come from God.",
     "aldur": "13",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/16.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/16.webp",
+     "glaerusafn/umhverfis-jordina-a-80-stodum-i/14-2.webp"
     ]
    },
    {
@@ -1132,14 +1197,16 @@
     "aldur": "17",
     "myndir": [
      "glaerusafn/strid-atok/15.webp",
-     "glaerusafn/evropskar-borgir-i-frakkland/16.webp"
+     "glaerusafn/evropskar-borgir-i-frakkland/16.webp",
+     "glaerusafn/fraegir-hershofdingjar/20.webp"
     ]
    },
    {
     "texti": "Age 17. She stands beside him as he's crowned in Reims.",
     "aldur": "17",
     "myndir": [
-     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/8.webp"
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/8.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/16.webp"
     ],
     "lesid": "Age 17. She stands beside him as he's crowned in Reams."
    },
@@ -1147,7 +1214,8 @@
     "texti": "Age 18. She's captured, and sold to the English.",
     "aldur": "18",
     "myndir": [
-     "glaerusafn/biblian-og-kristinfraedi/64.webp"
+     "glaerusafn/biblian-og-kristinfraedi/64.webp",
+     "glaerusafn/strid-atok/15.webp"
     ]
    },
    {
@@ -1187,14 +1255,16 @@
    {
     "texti": "Top five facts about Vasco da Gama. Number one is awful.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/17.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/17.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/32-2.webp"
     ]
    },
    {
     "texti": "He left Lisbon in 1497, looking for a sea route to India.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/borgir-evropa/48.webp"
+     "glaerusafn/borgir-evropa/48.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/32.webp"
     ]
    },
    {
@@ -1225,7 +1295,8 @@
     "texti": "On his second trip he burned a ship full of pilgrims. Hundreds of people died.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/landkonnudir/8.webp"
+     "glaerusafn/landkonnudir/8.webp",
+     "glaerusafn/lond-eftir-staerd/8.webp"
     ]
    },
    {
@@ -1251,7 +1322,8 @@
    {
     "texti": "Top five Columbus fails. And number one is actually dark.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/18.webp",
+     "glaerusafn/fraeg-skip/2.webp"
     ]
    },
    {
@@ -1305,7 +1377,8 @@
    {
     "texti": "And America isn't even named after him. It's named after Amerigo Vespucci.",
     "myndir": [
-     "glaerusafn/landkonnudir/9.webp"
+     "glaerusafn/landkonnudir/9.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/9.webp"
     ]
    }
   ],
@@ -1339,7 +1412,8 @@
     "texti": "He was left-handed, and wrote his notes backwards, in mirror writing.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/lista-munasofn/6-2.webp"
+     "glaerusafn/lista-munasofn/6-2.webp",
+     "glaerusafn/100-fraegar-uppfinningar/29.webp"
     ]
    },
    {
@@ -1362,7 +1436,8 @@
     "texti": "The Mona Lisa. He kept it with him for years and never handed it over.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/lista-munasofn/11.webp"
+     "glaerusafn/lista-munasofn/11.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/5.webp"
     ]
    },
    {
@@ -1550,7 +1625,8 @@
    {
     "texti": "Then he hid in a castle and translated the New Testament into German.",
     "myndir": [
-     "glaerusafn/evropskar-borgir-iii-thyskaland/29.webp"
+     "glaerusafn/evropskar-borgir-iii-thyskaland/29.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/21.webp"
     ]
    },
    {
@@ -1692,7 +1768,10 @@
    {
     "texti": "S tier. So not everything circles the Earth.",
     "tier": "S",
-    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp"
+    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/10.webp",
+    "myndir": [
+     "glaerusafn/visindasaga-4-stjornufraedi/9.webp"
+    ]
    },
    {
     "texti": "He didn't invent the telescope. He heard about it, and built a better one.",
@@ -1704,7 +1783,11 @@
    {
     "texti": "A tier. Copy, paste, improve.",
     "tier": "A",
-    "tierMynd": "glaerusafn/100-fraegar-uppfinningar/18.webp"
+    "tierMynd": "glaerusafn/100-fraegar-uppfinningar/18.webp",
+    "myndir": [
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/4.webp",
+     "glaerusafn/visindasaga-2-uppfinningamenn/4.webp"
+    ]
    },
    {
     "texti": "You can see his finger in a museum in Florence.",
@@ -1731,7 +1814,8 @@
    {
     "texti": "The church put him on trial for saying the Earth moves. House arrest, for life.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/2.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/2.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/50.webp"
     ]
    },
    {
@@ -1783,14 +1867,16 @@
     "texti": "He built Versailles, and got the nobles to live there, so he could watch them.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/evropskar-borgir-i-frakkland/17.webp"
+     "glaerusafn/evropskar-borgir-i-frakkland/17.webp",
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/5.webp"
     ]
    },
    {
     "texti": "People competed to watch him get dressed in the morning. I'm not joking.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/9.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/9.webp",
+     "glaerusafn/umhverfis-jordina-a-80-stodum-i/102.webp"
     ]
    },
    {
@@ -1898,7 +1984,11 @@
     ]
    },
    {
-    "texti": "He also ran the Royal Mint, and hunted down people who made fake coins."
+    "texti": "He also ran the Royal Mint, and hunted down people who made fake coins.",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/14.webp",
+     "glaerusafn/gjaldmidlar/41-2.webp"
+    ]
    },
    {
     "texti": "Be like Halley. Support your friends.",
@@ -1997,7 +2087,8 @@
    {
     "texti": "Did you know that Catherine the Great wasn't Russian? She was German, and her name was Sophie.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/27.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/27.webp",
+     "glaerusafn/borgir-evropa/9-3.webp"
     ]
    },
    {
@@ -2009,7 +2100,8 @@
    {
     "texti": "In 1762 he became tsar. Six months later, she took his throne.",
     "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/10.webp"
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/10.webp",
+     "glaerusafn/borgir-evropa/9.webp"
     ]
    },
    {
@@ -2041,7 +2133,8 @@
    {
     "texti": "Her lover Potemkin supposedly built fake villages, just to impress her.",
     "myndir": [
-     "glaerusafn/borgir-evropa/53.webp"
+     "glaerusafn/borgir-evropa/53.webp",
+     "glaerusafn/stjornmalamenn-1500-1900/7.webp"
     ]
    },
    {
@@ -2086,7 +2179,11 @@
    {
     "texti": "S tier. That was the real flex.",
     "tier": "S",
-    "tierMynd": "glaerusafn/borgir-n-ameriku/17-2.webp"
+    "tierMynd": "glaerusafn/borgir-n-ameriku/17-2.webp",
+    "myndir": [
+     "glaerusafn/fraegar-bryr/11.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/28.webp"
+    ]
    },
    {
     "texti": "He crossed an icy river at Christmas for a surprise attack.",
@@ -2098,7 +2195,10 @@
    {
     "texti": "A tier. The Delaware, 1776.",
     "tier": "A",
-    "tierMynd": "glaerusafn/heimsatlasinn-3-n-amerika/38.webp"
+    "tierMynd": "glaerusafn/heimsatlasinn-3-n-amerika/38.webp",
+    "myndir": [
+     "glaerusafn/stjornmalamenn-1500-1900/8.webp"
+    ]
    },
    {
     "texti": "Elected unanimously. Twice. Nobody else has ever done that.",
@@ -2115,7 +2215,8 @@
    {
     "texti": "The false teeth. Not wood. Ivory, metal, and human teeth.",
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/29.webp"
+     "glaerusafn/fraegir-hershofdingjar/29.webp",
+     "glaerusafn/gjaldmidlar/16.webp"
     ]
    },
    {
@@ -2126,7 +2227,8 @@
    {
     "texti": "He owned enslaved people. He even paid some of them for their teeth.",
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/29.webp"
+     "glaerusafn/fraegir-hershofdingjar/29.webp",
+     "glaerusafn/mannvirki-iv/15.webp"
     ]
    },
    {
@@ -2159,7 +2261,8 @@
     "texti": "Age 5. Mozart writes his first pieces of music. Casual.",
     "aldur": "5",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/29.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/29.webp",
+     "glaerusafn/borgir-evropa/71-2.webp"
     ]
    },
    {
@@ -2181,7 +2284,8 @@
     "texti": "Age 14. He hears a famous piece in the Sistine Chapel, and writes it down from memory.",
     "aldur": "14",
     "myndir": [
-     "glaerusafn/mannvirki-ii/30.webp"
+     "glaerusafn/mannvirki-ii/30.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/50.webp"
     ]
    },
    {
@@ -2195,13 +2299,15 @@
     "texti": "Age 35. The Magic Flute. Weeks later he dies, with his Requiem unfinished.",
     "aldur": "35",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/29.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/29.webp",
+     "glaerusafn/hljodfaeri-heimsins/6.webp"
     ]
    },
    {
     "texti": "And no, Salieri didn't kill him. That's just the movie.",
     "myndir": [
-     "glaerusafn/wolfgang-amadeus-mozart/2.webp"
+     "glaerusafn/wolfgang-amadeus-mozart/2.webp",
+     "glaerusafn/borgir-evropa/71-2.webp"
     ],
     "lesid": "And no, Sally airy didn't kill him. That's just the movie."
    }
@@ -2221,19 +2327,22 @@
    {
     "texti": "Did you know that Robespierre was called the Incorruptible? He led the Jacobins.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/30.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/30.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/12.webp"
     ]
    },
    {
     "texti": "In 1793, the king lost his head. So did the queen, Marie Antoinette.",
     "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp"
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/12-2.webp"
     ]
    },
    {
     "texti": "Then came the Terror. About seventeen thousand people were officially executed.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/30.webp"
+     "glaerusafn/100-fraegar-uppfinningar/30.webp",
+     "glaerusafn/fraegar-flugvelar/19.webp"
     ]
    },
    {
@@ -2245,7 +2354,8 @@
    {
     "texti": "In July 1794, the others had enough. They arrested him.",
     "myndir": [
-     "glaerusafn/stjornmalamenn-1500-1900/10.webp"
+     "glaerusafn/stjornmalamenn-1500-1900/10.webp",
+     "glaerusafn/mannvirki-ii/17.webp"
     ]
    },
    {
@@ -2289,13 +2399,18 @@
    {
     "texti": "The Napoleonic Code. Laws all over the world still come from it.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/19.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/19.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/5.webp"
     ]
    },
    {
     "texti": "S tier. Boring, but huge.",
     "tier": "S",
-    "tierMynd": "glaerusafn/mannvirki-iii-1500-1900/19.webp"
+    "tierMynd": "glaerusafn/mannvirki-iii-1500-1900/19.webp",
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/12-2.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/12.webp"
+    ]
    },
    {
     "texti": "He crowned himself emperor, while the Pope just sat there.",
@@ -2317,7 +2432,11 @@
    {
     "texti": "B. It lasted a hundred days. Then came Waterloo.",
     "tier": "B",
-    "tierMynd": "glaerusafn/erlendir-myndlistamenn/46-2.webp"
+    "tierMynd": "glaerusafn/erlendir-myndlistamenn/46-2.webp",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/35.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
+    ]
    },
    {
     "texti": "Being super short.",
@@ -2328,7 +2447,11 @@
    {
     "texti": "C. Fake news. One meter sixty-eight. Normal for his time.",
     "tier": "C",
-    "tierMynd": "glaerusafn/fraegir-hershofdingjar/32.webp"
+    "tierMynd": "glaerusafn/fraegir-hershofdingjar/32.webp",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/46-2.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
+    ]
    },
    {
     "texti": "Invading Russia, with around half a million men.",
@@ -2339,12 +2462,17 @@
    {
     "texti": "F. Most of them never came home.",
     "tier": "F",
-    "tierMynd": "glaerusafn/borgir-evropa/5.webp"
+    "tierMynd": "glaerusafn/borgir-evropa/5.webp",
+    "myndir": [
+     "glaerusafn/borgir-evropa/6-3.webp",
+     "glaerusafn/borgir-evropa/5-2.webp"
+    ]
    },
    {
     "texti": "Born on one island, Corsica. Died on another, Saint Helena.",
     "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/15.webp"
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/15.webp",
+     "glaerusafn/fraegir-hershofdingjar/32.webp"
     ]
    }
   ],
@@ -2374,7 +2502,8 @@
     "texti": "Age 21. He moves to Vienna and studies with Haydn. They do not vibe.",
     "aldur": "21",
     "myndir": [
-     "glaerusafn/borgir-evropa/71.webp"
+     "glaerusafn/borgir-evropa/71.webp",
+     "glaerusafn/tonskald-i-sigildri-tonlist/8.webp"
     ]
    },
    {
@@ -2388,14 +2517,17 @@
     "texti": "Age 33. He dedicates a symphony to Napoleon. Then Napoleon makes himself emperor, and Beethoven scratches out the name.",
     "aldur": "33",
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/32.webp"
+     "glaerusafn/fraegir-hershofdingjar/32.webp",
+     "glaerusafn/tonskald-i-sigildri-tonlist/8.webp",
+     "glaerusafn/borgir-evropa/71-2.webp"
     ]
    },
    {
     "texti": "Age 38. The Fifth Symphony. Da da da, dum.",
     "aldur": "38",
     "myndir": [
-     "glaerusafn/hljodfaeri-heimsins/6.webp"
+     "glaerusafn/hljodfaeri-heimsins/6.webp",
+     "glaerusafn/tonskald-i-sigildri-tonlist/12.webp"
     ]
    },
    {
@@ -2403,7 +2535,8 @@
     "aldur": "39",
     "lesid": "Age 39. Fur Eleeza. Nobody knows who Eleeza was.",
     "myndir": [
-     "glaerusafn/hljodfaeri-heimsins/6.webp"
+     "glaerusafn/hljodfaeri-heimsins/6.webp",
+     "glaerusafn/evropskar-borgir-iii-thyskaland/16.webp"
     ]
    },
    {
@@ -2417,7 +2550,8 @@
    {
     "texti": "They had to turn him around so he could see the applause. I'm not crying.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/12.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/12.webp",
+     "glaerusafn/borgir-evropa/71.webp"
     ]
    }
   ],
@@ -2510,7 +2644,8 @@
    {
     "texti": "And Nottingham Forest play in red because of his red shirts.",
     "myndir": [
-     "glaerusafn/evropskar-borgir-v-bretland/11.webp"
+     "glaerusafn/evropskar-borgir-v-bretland/11.webp",
+     "glaerusafn/fraegir-hershofdingjar/37.webp"
     ]
    }
   ],
@@ -2595,13 +2730,15 @@
    {
     "texti": "Their papers were presented together. A year later came On the Origin of Species.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/34.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/34.webp",
+     "glaerusafn/fraeg-skip/12.webp"
     ]
    },
    {
     "texti": "And survival of the fittest? Not his line. That was Herbert Spencer.",
     "myndir": [
-     "glaerusafn/spendyr-i-primatar/24.webp"
+     "glaerusafn/spendyr-i-primatar/24.webp",
+     "glaerusafn/spendyr-i-primatar/25.webp"
     ]
    }
   ],
@@ -2627,28 +2764,32 @@
     "texti": "He created health insurance and pensions. Partly to steal voters from the socialists.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/stjornmalamenn-1500-1900/13.webp"
+     "glaerusafn/stjornmalamenn-1500-1900/13.webp",
+     "glaerusafn/borgir-evropa/10-3.webp"
     ]
    },
    {
     "texti": "He ran Prussia for years without an approved budget. Parliament was furious.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/16.webp"
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/16.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/35.webp"
     ]
    },
    {
     "texti": "Three wars in seven years. Denmark, Austria, France. He won them all.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/strid-atok/29.webp"
+     "glaerusafn/strid-atok/29.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/7-2.webp"
     ]
    },
    {
     "texti": "He edited a telegram to make France angry. It worked. France declared war.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/17.webp"
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/17.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/35.webp"
     ]
    },
    {
@@ -2662,7 +2803,8 @@
    {
     "texti": "In 1890 the new kaiser pushed him out. That did not end well.",
     "myndir": [
-     "glaerusafn/kongafolk-a-20-old/47.webp"
+     "glaerusafn/kongafolk-a-20-old/47.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/35.webp"
     ]
    },
    {
@@ -2762,14 +2904,16 @@
    {
     "texti": "Top five Marie Curie flexes. Nobody has ever matched number one.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/37.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/37.webp",
+     "glaerusafn/borgir-evropa/69-2.webp"
     ]
    },
    {
     "texti": "Women couldn't go to university in Warsaw. So she studied at a secret one.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/44.webp"
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/44.webp",
+     "glaerusafn/borgir-evropa/69.webp"
     ]
    },
    {
@@ -2783,7 +2927,8 @@
     "texti": "She and her husband Pierre discovered radium and polonium. She named that one after Poland.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/64.webp"
+     "glaerusafn/100-fraegar-uppfinningar/64.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/41-2.webp"
     ]
    },
    {
@@ -2799,7 +2944,8 @@
     "nr": 1,
     "myndir": [
      "glaerusafn/visindasaga-1-edlis-og-efnafraedi/44.webp",
-     "glaerusafn/girls-just-wanna-have-fun/5.webp"
+     "glaerusafn/girls-just-wanna-have-fun/5.webp",
+     "glaerusafn/halldor-laxness/15.webp"
     ]
    },
    {
@@ -2825,13 +2971,16 @@
    {
     "texti": "Did you know that Mahatma wasn't Gandhi's name? It means great soul. He was a lawyer, trained in London.",
     "myndir": [
-     "glaerusafn/gjaldmidlar/53.webp"
+     "glaerusafn/gjaldmidlar/53.webp",
+     "glaerusafn/61-ahrifamestu-kvikmyndir-sogunnar/55.webp",
+     "glaerusafn/heims-atlasinn-1-asia/29.webp"
     ]
    },
    {
     "texti": "In South Africa he was thrown off a train because of his skin color. That changed everything.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/34.webp"
+     "glaerusafn/100-fraegar-uppfinningar/34.webp",
+     "glaerusafn/heims-atlasinn-2-afrika/68.webp"
     ]
    },
    {
@@ -2844,7 +2993,8 @@
     "texti": "The British taxed salt. So in 1930 he walked almost four hundred kilometers to the sea, and made his own.",
     "myndir": [
      "glaerusafn/krydd/2.webp",
-     "glaerusafn/erlend-landafraedi-iv-heimshofin/10.webp"
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/10.webp",
+     "glaerusafn/61-ahrifamestu-kvikmyndir-sogunnar/55.webp"
     ]
    },
    {
@@ -2856,7 +3006,9 @@
    {
     "texti": "In 1947 India became independent. But it was split in two, and hundreds of thousands were killed.",
     "myndir": [
-     "glaerusafn/heims-atlasinn-1-asia/29.webp"
+     "glaerusafn/heims-atlasinn-1-asia/29.webp",
+     "glaerusafn/leidtogar-asiu/6.webp",
+     "glaerusafn/heims-atlasinn-1-asia/28-2.webp"
     ]
    },
    {
@@ -2967,18 +3119,23 @@
     ]
    },
    {
-    "texti": "He was already the first to sail the Northwest Passage. Next goal: the North Pole."
+    "texti": "He was already the first to sail the Northwest Passage. Next goal: the North Pole.",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/17.webp"
+    ]
    },
    {
     "texti": "But two Americans said they'd already been there. Plan B.",
     "myndir": [
-     "glaerusafn/landkonnudir/30.webp"
+     "glaerusafn/landkonnudir/30.webp",
+     "glaerusafn/spendyr-ii-randyr/28.webp"
     ]
    },
    {
     "texti": "He borrowed a ship, and only told his crew on the way: we're going south.",
     "myndir": [
-     "glaerusafn/fraeg-skip/15.webp"
+     "glaerusafn/fraeg-skip/15.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/40.webp"
     ]
    },
    {
@@ -2997,19 +3154,23 @@
    {
     "texti": "On December 14th, 1911, the Norwegians got there first.",
     "myndir": [
-     "glaerusafn/fuglar-i-heimsfuglar/5.webp"
+     "glaerusafn/fuglar-i-heimsfuglar/5.webp",
+     "glaerusafn/erlend-landafraedi-iii-eyjar/50.webp"
     ]
    },
    {
     "texti": "Scott arrived a month later and found their tent. He and his four men died on the way back.",
     "myndir": [
-     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/15.webp"
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/15.webp",
+     "glaerusafn/islensk-fjoll/168.webp"
     ]
    },
    {
     "texti": "In 1926 he flew over the North Pole in an airship. Two years later he disappeared in a plane, trying to save someone else.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/40.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/40.webp",
+     "glaerusafn/100-fraegar-uppfinningar/41.webp",
+     "glaerusafn/gettu-betur-stiklur/93.webp"
     ]
    }
   ],
@@ -3085,7 +3246,11 @@
     ]
    },
    {
-    "texti": "After he died, Khrushchev finally said it out loud."
+    "texti": "After he died, Khrushchev finally said it out loud.",
+    "myndir": [
+     "glaerusafn/leidtogar-sovetrikjanna/6.webp",
+     "glaerusafn/borgir-evropa/6.webp"
+    ]
    },
    {
     "texti": "So. How many clues did you need?",
@@ -3122,7 +3287,11 @@
    {
     "texti": "S tier. One of them gave us E equals M C squared.",
     "tier": "S",
-    "tierMynd": "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    "tierMynd": "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp",
+     "glaerusafn/100-fraegar-uppfinningar/87.webp"
+    ]
    },
    {
     "texti": "1919. An eclipse shows that gravity bends light, just like he said.",
@@ -3134,29 +3303,42 @@
    {
     "texti": "A tier. Famous overnight.",
     "tier": "A",
-    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/31.webp"
+    "tierMynd": "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/31.webp",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
+    ]
    },
    {
     "texti": "They asked him to be president of Israel. He said no.",
     "myndir": [
-     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp",
+     "glaerusafn/heims-atlasinn-1-asia/12-2.webp"
     ]
    },
    {
     "texti": "Also A. Know your limits.",
     "tier": "A",
-    "tierMynd": "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    "tierMynd": "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp",
+    "myndir": [
+     "glaerusafn/heims-atlasinn-1-asia/12.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
+    ]
    },
    {
     "texti": "His Nobel Prize. Not for relativity. For the photoelectric effect.",
     "myndir": [
-     "glaerusafn/hver-sagdi-hvad/9.webp"
+     "glaerusafn/hver-sagdi-hvad/9.webp",
+     "glaerusafn/halldor-laxness/15.webp"
     ]
    },
    {
     "texti": "B. Right guy, unexpected reason.",
     "tier": "B",
-    "tierMynd": "glaerusafn/hver-sagdi-hvad/9.webp"
+    "tierMynd": "glaerusafn/hver-sagdi-hvad/9.webp",
+    "myndir": [
+     "glaerusafn/visindasaga-2-uppfinningamenn/20.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
+    ]
    },
    {
     "texti": "Failing math in school.",
@@ -3167,7 +3349,10 @@
    {
     "texti": "F. It never happened. He was great at math.",
     "tier": "F",
-    "tierMynd": "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp"
+    "tierMynd": "glaerusafn/visindasaga-1-edlis-og-efnafraedi/47.webp",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/43.webp"
+    ]
    },
    {
     "texti": "And he signed a letter warning about the atomic bomb. But he never worked on it.",
@@ -3267,23 +3452,30 @@
    {
     "texti": "Did you know that Mussolini once wrote a romance novel? It was called The Cardinal's Mistress.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/45.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/45.webp",
+     "glaerusafn/borgir-evropa/13.webp"
     ]
    },
    {
-    "texti": "Back then he was a journalist, and a socialist."
+    "texti": "Back then he was a journalist, and a socialist.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-ii-italia/4.webp",
+     "glaerusafn/leidtogar-evropu/10.webp"
+    ]
    },
    {
     "texti": "Then he founded the fascist party. They called him Il Duce, the leader.",
     "myndir": [
-     "glaerusafn/leidtogar-heimsins-si/28.webp"
+     "glaerusafn/leidtogar-heimsins-si/28.webp",
+     "glaerusafn/stjornmalasaga-island/10.webp"
     ],
     "lesid": "Then he founded the fascist party. They called him eel doochey. The leader."
    },
    {
     "texti": "In 1922 his Blackshirts marched on Rome.",
     "myndir": [
-     "glaerusafn/borgir-evropa/14.webp"
+     "glaerusafn/borgir-evropa/14.webp",
+     "glaerusafn/fornar-menningarborgir/24.webp"
     ]
    },
    {
@@ -3295,13 +3487,15 @@
    {
     "texti": "Within a few years, democracy was gone. That's how it happens.",
     "myndir": [
-     "glaerusafn/leidtogar-heimsins-si/28.webp"
+     "glaerusafn/leidtogar-heimsins-si/28.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/47.webp"
     ]
    },
    {
     "texti": "In 1935 he invaded Ethiopia, the country of Haile Selassie.",
     "myndir": [
-     "glaerusafn/kongafolk-a-20-old/66-3.webp"
+     "glaerusafn/kongafolk-a-20-old/66-3.webp",
+     "glaerusafn/leidtogar-heimsins-si/12.webp"
     ],
     "lesid": "In 1935 he invaded Ethiopia, the country of Highly Suh-lassie."
    },
@@ -3321,7 +3515,8 @@
    {
     "texti": "In 1945 Italian partisans caught him, and shot him.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/45.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/45.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/4.webp"
     ]
    }
   ],
@@ -3346,20 +3541,24 @@
    {
     "texti": "Germany was hurting after World War One, and he blamed the Jews for everything. It was a lie.",
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/43.webp"
+     "glaerusafn/fraegir-hershofdingjar/43.webp",
+     "glaerusafn/strid-atok/33.webp"
     ]
    },
    {
     "texti": "In 1923 he tried to take power by force, in a beer hall in Munich. In prison he wrote Mein Kampf.",
     "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/2.webp"
+     "glaerusafn/seinni-heimsstyrjoldin/2.webp",
+     "glaerusafn/evropskar-borgir-iii-thyskaland/4-2.webp",
+     "glaerusafn/leidtogar-heimsins-si/29.webp"
     ],
     "lesid": "In 1923 he tried to take power by force, in a beer hall in Munich. In prison he wrote Mine Kahmpf."
    },
    {
     "texti": "Then came the Depression. He won votes, and in 1933 he was made chancellor.",
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/42.webp"
+     "glaerusafn/fraegir-hershofdingjar/42.webp",
+     "glaerusafn/borgir-evropa/10-3.webp"
     ]
    },
    {
@@ -3371,23 +3570,29 @@
    {
     "texti": "In 1939 he invaded Poland, and World War Two began.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/13.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/13.webp",
+     "glaerusafn/strid-atok/36.webp"
     ]
    },
    {
     "texti": "The Nazis murdered six million Jews in the Holocaust, and millions of others.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/umhverfis-jordina-a-80-stodum-ii/32.webp",
+     "glaerusafn/truarbrogd-almennt-yfirlit/13.webp"
+    ]
    },
    {
     "texti": "In the spring of 1945, Berlin fell. And he was dead.",
     "myndir": [
-     "glaerusafn/seinni-heimsstyrjoldin/18.webp"
+     "glaerusafn/seinni-heimsstyrjoldin/18.webp",
+     "glaerusafn/borgir-evropa/10.webp"
     ]
    },
    {
     "texti": "It didn't start with death camps. It started with words.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/13.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/13.webp",
+     "glaerusafn/seinni-heimsstyrjoldin/20.webp"
     ]
    }
   ],
@@ -3430,7 +3635,8 @@
     "texti": "In 1966 he pulled France out of NATO's military command.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/island-og-umheimurinn/3-2.webp"
+     "glaerusafn/island-og-umheimurinn/3-2.webp",
+     "glaerusafn/fraegir-hershofdingjar/54.webp"
     ]
    },
    {
@@ -3472,7 +3678,8 @@
    {
     "texti": "Ranking Mao Zedong, from S tier to F. It gets dark.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp",
+     "glaerusafn/heims-atlasinn-1-asia/52.webp"
     ]
    },
    {
@@ -3485,7 +3692,11 @@
    {
     "texti": "S tier, for impact. Not for kindness.",
     "tier": "S",
-    "tierMynd": "glaerusafn/heims-atlasinn-1-asia/53.webp"
+    "tierMynd": "glaerusafn/heims-atlasinn-1-asia/53.webp",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/28.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp"
+    ]
    },
    {
     "texti": "His Little Red Book. Hundreds of millions of copies.",
@@ -3509,7 +3720,10 @@
    {
     "texti": "B. Nobody saw it coming.",
     "tier": "B",
-    "tierMynd": "glaerusafn/forsetar-bandarikjanna/23.webp"
+    "tierMynd": "glaerusafn/forsetar-bandarikjanna/23.webp",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/42.webp"
+    ]
    },
    {
     "texti": "Telling the whole country to kill sparrows.",
@@ -3520,16 +3734,27 @@
    {
     "texti": "F. Sparrows eat bugs. So the bugs ate the crops.",
     "tier": "F",
-    "tierMynd": "glaerusafn/fuglar-ii-islenskir-varpfuglar/101-2.webp"
+    "tierMynd": "glaerusafn/fuglar-ii-islenskir-varpfuglar/101-2.webp",
+    "myndir": [
+     "glaerusafn/fuglar-ii-islenskir-varpfuglar/101.webp",
+     "glaerusafn/mannvirki-ii/28.webp"
+    ]
    },
    {
     "texti": "The Great Leap Forward, and the Cultural Revolution.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/48.webp",
+     "glaerusafn/borgir-asiu/12-2.webp"
+    ]
    },
    {
     "texti": "F. Tens of millions starved. No tier is low enough.",
     "tier": "F",
-    "tierMynd": "glaerusafn/leidtogar-asiu/8.webp"
+    "tierMynd": "glaerusafn/leidtogar-asiu/8.webp",
+    "myndir": [
+     "glaerusafn/leidtogar-asiu/8.webp",
+     "glaerusafn/surt-sykurlaust/42.webp"
+    ]
    },
    {
     "texti": "And his face is still on the money.",
@@ -3559,18 +3784,24 @@
    {
     "texti": "He promised the Moon, before an American had even been in orbit.",
     "myndir": [
-     "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp",
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/8.webp"
     ]
    },
    {
     "texti": "S tier. They landed in 1969.",
     "tier": "S",
-    "tierMynd": "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp"
+    "tierMynd": "glaerusafn/stjornufraedi-2-konnun-geimsins/16.webp",
+    "myndir": [
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/17.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/34.webp"
+    ]
    },
    {
     "texti": "The Cuban Missile Crisis. Thirteen days from nuclear war.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/87.webp"
+     "glaerusafn/100-fraegar-uppfinningar/87.webp",
+     "glaerusafn/leidtogar-heimsins-si/6.webp"
     ]
    },
    {
@@ -3600,7 +3831,11 @@
    {
     "texti": "B. Politics became a TV show.",
     "tier": "B",
-    "tierMynd": "glaerusafn/forsetar-bandarikjanna/23.webp"
+    "tierMynd": "glaerusafn/forsetar-bandarikjanna/23.webp",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/79.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/49.webp"
+    ]
    },
    {
     "texti": "The Bay of Pigs. A secret invasion of Cuba.",
@@ -3611,7 +3846,11 @@
    {
     "texti": "F. It collapsed in three days.",
     "tier": "F",
-    "tierMynd": "glaerusafn/heimsatlasinn-3-n-amerika/15.webp"
+    "tierMynd": "glaerusafn/heimsatlasinn-3-n-amerika/15.webp",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/15-2.webp",
+     "glaerusafn/leidtogar-heimsins-si/6.webp"
+    ]
    },
    {
     "texti": "He was shot in Dallas in 1963. He never saw the Moon landing.",
@@ -3637,7 +3876,9 @@
     "texti": "Mandela is born in 1918. His birth name, Rolihlahla, basically means troublemaker.",
     "aldur": "0",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/50.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/50.webp",
+     "glaerusafn/lond-eftir-staerd/26.webp",
+     "glaerusafn/leidtogar-afriku/6.webp"
     ]
    },
    {
@@ -3651,21 +3892,25 @@
     "texti": "Age 29. Apartheid becomes the law. People are separated by skin color.",
     "aldur": "29",
     "myndir": [
-     "glaerusafn/lond-eftir-staerd/26.webp"
+     "glaerusafn/lond-eftir-staerd/26.webp",
+     "glaerusafn/borgir-afriku/7.webp"
     ]
    },
    {
     "texti": "Age 45. He's sentenced to life in prison. He'll spend 18 years on Robben Island.",
     "aldur": "45",
     "myndir": [
-     "glaerusafn/borgir-afriku/9.webp"
+     "glaerusafn/borgir-afriku/9.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/50.webp",
+     "glaerusafn/gjaldmidlar/58.webp"
     ]
    },
    {
     "texti": "Age 71. He walks out. And he chooses peace over revenge.",
     "aldur": "71",
     "myndir": [
-     "glaerusafn/leidtogar-afriku/6.webp"
+     "glaerusafn/leidtogar-afriku/6.webp",
+     "glaerusafn/borgir-afriku/7.webp"
     ]
    },
    {
@@ -3700,19 +3945,25 @@
    {
     "texti": "Ranking Martin Luther King Junior. Spoiler. There is no F tier today.",
     "myndir": [
-     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/51.webp"
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/51.webp",
+     "glaerusafn/borgir-n-ameriku/17-3.webp"
     ]
    },
    {
     "texti": "The Montgomery bus boycott. It started when Rosa Parks refused to give up her seat.",
     "myndir": [
-     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/50-2.webp"
     ]
    },
    {
     "texti": "S tier. More than a year. And they won.",
     "tier": "S",
-    "tierMynd": "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+    "tierMynd": "glaerusafn/fridarverdlaunahafar-nobels/16.webp",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/50.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/51.webp"
+    ]
    },
    {
     "texti": "The dream part of his famous speech. Not in the script. He improvised it.",
@@ -3735,7 +3986,11 @@
    {
     "texti": "A tier. The youngest winner ever, at the time.",
     "tier": "A",
-    "tierMynd": "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+    "tierMynd": "glaerusafn/fridarverdlaunahafar-nobels/16.webp",
+    "myndir": [
+     "glaerusafn/halldor-laxness/15.webp",
+     "glaerusafn/borgir-evropa/54-2.webp"
+    ]
    },
    {
     "texti": "A national holiday in his name.",
@@ -3747,12 +4002,17 @@
    {
     "texti": "A. The third Monday of January.",
     "tier": "A",
-    "tierMynd": "glaerusafn/borgir-n-ameriku/17-2.webp"
+    "tierMynd": "glaerusafn/borgir-n-ameriku/17-2.webp",
+    "myndir": [
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/51.webp",
+     "glaerusafn/borgir-n-ameriku/17-3.webp"
+    ]
    },
    {
     "texti": "He was born Michael. His father changed it to Martin Luther.",
     "myndir": [
-     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp",
+     "glaerusafn/sidabotamenn/5.webp"
     ]
    },
    {
@@ -3763,7 +4023,8 @@
    {
     "texti": "He was assassinated in Memphis in 1968. He was thirty-nine.",
     "myndir": [
-     "glaerusafn/fridarverdlaunahafar-nobels/16.webp"
+     "glaerusafn/fridarverdlaunahafar-nobels/16.webp",
+     "glaerusafn/borgir-n-ameriku/19-2.webp"
     ]
    }
   ],
@@ -3783,13 +4044,15 @@
     "texti": "Did you know that Churchill escaped from a prison camp before he was even in parliament? That was the Boer War.",
     "myndir": [
      "glaerusafn/leidtogar-evropu/5.webp",
-     "glaerusafn/strid-atok/30.webp"
+     "glaerusafn/strid-atok/30.webp",
+     "glaerusafn/lond-eftir-staerd/26.webp"
     ]
    },
    {
     "texti": "He was born in an actual palace. His ancestor was the Duke of Marlborough.",
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/27.webp"
+     "glaerusafn/fraegir-hershofdingjar/27.webp",
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
     ]
    },
    {
@@ -3811,20 +4074,23 @@
     "lesid": "May tenth, nineteen forty. He becomes prime minister. The same day, Hitler attacks France, and British troops land in Iceland. Worst timing ever.",
     "myndir": [
      "glaerusafn/lundunir-i-vinnslu/9.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/17.webp"
+     "glaerusafn/heimsatlasinn-5-evropa/17.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/46.webp"
     ]
    },
    {
     "texti": "His big pitch? Blood, toil, tears and sweat. That's it. That's the offer.",
     "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp"
+     "glaerusafn/leidtogar-evropu/5.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/20.webp"
     ]
    },
    {
     "texti": "In 1941 he pulls up in Reykjavík and waves from the balcony of parliament. No cap.",
     "myndir": [
      "glaerusafn/opinberar-stofnanir/4.webp",
-     "glaerusafn/leidtogar-evropu/5.webp"
+     "glaerusafn/leidtogar-evropu/5.webp",
+     "glaerusafn/islensk-sveitafelog/4-2.webp"
     ]
    },
    {
@@ -3845,7 +4111,8 @@
    {
     "texti": "And in 1951 he was prime minister again. Bro never logged off.",
     "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp"
+     "glaerusafn/leidtogar-evropu/5.webp",
+     "glaerusafn/lundunir-i-vinnslu/9.webp"
     ]
    }
   ],
@@ -3884,7 +4151,9 @@
    {
     "texti": "In 1943 he painted this mosque in Marrakesh, as a gift for Roosevelt. Angelina Jolie later sold it for over eight million pounds.",
     "myndir": [
-     "glaerusafn/borgir-afriku/16.webp"
+     "glaerusafn/borgir-afriku/16.webp",
+     "glaerusafn/forsetar-bandarikjanna/18.webp",
+     "glaerusafn/heims-atlasinn-2-afrika/10.webp"
     ]
    },
    {
@@ -3897,13 +4166,15 @@
    {
     "texti": "Six books on World War Two, biographies, speeches. He even wrote a novel.",
     "myndir": [
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp",
+     "glaerusafn/halldor-laxness/15.webp"
     ]
    },
    {
     "texti": "War reporter, painter, novelist, Nobel winner. And that was the side quest.",
     "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp"
+     "glaerusafn/leidtogar-evropu/5.webp",
+     "glaerusafn/borgir-afriku/16.webp"
     ]
    }
   ],
@@ -3926,7 +4197,8 @@
     "texti": "Did you know that the oldest story we still have is about four thousand years old? Top five books of the ancient world.",
     "myndir": [
      "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/2.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/3.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/3.webp",
+     "glaerusafn/heims-atlasinn-1-asia/16-2.webp"
     ]
    },
    {
@@ -3934,7 +4206,8 @@
     "nr": 5,
     "myndir": [
      "glaerusafn/fraegir-rithofundar/5.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/5.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/5.webp",
+     "glaerusafn/grisk-romversk-godafraedi/18-2.webp"
     ],
     "lesid": "Edipus Rex, by Sophocleez. He kills his dad and marries his mom, without knowing it. Freud named a complex after him."
    },
@@ -3951,7 +4224,8 @@
     "texti": "Ovid's Metamorphoses. Most Greek myths you know? Artists got them from this book.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/9.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/9.webp",
+     "glaerusafn/erlendir-myndlistamenn/34-2.webp"
     ],
     "lesid": "Ovid's Metta-morpho-sees. Most Greek myths you know? Artists got them from this book."
    },
@@ -3959,7 +4233,8 @@
     "texti": "The Epic of Gilgamesh. It had a great flood long before the Bible was written.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/2.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/2.webp",
+     "glaerusafn/heims-atlasinn-1-asia/16.webp"
     ]
    },
    {
@@ -3994,7 +4269,9 @@
    {
     "texti": "Did you know that what's often called the world's first novel was written by a woman in Japan, a thousand years ago? Top five books of the Middle Ages.",
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/10.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/10.webp",
+     "glaerusafn/valdaaettir/4.webp",
+     "glaerusafn/umhverfis-jordina-a-80-stodum-i/26-2.webp"
     ]
    },
    {
@@ -4002,14 +4279,17 @@
     "nr": 5,
     "myndir": [
      "glaerusafn/fraegir-rithofundar/10.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/13.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/13.webp",
+     "glaerusafn/evropskar-borgir-v-bretland/15.webp"
     ]
    },
    {
     "texti": "The Decameron, by Boccaccio. Ten people hide from the plague and tell a hundred stories. The original lockdown content.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/12.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/12.webp",
+     "glaerusafn/sjukdomar/4.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/9-3.webp"
     ],
     "lesid": "The Decameron, by Bo-catch-oh. Ten people hide from the plague and tell a hundred stories. The original lockdown content."
    },
@@ -4017,7 +4297,8 @@
     "texti": "The Tale of Genji, by Murasaki Shikibu. That's the first novel I mentioned.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/10.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/10.webp",
+     "glaerusafn/heims-atlasinn-1-asia/56.webp"
     ]
    },
    {
@@ -4034,7 +4315,8 @@
     "nr": 1,
     "myndir": [
      "glaerusafn/fraegir-rithofundar/9.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/11.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/11.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/9.webp"
     ]
    },
    {
@@ -4061,14 +4343,17 @@
    {
     "texti": "Did you know that the word utopia comes from a book title? It basically means no place. Top five books from fifteen hundred to eighteen hundred.",
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/15.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/15.webp",
+     "glaerusafn/stjornmalamenn-1500-1900/3.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/17.webp"
     ]
    },
    {
     "texti": "Gulliver's Travels, by Jonathan Swift. The word yahoo comes from here. Yes, really.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/23.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/23.webp",
+     "glaerusafn/spendyr-iii-hofdyr/31.webp"
     ]
    },
    {
@@ -4093,7 +4378,8 @@
     "nr": 2,
     "myndir": [
      "glaerusafn/fraegir-rithofundar/13.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/18.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/18.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/7.webp"
     ]
    },
    {
@@ -4101,7 +4387,8 @@
     "nr": 1,
     "myndir": [
      "glaerusafn/fraegir-rithofundar/12.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/20.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/20.webp",
+     "glaerusafn/sogufraegar-byggingar-a-islandi/18.webp"
     ],
     "lesid": "Don Key-ho-tay, by Servantes. A guy reads too many books and fights windmills. Often called the first modern novel."
    },
@@ -4129,7 +4416,8 @@
    {
     "texti": "Did you know that Frankenstein was started by a teenager? Top five books of the nineteenth century.",
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/30.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/30.webp",
+     "glaerusafn/61-ahrifamestu-kvikmyndir-sogunnar/10.webp"
     ]
    },
    {
@@ -4137,7 +4425,8 @@
     "nr": 5,
     "myndir": [
      "glaerusafn/fraegir-rithofundar/31.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/38.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/38.webp",
+     "glaerusafn/honnunarsagan/16-2.webp"
     ]
    },
    {
@@ -4152,7 +4441,9 @@
     "texti": "Crime and Punishment, by Dostoevsky. He once stood in front of a firing squad, and was spared at the last second.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/fraegir-rithofundar/32.webp"
+     "glaerusafn/fraegir-rithofundar/32.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/44.webp",
+     "glaerusafn/borgir-evropa/9-3.webp"
     ],
     "lesid": "Crime and Punishment, by Dosto-yefsky. He once stood in front of a firing squad, and was spared at the last second."
    },
@@ -4168,7 +4459,8 @@
     "nr": 1,
     "myndir": [
      "glaerusafn/fraegir-rithofundar/28.webp",
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/39.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/39.webp",
+     "glaerusafn/gjaldmidlar/18.webp"
     ]
    },
    {
@@ -4203,14 +4495,16 @@
     "texti": "To Kill a Mockingbird, by Harper Lee. Racism in Alabama, seen by a kid.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/93.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/93.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/50.webp"
     ]
    },
    {
     "texti": "One Hundred Years of Solitude, by Gabriel García Márquez. Magical realism goes worldwide.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/95.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/95.webp",
+     "glaerusafn/lond-eftir-staerd/27.webp"
     ],
     "lesid": "One Hundred Years of Solitude, by Gabriel Garsia Markez. Magical realism goes worldwide."
    },
@@ -4233,7 +4527,8 @@
     "texti": "Nineteen Eighty-Four, by George Orwell. Big Brother is watching you. Your phone too, probably.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/78.webp"
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/78.webp",
+     "glaerusafn/lundunir-i-vinnslu/9.webp"
     ]
    },
    {
@@ -4329,7 +4624,8 @@
    {
     "texti": "Ten years of war. A thousand ships. One wooden horse.",
     "myndir": [
-     "glaerusafn/grisk-romversk-godafraedi/35.webp"
+     "glaerusafn/grisk-romversk-godafraedi/35.webp",
+     "glaerusafn/fornar-menningarborgir/8.webp"
     ]
    },
    {
@@ -4356,18 +4652,24 @@
    {
     "texti": "Did you know that a part of your body is named after a guy in an ancient Greek story?",
     "myndir": [
-     "glaerusafn/grisk-romversk-godafraedi/40.webp"
+     "glaerusafn/grisk-romversk-godafraedi/40.webp",
+     "glaerusafn/grisk-romversk-godafraedi/42.webp"
     ]
    },
    {
     "texti": "Achilles was half god. When he was a baby, his mom dipped him in the river Styx, so nothing could hurt him.",
     "myndir": [
-     "glaerusafn/grisk-romversk-godafraedi/40.webp"
+     "glaerusafn/grisk-romversk-godafraedi/40.webp",
+     "glaerusafn/islensk-landafraedi-iii-austfirdingafjordungur/15.webp",
+     "glaerusafn/grisk-romversk-godafraedi/24.webp"
     ]
    },
    {
     "texti": "But she held him by the heel. Red flag.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/gettu-betur-stiklur/17.webp",
+     "glaerusafn/tiska-og-fraegir-honnudir/4.webp"
+    ]
    },
    {
     "texti": "He became the best fighter in the Trojan War.",
@@ -4378,19 +4680,22 @@
    {
     "texti": "Then he got into a fight with his own boss, and just stopped fighting.",
     "myndir": [
-     "glaerusafn/grisk-romversk-godafraedi/38.webp"
+     "glaerusafn/grisk-romversk-godafraedi/38.webp",
+     "glaerusafn/grisk-romversk-godafraedi/40.webp"
     ]
    },
    {
     "texti": "So his best friend Patroclus went in his place, and was killed.",
     "myndir": [
-     "glaerusafn/grisk-romversk-godafraedi/43.webp"
+     "glaerusafn/grisk-romversk-godafraedi/43.webp",
+     "glaerusafn/grisk-romversk-godafraedi/35.webp"
     ]
    },
    {
     "texti": "Achilles came back. Angry. And took down the prince of Troy.",
     "myndir": [
-     "glaerusafn/grisk-romversk-godafraedi/39.webp"
+     "glaerusafn/grisk-romversk-godafraedi/39.webp",
+     "glaerusafn/fornar-menningarborgir/8.webp"
     ]
    },
    {
@@ -4471,7 +4776,8 @@
    {
     "texti": "He stole fire. So your oven, your car, your phone charger? All his fault.",
     "myndir": [
-     "glaerusafn/grisk-romversk-godafraedi/6.webp"
+     "glaerusafn/grisk-romversk-godafraedi/6.webp",
+     "glaerusafn/fuglar-ii-islenskir-varpfuglar/45-2.webp"
     ]
    },
    {
@@ -4504,13 +4810,18 @@
    {
     "texti": "Athena. Goddess of wisdom. Born fully grown, out of Zeus's head.",
     "myndir": [
-     "glaerusafn/grisk-romversk-godafraedi/18-2.webp"
+     "glaerusafn/grisk-romversk-godafraedi/18-2.webp",
+     "glaerusafn/forn-menningarsamfelog/10.webp"
     ]
    },
    {
     "texti": "S tier. Athens is named after her.",
     "tier": "S",
-    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/18-2.webp"
+    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/18-2.webp",
+    "myndir": [
+     "glaerusafn/mannvirki-i/23.webp",
+     "glaerusafn/fornar-menningarborgir/14.webp"
+    ]
    },
    {
     "texti": "Hermes. The messenger. Also the god of travelers, and thieves.",
@@ -4543,7 +4854,10 @@
    {
     "texti": "C. Even his dad couldn't stand him.",
     "tier": "C",
-    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/16.webp"
+    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/16.webp",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/11.webp"
+    ]
    },
    {
     "texti": "Cronus. He ate his own children.",
@@ -4554,7 +4868,10 @@
    {
     "texti": "F. Zeus made him throw them all back up.",
     "tier": "F",
-    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/5.webp"
+    "tierMynd": "glaerusafn/grisk-romversk-godafraedi/5.webp",
+    "myndir": [
+     "glaerusafn/grisk-romversk-godafraedi/4.webp"
+    ]
    },
    {
     "texti": "And the Romans? They kept the gods, and changed the names.",
@@ -4641,7 +4958,8 @@
    {
     "texti": "And Earth? The only one with pizza. S tier, forever.",
     "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/7.webp"
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/7.webp",
+     "glaerusafn/matarheimshornid/17.webp"
     ]
    }
   ]
@@ -4706,7 +5024,8 @@
    {
     "texti": "Named after the Roman god of war, because it's red like blood.",
     "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/8.webp"
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/8.webp",
+     "glaerusafn/grisk-romversk-godafraedi/16.webp"
     ]
    },
    {
@@ -4733,13 +5052,15 @@
    {
     "texti": "Did you know that Pluto was a planet for seventy-six years, and then got fired?",
     "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/15.webp"
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/15.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/14.webp"
     ]
    },
    {
     "texti": "It was found in 1930, by a twenty-four-year-old named Clyde Tombaugh.",
     "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/28.webp"
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/28.webp",
+     "glaerusafn/stjornufraedi-2-konnun-geimsins/4.webp"
     ]
    },
    {
@@ -4751,7 +5072,8 @@
    {
     "texti": "But then astronomers kept finding more stuff out there. One was almost the same size.",
     "myndir": [
-     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/39.webp"
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/39.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/37.webp"
     ]
    },
    {
@@ -4979,7 +5301,8 @@
     "texti": "The electric eel. It's not even an eel. And it can zap you with hundreds of volts.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/furdufiskar/11.webp"
+     "glaerusafn/furdufiskar/11.webp",
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/54.webp"
     ]
    },
    {
@@ -4993,7 +5316,8 @@
     "texti": "The clownfish. If the female dies, the male turns into a female. Finding Nemo skipped that part.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/furdufiskar/15.webp"
+     "glaerusafn/furdufiskar/15.webp",
+     "glaerusafn/ymis-dyr/22.webp"
     ]
    },
    {
@@ -5114,7 +5438,8 @@
    {
     "texti": "It's all true. Sloths are so slow that algae grows in their fur.",
     "myndir": [
-     "glaerusafn/spendyr-v-ymis-spendyr/31.webp"
+     "glaerusafn/spendyr-v-ymis-spendyr/31.webp",
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/54.webp"
     ]
    },
    {
@@ -5201,7 +5526,8 @@
    {
     "texti": "And the cheetah? Fastest on land. But scientists usually don't even count it as a big cat.",
     "myndir": [
-     "glaerusafn/spendyr-ii-randyr/20.webp"
+     "glaerusafn/spendyr-ii-randyr/20.webp",
+     "glaerusafn/spendyr-ii-randyr/14.webp"
     ]
    }
   ]
@@ -5242,7 +5568,8 @@
    {
     "texti": "There were about 2,200 people on board. The lifeboats could hold 1,178.",
     "myndir": [
-     "glaerusafn/fraeg-skip/18.webp"
+     "glaerusafn/fraeg-skip/18.webp",
+     "glaerusafn/evropskar-borgir-v-bretland/9.webp"
     ]
    },
    {
@@ -5252,8 +5579,7 @@
     ]
    },
    {
-    "texti": "Some boats even left half empty. One with room for sixty-five people had about twenty-seven.",
-    "myndir": []
+    "texti": "Some boats even left half empty. One with room for sixty-five people had about twenty-seven."
    },
    {
     "texti": "The band kept playing.",
@@ -5263,7 +5589,9 @@
    },
    {
     "texti": "About fifteen hundred people died. Around seven hundred survived.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/islensk-landafraedi-iii-austfirdingafjordungur/45.webp"
+    ]
    },
    {
     "texti": "After that, the rules changed. Lifeboats for everyone.",
@@ -5360,7 +5688,8 @@
    {
     "texti": "True story. A gust of wind, water through the gun ports, and the pride of Sweden sank in front of the whole city.",
     "myndir": [
-     "glaerusafn/fraeg-skip/7.webp"
+     "glaerusafn/fraeg-skip/7.webp",
+     "glaerusafn/borgir-evropa/66-2.webp"
     ]
    },
    {
@@ -5372,7 +5701,8 @@
    {
     "texti": "In 1961 they lifted it back up, almost perfectly preserved. Now it has its own museum.",
     "myndir": [
-     "glaerusafn/fraeg-skip/7.webp"
+     "glaerusafn/fraeg-skip/7.webp",
+     "glaerusafn/borgir-evropa/66.webp"
     ]
    }
   ]
@@ -5422,20 +5752,25 @@
     "texti": "Krakatoa, 1883. That's the loud one. People heard it almost five thousand kilometers away.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/eldfjoll/6.webp"
+     "glaerusafn/eldfjoll/6.webp",
+     "glaerusafn/heims-atlasinn-1-asia/45.webp",
+     "glaerusafn/lond-eftir-staerd/16.webp"
     ]
    },
    {
     "texti": "Tambora, 1815. The next year had no summer. Mary Shelley was stuck inside, so she started Frankenstein.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/eldfjoll/5-2.webp"
+     "glaerusafn/eldfjoll/5-2.webp",
+     "glaerusafn/heims-atlasinn-1-asia/45-2.webp",
+     "glaerusafn/fraegir-rithofundar/21.webp"
     ]
    },
    {
     "texti": "And Laki, 1783. Iceland mentioned. Not in a good way.",
     "myndir": [
-     "glaerusafn/eldfjoll/18.webp"
+     "glaerusafn/eldfjoll/18.webp",
+     "glaerusafn/islensk-landafraedi-iii-austfirdingafjordungur/57.webp"
     ]
    }
   ]
@@ -5474,23 +5809,28 @@
    {
     "texti": "They had fast food counters, election ads, and trash talk on the walls.",
     "myndir": [
-     "glaerusafn/jardfraedi/40.webp"
+     "glaerusafn/jardfraedi/40.webp",
+     "glaerusafn/eldfjoll/4.webp"
     ]
    },
    {
     "texti": "The people who didn't make it left hollow shapes in the ash. Archaeologists filled them with plaster, so we can still see them.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/umhverfis-jordina-a-80-stodum-i/133.webp"
+    ]
    },
    {
     "texti": "Then the world forgot where the city was. For more than sixteen hundred years.",
     "myndir": [
-     "glaerusafn/eldfjoll/4.webp"
+     "glaerusafn/eldfjoll/4.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/5.webp"
     ]
    },
    {
     "texti": "It was found again in the seventeen hundreds. Up to a third of it is still underground.",
     "myndir": [
-     "glaerusafn/jardfraedi/40.webp"
+     "glaerusafn/jardfraedi/40.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/5-3.webp"
     ]
    },
    {
@@ -5517,14 +5857,17 @@
    {
     "texti": "Did you know that your microwave exists because of a chocolate bar? Top five accidental inventions.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/88.webp"
+     "glaerusafn/100-fraegar-uppfinningar/88.webp",
+     "glaerusafn/krydd/15.webp",
+     "glaerusafn/100-fraegar-uppfinningar/62.webp"
     ]
    },
    {
     "texti": "The match. In 1826, John Walker scraped a stick with some dried chemicals on it. Boom. Fire.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/39.webp"
+     "glaerusafn/100-fraegar-uppfinningar/39.webp",
+     "glaerusafn/h-c-andersen/9.webp"
     ]
    },
    {
@@ -5538,7 +5881,8 @@
     "texti": "Saccharin. A chemist forgot to wash his hands before dinner, and his food tasted sweet.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/61.webp"
+     "glaerusafn/100-fraegar-uppfinningar/61.webp",
+     "glaerusafn/krydd/5.webp"
     ]
    },
    {
@@ -5546,14 +5890,16 @@
     "lesid": "X-rays. Rent-ghen saw a screen glowing in the dark. One of the first pictures was of his wife's hand.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/64.webp"
+     "glaerusafn/100-fraegar-uppfinningar/64.webp",
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/40.webp"
     ]
    },
    {
     "texti": "The microwave oven. Percy Spencer was working on radar, and the chocolate in his pocket melted.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/88.webp"
+     "glaerusafn/100-fraegar-uppfinningar/88.webp",
+     "glaerusafn/100-fraegar-uppfinningar/83.webp"
     ]
    },
    {
@@ -5623,7 +5969,9 @@
    {
     "texti": "That's Alfred Nobel. The story goes that a newspaper announced his death by mistake, and called him the merchant of death.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/48.webp"
+     "glaerusafn/100-fraegar-uppfinningar/48.webp",
+     "glaerusafn/visindasaga-2-uppfinningamenn/20.webp",
+     "glaerusafn/halldor-laxness/15.webp"
     ]
    },
    {
@@ -5712,13 +6060,15 @@
    {
     "texti": "True story. They called it the war of the currents. And what's in your wall? Alternating current.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/56.webp"
+     "glaerusafn/100-fraegar-uppfinningar/56.webp",
+     "glaerusafn/visindasaga-2-uppfinningamenn/27.webp"
     ]
    },
    {
     "texti": "So Tesla won. But Edison died rich, and Tesla died broke, in a hotel room in New York.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/56.webp"
+     "glaerusafn/100-fraegar-uppfinningar/56.webp",
+     "glaerusafn/borgir-n-ameriku/3.webp"
     ]
    }
   ]
@@ -5738,7 +6088,8 @@
    {
     "texti": "Did you know that the Eiffel Tower was supposed to be torn down after twenty years?",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp",
+     "glaerusafn/borgir-evropa/15-2.webp"
     ]
    },
    {
@@ -5751,26 +6102,30 @@
    {
     "texti": "Famous artists hated it, and wrote an angry letter to the newspaper.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/15-2.webp"
     ]
    },
    {
     "texti": "One writer supposedly ate lunch in the tower every day. It was the only place where he couldn't see it.",
     "myndir": [
-     "glaerusafn/borgir-evropa/16-3.webp"
+     "glaerusafn/borgir-evropa/16-3.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/15.webp"
     ]
    },
    {
     "texti": "What saved it? Radio. It made a perfect giant antenna.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp",
+     "glaerusafn/100-fraegar-uppfinningar/73.webp"
     ]
    },
    {
     "texti": "Then in 1925, a con man named Victor Lustig sold it. For scrap metal. Twice.",
     "myndir": [
      "glaerusafn/borgir-evropa/15-2.webp",
-     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp",
+     "glaerusafn/borgir-evropa/15.webp"
     ]
    },
    {
@@ -5810,35 +6165,41 @@
     "texti": "The Lighthouse of Alexandria. Over a hundred meters tall. Earthquakes got it.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/mannvirki-i/22.webp"
+     "glaerusafn/mannvirki-i/22.webp",
+     "glaerusafn/borgir-afriku/6.webp"
     ]
    },
    {
     "texti": "The Colossus of Rhodes. A giant bronze statue. It fell after only fifty years or so. Earthquake again.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/mannvirki-i/21.webp"
+     "glaerusafn/mannvirki-i/21.webp",
+     "glaerusafn/borgir-evropa/23.webp"
     ]
    },
    {
     "texti": "The Statue of Zeus at Olympia. Gold and ivory, twelve meters tall. And he was sitting down.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/mannvirki-i/17.webp"
+     "glaerusafn/mannvirki-i/17.webp",
+     "glaerusafn/grisk-romversk-godafraedi/11.webp",
+     "glaerusafn/mannvirki-i/16.webp"
     ]
    },
    {
     "texti": "The Hanging Gardens of Babylon. Maybe. Nobody has ever found them.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/mannvirki-i/14.webp"
+     "glaerusafn/mannvirki-i/14.webp",
+     "glaerusafn/forn-menningarsamfelog/4.webp"
     ]
    },
    {
     "texti": "The Great Pyramid of Giza. The oldest one, and the only one left. It was the tallest building on Earth for more than three thousand years.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/mannvirki-i/4.webp"
+     "glaerusafn/mannvirki-i/4.webp",
+     "glaerusafn/mannvirki-i/5.webp"
     ]
    },
    {
@@ -5917,7 +6278,8 @@
     "texti": "And the Vikings called it Miklagarður. Iceland mentioned! How many clues did you need?",
     "lesid": "And the Vikings called it Mick-la-garther. Iceland mentioned! How many clues did you need?",
     "myndir": [
-     "glaerusafn/borgir-evropa/4-2.webp"
+     "glaerusafn/borgir-evropa/4-2.webp",
+     "glaerusafn/fornar-menningarborgir/26.webp"
     ]
    }
   ]
@@ -5938,7 +6300,9 @@
     "texti": "The Berlin Wall is born overnight. August 13th, 1961. People wake up, and their city is cut in half.",
     "aldur": "0",
     "myndir": [
-     "glaerusafn/borgir-evropa/10.webp"
+     "glaerusafn/borgir-evropa/10.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/13.webp",
+     "glaerusafn/mannvirki-iv/21.webp"
     ]
    },
    {
@@ -5952,7 +6316,8 @@
    {
     "texti": "About five thousand people make it across. At least a hundred and forty die because of it.",
     "myndir": [
-     "glaerusafn/mannvirki-iv/21.webp"
+     "glaerusafn/mannvirki-iv/21.webp",
+     "glaerusafn/20-oldin-i-myndum/42.webp"
     ]
    },
    {
@@ -5967,7 +6332,8 @@
     "texti": "Age 28. November 9th, 1989. An official messes up at a press conference, and says that the border is open. Right now.",
     "aldur": "28",
     "myndir": [
-     "glaerusafn/borgir-evropa/10-3.webp"
+     "glaerusafn/borgir-evropa/10-3.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/13.webp"
     ]
    },
    {
@@ -6000,7 +6366,8 @@
     "texti": "Age 16. Vincent van Gogh gets a job selling other people's art.",
     "aldur": "16",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/68.webp"
+     "glaerusafn/erlendir-myndlistamenn/68.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/26.webp"
     ]
    },
    {
@@ -6021,27 +6388,32 @@
     "texti": "Age 35. He paints the Sunflowers.",
     "aldur": "35",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/69-2.webp"
+     "glaerusafn/erlendir-myndlistamenn/69-2.webp",
+     "glaerusafn/lista-munasofn/19-2.webp"
     ]
    },
    {
     "texti": "Age 36. He's in a mental hospital, and paints the view from his window. The Starry Night.",
     "aldur": "36",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/70-2.webp"
+     "glaerusafn/erlendir-myndlistamenn/70-2.webp",
+     "glaerusafn/erlendir-myndlistamenn/70.webp",
+     "glaerusafn/erlendir-myndlistamenn/68.webp"
     ]
    },
    {
     "texti": "Age 37. He dies. As far as we know, he sold only one or two paintings.",
     "aldur": "37",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/71-2.webp"
+     "glaerusafn/erlendir-myndlistamenn/71-2.webp",
+     "glaerusafn/lista-munasofn/44.webp"
     ]
    },
    {
     "texti": "He made around nine hundred paintings in ten years. His brother's wife, Jo, made sure that the world saw them.",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/71.webp"
+     "glaerusafn/erlendir-myndlistamenn/71.webp",
+     "glaerusafn/erlendir-myndlistamenn/68.webp"
     ]
    },
    {
@@ -6074,7 +6446,8 @@
    {
     "texti": "It was 1911. Vincenzo Peruggia had worked at the Louvre. He took her off the wall, and walked out.",
     "myndir": [
-     "glaerusafn/borgir-evropa/16.webp"
+     "glaerusafn/borgir-evropa/16.webp",
+     "glaerusafn/borgir-evropa/15.webp"
     ]
    },
    {
@@ -6092,12 +6465,16 @@
    {
     "texti": "The police even talked to Peruggia. Twice. And moved on.",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/18.webp"
+     "glaerusafn/erlendir-myndlistamenn/18.webp",
+     "glaerusafn/grisk-romversk-godafraedi/36.webp"
     ]
    },
    {
     "texti": "She was in a trunk in his apartment. For two years.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/borgir-evropa/15-2.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/9-3.webp"
+    ]
    },
    {
     "texti": "Then he took her to Florence, tried to sell her, and got caught.",
@@ -6108,7 +6485,8 @@
    {
     "texti": "Art lovers already knew her. The theft made her a superstar.",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/18.webp"
+     "glaerusafn/erlendir-myndlistamenn/18.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/5.webp"
     ]
    }
   ]
@@ -6205,12 +6583,16 @@
    {
     "texti": "1994. The Winter Olympics open in Norway, and everyone is busy.",
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp",
+     "glaerusafn/ithrottir-og-ithrottamot-pptm/69.webp"
     ]
    },
    {
     "texti": "Two guys climb a ladder, break a window, and take it. It takes less than a minute.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/borgir-evropa/54-2.webp",
+     "glaerusafn/borgir-a-nordurlondum/6.webp"
+    ]
    },
    {
     "texti": "They leave a note. Thanks for the poor security.",
@@ -6226,7 +6608,10 @@
    },
    {
     "texti": "Then in 2004, masked men with guns took another version. In the middle of the day.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/borgir-evropa/54-2.webp",
+     "glaerusafn/erlendir-myndlistamenn/74.webp"
+    ]
    },
    {
     "texti": "Munch made four. One of them sold for almost a hundred and twenty million dollars.",
@@ -6237,7 +6622,9 @@
    {
     "texti": "And the figure isn't even screaming. Munch said that he felt a scream going through nature. So it's covering its ears.",
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/26.webp",
+     "glaerusafn/erlendir-myndlistamenn/74.webp",
+     "glaerusafn/borgir-evropa/54-2.webp"
     ]
    }
   ]
@@ -6263,7 +6650,9 @@
    {
     "texti": "The Night Watch, by Rembrandt. They cut pieces off it, so that it would fit on a wall. Later it was attacked with knives, and acid.",
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/22.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/22.webp",
+     "glaerusafn/erlendir-myndlistamenn/38.webp",
+     "glaerusafn/erlendir-myndlistamenn/39-2.webp"
     ]
    },
    {
@@ -6274,7 +6663,9 @@
    {
     "texti": "The Last Supper. Someone cut a door through the bottom, right through Jesus's feet. Then a bomb hit the building.",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/19.webp"
+     "glaerusafn/erlendir-myndlistamenn/19.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/4.webp",
+     "glaerusafn/erlendir-myndlistamenn/18.webp"
     ]
    },
    {
@@ -6285,18 +6676,26 @@
    {
     "texti": "Girl with a Pearl Earring. Nobody knows who she is. In 1881 she was sold for about two guilders.",
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/14.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/14.webp",
+     "glaerusafn/lista-munasofn/17-2.webp",
+     "glaerusafn/borgir-evropa/39.webp"
     ]
    },
    {
     "texti": "B. Best deal in history.",
     "tier": "B",
-    "tierMynd": "glaerusafn/51-fraegustu-listaverk-sogunnar/14.webp"
+    "tierMynd": "glaerusafn/51-fraegustu-listaverk-sogunnar/14.webp",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/40-2.webp",
+     "glaerusafn/erlendir-myndlistamenn/40.webp"
+    ]
    },
    {
     "texti": "American Gothic. Everyone thinks they're husband and wife. It's the artist's sister, and his dentist.",
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/44.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/44.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/64-2.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/64.webp"
     ]
    },
    {
@@ -6307,7 +6706,8 @@
    {
     "texti": "Impression, Sunrise, by Monet. A critic made fun of the title.",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/61.webp"
+     "glaerusafn/erlendir-myndlistamenn/61.webp",
+     "glaerusafn/borgir-evropa/15.webp"
     ]
    },
    {
@@ -6379,7 +6779,8 @@
    {
     "texti": "The melting clocks are called The Persistence of Memory. It's about the size of a sheet of paper.",
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/36.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/36.webp",
+     "glaerusafn/erlendir-myndlistamenn/99.webp"
     ]
    },
    {
@@ -6413,13 +6814,16 @@
     "texti": "Age 18. He becomes a student of a famous artist. Later he gets kicked out.",
     "aldur": "18",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/47.webp"
+     "glaerusafn/erlendir-myndlistamenn/47.webp",
+     "glaerusafn/heims-atlasinn-1-asia/56.webp"
     ]
    },
    {
     "texti": "Age 50. By now he has changed his name again and again. In the end it's around thirty names. He moved more than ninety times.",
     "aldur": "50",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/valdaaettir/4.webp"
+    ]
    },
    {
     "texti": "Age 71. He makes The Great Wave. Yes, at seventy-one.",
@@ -6439,7 +6843,8 @@
     "texti": "Age 88. He dies. The story goes that he wanted just five more years, to become a real artist.",
     "aldur": "88",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/47.webp"
+     "glaerusafn/erlendir-myndlistamenn/47.webp",
+     "glaerusafn/heims-atlasinn-1-asia/56.webp"
     ]
    },
    {
@@ -6472,14 +6877,16 @@
     "texti": "Did you know that one of the most famous statues in the world is made from a block that nobody else wanted? Top five statues.",
     "myndir": [
      "glaerusafn/51-fraegustu-listaverk-sogunnar/52.webp",
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/28.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/28.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/9-2.webp"
     ]
    },
    {
     "texti": "The Discus Thrower. The Greek original is gone. All we have are Roman copies.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/102.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/102.webp",
+     "glaerusafn/fornar-menningarborgir/24.webp"
     ]
    },
    {
@@ -6487,14 +6894,17 @@
     "lesid": "The Thinker, by Roh-dan. He was made to sit above the gates of hell.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/52.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/52.webp",
+     "glaerusafn/borgir-evropa/15-2.webp"
     ]
    },
    {
     "texti": "The Venus de Milo. A farmer found her on a Greek island in 1820. Nobody knows what her arms were doing.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/10.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/10.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/5.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/52.webp"
     ]
    },
    {
@@ -6502,14 +6912,17 @@
     "lesid": "The Pee-ay-tah, by Michelangelo. The only work he ever signed. In 1972 a man attacked it with a hammer.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/24.webp"
+     "glaerusafn/erlendir-myndlistamenn/24.webp",
+     "glaerusafn/erlendir-myndlistamenn/22.webp"
     ]
    },
    {
     "texti": "David. Other artists had given up on that block of marble. Michelangelo was twenty-six when he started. It's five meters tall.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/28.webp"
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/28.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/9-3.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/9.webp"
     ]
    },
    {
@@ -6541,18 +6954,24 @@
    {
     "texti": "Franz Liszt. The first rock star. Women fought over his gloves, and wore his piano strings as jewelry.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/24.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/24.webp",
+     "glaerusafn/hljodfaeri-heimsins/6.webp"
     ]
    },
    {
     "texti": "S tier. They called it Lisztomania.",
     "tier": "S",
-    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/24.webp"
+    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/24.webp",
+    "myndir": [
+     "glaerusafn/borgir-evropa/33.webp",
+     "glaerusafn/borgir-evropa/33-3.webp"
+    ]
    },
    {
     "texti": "Paganini. He was so good at the violin that people said he had sold his soul to the devil.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/14-2.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/14-2.webp",
+     "glaerusafn/hljodfaeri-sinfo/2.webp"
     ]
    },
    {
@@ -6563,18 +6982,24 @@
    {
     "texti": "Bach. He tried to quit his job, so his boss put him in jail. For a month.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/5.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/5.webp",
+     "glaerusafn/evropskar-borgir-iii-thyskaland/13-3.webp"
     ]
    },
    {
     "texti": "A. Also, he had twenty kids.",
     "tier": "A",
-    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/5.webp"
+    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/5.webp",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/13.webp",
+     "glaerusafn/evropskar-borgir-iii-thyskaland/13-2.webp"
+    ]
    },
    {
     "texti": "Haydn. The story goes that people fell asleep, so he put a huge bang into a quiet symphony.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/8.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/8.webp",
+     "glaerusafn/hljodfaeri-sinfo/5.webp"
     ]
    },
    {
@@ -6585,7 +7010,8 @@
    {
     "texti": "Schumann. He wanted to be a better pianist, and ruined his own hand.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/23.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/23.webp",
+     "glaerusafn/hljodfaeri-heimsins/6.webp"
     ]
    },
    {
@@ -6596,13 +7022,18 @@
    {
     "texti": "Berlioz. His fiancée dumped him for someone richer. So he bought a maid's dress, and planned a murder.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/20.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/20.webp",
+     "glaerusafn/borgir-evropa/15.webp"
     ]
    },
    {
     "texti": "F. He calmed down on the way. Luckily.",
     "tier": "F",
-    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/20.webp"
+    "tierMynd": "glaerusafn/tonskald-i-sigildri-tonlist/20.webp",
+    "myndir": [
+     "glaerusafn/borgir-evropa/13.webp",
+     "glaerusafn/fornar-menningarborgir/24.webp"
+    ]
    },
    {
     "texti": "Who did I forget?",
@@ -6669,7 +7100,8 @@
    {
     "texti": "He was terrified of being buried alive. And he was only thirty-nine.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/22.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/22.webp",
+     "glaerusafn/borgir-evropa/69-2.webp"
     ]
    },
    {
@@ -6766,13 +7198,15 @@
    {
     "texti": "True story. It was The Rite of Spring, and it's one of the most famous scandals in music.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/49.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/49.webp",
+     "glaerusafn/borgir-evropa/15.webp"
     ]
    },
    {
     "texti": "Today it's a classic. And there were people in that theater who hated it before it even started.",
     "myndir": [
-     "glaerusafn/tonskald-i-sigildri-tonlist/49.webp"
+     "glaerusafn/tonskald-i-sigildri-tonlist/49.webp",
+     "glaerusafn/borgir-evropa/15-2.webp"
     ]
    }
   ]
@@ -6798,25 +7232,30 @@
    {
     "texti": "1962. They play for Decca. The answer: guitar groups are on the way out.",
     "myndir": [
-     "glaerusafn/bitlarnir/3.webp"
+     "glaerusafn/bitlarnir/3.webp",
+     "glaerusafn/erlend-daegurlog-4-1970-1980/12.webp"
     ]
    },
    {
     "texti": "Two years later they had the whole top five in America. All five songs.",
     "myndir": [
-     "glaerusafn/bitlarnir/3.webp"
+     "glaerusafn/bitlarnir/3.webp",
+     "glaerusafn/borgir-n-ameriku/3.webp"
     ]
    },
    {
     "texti": "Yesterday came to Paul in a dream. Until he had real words, he called it Scrambled Eggs.",
     "myndir": [
-     "glaerusafn/bitlarnir/19.webp"
+     "glaerusafn/bitlarnir/19.webp",
+     "glaerusafn/erlend-daegurlog-4-1970-1980/10.webp"
     ]
    },
    {
     "texti": "They stopped touring in 1966. The fans screamed so loudly that the band couldn't hear itself.",
     "myndir": [
-     "glaerusafn/bitlarnir/2.webp"
+     "glaerusafn/bitlarnir/2.webp",
+     "glaerusafn/erlend-daegurlog-4-1970-1980/12.webp",
+     "glaerusafn/erlend-daegurlog-4-1970-1980/13.webp"
     ]
    },
    {
@@ -6829,7 +7268,8 @@
    {
     "texti": "And in 2023 they had a new number one. With a little help from a computer, that cleaned up John's old demo tape.",
     "myndir": [
-     "glaerusafn/bitlarnir/3.webp"
+     "glaerusafn/bitlarnir/3.webp",
+     "glaerusafn/erlend-daegurlog-4-1970-1980/10.webp"
     ]
    },
    {
@@ -6863,34 +7303,44 @@
     "texti": "1956. The very first one. Luxembourg let Switzerland vote for them. And guess who won. Switzerland.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/eurovision/2.webp"
+     "glaerusafn/eurovision/2.webp",
+     "glaerusafn/eurovision/3.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/28-2.webp"
     ]
    },
    {
     "texti": "1969. Four countries won. At the same time. Nobody had made a rule for a tie.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/eurovision/5.webp"
+     "glaerusafn/eurovision/5.webp",
+     "glaerusafn/eurovision/4.webp",
+     "glaerusafn/riki-i-evropu-herud/3.webp"
     ]
    },
    {
     "texti": "1988. Celine Dion wins, by one point. For Switzerland. She's Canadian.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/eurovision/11.webp"
+     "glaerusafn/eurovision/11.webp",
+     "glaerusafn/eurovision/10.webp"
     ]
    },
    {
     "texti": "1974. Four people from Sweden sing Waterloo. You know the rest. ABBA.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/eurovision/7.webp"
+     "glaerusafn/eurovision/7.webp",
+     "glaerusafn/borgir-evropa/66-2.webp"
     ]
    },
    {
     "texti": "Same year. Portugal shared last place. But weeks later the song was played on the radio, as a secret signal. The army moved, and the dictatorship fell.",
     "nr": 1,
-    "myndir": []
+    "myndir": [
+     "glaerusafn/eurovision/8.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/32.webp",
+     "glaerusafn/borgir-evropa/48.webp"
+    ]
    },
    {
     "texti": "And Iceland? Second place. Twice. We're still waiting.",
@@ -6916,42 +7366,52 @@
     "texti": "Did you know that your pizza might be named after a queen? Top five foods named after people.",
     "myndir": [
      "glaerusafn/matarheimshornid/18.webp",
-     "glaerusafn/matarheimshornid/17.webp"
+     "glaerusafn/matarheimshornid/17.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/5.webp"
     ]
    },
    {
     "texti": "Beef Stroganoff. Named after a super rich family in Russia. The chef got nothing.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/matarheimshornid/11.webp"
+     "glaerusafn/matarheimshornid/11.webp",
+     "glaerusafn/borgir-evropa/9-3.webp"
     ]
    },
    {
     "texti": "Beef Wellington. The duke who beat Napoleon at Waterloo. Probably. Nobody can prove it.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/matarheimshornid/23.webp"
+     "glaerusafn/matarheimshornid/23.webp",
+     "glaerusafn/fraegir-hershofdingjar/35.webp",
+     "glaerusafn/fraegir-hershofdingjar/32.webp"
     ]
    },
    {
     "texti": "Eggs Benedict. One story says that it was a guy called Lemuel Benedict, at a hotel in New York, with a terrible hangover.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/matarheimshornid/12.webp"
+     "glaerusafn/matarheimshornid/12.webp",
+     "glaerusafn/borgir-n-ameriku/3-2.webp",
+     "glaerusafn/mannvirki-iv/8.webp"
     ]
    },
    {
     "texti": "Pavlova. Named after a Russian ballerina. Australia and New Zealand are still fighting about who made it first.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/matur-vin/28.webp"
+     "glaerusafn/matur-vin/28.webp",
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/62.webp",
+     "glaerusafn/heimsatlasinn-6-eyjaalfa/3-2.webp"
     ]
    },
    {
     "texti": "Pizza Margherita. The story goes that it was made for Queen Margherita of Italy, in the colors of the flag. Red, white and green.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/matarheimshornid/17.webp"
+     "glaerusafn/matarheimshornid/17.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/47.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/5-2.webp"
     ]
    },
    {
@@ -7039,7 +7499,8 @@
    {
     "texti": "Nobody knows for sure. But many historians think that it was Paris.",
     "myndir": [
-     "glaerusafn/matarheimshornid/19.webp"
+     "glaerusafn/matarheimshornid/19.webp",
+     "glaerusafn/borgir-evropa/15.webp"
     ]
    },
    {
@@ -7071,19 +7532,26 @@
    {
     "texti": "Parmesan. There's a bank in Italy where farmers can use it to get a loan. The bank keeps it in a giant vault.",
     "myndir": [
-     "glaerusafn/ostar/2.webp"
+     "glaerusafn/ostar/2.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/47.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/10.webp"
     ]
    },
    {
     "texti": "S tier. Edible money.",
     "tier": "S",
-    "tierMynd": "glaerusafn/ostar/2.webp"
+    "tierMynd": "glaerusafn/ostar/2.webp",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-ii-italia/10-2.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/10-3.webp"
+    ]
    },
    {
     "texti": "Roquefort. It has to ripen in the caves of one single village in France.",
     "lesid": "Rock-for. It has to ripen in the caves of one single village in France.",
     "myndir": [
-     "glaerusafn/ostar/7.webp"
+     "glaerusafn/ostar/7.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/22.webp"
     ]
    },
    {
@@ -7094,7 +7562,8 @@
    {
     "texti": "Cheddar. Named after a village in England. It's really a kind of off-white. The orange is added.",
     "myndir": [
-     "glaerusafn/ostar/5.webp"
+     "glaerusafn/ostar/5.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/17.webp"
     ]
    },
    {
@@ -7105,7 +7574,8 @@
    {
     "texti": "Limburger. It smells like feet, because it's the same family of bacteria.",
     "myndir": [
-     "glaerusafn/ostar/12.webp"
+     "glaerusafn/ostar/12.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/27.webp"
     ]
    },
    {
@@ -7116,7 +7586,8 @@
    {
     "texti": "Casu marzu, from Sardinia. It's full of living maggots.",
     "myndir": [
-     "glaerusafn/ostar/18.webp"
+     "glaerusafn/ostar/18.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/47.webp"
     ]
    },
    {
@@ -7187,7 +7658,9 @@
    {
     "texti": "That thing is a cocoa pod. And the first real chocolate bar wasn't made until 1847, in England.",
     "myndir": [
-     "glaerusafn/krydd/15.webp"
+     "glaerusafn/krydd/15.webp",
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/16-2.webp",
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/16.webp"
     ]
    },
    {
@@ -7222,7 +7695,8 @@
     "texti": "Age 27. She opens a hat shop in Paris.",
     "aldur": "27",
     "myndir": [
-     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp",
+     "glaerusafn/borgir-evropa/15.webp"
     ]
    },
    {
@@ -7234,28 +7708,31 @@
    },
    {
     "texti": "Age 43. The little black dress. Before that, black was for funerals.",
-    "aldur": "43",
-    "myndir": []
+    "aldur": "43"
    },
    {
     "texti": "Age 56. War. She closes the shop. During the occupation she lives at the Ritz, with a German officer. Red flag.",
     "aldur": "56",
     "myndir": [
-     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp",
+     "glaerusafn/borgir-evropa/15-2.webp",
+     "glaerusafn/strid-atok/36.webp"
     ]
    },
    {
     "texti": "Age 70. Everyone thinks that she's finished. She comes back, and does it all again.",
     "aldur": "70",
     "myndir": [
-     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp",
+     "glaerusafn/borgir-evropa/15.webp"
     ]
    },
    {
     "texti": "Age 87. She dies, at the Ritz. She had been working the day before.",
     "aldur": "87",
     "myndir": [
-     "glaerusafn/tiska-og-fraegir-honnudir/7.webp"
+     "glaerusafn/tiska-og-fraegir-honnudir/7.webp",
+     "glaerusafn/borgir-evropa/15-2.webp"
     ]
    },
    {
@@ -7288,21 +7765,26 @@
     "texti": "The Panama hat. It's from Ecuador. Panama was just where people bought them.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/tiska-og-fraegir-honnudir/5-3.webp"
+     "glaerusafn/tiska-og-fraegir-honnudir/5-3.webp",
+     "glaerusafn/heimsatlasinn-4-s-amerika/8-2.webp"
     ]
    },
    {
     "texti": "Bermuda shorts. British soldiers wore them in the heat. In Bermuda, men still wear them to the office. With a suit jacket.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/tiska-og-fraegir-honnudir/5.webp"
+     "glaerusafn/tiska-og-fraegir-honnudir/5.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/17.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/19-3.webp"
     ]
    },
    {
     "texti": "Nylon stockings. After World War Two there weren't enough. In Pittsburgh, forty thousand people lined up. It turned into a riot.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/tiska-og-fraegir-honnudir/4.webp"
+     "glaerusafn/tiska-og-fraegir-honnudir/4.webp",
+     "glaerusafn/borgir-n-ameriku/3.webp",
+     "glaerusafn/strid-atok/37.webp"
     ]
    },
    {
@@ -7310,14 +7792,17 @@
     "lesid": "Jeans. The word comes from Genoa in Italy. And denim? From Neem, in France.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/tiska-og-fraegir-honnudir/3.webp"
+     "glaerusafn/tiska-og-fraegir-honnudir/3.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/11.webp"
     ]
    },
    {
     "texti": "The bikini. Named after an island where they had tested a nuclear bomb, four days earlier. No model would wear it.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/tiska-og-fraegir-honnudir/6.webp"
+     "glaerusafn/tiska-og-fraegir-honnudir/6.webp",
+     "glaerusafn/heimsatlasinn-6-eyjaalfa/12-2.webp",
+     "glaerusafn/100-fraegar-uppfinningar/87.webp"
     ]
    },
    {
@@ -7385,7 +7870,8 @@
     "texti": "Ingvar Kamprad, from the farm Elmtaryd, near the village Agunnaryd. That's I, K, E, A.",
     "myndir": [
      "glaerusafn/honnunarsagan/17-2.webp",
-     "glaerusafn/honnunarsagan/17-3.webp"
+     "glaerusafn/honnunarsagan/17-3.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/9-2.webp"
     ]
    },
    {
@@ -7413,46 +7899,55 @@
     "lesid": "Age 25. Gow-dee finishes school. His teacher supposedly says: this is either a genius, or a madman.",
     "aldur": "25",
     "myndir": [
-     "glaerusafn/erlendur-arkitektur/17.webp"
+     "glaerusafn/erlendur-arkitektur/17.webp",
+     "glaerusafn/honnunarsagan/3-2.webp",
+     "glaerusafn/erlendur-arkitektur/19-2.webp"
     ]
    },
    {
     "texti": "Age 31. He takes over a church in Barcelona. The Sagrada Família.",
     "aldur": "31",
     "myndir": [
-     "glaerusafn/erlendur-arkitektur/18.webp"
+     "glaerusafn/erlendur-arkitektur/18.webp",
+     "glaerusafn/evropskar-borgir-iv-spann/3-2.webp"
     ]
    },
    {
     "texti": "Age 60. He has finished his last private house. From now on it's only the church. Someone asks why it takes so long. My client is not in a hurry, he says. He means God.",
     "aldur": "60",
     "myndir": [
-     "glaerusafn/erlendur-arkitektur/19.webp"
+     "glaerusafn/erlendur-arkitektur/19.webp",
+     "glaerusafn/evropskar-borgir-iv-spann/4.webp"
     ]
    },
    {
     "texti": "Age 73. He's hit by a tram. His clothes are so worn that people think he's a beggar. He dies three days later.",
     "aldur": "73",
     "myndir": [
-     "glaerusafn/erlendur-arkitektur/17.webp"
+     "glaerusafn/erlendur-arkitektur/17.webp",
+     "glaerusafn/honnunarsagan/3.webp",
+     "glaerusafn/evropskar-borgir-iv-spann/4-2.webp"
     ]
    },
    {
     "texti": "Then came a civil war. His plans were burned, and his models were smashed. They kept building.",
     "myndir": [
-     "glaerusafn/erlendur-arkitektur/18.webp"
+     "glaerusafn/erlendur-arkitektur/18.webp",
+     "glaerusafn/evropskar-borgir-iv-spann/3.webp"
     ]
    },
    {
     "texti": "June 10th, 2026. Exactly a hundred years after his death, the Pope blesses the last big tower.",
     "myndir": [
-     "glaerusafn/erlendur-arkitektur/18.webp"
+     "glaerusafn/erlendur-arkitektur/18.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/50.webp"
     ]
    },
    {
     "texti": "It's now the tallest church in the world. And they're still not done.",
     "myndir": [
-     "glaerusafn/erlendur-arkitektur/18.webp"
+     "glaerusafn/erlendur-arkitektur/18.webp",
+     "glaerusafn/evropskar-borgir-iv-spann/3.webp"
     ]
    }
   ]
@@ -7563,7 +8058,8 @@
     "texti": "The architect was Jørn Utzon, from Denmark. He never came back to see it finished.",
     "lesid": "The architect was Yurn Oot-zon, from Denmark. He never came back to see it finished.",
     "myndir": [
-     "glaerusafn/erlendur-arkitektur/41.webp"
+     "glaerusafn/erlendur-arkitektur/41.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/7-2.webp"
     ]
    },
    {
@@ -7631,13 +8127,15 @@
    {
     "texti": "That's the balcony in Verona. It was added in the twentieth century, for tourists.",
     "myndir": [
-     "glaerusafn/william-shakespeare/12.webp"
+     "glaerusafn/william-shakespeare/12.webp",
+     "glaerusafn/william-shakespeare/19.webp"
     ]
    },
    {
     "texti": "And the word balcony isn't even in the play. How many clues did you need?",
     "myndir": [
-     "glaerusafn/william-shakespeare/12.webp"
+     "glaerusafn/william-shakespeare/12.webp",
+     "glaerusafn/william-shakespeare/2.webp"
     ]
    }
   ]
@@ -7675,7 +8173,9 @@
    {
     "texti": "Hansel and Gretel. Their own parents leave them in the forest. Then Gretel pushes the witch into the oven.",
     "myndir": [
-     "glaerusafn/aevintyri-grimm-braedra/6.webp"
+     "glaerusafn/aevintyri-grimm-braedra/6.webp",
+     "glaerusafn/tre-a-islandi/10-2.webp",
+     "glaerusafn/sofn-a-islandi/7.webp"
     ]
    },
    {
@@ -7686,7 +8186,8 @@
    {
     "texti": "Little Red Riding Hood. A hunter cuts her out of the wolf, alive. Then they fill him with rocks.",
     "myndir": [
-     "glaerusafn/aevintyri-grimm-braedra/9.webp"
+     "glaerusafn/aevintyri-grimm-braedra/9.webp",
+     "glaerusafn/spendyr-ii-randyr/23-2.webp"
     ]
    },
    {
@@ -7697,7 +8198,9 @@
    {
     "texti": "Sleeping Beauty. Lots of princes tried to get to her before the right one did. They got stuck in the thorns, and died.",
     "myndir": [
-     "glaerusafn/aevintyri-grimm-braedra/11.webp"
+     "glaerusafn/aevintyri-grimm-braedra/11.webp",
+     "glaerusafn/jurtir-og-blom-i-i-islenskri-floru/10.webp",
+     "glaerusafn/jurtir-og-blom-i-i-islenskri-floru/10-2.webp"
     ]
    },
    {
@@ -7708,7 +8211,8 @@
    {
     "texti": "The Golden Goose. Everyone who touches it gets stuck. That's it. That's the story.",
     "myndir": [
-     "glaerusafn/aevintyri-grimm-braedra/13.webp"
+     "glaerusafn/aevintyri-grimm-braedra/13.webp",
+     "glaerusafn/fuglar-ii-islenskir-varpfuglar/4.webp"
     ]
    },
    {
@@ -7814,7 +8318,9 @@
    {
     "texti": "True story. Afterwards Dickens put up a note. Hans Andersen slept in this room for five weeks, which seemed to the family ages.",
     "myndir": [
-     "glaerusafn/fraegir-rithofundar/29.webp"
+     "glaerusafn/fraegir-rithofundar/29.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/36.webp",
+     "glaerusafn/fraegir-rithofundar/25.webp"
     ]
    },
    {
@@ -7841,7 +8347,8 @@
    {
     "texti": "Did you know that the man who made the first film got on a train, and was never seen again? Top five.",
     "myndir": [
-     "glaerusafn/kvikmyndasagan-til-1940/4.webp"
+     "glaerusafn/kvikmyndasagan-til-1940/4.webp",
+     "glaerusafn/visindasaga-2-uppfinningamenn/28.webp"
     ]
    },
    {
@@ -7856,27 +8363,34 @@
     "lesid": "A Trip to the Moon, 1902. It was made by a magician. George Mell-yes.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/kvikmyndasagan-til-1940/4.webp"
+     "glaerusafn/kvikmyndasagan-til-1940/4.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/34.webp"
     ]
    },
    {
     "texti": "Harold Lloyd, hanging from a clock. He was missing two fingers on his right hand.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/kvikmyndasagan-til-1940/7.webp"
+     "glaerusafn/kvikmyndasagan-til-1940/7.webp",
+     "glaerusafn/borgir-n-ameriku/3.webp"
     ]
    },
    {
     "texti": "Buster Keaton. He crashed a real train into a real river, for one single shot. No second take.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/kvikmyndasagan-til-1940/7-2.webp"
+     "glaerusafn/kvikmyndasagan-til-1940/7-2.webp",
+     "glaerusafn/100-fraegar-uppfinningar/34.webp"
     ]
    },
    {
     "texti": "Louis Le Prince. In 1888 he filmed his family in a garden. It's two seconds long. Two years later he got on a train to Paris, and vanished.",
     "nr": 1,
-    "myndir": []
+    "myndir": [
+     "glaerusafn/borgir-evropa/15.webp",
+     "glaerusafn/borgir-evropa/15-2.webp",
+     "glaerusafn/visindasaga-2-uppfinningamenn/28.webp"
+    ]
    },
    {
     "texti": "Nobody ever found out what happened.",
@@ -7942,7 +8456,8 @@
    {
     "texti": "They found the coffin in a cornfield. This time they buried it under concrete.",
     "myndir": [
-     "glaerusafn/kvikmyndasagan-til-1940/8.webp"
+     "glaerusafn/kvikmyndasagan-til-1940/8.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/36.webp"
     ]
    },
    {
@@ -8244,13 +8759,18 @@
     "texti": "Trajan. Under him, the empire was bigger than ever.",
     "lesid": "Tray-jan. Under him, the empire was bigger than ever.",
     "myndir": [
-     "glaerusafn/keisarar-romar/15.webp"
+     "glaerusafn/keisarar-romar/15.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/43.webp"
     ]
    },
    {
     "texti": "S tier. The Senate used to wish new emperors: may you be better than {Trajan|Tray-jan}.",
     "tier": "S",
-    "tierMynd": "glaerusafn/keisarar-romar/15.webp"
+    "tierMynd": "glaerusafn/keisarar-romar/15.webp",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/25.webp",
+     "glaerusafn/rom-borgin-a-haedunum-sjo/3.webp"
+    ]
    },
    {
     "texti": "Hadrian. He built a wall across Britain. A hundred and seventeen kilometers of it.",
@@ -8262,23 +8782,31 @@
    {
     "texti": "A tier. Respectfully told the north: no.",
     "tier": "A",
-    "tierMynd": "glaerusafn/keisarar-romar/16.webp"
+    "tierMynd": "glaerusafn/keisarar-romar/16.webp",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/12.webp"
+    ]
    },
    {
     "texti": "Claudius. The story goes that guards found him hiding behind a curtain, and made him emperor on the spot.",
     "myndir": [
-     "glaerusafn/keisarar-romar/9.webp"
+     "glaerusafn/keisarar-romar/9.webp",
+     "glaerusafn/surt-sykurlaust/25.webp"
     ]
    },
    {
     "texti": "B. He did a good job. Then someone poisoned him.",
     "tier": "B",
-    "tierMynd": "glaerusafn/keisarar-romar/9.webp"
+    "tierMynd": "glaerusafn/keisarar-romar/9.webp",
+    "myndir": [
+     "glaerusafn/forn-menningarsamfelog/17.webp"
+    ]
    },
    {
     "texti": "Caligula. People say that he wanted to give his horse one of the top jobs in Rome.",
     "myndir": [
-     "glaerusafn/keisarar-romar/8.webp"
+     "glaerusafn/keisarar-romar/8.webp",
+     "glaerusafn/spendyr-iii-hofdyr/31.webp"
     ]
    },
    {
@@ -8289,7 +8817,8 @@
    {
     "texti": "Nero. He had his own mother killed, and thought that he was a great singer.",
     "myndir": [
-     "glaerusafn/keisarar-romar/10.webp"
+     "glaerusafn/keisarar-romar/10.webp",
+     "glaerusafn/surt-sykurlaust/25.webp"
     ]
    },
    {
@@ -8328,32 +8857,39 @@
     "texti": "June 28th, 1914. Archduke Franz Ferdinand is visiting Sarajevo. Six guys are waiting to kill him.",
     "myndir": [
      "glaerusafn/borgir-evropa/63.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/38.webp"
+     "glaerusafn/heimsatlasinn-5-evropa/38.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/59-2.webp"
     ]
    },
    {
     "texti": "One of them throws a bomb. It bounces off the car, and blows up under the next one.",
     "myndir": [
-     "glaerusafn/borgir-evropa/63-2.webp"
+     "glaerusafn/borgir-evropa/63-2.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/59.webp"
     ]
    },
    {
     "texti": "He swallows poison, and jumps into the river. The poison is too old. The river is ankle deep.",
     "myndir": [
-     "glaerusafn/borgir-evropa/63-2.webp"
+     "glaerusafn/borgir-evropa/63-2.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/59-2.webp"
     ]
    },
    {
     "texti": "The archduke is fine. Later he wants to visit the wounded in the hospital. But nobody tells the driver about the new route.",
     "myndir": [
-     "glaerusafn/heimsatlasinn-5-evropa/38.webp"
+     "glaerusafn/heimsatlasinn-5-evropa/38.webp",
+     "glaerusafn/borgir-evropa/71-2.webp",
+     "glaerusafn/borgir-evropa/71.webp"
     ]
    },
    {
     "texti": "So the driver turns onto the wrong street. He stops. Right in front of Gavrilo Princip. Nineteen years old. With a gun.",
     "lesid": "So the driver turns onto the wrong street. He stops. Right in front of Gav-reelo Prin-tsip. Nineteen years old. With a gun.",
     "myndir": [
-     "glaerusafn/borgir-evropa/63-2.webp"
+     "glaerusafn/borgir-evropa/63-2.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/55-2.webp",
+     "glaerusafn/borgir-evropa/63.webp"
     ]
    },
    {
@@ -8490,14 +9026,17 @@
     "texti": "On one Soviet submarine, two of three officers wanted to fire a nuclear torpedo. The third one, Vasily Arkhipov, said no.",
     "lesid": "On one Soviet submarine, two of three officers wanted to fire a nuclear torpedo. The third one, Va-seely Ar-kee-pov, said no.",
     "myndir": [
-     "glaerusafn/heimsatlasinn-5-evropa/65.webp"
+     "glaerusafn/heimsatlasinn-5-evropa/65.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/15.webp",
+     "glaerusafn/100-fraegar-uppfinningar/87.webp"
     ]
    },
    {
     "texti": "The next year they set up a direct line between Washington and Moscow. It wasn't a red phone. It was basically texting.",
     "myndir": [
      "glaerusafn/forsetar-bandarikjanna/21.webp",
-     "glaerusafn/leidtogar-sovetrikjanna/6.webp"
+     "glaerusafn/leidtogar-sovetrikjanna/6.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/14.webp"
     ]
    }
   ]
@@ -8525,35 +9064,45 @@
     "texti": "The Football War, 1969. El Salvador and Honduras were already angry at each other. Then they met in the World Cup qualifiers. Riots, and then four days of real war.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/stormot-i-knattspyrnu/12.webp"
+     "glaerusafn/stormot-i-knattspyrnu/12.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/9.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/8.webp"
     ]
    },
    {
     "texti": "The Pastry War, 1838. A French baker in Mexico wanted money for his wrecked shop. France sent the navy.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/lond-eftir-staerd/15.webp"
+     "glaerusafn/lond-eftir-staerd/15.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/22.webp",
+     "glaerusafn/borgir-n-ameriku/2-2.webp"
     ]
    },
    {
     "texti": "The War of Jenkins' Ear, 1739. Britain against Spain. Eight years earlier, a captain said that the Spanish had cut his ear off.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/fraeg-skip/10.webp"
+     "glaerusafn/fraeg-skip/10.webp",
+     "glaerusafn/riki-i-evropu-herud/3.webp",
+     "glaerusafn/fraeg-skip/9.webp"
     ]
    },
    {
     "texti": "Britain against Zanzibar, 1896. It lasted about forty minutes. The shortest war in history.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/surt-sykurlaust/12.webp"
+     "glaerusafn/surt-sykurlaust/12.webp",
+     "glaerusafn/lond-eftir-staerd/32.webp",
+     "glaerusafn/heims-atlasinn-2-afrika/25.webp"
     ]
    },
    {
     "texti": "The Emu War, 1932. Australia sent soldiers with machine guns after twenty thousand emus. The emus split up, and ran. The soldiers gave up.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/fuglar-i-heimsfuglar/3-3.webp"
+     "glaerusafn/fuglar-i-heimsfuglar/3-3.webp",
+     "glaerusafn/spendyr-v-ymis-spendyr/8.webp",
+     "glaerusafn/heimsatlasinn-6-eyjaalfa/3.webp"
     ]
    },
    {
@@ -8586,19 +9135,22 @@
    {
     "texti": "490 BC. The Persians attack Greece. Athens beats them, at a place called Marathon.",
     "myndir": [
-     "glaerusafn/strid-atok/2.webp"
+     "glaerusafn/strid-atok/2.webp",
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/9.webp"
     ]
    },
    {
     "texti": "The legend: a man runs all the way to Athens, says \"we won\", and drops dead.",
     "myndir": [
-     "glaerusafn/forn-menningarsamfelog/10.webp"
+     "glaerusafn/forn-menningarsamfelog/10.webp",
+     "glaerusafn/fornar-menningarborgir/14.webp"
     ]
    },
    {
     "texti": "But the oldest source doesn't mention that. It says that he ran to Sparta, before the battle, to ask for help. 240 kilometers.",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/10.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/10.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/34.webp"
     ]
    },
    {
@@ -8610,7 +9162,9 @@
    {
     "texti": "In 1896 the first modern Olympics had a marathon. About 40 kilometers. A Greek water carrier won.",
     "myndir": [
-     "glaerusafn/svipmyndir-af-sumar-olympium/5.webp"
+     "glaerusafn/svipmyndir-af-sumar-olympium/5.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/52.webp",
+     "glaerusafn/borgir-evropa/23.webp"
     ]
    },
    {
@@ -8618,7 +9172,8 @@
     "lesid": "Then London, 1908. They started at Windsor Castle, and finished right in front of the royal box. Forty-two point one nine five kilometers. And it stuck.",
     "myndir": [
      "glaerusafn/svipmyndir-af-sumar-olympium/12.webp",
-     "glaerusafn/mannvirki-ii/9.webp"
+     "glaerusafn/mannvirki-ii/9.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/16.webp"
     ]
    },
    {
@@ -8759,49 +9314,56 @@
     "texti": "Age 18. Cleopatra becomes queen of Egypt. Together with her little brother.",
     "aldur": "18",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp",
+     "glaerusafn/borgir-afriku/6.webp"
     ]
    },
    {
     "texti": "Age 21. The brother kicks her out. So she gets herself smuggled into the palace, to meet Julius Caesar. In a sack. Not a carpet.",
     "aldur": "21",
     "myndir": [
-     "glaerusafn/keisarar-romar/5.webp"
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/fornar-menningarborgir/19-2.webp"
     ]
    },
    {
     "texti": "Age 22. She and Caesar have a son. The brother has drowned in the Nile.",
     "aldur": "22",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp",
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/4.webp"
     ]
    },
    {
     "texti": "Age 28. New guy. Mark Antony. They have three kids.",
     "aldur": "28",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp",
+     "glaerusafn/borgir-afriku/6-2.webp"
     ]
    },
    {
     "texti": "Age 38. They lose a huge sea battle against Rome.",
     "aldur": "38",
     "myndir": [
-     "glaerusafn/keisarar-romar/6.webp"
+     "glaerusafn/keisarar-romar/6.webp",
+     "glaerusafn/rom-borgin-a-haedunum-sjo/3.webp"
     ]
    },
    {
     "texti": "Age 39. She dies. The story says that it was a snake. But nobody knows.",
     "aldur": "39",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp",
+     "glaerusafn/ymis-dyr/8-2.webp"
     ]
    },
    {
     "texti": "And she wasn't really Egyptian. Her family was Greek, for almost three hundred years. She's the only one of them known to have learned the language.",
     "myndir": [
      "glaerusafn/kongar-keisarar-faroar-til-1000-i/12.webp",
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp",
+     "glaerusafn/100-fraegar-uppfinningar/3.webp"
     ]
    },
    {
@@ -8827,7 +9389,8 @@
    {
     "texti": "Did you know that Marie Antoinette never said \"let them eat cake\"? Top five history lies.",
     "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp"
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp",
+     "glaerusafn/evropskar-borgir-i-frakkland/17.webp"
     ]
    },
    {
@@ -8835,35 +9398,45 @@
     "lesid": "Vikings had horns on their helmets. There's no evidence for that. The look comes from the eighteen hundreds, and Vahgner's operas made it famous.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/strid-atok/9.webp"
+     "glaerusafn/strid-atok/9.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-ii/5.webp",
+     "glaerusafn/tonskald-i-sigildri-tonlist/25.webp"
     ]
    },
    {
     "texti": "An apple hit Newton on the head. He did tell people that he saw one fall. But the head part is made up.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/surt-sykurlaust/51.webp"
+     "glaerusafn/surt-sykurlaust/51.webp",
+     "glaerusafn/avextir/17-5.webp",
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/14.webp"
     ]
    },
    {
     "texti": "Let them eat cake. That line was written down when Marie Antoinette was nine years old, and had never even been to France.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp"
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/9.webp",
+     "glaerusafn/borgir-evropa/71-2.webp"
     ]
    },
    {
     "texti": "Nero played the fiddle while Rome burned. The fiddle hadn't been invented. And he may not even have been in the city.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/keisarar-romar/10.webp"
+     "glaerusafn/keisarar-romar/10.webp",
+     "glaerusafn/hljodfaeri-sinfo/2.webp",
+     "glaerusafn/fornar-menningarborgir/24.webp"
     ]
    },
    {
     "texti": "You can see the Great Wall of China from the Moon. You can't. China's first astronaut couldn't even see it from orbit.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/surt-sykurlaust/42.webp"
+     "glaerusafn/surt-sykurlaust/42.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/34.webp",
+     "glaerusafn/stjornufraedi-1-stjornur-reikistjornur-og-fleira/7.webp"
     ]
    },
    {
@@ -8931,7 +9504,8 @@
    {
     "texti": "1666. The bakery was on a street called Pudding Lane. And the cheese guy was Samuel Pepys. It was Parmesan. He wrote it all down in his diary.",
     "myndir": [
-     "glaerusafn/merkileg-artol-i-mannkynssogunni-ii/9.webp"
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-ii/9.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/8.webp"
     ]
    },
    {
@@ -8963,7 +9537,8 @@
    {
     "texti": "He became king at thirteen. By 221 BC he had beaten every other kingdom, and invented a new title. Emperor.",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14.webp",
+     "glaerusafn/surt-sykurlaust/42.webp"
     ]
    },
    {
@@ -8976,25 +9551,32 @@
    {
     "texti": "But he wanted to live forever. So he sent out ships, with hundreds of young people, to find a magic potion. They never came back.",
     "myndir": [
-     "glaerusafn/landkonnudir/5.webp"
+     "glaerusafn/landkonnudir/5.webp",
+     "glaerusafn/heims-atlasinn-1-asia/56.webp",
+     "glaerusafn/fraeg-skip/4.webp"
     ]
    },
    {
     "texti": "He also took special medicine. One theory is that it had mercury in it. That's poison.",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14.webp",
+     "glaerusafn/100-fraegar-uppfinningar/66.webp"
     ]
    },
    {
     "texti": "He died on a trip. His people kept it secret, and put carts of rotten fish around him. So that nobody would notice the smell.",
     "myndir": [
-     "glaerusafn/borgir-asiu/12.webp"
+     "glaerusafn/borgir-asiu/12.webp",
+     "glaerusafn/fraegir-hershofdingjar/8.webp",
+     "glaerusafn/surt-sykurlaust/42.webp"
     ]
    },
    {
     "texti": "He was buried with an army of over eight thousand clay soldiers. Farmers found it in 1974.",
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14-2.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14-2.webp",
+     "glaerusafn/mannvirki-i/28.webp",
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/14.webp"
     ]
    },
    {
@@ -9089,13 +9671,15 @@
    {
     "texti": "Did you know that the real Robinson Crusoe asked to be left on the island?",
     "myndir": [
-     "glaerusafn/fraeg-skip/4.webp"
+     "glaerusafn/fraeg-skip/4.webp",
+     "glaerusafn/fraeg-skip/9.webp"
     ]
    },
    {
     "texti": "1704. Alexander Selkirk is sure that his ship is about to sink. So he tells the captain: I would rather stay here.",
     "myndir": [
-     "glaerusafn/fraeg-skip/4.webp"
+     "glaerusafn/fraeg-skip/4.webp",
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/13.webp"
     ]
    },
    {
@@ -9113,19 +9697,23 @@
    {
     "texti": "At night, rats attacked him. So he made friends with the wild cats.",
     "myndir": [
-     "glaerusafn/spendyr-ii-randyr/13-3.webp"
+     "glaerusafn/spendyr-ii-randyr/13-3.webp",
+     "glaerusafn/spendyr-iv-nagdyr/3.webp"
     ]
    },
    {
     "texti": "He hunted goats on foot. Once he fell off a cliff. He survived, because he landed on the goat.",
     "myndir": [
-     "glaerusafn/spendyr-iii-hofdyr/20-2.webp"
+     "glaerusafn/spendyr-iii-hofdyr/20-2.webp",
+     "glaerusafn/spendyr-iii-hofdyr/20.webp"
     ]
    },
    {
     "texti": "In 1709, a ship finally picked him up. His story became famous, and probably inspired Robinson Crusoe.",
     "myndir": [
-     "glaerusafn/fraeg-skip/8.webp"
+     "glaerusafn/fraeg-skip/8.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/22.webp",
+     "glaerusafn/fraeg-skip/9.webp"
     ]
    },
    {
@@ -9223,13 +9811,15 @@
    {
     "texti": "It's an old story. The Roman writer Cicero made it famous.",
     "myndir": [
-     "glaerusafn/surt-sykurlaust/15.webp"
+     "glaerusafn/surt-sykurlaust/15.webp",
+     "glaerusafn/fornar-menningarborgir/24.webp"
     ]
    },
    {
     "texti": "So when something bad is hanging over you, like a deadline, that's your sword of Damocles.",
     "myndir": [
-     "glaerusafn/surt-sykurlaust/15.webp"
+     "glaerusafn/surt-sykurlaust/15.webp",
+     "glaerusafn/evropskar-borgir-ii-italia/19.webp"
     ]
    }
   ]
@@ -9323,7 +9913,8 @@
     "texti": "William Tell is Switzerland's biggest hero. There's just one problem. He probably never existed.",
     "myndir": [
      "glaerusafn/heimsatlasinn-5-evropa/36.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/36-2.webp"
+     "glaerusafn/heimsatlasinn-5-evropa/36-2.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/27.webp"
     ]
    },
    {
@@ -9357,7 +9948,9 @@
     "texti": "Cutting the Gordian knot. Whoever untied it would rule Asia. Alexander the Great just used his sword.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/strid-atok/4.webp"
+     "glaerusafn/strid-atok/4.webp",
+     "glaerusafn/fraegir-hestar/2.webp",
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/12.webp"
     ]
    },
    {
@@ -9365,28 +9958,36 @@
     "lesid": "A Pyrrhic victory. King Pirrus beat the Romans, and lost so many men that he said: one more win like this, and we're done.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/kongar-keisarar-faroar-til-1000-i/13.webp"
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/13.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/4-2.webp",
+     "glaerusafn/rom-borgin-a-haedunum-sjo/3.webp"
     ]
    },
    {
     "texti": "A Potemkin village. The story goes that fake villages were built, just to impress Catherine the Great. It's mostly exaggerated.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/10.webp"
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/10.webp",
+     "glaerusafn/stjornmalamenn-1500-1900/7.webp",
+     "glaerusafn/borgir-evropa/53-2.webp"
     ]
    },
    {
     "texti": "The egg of Columbus. Can you make an egg stand up? He supposedly smashed the end a little. Easy, once you know how.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/landkonnudir/9.webp"
+     "glaerusafn/landkonnudir/9.webp",
+     "glaerusafn/fraeg-skip/2.webp",
+     "glaerusafn/matarheimshornid/12.webp"
     ]
    },
    {
     "texti": "Eureka. Archimedes got into the bath, saw the water rise, and solved his problem. So he ran out, and forgot his clothes.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/visindasaga-2-uppfinningamenn/2.webp"
+     "glaerusafn/visindasaga-2-uppfinningamenn/2.webp",
+     "glaerusafn/100-fraegar-uppfinningar/4.webp",
+     "glaerusafn/fornar-menningarborgir/28-2.webp"
     ]
    },
    {
@@ -9413,19 +10014,22 @@
    {
     "texti": "Did you know that the most famous murder story in Russia was told by the murderer?",
     "myndir": [
-     "glaerusafn/surt-sykurlaust/61.webp"
+     "glaerusafn/surt-sykurlaust/61.webp",
+     "glaerusafn/borgir-evropa/9-3.webp"
     ]
    },
    {
     "texti": "Rasputin was a farmer's son from Siberia, who said that he could heal people.",
     "myndir": [
-     "glaerusafn/surt-sykurlaust/61.webp"
+     "glaerusafn/surt-sykurlaust/61.webp",
+     "glaerusafn/erlendir-myndlistamenn/28.webp"
     ]
    },
    {
     "texti": "The emperor's son had a disease that kept his blood from clotting. His mother was sure that only Rasputin could help.",
     "myndir": [
-     "glaerusafn/surt-sykurlaust/61.webp"
+     "glaerusafn/surt-sykurlaust/61.webp",
+     "glaerusafn/lista-munasofn/26.webp"
     ]
    },
    {
@@ -9439,7 +10043,8 @@
    {
     "texti": "The story: he ate poisoned cakes, and nothing happened. They shot him, and he got back up. So they shot him again, and threw him in an icy river.",
     "myndir": [
-     "glaerusafn/borgir-evropa/9-2.webp"
+     "glaerusafn/borgir-evropa/9-2.webp",
+     "glaerusafn/borgir-evropa/9.webp"
     ]
    },
    {
@@ -9451,7 +10056,8 @@
    {
     "texti": "The doctor who examined the body found no poison, and no drowning. Just gunshots. One of them in the forehead.",
     "myndir": [
-     "glaerusafn/borgir-evropa/9.webp"
+     "glaerusafn/borgir-evropa/9.webp",
+     "glaerusafn/borgir-evropa/9-3.webp"
     ]
    },
    {
@@ -9478,38 +10084,48 @@
    {
     "texti": "Did you know that there's a famous piece of music with no music in it?",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/23.webp"
+     "glaerusafn/100-fraegar-uppfinningar/23.webp",
+     "glaerusafn/hljodfaeri-heimsins/6.webp"
     ]
    },
    {
     "texti": "1952. A pianist walks on stage, sits down, closes the lid, and does nothing. For four minutes and thirty-three seconds.",
     "myndir": [
-     "glaerusafn/100-fraegar-uppfinningar/23.webp"
+     "glaerusafn/100-fraegar-uppfinningar/23.webp",
+     "glaerusafn/borgir-n-ameriku/3-2.webp"
     ]
    },
    {
     "texti": "People heard the wind. The rain on the roof. And other people getting annoyed. Some of them walked out.",
     "myndir": [
-     "glaerusafn/hljodfaeri-heimsins/6.webp"
+     "glaerusafn/hljodfaeri-heimsins/6.webp",
+     "glaerusafn/hljodfaeri-sinfo/2.webp"
     ]
    },
    {
     "texti": "That was the point. The composer, John Cage, said that there's no such thing as silence.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/borgir-n-ameriku/3.webp"
+    ]
    },
    {
     "texti": "He also wrote a piece called As Slow as Possible. In a church in Germany, they took that seriously.",
     "myndir": [
-     "glaerusafn/heimsatlasinn-5-evropa/34.webp"
+     "glaerusafn/heimsatlasinn-5-evropa/34.webp",
+     "glaerusafn/borgir-evropa/58.webp"
     ]
    },
    {
     "texti": "The organ started in 2001. It's supposed to finish in the year 2640.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/5-2.webp"
+    ]
    },
    {
     "texti": "The next time the sound changes is October 5th, 2027. Put it in your calendar.",
-    "myndir": []
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iii-thyskaland/5-3.webp"
+    ]
    }
   ]
  },
@@ -9571,7 +10187,9 @@
    {
     "texti": "Her real name was Margaretha Zelle. And some historians think that she wasn't a spy at all. France just needed someone to blame.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/26.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/26.webp",
+     "glaerusafn/paris-la-ville-des-lumieres/15.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/26-2.webp"
     ]
    },
    {
@@ -9603,7 +10221,9 @@
    {
     "texti": "1631. The emperor's favorite wife, Mumtaz Mahal, dies. She was giving birth to their fourteenth child.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/5.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/5.webp",
+     "glaerusafn/lond-eftir-staerd/8.webp",
+     "glaerusafn/heims-atlasinn-1-asia/29.webp"
     ]
    },
    {
@@ -9615,19 +10235,22 @@
    {
     "texti": "More than twenty thousand people. Marble, pulled by oxen and elephants. It took over twenty years.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/6.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/6.webp",
+     "glaerusafn/spendyr-v-ymis-spendyr/38-2.webp"
     ]
    },
    {
     "texti": "Then he got sick, and his sons started fighting over the throne. One of them won, and locked his father up in a fort nearby.",
     "myndir": [
-     "glaerusafn/heims-atlasinn-1-asia/29.webp"
+     "glaerusafn/heims-atlasinn-1-asia/29.webp",
+     "glaerusafn/borgir-asiu/7-2.webp"
     ]
    },
    {
     "texti": "He was there for eight years, until he died. He could see the Taj Mahal from there.",
     "myndir": [
-     "glaerusafn/mannvirki-iii-1500-1900/5.webp"
+     "glaerusafn/mannvirki-iii-1500-1900/5.webp",
+     "glaerusafn/lond-eftir-staerd/8.webp"
     ]
    },
    {
@@ -9660,28 +10283,34 @@
     "texti": "Ukulele. It means something like jumping flea, in Hawaiian. Look at the fingers of someone who's good at it.",
     "nr": 5,
     "myndir": [
-     "glaerusafn/hljodfaeri-heimsins/3-2.webp"
+     "glaerusafn/hljodfaeri-heimsins/3-2.webp",
+     "glaerusafn/erlend-landafraedi-iii-eyjar/26.webp"
     ]
    },
    {
     "texti": "Big Ben. That's only the bell. The tower is called Elizabeth Tower. And Ben was probably a very tall politician.",
     "nr": 4,
     "myndir": [
-     "glaerusafn/surt-sykurlaust/9.webp"
+     "glaerusafn/surt-sykurlaust/9.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/20.webp",
+     "glaerusafn/lundunir-i-vinnslu/9.webp"
     ]
    },
    {
     "texti": "Legionnaires' disease. In 1976, war veterans met at a hotel in Philadelphia. The air conditioning made them sick.",
     "nr": 3,
     "myndir": [
-     "glaerusafn/borgir-n-ameriku/11-2.webp"
+     "glaerusafn/borgir-n-ameriku/11-2.webp",
+     "glaerusafn/borgir-n-ameriku/11.webp"
     ]
    },
    {
     "texti": "Uncle Sam. The story goes that Sam Wilson sold meat to the army. The boxes said U.S. The workers said: that's Uncle Sam.",
     "nr": 2,
     "myndir": [
-     "glaerusafn/forsetar-bandarikjanna/2.webp"
+     "glaerusafn/forsetar-bandarikjanna/2.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/14.webp",
+     "glaerusafn/borgir-n-ameriku/3.webp"
     ]
    },
    {
@@ -9689,7 +10318,9 @@
     "lesid": "The dollar. In the fifteen hundreds, silver coins came from Yoakims-tahl. So people called them tah-lers. Say it fast, for a few hundred years. Dollar.",
     "nr": 1,
     "myndir": [
-     "glaerusafn/surt-sykurlaust/14.webp"
+     "glaerusafn/surt-sykurlaust/14.webp",
+     "glaerusafn/gjaldmidlar/16.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/39.webp"
     ]
    },
    {
@@ -9723,18 +10354,24 @@
    {
     "texti": "El Dorado. It wasn't a city at first. It was a man. In Colombia, a new leader was covered in gold dust, at a holy lake.",
     "myndir": [
-     "glaerusafn/landkonnudir/11.webp"
+     "glaerusafn/landkonnudir/11.webp",
+     "glaerusafn/lond-eftir-staerd/27.webp"
     ]
    },
    {
     "texti": "S tier. That part most likely happened. The city of gold didn't.",
     "tier": "S",
-    "tierMynd": "glaerusafn/landkonnudir/11.webp"
+    "tierMynd": "glaerusafn/landkonnudir/11.webp",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-4-s-amerika/3-2.webp",
+     "glaerusafn/heimsatlasinn-4-s-amerika/3.webp"
+    ]
    },
    {
     "texti": "The Lorelei. A woman on a cliff by the Rhine, who sings until the ships crash.",
     "myndir": [
-     "glaerusafn/surt-sykurlaust/50.webp"
+     "glaerusafn/surt-sykurlaust/50.webp",
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/16.webp"
     ]
    },
    {
@@ -9745,13 +10382,19 @@
    {
     "texti": "The Flying Dutchman. A ghost ship that can never go home. A future king of England was on a ship that reported seeing it.",
     "myndir": [
-     "glaerusafn/fraeg-skip/2.webp"
+     "glaerusafn/fraeg-skip/2.webp",
+     "glaerusafn/borgir-afriku/9.webp",
+     "glaerusafn/kongafolk-a-20-old/5.webp"
     ]
    },
    {
     "texti": "B. Most likely a mirage. Still creepy.",
     "tier": "B",
-    "tierMynd": "glaerusafn/fraeg-skip/2.webp"
+    "tierMynd": "glaerusafn/fraeg-skip/2.webp",
+    "myndir": [
+     "glaerusafn/fraeg-skip/4.webp",
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/22.webp"
+    ]
    },
    {
     "texti": "The griffin. Half eagle, half lion, and it guards gold.",
@@ -9773,7 +10416,11 @@
    {
     "texti": "F. Plato made it up, to teach people a lesson.",
     "tier": "F",
-    "tierMynd": "glaerusafn/heimspeki-heimspekingar/9.webp"
+    "tierMynd": "glaerusafn/heimspeki-heimspekingar/9.webp",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/26.webp",
+     "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/3.webp"
+    ]
    },
    {
     "texti": "Sorry, Atlantis.",
@@ -9891,13 +10538,16 @@
     "texti": "This is the Alhambra, in Spain. The name means the red one. They started building it in 1238.",
     "lesid": "This is the Al-hahm-bra, in Spain. The name means the red one. They started building it in 1238.",
     "myndir": [
-     "glaerusafn/evropskar-borgir-iv-spann/15.webp"
+     "glaerusafn/evropskar-borgir-iv-spann/15.webp",
+     "glaerusafn/riki-i-evropu-herud/3.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/30.webp"
     ]
    },
    {
     "texti": "The same Muslim family ruled here for over 250 years. On the walls they wrote one sentence, again and again. There is no victor but God.",
     "myndir": [
-     "glaerusafn/mannvirki-ii/24.webp"
+     "glaerusafn/mannvirki-ii/24.webp",
+     "glaerusafn/evropskar-borgir-iv-spann/15-2.webp"
     ]
    },
    {
@@ -9910,27 +10560,32 @@
     "texti": "January 1492. Granada surrenders to Spain. Nobody attacks the palace. Three months later, this is where Columbus gets his deal.",
     "myndir": [
      "glaerusafn/landkonnudir/9.webp",
-     "glaerusafn/evropskar-borgir-iv-spann/15.webp"
+     "glaerusafn/evropskar-borgir-iv-spann/15.webp",
+     "glaerusafn/riki-i-evropu-herud/3.webp"
     ]
    },
    {
     "texti": "Then Charles the Fifth puts his own palace in the middle of it. It stood there without a roof for almost 300 years.",
     "lesid": "Then Charles the fifth puts his own palace in the middle of it. It stood there without a roof for almost 300 years.",
     "myndir": [
-     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/10.webp"
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/10.webp",
+     "glaerusafn/mannvirki-ii/24.webp"
     ]
    },
    {
     "texti": "1812. Napoleon's army has to leave. So they decide to blow it all up. Eight towers are gone.",
     "myndir": [
-     "glaerusafn/fraegir-hershofdingjar/32.webp"
+     "glaerusafn/fraegir-hershofdingjar/32.webp",
+     "glaerusafn/surt-sykurlaust/2.webp",
+     "glaerusafn/evropskar-borgir-iv-spann/15.webp"
     ]
    },
    {
     "texti": "But one Spanish soldier stops the rest of the fuses. His name was José García.",
     "lesid": "But one Spanish soldier stops the rest of the fuses. His name was Ho-say Gar-see-ah.",
     "myndir": [
-     "glaerusafn/mannvirki-ii/25.webp"
+     "glaerusafn/mannvirki-ii/25.webp",
+     "glaerusafn/mannvirki-ii/24.webp"
     ]
    },
    {

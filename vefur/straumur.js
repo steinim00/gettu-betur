@@ -20,6 +20,10 @@ export function skjatexti(s) {
     b.ord.push({ o: x.o, fra: n / alls }); n += x.v;
   } return ut;
 }
+// Hvenær hver mynd kemur í senunni (0 til 1): jafnt skipt, en fært að næsta textabita svo mynd og texti skipti saman.
+export function myndaskipti(bitar, n) {
+  const ut = [0]; for (let k = 1; k < n; k++) { const jafnt = k / n, naest = bitar.map((b) => b.ord[0].fra).filter((f) => f > ut[k - 1] + 0.08 && Math.abs(f - jafnt) < 0.6 / n).sort((a, b) => Math.abs(a - jafnt) - Math.abs(b - jafnt))[0]; ut.push(naest ?? Math.max(jafnt, ut[k - 1] + 0.08)); } return ut;
+}
 export const merki = (flokkur) => flokkur.split("/").map((f) => "#" + f.toLowerCase().replace(/[^\p{L}\d]+/gu, "")).filter((x, i, l) => x.length > 1 && x !== "#annað" && l.indexOf(x) === i).join(" ");
 
 // Raðar svo sama sniðið komi ekki tvisvar í röð, sé þess kostur. snid(k) skilar sniðinu, sidasta er sniðið sem var síðast á skjánum.

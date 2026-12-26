@@ -31,7 +31,7 @@ ALVARA = re.compile(r"\b(died?|dies|dead|killed|murder|starved|assassinated|exec
 PENINGAR = re.compile(r"\b(guilders|pounds (of gold)?|gold|million pounds|Paid|taxed?|Royal Mint|money|got very rich)\b", re.I); SNUNINGUR = re.compile(r"plot twist|\bWrong\b|flops|Absolutely not|EVERY YEAR|Fake news|I lost the paper|not exactly|that's not an army|You LOST", re.I); VA = re.compile(r"Nobel|genius|unreal|aura|insane|Iceland|No cap|glow-up|iconic|hit\.", re.I)
 def lidur(s, m):  # þögn á undan línunni, svo höggið heyrist
     return 0.3 if s.get("svar") or s.get("tier") else 0.16 if s.get("nr") or s.get("aldur") else 0.0
-def setja_hljod(a, m, t, sr):
+def setja_hljod(a, m, t, sr, skipti):  # skipti: úr skipti.mjs, hvenær myndirnar koma
     assert sr == SR; ut = np.concatenate([a, np.zeros(int(SR * 0.4), np.float32)]); rolegt = m.get("taktur") is False
     def baeta(n, hve, styrkur=1.0):
         i = int((hve - TOPPUR.get(n, 0)) * SR); y = H[n]
@@ -43,7 +43,7 @@ def setja_hljod(a, m, t, sr):
         if s.get("bid"):
             for k in range(int(s["bid"])): baeta("tikk" if k < s["bid"] - 1 else "tikkloka", t[i] + k)
             baeta("ris", t[i + 1]); continue
-        if rolegt: i and s.get("myndir") and baeta("mjukt", t[i], 0.8); continue
+        if rolegt: i and skipti[i]["ny"] and baeta("mjukt", t[i], 0.8); continue
         if s.get("tier"): baeta("djupt" if s["tier"] == "F" or alvara else "bomm", t[i] + 0.04); baeta("ding", t[i] + 0.1, 0.8) if s["tier"] == "S" and not alvara else None
         elif s.get("svar"): baeta("bomm", t[i] + 0.02); baeta("ding", t[i] + 0.12)
         elif s.get("nr") and m["format"] == "listi": baeta("upp", t[i]); baeta("bomm", t[i] + 0.03, 0.75)
@@ -51,10 +51,9 @@ def setja_hljod(a, m, t, sr):
         elif s.get("fra"): baeta("popp", t[i], 0.8)
         elif i == 0: baeta("bomm", 0, 0.6); baeta("upp", 0.19, 0.8)
         elif alvara: baeta("djupt", t[i]); baeta("mjukt", t[i])
-        elif s.get("myndir"): baeta(klipp[nr % 4], t[i], 0.85); nr += 1
+        elif skipti[i]["ny"]: baeta(klipp[nr % 4], t[i], 0.85); nr += 1
         # Fleiri en ein mynd í sömu línu: smellur þegar skipt er
-        n = len(s.get("myndir") or [])
-        for k in range(1, n): baeta("mjukt" if alvara else klipp[(nr := nr + 1) % 4], t[i] + lengd * k / n, 0.75)
+        for p in skipti[i]["hve"]: baeta("mjukt" if alvara else klipp[(nr := nr + 1) % 4], t[i] + lengd * p, 0.75)
         if alvara: continue
         hvar = lambda r: t[i] + lengd * min(0.92, (r.end() + 1) / max(1, len(x)))
         if r := PENINGAR.search(x): baeta("kassi", hvar(r), 0.8)
