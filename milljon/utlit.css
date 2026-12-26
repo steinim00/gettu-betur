@@ -129,3 +129,4 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
 .kjorbord .takki{width:100%}.kjorbord .takki[hidden]{display:block;visibility:hidden}
 .svar em{margin-left:auto;padding-left:8px;font:800 22px/1 var(--f);color:#ffd76a}.svar:is([aria-pressed=true],.laest,.rett,.rangt) em{color:inherit}
 @media(max-height:620px){.sula{grid-template-rows:34px 130px 46px}}
+.verdlaun{display:grid;gap:10px;text-align:left}.verdlaun label{font:800 26px/1.1 var(--f);text-align:center}.verdlaun div{display:flex;gap:10px}.verdlaun input{flex:1;min-width:0;min-height:58px;padding:0 16px;border:0;border-radius:18px;background:#fff;color:#07062a;font:700 21px var(--t)}.verdlaun .takki{flex:none;padding:8px 20px}#oskbod{min-height:26px;margin:0;text-align:center;font-size:20px;color:#ff9aa5}.verdlaun.villa div{animation:hrist .35s}.lok .nefnd{padding:16px;border-radius:18px;background:rgb(7 6 42/.7);font-size:22px;overflow-wrap:anywhere}

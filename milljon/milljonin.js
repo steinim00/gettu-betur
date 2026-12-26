@@ -20,6 +20,17 @@ function velja() {
   m = null; flokkur = ""; ljos("");
   syna(`<h1>Milljónin</h1><div class="flokkar">${FLOKKAR.map((f) => { const v = minni.get("milljon:" + f); return `<button class="flokkur${f === "Allt" ? " allt" : ""}" data-flokkur="${f}"><span>${f}</span><small>${v ? `Met: ${kr(v)}` : ""}</small></button>`; }).join("")}</div>`); scrollTo(0, 0);
 }
+// Sigurvegarinn velur verðlaun, þó ekki peninga. „Nefndin“ er grín: óskin er hvorki send né geymd
+const PENINGAR = /pening|mill?jon|mill?jar[ðd]|\bmill?(a|u|ur|jar[ðd].*)?\b|\bmilla?r?\b|\bkron(a|u|ur|um)\b|\bkr\b|\bkall(inn|ar|a)?\b|cash|money|monn?[iy]|\bevr(a|u|ur|um)\b|\beuro|dollar|\bpund\b|se[ðd]l|\baur|\bfe\b|storfe|fjarmagn|\blaun\b|bitcoin|rafmynt|million|þusund|\d{3}/;
+function verdlaun() {
+  const p = svid.querySelector(".lok p"), e = document.createElement("form"); e.className = "verdlaun"; e.noValidate = true;
+  e.innerHTML = `<label for="osk">Vel gert! Hvað viltu í verðlaun?</label><div><input id="osk" maxlength="80" autocomplete="off" enterkeyhint="send" aria-describedby="oskbod"><button class="takki">Senda</button></div><p id="oskbod" role="alert"></p>`; p.after(e);
+  e.addEventListener("submit", (a) => {
+    a.preventDefault(); const i = e.querySelector("input"), b = e.querySelector("#oskbod"), t = i.value.trim(); if (!t) return i.focus();
+    if (PENINGAR.test(t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/(\d)[. ](?=\d)/g, "$1"))) { b.textContent = "Villa! Peningar eru ekki í boði. Reyndu aftur."; e.classList.remove("villa"); void e.offsetWidth; e.classList.add("villa"); tonn(120, 0, 0.45, 0.2, "sawtooth", 80); return i.select(); }
+    const s = document.createElement("p"); s.className = "nefnd"; s.setAttribute("role", "status"); s.textContent = `Ósk þín um verðlaun, „${t}“, hefur verið send til nefndar.`; e.replaceWith(s); [523, 659, 784].forEach((x, n) => tonn(x, n * 0.12, 0.5, 0.1));
+  });
+}
 function lok(fyrirsogn, upphaed, texti) {
   const adur = minni.get("milljon:" + m.f), nytt = upphaed > adur; if (nytt) minni.set("milljon:" + m.f, upphaed); ljos("");
   syna(`<div class="lok"><h1>${fyrirsogn}</h1><div class="tala">${kr(upphaed)}</div><p>${texti}${nytt ? " Nýtt met!" : ""}</p><button class="takki" data-aftur>Spila aftur</button><button class="lina" data-velja>Velja annan flokk</button></div>`); segja(`${fyrirsogn} ${kr(upphaed)} ${texti}`); scrollTo(0, 0);
@@ -116,7 +127,7 @@ function stigi() {
   segja(`Þú ert með ${kr(UPPH[m.nr])}`); scrollTo(0, 0); svid.querySelector("[data-naesta]").focus({ preventScroll: true });
 }
 function afram() {
-  if (m.stada === "rett") { if (m.nr < 14) return stigi(); { lok("Milljónin er þín!", 1000000, "Þú svaraðir öllum 15 spurningunum rétt."); ljos("afangi"); HLJOD.sigur(); regn(160); setTimeout(() => regn(120), 2600); return; } }
+  if (m.stada === "rett") { if (m.nr < 14) return stigi(); { lok("Milljónin er þín!", 1000000, "Þú svaraðir öllum 15 spurningunum rétt."); verdlaun(); ljos("afangi"); HLJOD.sigur(); regn(160); setTimeout(() => regn(120), 2600); return; } }
   lok("Leik lokið", tryggt(), `Rétt svar var ${m.rett}.`);
 }
 
