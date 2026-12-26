@@ -20,7 +20,7 @@ const TAKN = {
 };
 const MERKI = `<img src="${window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.merki || "" : new URL("ikon/merki.svg", import.meta.url).href}" alt="" width="40" height="40">`;
 const takn = (n) => `<svg class="takn" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${TAKN[n]}</svg>`;
-const SIDUR = [["heim", "Heim"], ["skrun", "Skrun"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["glosur", "Glósur"], ["ahugavert", "Áhugavert"], ["bio", "Bíólisti"], ["hverer", "Hver er"], ["stjorn", "Stjórnborð"]];
+const SIDUR = [["heim", "Heim"], ["skrun", "Explore"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["glosur", "Glósur"], ["ahugavert", "Áhugavert"], ["bio", "Bíólisti"], ["hverer", "Hver er"], ["stjorn", "Stjórnborð"]];
 const sjaanlegar = () => SIDUR.filter(([i]) => (i !== "skrun" || serSkrun()) && (i !== "stjorn" || (opin() ? !eg : varThjalfari()))); // stjórnborðið er aðeins fyrir þjálfarann
 const gamli = () => (window.DEMO_PAKKI ? "https://steinim00.github.io/gettu-betur/leikur.html" : ROT + "leikur.html");
 const LITIR = ["#0b7a4c", "#2350d8", "#c62b24", "#7a2f9e", "#d22f6c", "#c4500a", "#0a7280"], lit = (i) => LITIR[i % LITIR.length];
