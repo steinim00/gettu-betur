@@ -13,7 +13,7 @@ for s in stokkar:
     g = lesa(f"data/glaerusafn/{s['slug']}.json"); skrar[f"data/glaerusafn/{s['slug']}.json"] = {"titill": g["titill"], "slides": [{k: x[k] for k in ("title", "body", "image") if x.get(k) is not None} for x in g["slides"]]}
     myndir |= {x["image"] for x in g["slides"] if x.get("image")}
 myndir |= {m for v in handrit.values() for q in v["senur"] for m in q.get("myndir", []) + ([q["vidhengi"]] if q.get("vidhengi") else [])}
-skrar |= {"data/glaerusafn/index.json": {"stokkar": [{k: s[k] for k in ("slug", "titill", "flokkur", "fjoldi", "mynd") if k in s} for s in stokkar]}, "data/skrun-handrit.json": handrit, "data/skrun-hljod.json": lesa("data/skrun-hljod.json"), "data/skrun-myndir.json": lesa("data/skrun-myndir.json"), "data/biolisti.json": {}, "hver-er.html": ""}
+skrar |= {"data/glaerusafn/index.json": {"stokkar": [{k: s[k] for k in ("slug", "titill", "flokkur", "fjoldi", "mynd") if k in s} for s in stokkar]}, "data/skrun-handrit.json": handrit, "data/skrun-hljod.json": lesa("data/skrun-hljod.json"), "data/skrun-myndir.json": lesa("data/skrun-myndir.json"), "data/skrun-krossar.json": lesa("data/skrun-krossar.json"), "data/biolisti.json": {}, "hver-er.html": ""}
 brot = {m for m in myndir if m.endswith(".mp4")}; myndir |= {m[:-3] + "webp" for m in brot}; os.makedirs(UT + "myndbrot", exist_ok=True); [shutil.copy(ROT + m, UT + m) for m in brot]
 for m in sorted(myndir - brot):
     os.makedirs(os.path.dirname(UT + m), exist_ok=True); i = Image.open(ROT + m).convert("RGB"); i.thumbnail((900, 900)); i.save(UT + m, "WEBP", quality=76)
