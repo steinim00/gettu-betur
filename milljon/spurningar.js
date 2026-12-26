@@ -1,25 +1,6 @@
-// Spurningarnar í Milljóninni: spurning|rétt svar|rangt|rangt|rangt. Þrjú þyngdarstig í hverjum flokki, skilin að með auðri línu.
+// Spurningarnar í Milljóninni: spurning|rétt svar|rangt|rangt|rangt. Þrjú þyngdarstig í hverjum flokki (1-5, 6-10 og 11-15), skilin að með auðri línu.
 window.MILLJON = {
-"Saga": `Hvaða ár var lýðveldi stofnað á Íslandi?|1944|1918|1930|1949
-Hver var fyrsti forseti Íslands?|Sveinn Björnsson|Ásgeir Ásgeirsson|Kristján Eldjárn|Ólafur Thors
-Hvaða skurðgröf faraós fann Howard Carter árið 1922?|Gröf Tútankamons|Gröf Ramsesar II|Gröf Kleópötru|Gröf Keops
-Hvar var Alþingi stofnað árið 930?|Á Þingvöllum|Í Skálholti|Á Hólum|Í Reykholti
-Hver var fyrsti forseti Bandaríkjanna?|George Washington|Thomas Jefferson|Abraham Lincoln|John Adams
-Í hvaða borg var múrinn sem féll árið 1989?|Berlín|Varsjá|Prag|Búdapest
-Hver er konungur guðanna í grískri goðafræði?|Seifur|Póseidon|Appollon|Ares
-Hvað heitir hamar Þórs?|Mjölnir|Gungnir|Gleipnir|Draupnir
-Hvaða keisari Frakka tapaði við Waterloo?|Napóleon|Loðvík XIV|Karlamagnús|Hinrik IV
-Hvaða ár hófst fyrri heimsstyrjöldin?|1914|1912|1916|1918
-Hver var fyrst kvenna forseti Íslands?|Vigdís Finnbogadóttir|Halla Tómasdóttir|Jóhanna Sigurðardóttir|Auður Auðuns
-Hvaða dag er þjóðhátíðardagur Íslendinga?|17. júní|1. desember|1. maí|19. júní
-Hver er talinn fyrsti landnámsmaður Íslands?|Ingólfur Arnarson|Skalla-Grímur|Eiríkur rauði|Leifur heppni
-Hvaða þjóð reisti píramídana í Gísa?|Egyptar|Rómverjar|Persar|Grikkir
-Hver leiddi Þýskaland í seinni heimsstyrjöldinni?|Adolf Hitler|Otto von Bismarck|Vilhjálmur II|Konrad Adenauer
-Hver sigldi til Ameríku árið 1492?|Kristófer Kólumbus|Vasco da Gama|James Cook|Francis Drake
-Hvað heitir rit um Noregskonunga sem er eignað Snorra Sturlusyni?|Heimskringla|Landnámabók|Íslendingabók|Grágás
-Hver er faðir Þórs í norrænni goðafræði?|Óðinn|Njörður|Loki|Baldur
-
-Hver var fyrsti ráðherra Íslands með heimastjórn 1904?|Hannes Hafstein|Jón Magnússon|Björn Jónsson|Skúli Thoroddsen
+"Saga": `Hver var fyrsti ráðherra Íslands með heimastjórn 1904?|Hannes Hafstein|Jón Magnússon|Björn Jónsson|Skúli Thoroddsen
 Hvaða biskup var hálshöggvinn í Skálholti 1550?|Jón Arason|Ögmundur Pálsson|Gissur Einarsson|Guðbrandur Þorláksson
 Hver þýddi Nýja testamentið á íslensku og gaf út 1540?|Oddur Gottskálksson|Hallgrímur Pétursson|Arngrímur lærði|Brynjólfur Sveinsson
 Við hvern er kennt lagasafn frá Babýlon, eitt það elsta í heimi?|Hammúrabí|Nebúkadnesar|Sargon|Gilgames
@@ -55,27 +36,22 @@ Hvaða keisari skipti Rómaveldi milli fjögurra stjórnenda?|Díókletíanus|Ko
 Hver var forseti Frakklands næstur á undan François Mitterrand?|Valéry Giscard d'Estaing|Georges Pompidou|Charles de Gaulle|Jacques Chirac
 Hver stýrði Sovétríkjunum næstur á eftir Níkíta Khrústsjov?|Leoníd Brezhnev|Júrí Andropov|Georgí Malenkov|Konstantín Tsjernenko
 Hver kallaði sig verndara Íslands sumarið 1809?|Jörgen Jörgensen|Trampe greifi|Samuel Phelps|Thomas Gilpin
-Hvaða ættarveldi réð Rússlandi frá 1613 til 1917?|Rómanov|Rúrik|Habsborg|Hohenzollern`,
-"Landafræði": `Hver er höfuðborg Ástralíu?|Canberra|Sydney|Melbourne|Perth
-Hvert er hæsta fjall heims?|Everest|K2|Kilimanjaro|Mont Blanc
-Hvert er stærsta land heims að flatarmáli?|Rússland|Kanada|Kína|Bandaríkin
-Í hvaða borg er Eiffelturninn?|París|Lyon|Brussel|Marseille
-Hvert er stærsta úthaf jarðar?|Kyrrahaf|Atlantshaf|Indlandshaf|Norður-Íshaf
-Hver er höfuðborg Noregs?|Osló|Bergen|Stafangur|Þrándheimur
-Í hvaða heimsálfu er Egyptaland að mestu?|Afríku|Asíu|Evrópu|Eyjaálfu
-Hvaða jökull er stærstur á Íslandi?|Vatnajökull|Langjökull|Hofsjökull|Mýrdalsjökull
-Hvað heitir hæsti tindur Íslands?|Hvannadalshnjúkur|Herðubreið|Snæfell|Hekla
-Hver er höfuðborg Spánar?|Madríd|Barcelona|Sevilla|Valencia
-Hver er höfuðborg Danmerkur?|Kaupmannahöfn|Árósar|Óðinsvé|Álaborg
-Í hvaða landi er Taj Mahal?|Indlandi|Pakistan|Íran|Tyrklandi
-Í hvaða landi er Machu Picchu?|Perú|Mexíkó|Síle|Bólivíu
-Hvert er minnsta sjálfstæða ríki heims?|Vatíkanið|Mónakó|San Marínó|Malta
-Í hvaða landi er borgin Rio de Janeiro?|Brasilíu|Argentínu|Portúgal|Kólumbíu
-Hvaða eyðimörk er stærst í Norður-Afríku?|Sahara|Kalahari|Namib|Góbí
-Hver er höfuðborg Finnlands?|Helsinki|Turku|Tampere|Tallinn
-Í hvaða landi er borgin Kraká?|Póllandi|Tékklandi|Slóvakíu|Ungverjalandi
+Hvaða ættarveldi réð Rússlandi frá 1613 til 1917?|Rómanov|Rúrik|Habsborg|Hohenzollern
 
-Hver er lengsta á Íslands?|Þjórsá|Jökulsá á Fjöllum|Ölfusá|Hvítá
+Hvaða ár var orrustan við Lepanto?|1571|1529|1588|1492
+Hver var síðasti keisari Austrómverska ríkisins?|Konstantínus XI|Jústiníanus II|Basileios II|Alexíos I
+Hvaða friðarsamningur batt enda á Norðurlandaófriðinn mikla 1721?|Friðurinn í Nystad|Hróarskeldufriðurinn|Kílarfriðurinn|Friðurinn í Tilsit
+Hver var fyrsti landshöfðingi á Íslandi?|Hilmar Finsen|Magnús Stephensen|Bergur Thorberg|Trampe greifi
+Hvaða faraó kom á dýrkun sólguðsins Atons?|Akhenaten|Ramses II|Tútmósis III|Khúfú
+Hver stofnaði Maurya-veldið á Indlandi?|Chandragupta|Ashoka|Akbar|Babur
+Hver stofnaði Mógúlveldið árið 1526?|Babur|Akbar|Shah Jahan|Aurangzeb
+Hver varð fyrsti lútherski biskupinn í Skálholti?|Gissur Einarsson|Oddur Gottskálksson|Ólafur Hjaltason|Marteinn Einarsson
+Hvaða keisari réð Rómaveldi þegar það var stærst, árið 117?|Trajanus|Hadríanus|Ágústus|Markús Árelíus
+Hver var forseti Suður-Afríku næstur á undan Nelson Mandela?|F.W. de Klerk|P.W. Botha|Thabo Mbeki|Jan Smuts
+Hver vann á Gretti Ásmundarsyni í Drangey?|Þorbjörn öngull|Þorsteinn drómundur|Flosi Þórðarson|Bolli Þorleiksson
+Hvar gróf Arthur Evans upp höll sem er kennd við Mínos?|Í Knossos|Í Mýkenu|Í Tróju|Í Delfí
+Hvaða ár fengu konur, 40 ára og eldri, kosningarétt til Alþingis?|1915|1908|1920|1911`,
+"Landafræði": `Hver er lengsta á Íslands?|Þjórsá|Jökulsá á Fjöllum|Ölfusá|Hvítá
 Hver er höfuðborg Kanada?|Ottawa|Toronto|Montreal|Vancouver
 Yfir hvaða á liggur Karlsbrúin í Prag?|Moldá|Dóná|Saxelfi|Oder
 Í hvaða borg er brúin Ponte Vecchio?|Flórens|Feneyjum|Róm|Písa
@@ -111,27 +87,22 @@ Hvaða á myndar Viktoríufossa?|Sambesífljót|Kongófljót|Níl|Limpopo
 Hver er höfuðborg Súrínam?|Paramaribo|Georgetown|Cayenne|Port of Spain
 Hver er höfuðborg Fídjí?|Suva|Apia|Port Vila|Honiara
 Í hvaða jökli á Þjórsá upptök sín?|Hofsjökli|Langjökli|Vatnajökli|Mýrdalsjökli
-Hver er hæsti tindur Kákasusfjalla?|Elbrus|Kazbek|Ararat|Shkhara`,
-"Menning": `Hver málaði Mónu Lísu?|Leonardo da Vinci|Michelangelo|Rafael|Botticelli
-Hver skrifaði Rómeó og Júlíu?|William Shakespeare|Charles Dickens|John Milton|Oscar Wilde
-Hvaða Íslendingur fékk Nóbelsverðlaun í bókmenntum 1955?|Halldór Laxness|Gunnar Gunnarsson|Þórbergur Þórðarson|Davíð Stefánsson
-Hver skapaði Línu Langsokk?|Astrid Lindgren|Tove Jansson|H.C. Andersen|Selma Lagerlöf
-Frá hvaða borg voru Bítlarnir?|Liverpool|Manchester|Lundúnum|Birmingham
-Hver málaði Stjörnubjarta nótt?|Vincent van Gogh|Claude Monet|Paul Gauguin|Edvard Munch
-Hver skrifaði bækurnar um Harry Potter?|J.K. Rowling|J.R.R. Tolkien|Roald Dahl|C.S. Lewis
-Hvaða hljómsveit vann Eurovision með laginu Waterloo?|ABBA|Roxette|Ace of Base|Herreys
-Frá hvaða landi var ævintýraskáldið H.C. Andersen?|Danmörku|Noregi|Svíþjóð|Þýskalandi
-Hver skrifaði Sjálfstætt fólk?|Halldór Laxness|Gunnar Gunnarsson|Guðmundur G. Hagalín|Jón Trausti
-Hvaða söngkona er kölluð poppdrottningin og söng Like a Virgin?|Madonna|Cher|Whitney Houston|Tina Turner
-Hver skrifaði Hringadróttinssögu?|J.R.R. Tolkien|C.S. Lewis|Philip Pullman|George R.R. Martin
-Hver málaði loftið í Sixtínsku kapellunni?|Michelangelo|Rafael|Leonardo da Vinci|Caravaggio
-Hvað er píanó með margar nótur að jafnaði?|88|76|92|64
-Hver er þekktasti spæjari Arthurs Conans Doyle?|Sherlock Holmes|Hercule Poirot|Miss Marple|Philip Marlowe
-Hver samdi lagið við þjóðsöng Íslendinga?|Sveinbjörn Sveinbjörnsson|Páll Ísólfsson|Sigvaldi Kaldalóns|Jón Leifs
-Hver leikstýrði Titanic frá 1997?|James Cameron|Steven Spielberg|Ridley Scott|Peter Jackson
-Hver málaði Ópið?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee
+Hver er hæsti tindur Kákasusfjalla?|Elbrus|Kazbek|Ararat|Shkhara
 
-Hver málaði Næturvörðinn?|Rembrandt|Vermeer|Rubens|Frans Hals
+Hver er höfuðborg Vanúatú?|Port Vila|Honiara|Nuku'alofa|Majuro
+Hver er höfuðborg Tadsíkistans?|Dúsjanbe|Ashgabat|Bishkek|Tashkent
+Hver er höfuðborg Malaví?|Lílongve|Blantyre|Lusaka|Harare
+Hver er höfuðborg Gabons?|Libreville|Brazzaville|Yaoundé|Malabo
+Hvert er hæsta fjall Nýju-Gíneu?|Puncak Jaya|Wilhelmsfjall|Kinabalu|Kerinci
+Hvaða fljót rennur í gegnum Bagdad?|Tígris|Efrat|Jórdan|Indus
+Hvaða ríki tilheyrir eyjan Sokotra?|Jemen|Óman|Sómalía|Erítrea
+Hvaða sund er á milli Norður- og Suðureyju Nýja-Sjálands?|Cook-sund|Bass-sund|Torres-sund|Magellansund
+Hvert er dýpsta stöðuvatn á Íslandi?|Jökulsárlón|Öskjuvatn|Hvalvatn|Þingvallavatn
+Hver er stærsta borgin á Sikiley?|Palermo|Catania|Messína|Sýrakúsa
+Hvaða land á lengstu landamærin að Rússlandi?|Kasakstan|Kína|Mongólía|Úkraína
+Hvaða bær í Argentínu er oft sagður sá syðsti í heimi?|Ushuaia|Río Gallegos|Mar del Plata|Bariloche
+Við hvaða vatn er lægsta þurrlendi jarðar?|Dauðahafið|Kaspíahaf|Assalvatn|Galíleuvatn`,
+"Menning": `Hver málaði Næturvörðinn?|Rembrandt|Vermeer|Rubens|Frans Hals
 Hver skrifaði Moby Dick?|Herman Melville|Mark Twain|Jack London|Ernest Hemingway
 Hver samdi óperuna Töfraflautuna?|Mozart|Beethoven|Haydn|Rossini
 Hver leikstýrði Citizen Kane og lék aðalhlutverkið?|Orson Welles|Alfred Hitchcock|John Ford|Billy Wilder
@@ -167,27 +138,22 @@ Hver samdi óperuna Rakarann í Sevilla, sem var frumflutt 1816?|Gioachino Rossi
 Hver skrifaði Meistarann og Margarítu?|Mikhaíl Búlgakov|Boris Pasternak|Vladímír Nabokov|Maxím Gorkí
 Hver hannaði húsið Fallingwater í Pennsylvaníu?|Frank Lloyd Wright|Le Corbusier|Mies van der Rohe|Walter Gropius
 Hver leikstýrði Sjö samúræjum?|Akira Kurosawa|Yasujiro Ozu|Kenji Mizoguchi|Hayao Miyazaki
-Hver skrifaði Pilt og stúlku?|Jón Thoroddsen|Gestur Pálsson|Benedikt Gröndal|Torfhildur Hólm`,
-"Raunvísindi og Náttúrufræði": `Hver er efnaformúla vatns?|H₂O|CO₂|O₂|NaCl
-Hvaða reikistjarna er næst sólu?|Merkúríus|Venus|Mars|Jörðin
-Hvaða frumefni hefur táknið Fe?|Járn|Flúor|Fosfór|Blý
-Hver steig fyrstur á tunglið?|Neil Armstrong|Buzz Aldrin|Júrí Gagarín|Michael Collins
-Hvert er stærsta dýr jarðar?|Steypireyður|Búrhvalur|Afríkufíll|Hvalháfur
-Hver setti fram þróunarkenninguna í Uppruna tegundanna?|Charles Darwin|Isaac Newton|Gregor Mendel|Louis Pasteur
-Hvað hefur kónguló marga fætur?|Átta|Sex|Tíu|Fjóra
-Hvaða reikistjarna er stærst í sólkerfinu?|Júpíter|Satúrnus|Neptúnus|Úranus
-Hvaða spendýr verpir eggjum?|Breiðnefur|Kóalabjörn|Leðurblaka|Letidýr
-Hvaða frumefni hefur táknið O?|Súrefni|Gull|Osmín|Vetni
-Hvaða gas taka plöntur upp við ljóstillífun?|Koltvíoxíð|Súrefni|Nitur|Metan
-Hvaða reikistjarna er kölluð rauða plánetan?|Mars|Venus|Júpíter|Merkúríus
-Hvað er stærsta líffæri mannsins?|Húðin|Lifrin|Lungun|Heilinn
-Hver setti fram takmörkuðu afstæðiskenninguna 1905?|Albert Einstein|Niels Bohr|Max Planck|Isaac Newton
-Við hvaða hitastig á Celsíus frýs vatn?|0 gráður|4 gráður|32 gráður|-10 gráður
-Hvaða frumefni hefur táknið Au?|Gull|Silfur|Ál|Kopar
-Hvaða dýr er hraðskreiðast á landi?|Blettatígur|Ljón|Antilópa|Veðhlaupahestur
-Hvað hefur skordýr marga fætur?|Sex|Átta|Fjóra|Tíu
+Hver skrifaði Pilt og stúlku?|Jón Thoroddsen|Gestur Pálsson|Benedikt Gröndal|Torfhildur Hólm
 
-Hvaða frumefni er léttast?|Vetni|Helín|Litín|Súrefni
+Hver skrifaði Hundrað ára einsemd?|Gabriel García Márquez|Mario Vargas Llosa|Jorge Luis Borges|Isabel Allende
+Hver málaði Brúðkaup Arnolfini-hjónanna?|Jan van Eyck|Rogier van der Weyden|Hans Memling|Robert Campin
+Hver samdi óperuna Wozzeck?|Alban Berg|Arnold Schönberg|Anton Webern|Richard Strauss
+Hver leikstýrði Reiðhjólaþjófunum?|Vittorio De Sica|Roberto Rossellini|Federico Fellini|Luchino Visconti
+Hver skrifaði leikritið Fjalla-Eyvind?|Jóhann Sigurjónsson|Guðmundur Kamban|Matthías Jochumsson|Indriði Einarsson
+Hver orti Tímann og vatnið?|Steinn Steinarr|Tómas Guðmundsson|Snorri Hjartarson|Stefán Hörður Grímsson
+Hver orti ljóðabókina Þorpið, sem kom út 1946?|Jón úr Vör|Sigfús Daðason|Einar Bragi|Hannes Sigfússon
+Hver samdi Vorblót?|Igor Stravinskí|Sergei Prokofíev|Dmítrí Sjostakovítsj|Sergei Rakhmanínov
+Hver málaði Nighthawks?|Edward Hopper|Grant Wood|Jackson Pollock|Andrew Wyeth
+Hver skrifaði Töfrafjallið?|Thomas Mann|Hermann Hesse|Günter Grass|Franz Kafka
+Hver gerði höggmyndina Útlaga?|Einar Jónsson|Ásmundur Sveinsson|Bertel Thorvaldsen|Sigurjón Ólafsson
+Hver leikstýrði myndinni 8½?|Federico Fellini|Michelangelo Antonioni|Pier Paolo Pasolini|Sergio Leone
+Hver skrifaði Mrs. Dalloway?|Virginia Woolf|Katherine Mansfield|Edith Wharton|E.M. Forster`,
+"Raunvísindi og Náttúrufræði": `Hvaða frumefni er léttast?|Vetni|Helín|Litín|Súrefni
 Hver uppgötvaði pensilín árið 1928?|Alexander Fleming|Louis Pasteur|Robert Koch|Joseph Lister
 Hver var fyrst kvenna til að fá Nóbelsverðlaun?|Marie Curie|Lise Meitner|Dorothy Hodgkin|Rosalind Franklin
 Hvaða frumefni hefur táknið W?|Volfram|Vanadín|Sink|Vismút
@@ -223,27 +189,22 @@ Hvaða tungl er stærst í sólkerfinu?|Ganýmedes|Títan|Kallistó|Tungl jarða
 Hvaða steind er næst á eftir demanti á hörkukvarða Mohs?|Kórund|Tópas|Kvars|Feldspat
 Hvað heitir minnsta bein mannslíkamans?|Ístað|Hamar|Steðji|Tungubein
 Hver sannaði síðustu setningu Fermats á tíunda áratug 20. aldar?|Andrew Wiles|Grígorí Perelman|Paul Erdős|Terence Tao
-Hvaða tímabil kom á eftir júratímabilinu?|Krítartímabilið|Tríastímabilið|Permtímabilið|Devontímabilið`,
-"Íþróttir": `Hvað eru margir leikmenn hvors liðs inni á vellinum í fótbolta?|Ellefu|Tíu|Níu|Tólf
-Hvaða medalíu vann karlalandslið Íslands í handbolta í Peking 2008?|Silfur|Gull|Brons|Enga
-Á hve margra ára fresti er HM karla í fótbolta?|Fjögurra|Tveggja|Þriggja|Fimm
-Í hvaða íþrótt keppti Muhammad Ali?|Hnefaleikum|Körfubolta|Hafnabolta|Glímu
-Frá hvaða landi er Usain Bolt?|Jamaíku|Bandaríkjunum|Kenía|Trínidad
-Hvað eru hringirnir margir í merki Ólympíuleikanna?|Fimm|Fjórir|Sex|Sjö
-Með hvaða landi lék Diego Maradona?|Argentínu|Brasilíu|Úrúgvæ|Kólumbíu
-Í hvaða borg eru leikvangarnir Anfield og Goodison Park?|Liverpool|Manchester|Lundúnum|Leeds
-Hvaða taflmaður er sá eini sem má stökkva yfir aðra?|Riddari|Biskup|Hrókur|Drottning
-Hvað fær lið mörg stig fyrir sigur í deildarleik í fótbolta?|Þrjú|Tvö|Eitt|Fjögur
-Í hvaða íþrótt er keppt á Wimbledon?|Tennis|Golfi|Krikket|Badminton
-Í hvaða íþrótt lék Michael Jordan með Chicago Bulls?|Körfubolta|Hafnabolta|Íshokkí|Ruðningi
-Með hvaða landi lék Pelé?|Brasilíu|Portúgal|Argentínu|Úrúgvæ
-Hvað er maraþonhlaup um það bil langt?|42 km|38 km|45 km|50 km
-Hvað eru margir leikmenn hvors liðs inni á í körfubolta?|Fimm|Sex|Sjö|Fjórir
-Í hvaða íþrótt keppir Tiger Woods?|Golfi|Tennis|Hnefaleikum|Sundi
-Frá hvaða landi er skákmaðurinn Magnus Carlsen?|Noregi|Danmörku|Svíþjóð|Íslandi
-Hvað eru margir leikmenn hvors liðs inni á í handbolta með markmanni?|Sjö|Sex|Átta|Níu
+Hvaða tímabil kom á eftir júratímabilinu?|Krítartímabilið|Tríastímabilið|Permtímabilið|Devontímabilið
 
-Hver vann silfur í þrístökki á Ólympíuleikunum 1956?|Vilhjálmur Einarsson|Gunnar Huseby|Örn Clausen|Finnbjörn Þorvaldsson
+Hvaða málmur hefur hæst bræðslumark allra málma?|Volfram|Osmín|Platína|Títan
+Hver uppgötvaði nifteindina árið 1932?|James Chadwick|Ernest Rutherford|Enrico Fermi|Otto Hahn
+Hver uppgötvaði rafeindina árið 1897?|J.J. Thomson|Max Planck|Henri Becquerel|Wilhelm Röntgen
+Hver setti fram óvissulögmálið árið 1927?|Werner Heisenberg|Erwin Schrödinger|Max Born|Paul Dirac
+Hvað heitir stærsta tungl Neptúnusar?|Tríton|Karon|Nereid|Próteus
+Hvað heitir stærsta tungl Úranusar?|Títanía|Óberon|Ariel|Miranda
+Hvaða frumefni er nefnt eftir gríska orðinu yfir sól?|Helín|Selen|Neon|Úran
+Hvað kallast fastinn 6,02 sinnum tíu í 23. veldi?|Avogadrosartala|Planck-fasti|Boltzmann-fasti|Faraday-fasti
+Hvaða bein heitir clavicula á latínu?|Viðbein|Herðablað|Bringubein|Sköflungur
+Í hvaða líffæri eru Langerhanseyjar?|Briskirtli|Lifur|Nýra|Skjaldkirtli
+Hvaða járnsteind er segulmögnuð frá náttúrunnar hendi?|Magnetít|Hematít|Pýrít|Límonít
+Hver rakti kólerufaraldur í Lundúnum 1854 til vatnsdælu?|John Snow|Joseph Lister|Edward Jenner|Robert Koch
+Við hvern er gamli vindstigakvarðinn frá 0 upp í 12 kenndur?|Beaufort|Celsius|Fujita|Torricelli`,
+"Íþróttir": `Hver vann silfur í þrístökki á Ólympíuleikunum 1956?|Vilhjálmur Einarsson|Gunnar Huseby|Örn Clausen|Finnbjörn Þorvaldsson
 Hvar voru fyrstu nútímaólympíuleikarnir haldnir 1896?|Í Aþenu|Í París|Í Lundúnum|Í Róm
 Hvaða þjóð vann fyrsta HM karla í fótbolta 1930?|Úrúgvæ|Argentína|Brasilía|Ítalía
 Hver vann Boris Spasskíj í Reykjavík 1972?|Bobby Fischer|Anatólí Karpov|Garrí Kasparov|Viktor Kortsnoj
@@ -279,27 +240,22 @@ Hver vann maraþonhlaupið bæði á Ólympíuleikunum 1960 og 1964?|Abebe Bikil
 Hvaða þjóð vann fyrsta Evrópumót karla í fótbolta 1960?|Sovétríkin|Júgóslavía|Spánn|Frakkland
 Hver var fyrsti heimsmeistarinn í Formúlu 1, árið 1950?|Giuseppe Farina|Juan Manuel Fangio|Alberto Ascari|Stirling Moss
 Hver vann þrenn gull í 5.000, 10.000 og maraþoni í Helsinki 1952?|Emil Zátopek|Paavo Nurmi|Gunder Hägg|Vladimir Kuts
-Hver varð í fimmta sæti í stangarstökki á Ólympíuleikunum 2004?|Þórey Edda Elísdóttir|Vala Flosadóttir|Guðrún Arnardóttir|Ásdís Hjálmsdóttir`,
-"Ýmislegt": `Frá hvaða landi er osturinn brie?|Frakklandi|Ítalíu|Hollandi|Sviss
-Hvaða skip sökk eftir árekstur við ísjaka 1912?|Titanic|Lusitania|Bismarck|Vasa
-Hver er gjaldmiðill Japans?|Jen|Júan|Won|Rúpía
-Hvert er aðalhráefnið í guacamole?|Avókadó|Tómatur|Paprika|Kjúklingabaunir
-Frá hvaða landi er bílaframleiðandinn Volvo?|Svíþjóð|Þýskalandi|Danmörku|Finnlandi
-Hvað eru margir reitir á skákborði?|64|100|81|49
-Hvað heita bræðurnir sem báru sólskin inn í hús?|Bakkabræður|Molbúar|Fóstbræður|Sæmundarsynir
-Hvaða ávöxtur verður að rúsínu þegar hann er þurrkaður?|Vínber|Plóma|Fíkja|Kirsuber
-Í hvaða borg eru höfuðstöðvar Sameinuðu þjóðanna?|New York|Washington|Genf|París
-Hvaða gjaldmiðill er notaður í Þýskalandi?|Evra|Mark|Franki|Króna
-Frá hvaða landi er bílaframleiðandinn Toyota?|Japan|Suður-Kóreu|Kína|Bandaríkjunum
-Úr hverju er tófú gert?|Sojabaunum|Kjúklingabaunum|Hrísgrjónum|Hveiti
-Hvað eru margir jólasveinar í íslenskri þjóðtrú?|Þrettán|Níu|Tólf|Sjö
-Frá hvaða landi er pítsa upprunnin?|Ítalíu|Grikklandi|Frakklandi|Bandaríkjunum
-Hver er móðir jólasveinanna?|Grýla|Gilitrutt|Búkolla|Katla
-Hvað eru mörg spil í venjulegum spilastokk án jókera?|52|48|54|50
-Frá hvaða landi er bílaframleiðandinn Ferrari?|Ítalíu|Frakklandi|Spáni|Þýskalandi
-Í hvaða spili er hægt að segja þrjú grönd?|Brids|Ólsen ólsen|Póker|Rommí
+Hver varð í fimmta sæti í stangarstökki á Ólympíuleikunum 2004?|Þórey Edda Elísdóttir|Vala Flosadóttir|Guðrún Arnardóttir|Ásdís Hjálmsdóttir
 
-Hvaða krydd er almennt talið dýrast í heimi?|Saffran|Vanilla|Kardimomma|Kanill
+Í hvaða borg voru Sumarólympíuleikarnir 1928?|Amsterdam|Antwerpen|París|Los Angeles
+Hver vann fyrstu Tour de France árið 1903?|Maurice Garin|Henri Desgrange|Lucien Petit-Breton|Louis Trousselier
+Hvaða þjóð vann fyrsta HM kvenna í fótbolta 1991?|Bandaríkin|Noregur|Þýskaland|Kína
+Hvaða þjóð vann EM karla í fótbolta 1992?|Danmörk|Þýskaland|Holland|Svíþjóð
+Hvaða þjóð vann EM karla í fótbolta 2004?|Grikkland|Portúgal|Tékkland|Frakkland
+Af hverjum vann Muhammad Ali heimsmeistaratitilinn 1964?|Sonny Liston|Floyd Patterson|Joe Frazier|Rocky Marciano
+Hvaða félag vann fyrstu Evrópukeppni meistaraliða 1956?|Real Madrid|Stade de Reims|AC Milan|Benfica
+Hver tók heimsmeistaratitilinn í skák af Aljekín árið 1935?|Max Euwe|Mikhaíl Botvinnik|Paul Keres|Reuben Fine
+Hvaða Íslendingur varð Evrópumeistari í langstökki 1950?|Torfi Bryngeirsson|Örn Clausen|Haukur Clausen|Finnbjörn Þorvaldsson
+Hvaða Íslendingur varð Evrópumeistari innanhúss í kúluvarpi 1977?|Hreinn Halldórsson|Óskar Jakobsson|Guðmundur Hermannsson|Gunnar Huseby
+Í hvaða borg voru Vetrarólympíuleikarnir 1952?|Osló|St. Moritz|Cortina d'Ampezzo|Innsbruck
+Hver vann sjö gull í sundi á Ólympíuleikunum 1972?|Mark Spitz|Matt Biondi|Johnny Weissmuller|Don Schollander
+Hver vann fyrsta Wimbledon-mótið í tennis árið 1877?|Spencer Gore|Fred Perry|William Renshaw|Arthur Gore`,
+"Ýmislegt": `Hvaða krydd er almennt talið dýrast í heimi?|Saffran|Vanilla|Kardimomma|Kanill
 Hver var fyrsti framkvæmdastjóri Sameinuðu þjóðanna?|Trygve Lie|Dag Hammarskjöld|U Thant|Kurt Waldheim
 Hvað hét skip James Cook í fyrsta leiðangrinum um Kyrrahafið?|Endeavour|Beagle|Bounty|Victory
 Hvað er notað í hefðbundið hummus ásamt tahini?|Kjúklingabaunir|Linsubaunir|Nýrnabaunir|Sojabaunir
@@ -335,5 +291,19 @@ Hver hannaði spilið Catan?|Klaus Teuber|Reiner Knizia|Uwe Rosenberg|Alan R. Mo
 Af hvaða málaætt er finnska?|Úrölskum málum|Germönskum málum|Slavneskum málum|Baltneskum málum
 Hvað hét hestur Alexanders mikla?|Búkefalos|Incitatus|Marengo|Pegasus
 Hvaða skip leitaði Norðvesturleiðarinnar undir stjórn Johns Franklins ásamt HMS Terror?|HMS Erebus|HMS Discovery|HMS Resolute|HMS Hecla
-Hvaða gráðaostur er kenndur við bæ nálægt Mílanó?|Gorgonzola|Roquefort|Stilton|Taleggio`
+Hvaða gráðaostur er kenndur við bæ nálægt Mílanó?|Gorgonzola|Roquefort|Stilton|Taleggio
+
+Hver skrifaði Leviathan, sem kom út 1651?|Thomas Hobbes|John Locke|David Hume|Francis Bacon
+Hver er gjaldmiðill Taílands?|Bat|Ringgit|Dong|Kip
+Hver er gjaldmiðill Georgíu?|Lari|Dram|Manat|Lev
+Við hvaða eyju er osturinn halloumi kenndur?|Kýpur|Krít|Möltu|Sikiley
+Af hvaða blómi er kryddið saffran unnið?|Krókus|Lilju|Írisi|Túlípana
+Hver var framkvæmdastjóri Sameinuðu þjóðanna 1961 til 1971?|U Thant|Dag Hammarskjöld|Kurt Waldheim|Trygve Lie
+Hvaða Evrópumál er stakt og óskylt öllum öðrum þekktum málum?|Baskneska|Albanska|Maltneska|Bretónska
+Hver skrifaði Svo mælti Zaraþústra?|Friedrich Nietzsche|Arthur Schopenhauer|G.W.F. Hegel|Martin Heidegger
+Hvaða skip lauk fyrstu hnattsiglingunni árið 1522?|Victoria|Trinidad|Concepción|San Antonio
+Á hvaða skipi sigldi Francis Drake umhverfis jörðina?|Golden Hind|Mary Rose|Revenge|Ark Royal
+Hver deildi fyrstu friðarverðlaunum Nóbels með Frédéric Passy 1901?|Henri Dunant|Bertha von Suttner|Theodore Roosevelt|Elihu Root
+Hvaða flugvél rauf hljóðmúrinn fyrst í láréttu flugi?|Bell X-1|Messerschmitt Me 262|Gloster Meteor|Douglas Skyrocket
+Hver þessara var ekki Fjölnismaður?|Jón Sigurðsson|Tómas Sæmundsson|Brynjólfur Pétursson|Konráð Gíslason`
 };
