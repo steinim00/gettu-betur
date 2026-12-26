@@ -9866,5 +9866,80 @@
     ]
    }
   ]
+ },
+ "mannvirki-ii/22-en": {
+  "krokur": "Saved by one soldier",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 7,
+  "titill": "Alhambra",
+  "efni": [
+   "Borgir og mannvirki",
+   "Mannkynssaga",
+   "Miðaldir"
+  ],
+  "leit": "alhambra granada spánn márar höll ljónagarðurinn andalúsía ferdinand ísabella kólumbus napóleon",
+  "senur": [
+   {
+    "texti": "Did you know that one soldier may have saved this whole palace?",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/25.webp",
+     "glaerusafn/surt-sykurlaust/2.webp"
+    ]
+   },
+   {
+    "texti": "This is the Alhambra, in Spain. The name means the red one. They started building it in 1238.",
+    "lesid": "This is the Al-hahm-bra, in Spain. The name means the red one. They started building it in 1238.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iv-spann/15.webp"
+    ]
+   },
+   {
+    "texti": "The same Muslim family ruled here for over 250 years. On the walls they wrote one sentence, again and again. There is no victor but God.",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/24.webp"
+    ]
+   },
+   {
+    "texti": "Twelve stone lions hold up the fountain. And the poem around the edge explains how the water works. It's basically a manual.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/2.webp"
+    ]
+   },
+   {
+    "texti": "January 1492. Granada surrenders to Spain. Nobody attacks the palace. Three months later, this is where Columbus gets his deal.",
+    "myndir": [
+     "glaerusafn/landkonnudir/9.webp",
+     "glaerusafn/evropskar-borgir-iv-spann/15.webp"
+    ]
+   },
+   {
+    "texti": "Then Charles the Fifth puts his own palace in the middle of it. It stood there without a roof for almost 300 years.",
+    "lesid": "Then Charles the fifth puts his own palace in the middle of it. It stood there without a roof for almost 300 years.",
+    "myndir": [
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/10.webp"
+    ]
+   },
+   {
+    "texti": "1812. Napoleon's army has to leave. So they decide to blow it all up. Eight towers are gone.",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/32.webp"
+    ]
+   },
+   {
+    "texti": "But one Spanish soldier stops the rest of the fuses. His name was José García.",
+    "lesid": "But one Spanish soldier stops the rest of the fuses. His name was Ho-say Gar-see-ah.",
+    "myndir": [
+     "glaerusafn/mannvirki-ii/25.webp"
+    ]
+   },
+   {
+    "texti": "So if you ever go there, say gracias, José.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iv-spann/15.webp",
+     "glaerusafn/evropskar-borgir-iv-spann/15-2.webp"
+    ]
+   }
+  ]
  }
 }

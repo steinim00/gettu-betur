@@ -9,3 +9,4 @@ scripts/innsláttur/
 # skjáskot úr prófunum
 /n-*.png
 /um*.png
+__pycache__/
