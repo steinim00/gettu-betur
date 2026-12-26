@@ -69,7 +69,7 @@ export function fyllaHond() {
   B0 = hond.clientWidth; H0 = hond.clientHeight;
   if (sem.id && !nemandi(sem.id)) sem.id = ""; const rodin = hondFyrir(sem.id), n = nemandi(sem.id), falin = n ? n.falin || {} : stada.falin;
   if (!falin.hradapakki) rodin.splice(Math.min(1, rodin.length), 0, { slug: "hradapakki", astaeda: "Blandaðar spurningar" });
-  if (!falin.skrun && serSkrun() && !sem.id) rodin.splice(Math.min(2, rodin.length), 0, { slug: "skrun", astaeda: "Endalaus fróðleikur" });
+  if (!falin.skrun && serSkrun(sem.id)) rodin.splice(Math.min(2, rodin.length), 0, { slug: "skrun", astaeda: "Endalaus fróðleikur" });
   // Á síðu nemanda sést spilið eins og hjá honum: ekki ef hann tók það af eða er þegar með appið í eins tæki
   if (!falin.app && !(n ? appid(n)[innerWidth < 760 ? "simi" : "tolva"] : uppsett())) rodin.unshift({ slug: "app", astaeda: "Beint á heimaskjáinn" }); // fremst, og það fyrsta sem sést í síma
   if (!sem.id) rodin.unshift(...profspil().map((s) => ({ slug: s.slug, astaeda: "Prófið er opið" }))); // opið próf er á undan öllu
@@ -95,7 +95,7 @@ function rada() {
 const fyrirsogn = () => (sem.id ? `Forsíða: ${nemandi(sem.id)?.nafn}` : "Veldu efni");
 const titill = (t) => ($("fyrirsogn").textContent = t);
 // Takkarnir neðst eiga við spilið sem er valið: svara spurningum eða lesa glærurnar
-const barval = () => { const s = spil[valid]?.s; $("heim").querySelector(".val").hidden = !s; if (!s) return; $("opna").textContent = s.slug === "app" ? "Sækja appið" : s.slug === "skrun" ? "Byrja að skruna" : erProf(s) ? "Byrja prófið" : "Spurningar"; $("opna").hidden = barLesefni(s); $("lesa").hidden = !s.fjoldi; $("lesa").classList.toggle("ljos", !barLesefni(s)); };
+const barval = () => { const s = spil[valid]?.s; $("heim").querySelector(".val").hidden = !s; if (!s) return; $("opna").textContent = s.slug === "app" ? "Sækja appið" : s.slug === "skrun" ? "Opna Explore" : erProf(s) ? "Byrja prófið" : "Spurningar"; $("opna").hidden = barLesefni(s); $("lesa").hidden = !s.fjoldi; $("lesa").classList.toggle("ljos", !barLesefni(s)); };
 const lesaSpil = (p) => { hljod("spil"); location.hash = "glaerur/" + p.s.slug; };
 const merkja = () => { spil.forEach((p, i) => p.e.classList.toggle("valid", i === valid && ham === "hond")); $("astaeda").textContent = (ham === "hond" && spil[valid]?.astaeda) || "\u00a0"; barval(); };
 const velja = (i, hljott) => { i = Math.max(0, Math.min(spil.length - 1, i)); if (i !== valid && !hljott) hljod("spil"); valid = flot = i; merkja(); rada(); };
@@ -141,7 +141,7 @@ const lokaVali = () => { spilval.hidden = true; valspil = null; };
 function opnaVal(p, x, y) {
   if (ham !== "hond") return; if (sem.id) return skilabod("Nemandinn ræður sinni forsíðu. Þú festir og tekur af í Úthluta.");
   if (erProf(p.s)) return skilabod("Prófið hverfur af forsíðunni þegar þú hefur skilað því."); clearTimeout(halda); if (haldid) hond.dataset.faert = 1; haldid = null; if (ham === "hond") velja(spil.indexOf(p), true); valspil = p;
-  spilval.innerHTML = `${barLesefni(p.s) ? "" : `<button role="menuitem" data-val="opna">${p.s.slug === "app" ? "Sækja appið" : p.s.slug === "skrun" ? "Byrja að skruna" : "Spurningar"}</button>`}${!p.s.fjoldi ? "" : '<button role="menuitem" data-val="lesa">Lesefni</button>'}<button role="menuitem" data-val="af">Taka af forsíðunni</button>`; spilval.hidden = false; hljod("spil");
+  spilval.innerHTML = `${barLesefni(p.s) ? "" : `<button role="menuitem" data-val="opna">${p.s.slug === "app" ? "Sækja appið" : p.s.slug === "skrun" ? "Opna Explore" : "Spurningar"}</button>`}${!p.s.fjoldi ? "" : '<button role="menuitem" data-val="lesa">Lesefni</button>'}<button role="menuitem" data-val="af">Taka af forsíðunni</button>`; spilval.hidden = false; hljod("spil");
   const r = app.getBoundingClientRect(), b = spilval.getBoundingClientRect(); spilval.style.left = Math.max(10, Math.min(r.width - b.width - 10, x - r.left)) + "px"; spilval.style.top = Math.max(10, Math.min(r.height - b.height - 10, y - r.top)) + "px"; spilval.querySelector("[data-val=af]").focus({ preventScroll: true });
 }
 async function takaSpilAf(p) {

@@ -29,7 +29,7 @@ let yfirlit; const stokkar = new Map();
 let yBid; export const hladaYfirlit = async () => yfirlit || (yBid ??= saekja("data/glaerusafn/index.json").then((j) => (yfirlit = j.stokkar)).finally(() => (yBid = null)));
 export const HRADI = { slug: "hradapakki", titill: "Hraðapakki", flokkur: "Hraðapakki" };
 export const APPSPIL = { slug: "app", titill: "Sækja appið", flokkur: "Appið" };
-export const SKRUN = { slug: "skrun", titill: "Skrun", flokkur: "Skrun" };
+export const SKRUN = { slug: "skrun", titill: "Explore", flokkur: "Explore" };
 export const safnid = (slug) => slug === HRADI.slug ? HRADI : slug === "skrun" ? SKRUN : slug === "app" ? APPSPIL : slug.startsWith("p:") ? profspil().find((s) => s.slug === slug) : yfirlit.find((s) => s.slug === slug) || (eg || alvoru)?.aukasofn.find((s) => s.slug === slug);
 
 /* ---------- Innskráning ---------- */
@@ -39,8 +39,10 @@ const minnug = () => { try { return Object.keys(localStorage).some((k) => k.star
 const HLUTVERK = "gb-hlutverk"; export const varThjalfari = () => { try { return localStorage.getItem(HLUTVERK) === "thjalfari"; } catch { return false; } };
 export let tenging = pakki ? "syni" : varInni ? "saeki" : "oinnskradur"; // syni | saeki | tengt | oinnskradur | villa
 export const opin = () => tenging === "syni" || tenging === "tengt";
-// Skrunið er falið fyrir nemendum: aðeins þjálfarinn sér það. SKRUN_OPID = true opnar það fyrir alla.
-export const SKRUN_OPID = false, serSkrun = () => SKRUN_OPID || (opin() ? !eg : varThjalfari());
+// Explore (heitir skrun í kóðanum) er falið fyrir nemendum nema þeim sem eru taldir upp hér. SKRUN_OPID = true opnar það fyrir alla.
+// serSkrun(uid): sér þessi nemandi það? serSkrun(): sér sá sem er innskráður það?
+const SKRUN_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
+export const SKRUN_OPID = false, serSkrun = (uid) => SKRUN_OPID || (uid || eg ? SKRUN_NEMENDUR.includes(uid || eg.uid) : opin() || varThjalfari());
 // Það sem þarf ekki notandaskjalið er sótt um leið og innskráningin er staðfest, ekki á eftir skjalinu
 async function flyta() {
   const [m, { auth }] = await Promise.all([varThjalfari() ? import("./alvoru.js") : import("./nemandi.js"), import("../js/firebase-config.js")]);
