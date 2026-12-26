@@ -10,6 +10,7 @@ import { daglykill, eldriHeimsoknir, SVOR_FRA } from "./runa.js";
 import { lina, gamlirDagar } from "./ferill.js";
 import { telja as teljaUmferdir } from "./tillogur.js";
 import { nyjarHandaMer } from "./nyjar.js";
+import { kynEftirNafni } from "./straumur.js";
 
 // KVÓTI: hver lestur úr gagnagrunninum telur (50.000 á dag alls). Aldrei sækja heilt spurningasafn til að sýna fáeinar spurningar:
 // val á spurningum notar aðeins auðkennin úr meta/virkarSpurningar, og svo eru þær sóttar sem á að sýna.
@@ -262,7 +263,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
     try { const url = (await getDoc(doc(db, "meta", "oskaPostur"))).data()?.url; if (url) await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ adgerd: "oskSpurninga", nemandi: gogn.nafn || "", titill, slug }) }); } catch (e) { console.warn("Póstur um ósk", e); }
   }
   return {
-    oskad, oska, uid, nafn: (gogn.nafn || "").trim().split(/\s+/)[0], aukasofn, virkni, uthlutad, valin: () => { const v = {}; for (const k of ["glaeruFest", "glaeruVerkefni", "glaeruHrada", "forsida"]) Object.entries(gogn[k] || {}).forEach(([s, t]) => (v[s] = Math.max(v[s] || 1, ms(t)))); return v; }, fraThjalfara: () => gogn.fraThjalfara || {},
+    oskad, oska, uid, nafn: (gogn.nafn || "").trim().split(/\s+/)[0], kyn: gogn.kyn || kynEftirNafni(gogn.nafn), aukasofn, virkni, uthlutad, valin: () => { const v = {}; for (const k of ["glaeruFest", "glaeruVerkefni", "glaeruHrada", "forsida"]) Object.entries(gogn[k] || {}).forEach(([s, t]) => (v[s] = Math.max(v[s] || 1, ms(t)))); return v; }, fraThjalfara: () => gogn.fraThjalfara || {},
     alls: (s) => spurningaIds(s).length, nyjar: (s) => nyjar(s).length, framvinda: (s) => teljaUmferdir([...new Set(spurningaIds(s))].map(sinnum)), spurningar, umferd, svara, rangar, stadan, samstilla, skodadi, haettiAdLesa, glaerur: glaerurVerkefnis, glosur, vistaGlosur, prof, opnaProf, skrifaDrog, skilaProfi, flipi, opnadi, smellur, ferill, ahugavert,
     tolur: () => ({ unnin: gogn.fjoldiRett || 0, metin: Math.max(0, (gogn.fjoldiSvarad || 0) - (gogn.fjoldiPass || 0)) }), dagar: () => ({ heimsoknir: gogn.heimsoknir, svor: gogn.svarDagar })
   };

@@ -5,7 +5,7 @@ import { erInni } from "./virkni.js";
 import { daglykill } from "./runa.js";
 import { iLidinu } from "./nemspil.js";
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const HEITI = { heim: "Forsíða", skrun: "Skrun", verkefni: "Verkefni", glaerur: "Glærur", glosur: "Glósur", ahugavert: "Áhugavert", bio: "Bíó", hverer: "Hver er?", app: "Appið", prof: "Próf" };
+const HEITI = { heim: "Forsíða", skrun: "Explore", verkefni: "Verkefni", glaerur: "Glærur", glosur: "Glósur", ahugavert: "Áhugavert", bio: "Bíó", hverer: "Hver er?", app: "Appið", prof: "Próf" };
 export const val = { dagar: 7, nem: "" };
 const safn = (slug) => (slug === "hradapakki" ? "Hraðapakki" : safnid(slug)?.titill || slug);
 const eitt = (n) => n % 10 === 1 && n % 100 !== 11, sinnum = (n) => (n === 1 ? "einu sinni" : `${n} ${eitt(n) ? "sinni" : "sinnum"}`);
@@ -15,7 +15,7 @@ const dags = (t) => { const n = Math.floor(Date.now() / DAGUR) - Math.floor(t / 
 const nofn = (m) => [...m].map((id) => nemandi(id)?.nafn).filter(Boolean).join(", ");
 
 // Ein lína um það sem nemandinn er að gera núna eða gerði síðast. Notað á Yfirliti, Nemendum og í Notkun.
-const HVAR = { heim: "Á forsíðunni", skrun: "Í Skruninu", verkefni: "Í Verkefnum", glaerur: "Að leita í Glærum", glosur: "Í Glósum", ahugavert: "Í Áhugaverðu", bio: "Í Bíólista", hverer: "Í Hver er?", app: "Að skoða appið", prof: "Í prófi" };
+const HVAR = { heim: "Á forsíðunni", skrun: "Í Explore", verkefni: "Í Verkefnum", glaerur: "Að leita í Glærum", glosur: "Í Glósum", ahugavert: "Í Áhugaverðu", bio: "Í Bíólista", hverer: "Í Hver er?", app: "Að skoða appið", prof: "Í prófi" };
 export function nutexti(n) {
   const x = sidastGert(n); if (!x) return ""; const [a, b, c] = x.a, [v, u] = String(a || "").split("/"), svor = n.dagar?.svor?.[daglykill()] || 0;
   const t = x.k === "s" ? (u && v === "glaerur" ? `Að lesa ${safn(u)}` : HVAR[v] || v) : x.k === "b" ? `Að svara: ${safn(a)}` : x.k === "k" ? `Kláraði ${safn(a)}, ${b} af ${c} rétt` : x.k === "h" ? `Hætti í ${safn(a)} eftir ${b} af ${c}` : x.k === "l" ? `Var að lesa ${safn(a)}` : "";
@@ -32,7 +32,7 @@ function abendingar(s) {
   return ut;
 }
 function setning({ k, a, sek }) {
-  const e = sek >= 5 ? ` <small>${lengd(sek)}</small>` : ""; if (k === "s") { const [v, u] = a[0].split("/"); return u && v === "glaerur" ? `Opnaði glærurnar ${h(safn(u))}${e}` : v === "prof" ? `Opnaði próf${e}` : `Fór á ${{ heim: "forsíðuna", skrun: "Skrun", verkefni: "Verkefni", glaerur: "Glærur", glosur: "Glósur", ahugavert: "Áhugavert", bio: "Bíó", hverer: "Hver er?", app: "Appið" }[v] || h(v)}${e}`; }
+  const e = sek >= 5 ? ` <small>${lengd(sek)}</small>` : ""; if (k === "s") { const [v, u] = a[0].split("/"); return u && v === "glaerur" ? `Opnaði glærurnar ${h(safn(u))}${e}` : v === "prof" ? `Opnaði próf${e}` : `Fór á ${{ heim: "forsíðuna", skrun: "Explore", verkefni: "Verkefni", glaerur: "Glærur", glosur: "Glósur", ahugavert: "Áhugavert", bio: "Bíó", hverer: "Hver er?", app: "Appið" }[v] || h(v)}${e}`; }
   if (k === "b") return `Byrjaði á spurningum: ${h(safn(a[0]))}${e}`; if (k === "k") return `<b>Kláraði ${h(safn(a[0]))}, ${h(a[1])} af ${h(a[2])} rétt</b>`; if (k === "h") return `<b class="ekki1">Hætti í ${h(safn(a[0]))} eftir ${h(a[1])} af ${h(a[2])}</b>`;
   if (k === "l") return `Las ${h(safn(a[0]))}, komst á glæru ${h(a[1])} af ${h(a[2])}`; if (k === "f") return `Leitaði að „${h(a[0])}“, ${a[1] === "0" ? '<b class="ekki1">ekkert fannst</b>' : `fann ${h(a[1])}`}`;
   if (k === "t") return a[0].includes(":") ? h(a[0]) : `Ýtti á „${h(a[0])}“`; if (k === "v") return `<b class="ekki1">${h(a[0])}</b>`; if (k === "inn") return `Opnaði síðuna í ${a[0] === "simi" ? "síma" : "tölvu"}${a[1] === "app" ? ", sem app" : ""}`; return k === "aftur" ? "Kom aftur" : k === "ut" ? "Fór af síðunni" : "";

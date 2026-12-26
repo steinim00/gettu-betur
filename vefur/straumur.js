@@ -1,6 +1,7 @@
 // Hvað kemur næst í Skruninu? Hreinn reikningur, engin tenging við síðuna (tests/straumur.test.mjs).
-//   saga   myndband með eigin handriti     moli   glæra til að lesa, um einhvern sem var að sjást     spurning
-export const TAKTUR = ["saga", "saga", "moli", "saga", "spurning"], PASA = 25;
+//   saga   myndband með eigin handriti     moli   glæra til að lesa, um einhvern sem var að sjást
+// Krossaspurningunum er skotið inn á milli eftir því hvað var horft á (hvadaKross), þær eiga sér ekki fast sæti hér.
+export const TAKTUR = ["saga", "saga", "saga", "moli", "saga"], PASA = 25;
 export const tegund = (nr) => (nr && nr % (PASA + 1) === PASA ? "pasa" : TAKTUR[(nr - Math.floor(nr / (PASA + 1))) % TAKTUR.length]);
 
 const titill = (s) => (s.title || "").trim();
@@ -37,8 +38,39 @@ export function utlit(lykill, format, efni, senur, folk) {
 }
 export const merki = (flokkur) => flokkur.split("/").map((f) => "#" + f.toLowerCase().replace(/[^\p{L}\d]+/gu, "")).filter((x, i, l) => x.length > 1 && x !== "#annað" && l.indexOf(x) === i).join(" ");
 
-// Raðar svo sama sniðið komi ekki tvisvar í röð, sé þess kostur. snid(k) skilar sniðinu, sidasta er sniðið sem var síðast á skjánum.
-export function dreifa(l, snid, sidasta) { const eftir = [...l], ut = []; let f = sidasta; while (eftir.length) { const n = {}; for (const k of eftir) n[snid(k)] = (n[snid(k)] || 0) + 1; const algengast = Object.keys(n).find((s) => s !== f && n[s] > eftir.length / 2); let i = eftir.findIndex((k) => (algengast ? snid(k) === algengast : snid(k) !== f)); if (i < 0) i = 0; const [k] = eftir.splice(i, 1); ut.push(k); f = snid(k); } return ut; }
+/* ---------- Valið á næsta myndbandi: slembið, en hallast að því sem á við þann sem horfir ---------- */
+// Kyn eftir fyrsta nafni, sama regla og í js/quiz.js og js/admin.js. Reiturinn kyn á notandanum gildir umfram þetta.
+export function kynEftirNafni(nafn) { const n = String(nafn || "").trim().split(/\s+/)[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); return ["hinrik", "solon", "thorsteinn", "steini"].includes(n) ? "kk" : ["hekla", "julia"].includes(n) ? "kvk" : undefined; }
+const DAGUR = 86400000, hnignun = (t, nu, dagar) => (t ? Math.exp(-Math.max(0, nu - t) / DAGUR / dagar) : 0), yfirflokkur = (f) => f.split("/")[0];
+// Hvaða flokkum er hann mest í á síðunni (spurningar, glærur og eigið val)? Skilar { flokkur: 0 til 1 }. „Annað“ og „Ýmislegt“ segja ekkert.
+export function flokkaahugi(sofn, virkni = {}, valin = {}, nu = Date.now()) {
+  const ut = {}; for (const s of sofn) { const v = virkni[s.slug] || {}, a = 3 * hnignun(v.sidast, nu, 14) + Math.min(3, (v.nyleg || 0) / 5) + 2 * hnignun(v.opnad, nu, 10) + (valin[s.slug] ? 1 : 0); if (a > 0.1 && !/^(Annað|Ýmislegt)$/.test(s.flokkur)) ut[s.flokkur] = (ut[s.flokkur] || 0) + a; }
+  const mest = Math.max(0, ...Object.values(ut)); for (const f in ut) ut[f] /= mest; return ut;
+}
+// horft: { lykill: [sekúndur, hlutfall af myndbandinu, hvenær] }. Efni sem er horft á til enda fær plús, það sem er strokið burt mínus.
+export function efnisahugi(horft, handrit, geymd = new Set()) {
+  const s = {}, n = {}; for (const [k, [, hluti]] of Object.entries(horft)) for (const e of handrit[k]?.efni || []) { s[e] = (s[e] || 0) + hluti - 0.35 + (geymd.has(k) ? 0.6 : 0); n[e] = (n[e] || 0) + 1; }
+  return Object.fromEntries(Object.keys(s).map((e) => [e, s[e] / (n[e] + 2)]));
+}
+// Hve líklegt er að myndband verði fyrir valinu. Það sem er búið að sjá kemur sjaldan aftur.
+export function vaegi(k, m, { flokkur = "", flokkar = {}, efni = {}, kyn, horft = {}, nu = Date.now() }) {
+  const f = flokkar[flokkur] ?? 0.5 * Math.max(0, ...Object.entries(flokkar).filter(([x]) => flokkur && yfirflokkur(x) === yfirflokkur(flokkur)).map(([, a]) => a)), l = m.efni || [], e = l.reduce((a, x) => a + (efni[x] || 0), 0) / (l.length || 1); let v = (1 + 2 * f) * Math.exp(2.5 * e);
+  if (kyn === "kvk" && (l.includes("Konur") || m.folk === "gellur")) v *= 2; if (kyn === "kk" && m.folk === "gaurar") v *= 2;
+  const h = horft[k]; if (h) v *= h[0] < 3 ? 0.3 : nu - h[2] < 21 * DAGUR ? 0.03 : 0.25; return v;
+}
+export const manneskja = (k) => k.replace(/^(.*\/\d+).*$/, "$1"); // „39-en“ og „39-list-en“ eru um sama manninn
+// sidustu: það sem er þegar komið í þessari lotu, nýjast aftast. Fjórða hvert val er alveg slembið svo straumurinn lokist ekki inni í einu efni.
+export function veljaNaesta(handrit, sidustu, vog, slembi = Math.random) {
+  const allir = Object.keys(handrit), komin = new Set(sidustu), snid = (k) => handrit[k].format, safn = (k) => k.slice(0, k.lastIndexOf("/")), fyrri = sidustu.at(-1), folk = new Set(sidustu.slice(-12).map(manneskja)), sofn = new Set(sidustu.slice(-1).map(safn));
+  const sia = (...r) => r.reduce((l, f) => { const n = l.filter(f); return n.length ? n : l; }, allir), l = sia((k) => !komin.has(k) || sidustu.lastIndexOf(k) < sidustu.length - allir.length + 1, (k) => k !== fyrri, (k) => !folk.has(manneskja(k)), (k) => !fyrri || snid(k) !== snid(fyrri), (k) => !sofn.has(safn(k)));
+  const jafnt = slembi() < 0.25, v = l.map((k) => (jafnt ? Math.min(1, vog(k)) : vog(k))); let kast = slembi() * v.reduce((a, b) => a + b, 0), i = 0; while (i < l.length - 1 && (kast -= v[i]) > 0) i++; const k = l[i];
+  // Myndband í röð (bækurnar, keisararnir): það fremsta sem er ekki komið
+  return handrit[k].rod === undefined ? k : allir.filter((x) => safn(x) === safn(k) && handrit[x].rod !== undefined && (!komin.has(x) || x === k)).sort((a, b) => handrit[a].rod - handrit[b].rod)[0];
+}
+/* ---------- Létt krossaspurning úr einhverju sem var horft á í meira en tíu sekúndur ---------- */
+// l: [{ lykill, horft (sek), komst (hve margar senur eru búnar) }], krossar: { lykill: [sena, spurning, rétt, rangt, rangt] }. Aðeins ef svarið var komið fram.
+export const KROSS_SEK = 10;
+export function hvadaKross(l, krossar, buid = new Set(), slembi = Math.random) { const m = l.filter((x) => x.horft > KROSS_SEK && krossar[x.lykill] && !buid.has(x.lykill) && x.komst > krossar[x.lykill][0]); return m[Math.floor(slembi() * m.length)] || null; }
 
 // Myndbönd sem eiga sér röð (t.d. bækurnar, frá fornöld til okkar daga) halda sætunum sínum í straumnum en koma í réttri röð innbyrðis.
 export function iRod(l, nr) { const a = l.filter((k) => nr(k) !== undefined).sort((x, y) => nr(x) - nr(y)); return l.map((k) => (nr(k) === undefined ? k : a.shift())); }
