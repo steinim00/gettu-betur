@@ -39,10 +39,8 @@ const minnug = () => { try { return Object.keys(localStorage).some((k) => k.star
 const HLUTVERK = "gb-hlutverk"; export const varThjalfari = () => { try { return localStorage.getItem(HLUTVERK) === "thjalfari"; } catch { return false; } };
 export let tenging = pakki ? "syni" : varInni ? "saeki" : "oinnskradur"; // syni | saeki | tengt | oinnskradur | villa
 export const opin = () => tenging === "syni" || tenging === "tengt";
-// Explore (heitir skrun í kóðanum) er falið fyrir nemendum nema þeim sem eru taldir upp hér. SKRUN_OPID = true opnar það fyrir alla.
-// serSkrun(uid): sér þessi nemandi það? serSkrun(): sér sá sem er innskráður það?
-const SKRUN_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
-export const SKRUN_OPID = false, serSkrun = (uid) => SKRUN_OPID || (uid || eg ? SKRUN_NEMENDUR.includes(uid || eg.uid) : opin() || varThjalfari());
+// Explore (heitir skrun í kóðanum) er opið öllum nemendum. SKRUN_OPID = false felur það fyrir öllum nema þjálfaranum.
+export const SKRUN_OPID = true, serSkrun = (uid) => SKRUN_OPID || (!uid && !eg && (opin() || varThjalfari()));
 // Milljónin (milljon/) er á sama hátt aðeins fyrir þjálfarann og þá sem eru taldir upp hér
 const MILLJON_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
 export const serMilljon = () => (eg ? MILLJON_NEMENDUR.includes(eg.uid) : opin() || varThjalfari());
