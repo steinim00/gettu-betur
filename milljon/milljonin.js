@@ -35,7 +35,7 @@ function klukka() {
   clearInterval(tif); if (!m || m.nr > 4) return; m.eftir = TIMI + 1.5; const nu = m, q = m.q; let t = performance.now();
   tif = setInterval(() => { const n = performance.now(), d = (n - t) / 1000; t = n; if (m !== nu || m.q !== q || m.stada) return clearInterval(tif); if (document.hidden || d > 2) return;
     const adur = Math.ceil(m.eftir); m.eftir -= d; const s = Math.max(0, Math.ceil(m.eftir)), k = document.getElementById("klukka"); if (k) { k.textContent = Math.min(TIMI, s); k.style.setProperty("--e", Math.min(1, m.eftir / TIMI)); k.classList.toggle("naumt", s <= 10); }
-    if (s < adur && s <= 10 && s) HLJOD.tif(); if (m.eftir <= 0) { clearInterval(tif); HLJOD.rangt(); lok("Tíminn rann út", tryggt(), `Rétt svar var ${m.rett}.`); } }, 200);
+    if (s < adur && s && s <= TIMI) HLJOD.takt(s); if (m.eftir <= 0) { clearInterval(tif); HLJOD.timinn(); lok("Tíminn rann út", tryggt(), `Rétt svar var ${m.rett}.`); } }, 200);
 }
 // Gyllt pappírsregn, meira eftir því sem áfanginn er stærri
 function regn(n) { if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; const r = document.createElement("div"); r.className = "regn"; r.innerHTML = Array.from({ length: n }, () => `<i style="left:${Math.random() * 100}%;--t:${2.4 + Math.random() * 2.2}s;--b:${Math.random() * 1.4}s;--s:${Math.random() * 900 - 450}deg;--x:${Math.random() * 120 - 60}px;--l:${["#ffc53d", "#fff", "#6f8cff", "#a77bff"][Math.floor(Math.random() * 4)]}"></i>`).join(""); document.body.append(r); setTimeout(() => r.remove(), 6200); }
@@ -54,7 +54,7 @@ function teiknaMilljon() {
 <div class="threp" aria-hidden="true">${UPPH.map((_, i) => `<i class="${i < m.nr ? "b" : i === m.nr ? "n" : ""}${ORYGGI.includes(i + 1) ? " o" : ""}"></i>`).join("")}</div>
 <div class="salur" aria-hidden="true">${m.nr < 5 && !m.stada ? `<b id="klukka" style="--e:${Math.min(1, (m.eftir ?? TIMI) / TIMI)}">${Math.min(TIMI, Math.ceil(m.eftir ?? TIMI))}</b>` : ""}</div>
 <div class="spurn${m.ny ? " ny" : ""}"><h2>${m.q}</h2></div>
-<div class="svor${m.ny ? " nyju" : ""}">${m.svor.map((s, i) => `<button class="svar${m.ut.includes(s) ? " ut" : ""}${m.stada === "laest" ? (s === m.valid ? " laest" : "") : m.stada && s === m.rett ? " rett" : m.stada && s === m.valid ? " rangt" : ""}" data-svar="${i}" aria-pressed="${s === m.valid}" ${m.stada ? "disabled" : ""}><b>${"ABCD"[i]}</b>${s}</button>`).join("")}</div>
+<div class="svor${m.ny ? " nyju" : ""}">${m.svor.map((s, i) => `<button class="svar${m.ut.includes(s) ? " ut" : ""}${m.stada === "laest" ? (s === m.valid ? " laest" : "") : m.stada && s === m.rett ? " rett" : m.stada && s === m.valid ? " rangt" : ""}" data-svar="${i}" aria-pressed="${s === m.valid}" ${m.stada ? "disabled" : ""}><b>${"ABCD"[i]}</b><span>${s}</span></button>`).join("")}</div>
 ${m.lid ? `<div class="lid">${m.lid}</div>` : ""}
 <div class="hjalp">${h("helm", "50:50")}${h("lid", "Spyrja liðið")}${h("skipta", "Ný spurning")}</div>
 <div class="nedst">${m.stada === "laest" ? "" : m.stada ? `<button class="takki" data-afram>Áfram</button>` : m.valid ? `<button class="takki" data-laesa>Læsa svari</button>` : m.nr ? `<button class="lina" data-haetta>Hætta með ${kr(UPPH[m.nr - 1])}</button>` : ""}</div>`); m.ny = false;
@@ -77,7 +77,14 @@ function tonn(tidni, byrjun, lengd, styrkur = 0.12, tegund = "triangle", endar =
 const HLJOD = {
   laest: () => { for (let i = 0; i < 4; i++) { tonn(62, i * 0.42, 0.16, 0.5, "sine", 44); tonn(58, i * 0.42 + 0.15, 0.14, 0.35, "sine", 42); } tonn(147, 0, 1.7, 0.05, "sawtooth", 165); },
   rett: () => [392, 494, 587, 784].forEach((x, i) => tonn(x, i * 0.09, 0.5)), rangt: () => { tonn(196, 0, 0.5, 0.14, "sawtooth", 110); tonn(139, 0.05, 0.9, 0.16, "sawtooth", 62); },
-  tif: () => tonn(880, 0, 0.07, 0.06, "square"),
+  // Spennustefið undir klukkunni, eitt slag á sekúndu: bassi og tif í byrjun, hraðari púls síðustu 20 og hækkandi tónn síðustu 10
+  takt: (s) => {
+    const n = 30 - s, b = [55, 55, 65.4, 61.7][(n >> 2) % 4], a = [1, 1.2, 1.5, 1.2][n % 4]; tonn(b, 0, 0.42, 0.34, "triangle", b * 0.97); tonn(b * 4 * a, 0, 0.3, 0.05); tonn(1900, 0, 0.03, 0.03, "square");
+    if (s <= 20) { tonn(b * 2, 0.5, 0.2, 0.14); tonn(b * 6 * a, 0.5, 0.18, 0.035); tonn(1400, 0.5, 0.03, 0.022, "square"); }
+    if (s <= 10) { const h = 330 * 2 ** ((10 - s) / 12); tonn(h, 0, 0.9, 0.045, "sawtooth", h * 1.05); [0.25, 0.75].forEach((x) => tonn(2200, x, 0.03, 0.03, "square")); }
+    if (s <= 3) tonn(880, 0, 0.35, 0.12, "triangle");
+  },
+  timinn: () => { [98, 147, 233].forEach((x) => tonn(x, 0, 2.6, 0.2, "triangle", x * 0.96)); tonn(740, 0, 0.5, 0.06, "sawtooth", 180); },
   kynning: () => { [[110, 0], [139, 0.7], [165, 1.4]].forEach(([x, b]) => { tonn(x, b, 2.6 - b * 0.6, 0.09, "sawtooth"); tonn(x * 4, b, 0.5, 0.06); }); [440, 554, 659, 880].forEach((x) => tonn(x, 2.3, 1.3, 0.05)); },
   sigur: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((x, i) => { tonn(x, i * 0.16, i === 6 ? 2 : 0.35, 0.1); tonn(x / 2, i * 0.16, 0.4, 0.07, "sawtooth"); }),
   threp: () => [523, 659, 784, 1047].forEach((x, i) => tonn(x, i * 0.13, i === 3 ? 1.1 : 0.3, 0.1)),
