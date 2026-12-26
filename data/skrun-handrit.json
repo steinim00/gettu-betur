@@ -26658,19 +26658,122 @@
   ],
   "rodd": 0
  },
+ "keisarar-romar/3-en": {
+  "krokur": "He was never emperor. He's still number one.",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 6,
+  "titill": "Júlíus Sesar, nr. 1",
+  "efni": [
+   "Mannkynssaga",
+   "Fornöld",
+   "Herforingjar"
+  ],
+  "leit": "júlíus sesar sjóræningjar rúbíkon kleópatra brútus gallastríðin fyrstu sex keisararnir",
+  "rod": 11,
+  "senur": [
+   {
+    "texti": "Age 18. The most powerful man in Rome tells him: divorce your wife. He says no. And has to run for his life.",
+    "aldur": "18",
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/borgir-evropa/13.webp"
+    ]
+   },
+   {
+    "texti": "Age 25. Pirates kidnap him. They want twenty bags of silver. He's insulted. He says: I'm worth fifty. And he tells them that he'll come back and kill them all. They laugh. He wasn't joking.",
+    "aldur": "25",
+    "myndir": [
+     "glaerusafn/william-shakespeare/6.webp",
+     "glaerusafn/keisarar-romar/5.webp"
+    ]
+   },
+   {
+    "texti": "Age 31. He sees a statue of Alexander the Great. And gets really sad. At my age, he'd already conquered the world. And what have I done?",
+    "aldur": "31",
+    "myndir": [
+     "glaerusafn/fraegir-hershofdingjar/7.webp",
+     "glaerusafn/keisarar-romar/5.webp"
+    ]
+   },
+   {
+    "texti": "Age 41. He goes to Gaul. That's France today. It takes him eight years. And then all of it is Roman.",
+    "aldur": "41",
+    "myndir": [
+     "glaerusafn/strid-atok/6.webp",
+     "glaerusafn/keisarar-romar/5.webp"
+    ]
+   },
+   {
+    "texti": "Age 50. The Senate says: leave your army, and come home. He stops at a small river, the Rubicon. If he crosses it with his army, it's war. He crosses it.",
+    "lesid": "Age 50. The Senate says: leave your army, and come home. He stops at a small river, the Roobicon. If he crosses it with his army, it's war. He crosses it.",
+    "aldur": "50",
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/borgir-evropa/13.webp"
+    ]
+   },
+   {
+    "texti": "Age 52. Egypt. Somebody carries a big sack into his room. And out comes Cleopatra.",
+    "aldur": "52",
+    "myndir": [
+     "glaerusafn/kongar-keisarar-faroar-til-1000-i/17.webp",
+     "glaerusafn/heims-atlasinn-2-afrika/5.webp"
+    ]
+   },
+   {
+    "texti": "Age 54. He fixes the calendar. It was months off. So one year had to be four hundred and forty-five days long. We still use almost the same one. And July is named after him.",
+    "aldur": "54",
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/100-fraegar-uppfinningar/13.webp"
+    ]
+   },
+   {
+    "texti": "Age 55. Now he's dictator. For life. That turned out to be about a month.",
+    "aldur": "55",
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/rom-borgin-a-haedunum-sjo/3.webp"
+    ]
+   },
+   {
+    "texti": "Age 55. March 15th. Around sixty senators are in on the plan. They stab him twenty-three times.",
+    "aldur": "55",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/4-2.webp",
+     "glaerusafn/keisarar-romar/5.webp"
+    ]
+   },
+   {
+    "texti": "So no, he was never emperor. But everybody who came after him used his name. Caesar. In German, it became Kaiser. In Russian, it became czar.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/keisarar-romar/6.webp"
+    ]
+   },
+   {
+    "texti": "That's why he's number one. And number two? A sick kid, who was only eighteen.",
+    "myndir": [
+     "glaerusafn/keisarar-romar/6.webp",
+     "glaerusafn/keisarar-romar/5.webp"
+    ]
+   }
+  ]
+ },
  "keisarar-romar/4-en": {
   "krokur": "The sick kid who took over the world",
   "mal": "en",
   "format": "aldur",
   "rodd": 6,
-  "titill": "Ágústus, keisari nr. 1",
+  "titill": "Ágústus, nr. 2",
   "efni": [
    "Mannkynssaga",
    "Fornöld",
    "Leiðtogar"
   ],
   "leit": "ágústus oktavíanus sesar agrippa actium kleópatra fyrstu sex keisararnir",
-  "rod": 11,
+  "rod": 12,
   "senur": [
    {
     "texti": "Age 4. His dad dies. He's small, and he's sick all the time. Nobody thinks that this kid will be anybody.",
@@ -26755,7 +26858,7 @@
     ]
    },
    {
-    "texti": "That's number one. And number two? He didn't even want the job.",
+    "texti": "That's number two. And number three? He didn't even want the job.",
     "myndir": [
      "glaerusafn/keisarar-romar/7.webp",
      "glaerusafn/keisarar-romar/6.webp"
@@ -26768,17 +26871,17 @@
   "mal": "en",
   "format": "saga",
   "rodd": 9,
-  "titill": "Tíberíus, keisari nr. 2",
+  "titill": "Tíberíus, nr. 3",
   "efni": [
    "Mannkynssaga",
    "Fornöld",
    "Leiðtogar"
   ],
   "leit": "tíberíus kaprí sejanus ródos vipsanía fyrstu sex keisararnir",
-  "rod": 12,
+  "rod": 13,
   "senur": [
    {
-    "texti": "Did you know that the second emperor of Rome never wanted the job? And then he just... left.",
+    "texti": "Did you know that the man who came after Augustus never wanted the job? And then he just... left.",
     "myndir": [
      "glaerusafn/keisarar-romar/7.webp",
      "glaerusafn/borgir-evropa/13.webp"
@@ -26863,7 +26966,7 @@
     ]
    },
    {
-    "texti": "And then they got number three. Be careful what you wish for.",
+    "texti": "And then they got number four. Be careful what you wish for.",
     "myndir": [
      "glaerusafn/keisarar-romar/8.webp"
     ]
@@ -26875,14 +26978,14 @@
   "mal": "en",
   "format": "saga",
   "rodd": 5,
-  "titill": "Kalígúla, keisari nr. 3",
+  "titill": "Kalígúla, nr. 4",
   "efni": [
    "Mannkynssaga",
    "Fornöld",
    "Leiðtogar"
   ],
   "leit": "kalígúla germanicus lífverðir fyrstu sex keisararnir",
-  "rod": 13,
+  "rod": 14,
   "senur": [
    {
     "texti": "Did you know that Caligula was the most popular man in Rome? For about seven months.",
@@ -26955,7 +27058,7 @@
     ]
    },
    {
-    "texti": "And then one of the guards looked around in the palace. And saw two feet sticking out from under a curtain. That's number four.",
+    "texti": "And then one of the guards looked around in the palace. And saw two feet sticking out from under a curtain. That's number five.",
     "myndir": [
      "glaerusafn/keisarar-romar/9.webp",
      "glaerusafn/kongar-keisarar-faroar-til-1000-i/21.webp"
@@ -26968,14 +27071,14 @@
   "mal": "en",
   "format": "saga",
   "rodd": 10,
-  "titill": "Kládíus, keisari nr. 4",
+  "titill": "Kládíus, nr. 5",
   "efni": [
    "Mannkynssaga",
    "Fornöld",
    "Leiðtogar"
   ],
   "leit": "kládíus claudius bretland agrippína sveppir fyrstu sex keisararnir",
-  "rod": 14,
+  "rod": 15,
   "senur": [
    {
     "texti": "Did you know that this emperor's family was so embarrassed by him that they tried to hide him?",
@@ -27054,7 +27157,7 @@
     ]
    },
    {
-    "texti": "So. Never underestimate the quiet guy with the books. And number five? He was sixteen.",
+    "texti": "So. Never underestimate the quiet guy with the books. And number six? He was sixteen.",
     "myndir": [
      "glaerusafn/keisarar-romar/9.webp"
     ]
@@ -27066,14 +27169,14 @@
   "mal": "en",
   "format": "aldur",
   "rodd": 8,
-  "titill": "Neró, keisari nr. 5",
+  "titill": "Neró, nr. 6",
   "efni": [
    "Mannkynssaga",
    "Fornöld",
    "Leiðtogar"
   ],
   "leit": "neró seneca agrippína britannicus colosseum grikkland fyrstu sex keisararnir",
-  "rod": 15,
+  "rod": 16,
   "senur": [
    {
     "texti": "Age 11. His mom marries the emperor. He's her uncle, by the way. Rome was a lot.",
@@ -27155,9 +27258,13 @@
     ]
    },
    {
-    "texti": "So now anybody with an army can be emperor. And number six? He's an old man, who hates spending money.",
+    "texti": "Caesar. Augustus. Tiberius. Caligula. Claudius. Nero. Now say it without looking.",
     "myndir": [
-     "glaerusafn/borgir-evropa/13.webp",
+     "glaerusafn/keisarar-romar/5.webp",
+     "glaerusafn/keisarar-romar/6.webp",
+     "glaerusafn/keisarar-romar/7.webp",
+     "glaerusafn/keisarar-romar/8.webp",
+     "glaerusafn/keisarar-romar/9.webp",
      "glaerusafn/keisarar-romar/10.webp"
     ]
    }
@@ -27168,14 +27275,13 @@
   "mal": "en",
   "format": "listi",
   "rodd": 9,
-  "titill": "Galba, keisari nr. 6",
+  "titill": "Galba",
   "efni": [
    "Mannkynssaga",
    "Fornöld",
    "Leiðtogar"
   ],
-  "leit": "galba ótó otho vitellius vespasíanus ár keisaranna fjögurra fyrstu sex keisararnir",
-  "rod": 16,
+  "leit": "galba ótó otho vitellius vespasíanus ár keisaranna fjögurra",
   "senur": [
    {
     "texti": "Did you know that Rome had four emperors in one year? Galba was the first. He lasted for seven months. Here are his top five mistakes.",
@@ -27246,16 +27352,6 @@
      "glaerusafn/borgir-evropa/13.webp",
      "glaerusafn/keisarar-romar/10.webp"
     ]
-   },
-   {
-    "texti": "Augustus. Tiberius. Caligula. Claudius. Nero. Galba. Now say it without looking.",
-    "myndir": [
-     "glaerusafn/keisarar-romar/6.webp",
-     "glaerusafn/keisarar-romar/7.webp",
-     "glaerusafn/keisarar-romar/8.webp",
-     "glaerusafn/keisarar-romar/9.webp",
-     "glaerusafn/keisarar-romar/10.webp"
-    ]
    }
   ]
  },
@@ -27271,14 +27367,14 @@
    "Íþróttir",
    "Fornöld"
   ],
-  "leit": "nba körfubolti lebron james kawhi leonard dennis rodman nikola jokic james harden hakeem olajuwon ágústus tíberíus kalígúla kládíus neró galba fyrstu sex keisararnir podcast hlaðvarp",
+  "leit": "nba körfubolti lebron james kawhi leonard dennis rodman nikola jokic james harden ágústus tíberíus kalígúla kládíus neró júlíus sesar fyrstu sex keisararnir podcast hlaðvarp",
   "rod": 10,
   "senur": [
    {
-    "texti": "Right. The first six emperors of Rome.",
+    "texti": "Right. The first six Caesars of Rome.",
     "hver": "B",
     "talar": "sam",
-    "lesid": "Right. The first six emperors of Rome.",
+    "lesid": "Right. The first six Caesars of Rome.",
     "myndir": [
      "glaerusafn/borgir-evropa/13.webp"
     ]
@@ -27307,12 +27403,70 @@
     "eigin": "hlaer"
    },
    {
-    "texti": "Number one. Augustus. Caesar chose him when he was a teenager. And he stayed on top for forty years.",
+    "texti": "Number one is Julius Caesar. He was never an emperor. But he started all of it.",
     "hver": "B",
     "talar": "sam",
-    "lesid": "Number one. Augustus. Caesar chose him when he was a teenager. And he stayed on top for forty years.",
+    "lesid": "Number one is Julius Caesar. He was never an emperor. But he started all of it.",
     "kort": [
-     "1. Augustus"
+     "1. Caesar"
+    ],
+    "myndir": [
+     "glaerusafn/keisarar-romar/5.webp"
+    ]
+   },
+   {
+    "texti": "He's Michael Jordan. Everybody who came after him wanted his name.",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "He's Michael Jordan. Everybody who came after him wanted his name.",
+    "kort": [
+     "1. Caesar",
+     "Michael Jordan"
+    ],
+    "myndir": [
+     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/32.webp"
+    ]
+   },
+   {
+    "texti": "That's true. The emperors DID call themselves Caesar.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "That's true. The emperors DID call themselves Caesar."
+   },
+   {
+    "texti": "And in the end, he got stabbed twenty-three times.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "And in the end, he got stabbed twenty-three times.",
+    "bil": 0.2,
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/4-2.webp"
+    ],
+    "svip": "hissa"
+   },
+   {
+    "texti": "Twenty-THREE? That's Jordan's NUMBER!",
+    "hver": "A",
+    "talar": "leo",
+    "lesid": "Twenty-THREE? That's Jordan's NUMBER!",
+    "eigin": "hissa",
+    "bil": 0.2,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "I can't believe that this works.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "[laugh] I can't believe that this works.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "Number two is Augustus. Caesar chose him when he was a teenager. And he stayed on top for forty years.",
+    "hver": "B",
+    "talar": "sam",
+    "lesid": "Number two is Augustus. Caesar chose him when he was a teenager. And he stayed on top for forty years.",
+    "kort": [
+     "2. Augustus"
     ],
     "myndir": [
      "glaerusafn/keisarar-romar/6.webp"
@@ -27324,7 +27478,7 @@
     "talar": "leo",
     "lesid": "LeBron.",
     "kort": [
-     "1. Augustus",
+     "2. Augustus",
      "LeBron James"
     ]
    },
@@ -27359,12 +27513,12 @@
     "bil": -0.1
    },
    {
-    "texti": "Okay. Number two. Tiberius. A brilliant general. He hardly spoke. Then he moved to an island, and never came back.",
+    "texti": "Okay. Number three is Tiberius. A brilliant general. He hardly spoke. Then he moved to an island, and never came back.",
     "hver": "B",
     "talar": "sam",
-    "lesid": "[laugh] Okay. Number two. Tiberius. A brilliant general. He hardly spoke. Then he moved to an island, and never came back.",
+    "lesid": "[laugh] Okay. Number three is Tiberius. A brilliant general. He hardly spoke. Then he moved to an island, and never came back.",
     "kort": [
-     "2. Tiberius"
+     "3. Tiberius"
     ],
     "myndir": [
      "glaerusafn/keisarar-romar/7.webp"
@@ -27376,7 +27530,7 @@
     "talar": "leo",
     "lesid": "It has to be Kah-why Leonard.",
     "kort": [
-     "2. Tiberius",
+     "3. Tiberius",
      "Kawhi Leonard"
     ],
     "bil": 0.3
@@ -27404,12 +27558,12 @@
     "svip": "hlaer"
    },
    {
-    "texti": "Number three. Caligula. The crowd loved him. Then it got weird. He dressed up as a god.",
+    "texti": "Number four is Caligula. The crowd loved him. Then it got weird. He dressed up as a god.",
     "hver": "B",
     "talar": "sam",
-    "lesid": "Number three. Caligula. The crowd loved him. Then it got weird. He dressed up as a god.",
+    "lesid": "Number four is Caligula. The crowd loved him. Then it got weird. He dressed up as a god.",
     "kort": [
-     "3. Caligula"
+     "4. Caligula"
     ],
     "myndir": [
      "glaerusafn/keisarar-romar/8.webp"
@@ -27421,7 +27575,7 @@
     "talar": "leo",
     "lesid": "Dennis Rodman. New hair color every week. He once wore a wedding dress, to sell a BOOK.",
     "kort": [
-     "3. Caligula",
+     "4. Caligula",
      "Dennis Rodman"
     ],
     "svip": "hlaer"
@@ -27434,12 +27588,12 @@
     "eigin": "hlaer"
    },
    {
-    "texti": "Number four is Claudius. Nobody believed in him. He was slow. They found him behind a curtain. And he turned out to be brilliant.",
+    "texti": "Number five is Claudius. Nobody believed in him. He was slow. They found him behind a curtain. And he turned out to be brilliant.",
     "hver": "B",
     "talar": "sam",
-    "lesid": "Number four is Claudius. Nobody believed in him. He was slow. They found him behind a curtain. And he turned out to be brilliant.",
+    "lesid": "Number five is Claudius. Nobody believed in him. He was slow. They found him behind a curtain. And he turned out to be brilliant.",
     "kort": [
-     "4. Claudius"
+     "5. Claudius"
     ],
     "myndir": [
      "glaerusafn/keisarar-romar/9.webp"
@@ -27452,7 +27606,7 @@
     "talar": "leo",
     "lesid": "Yokitch! They picked him number forty-one! During a Taco Bell commercial!",
     "kort": [
-     "4. Claudius",
+     "5. Claudius",
      "Nikola Jokić"
     ],
     "eigin": "hissa",
@@ -27476,12 +27630,12 @@
     "bil": -0.1
    },
    {
-    "texti": "Number five is Nero. He drove a chariot at the Olympics. He fell out. And they still gave him the prize.",
+    "texti": "Number six is Nero. He drove a chariot at the Olympics. He fell out. And they still gave him the prize.",
     "hver": "B",
     "talar": "sam",
-    "lesid": "Number five is Nero. He drove a chariot at the Olympics. He fell out. And they still gave him the prize.",
+    "lesid": "Number six is Nero. He drove a chariot at the Olympics. He fell out. And they still gave him the prize.",
     "kort": [
-     "5. Nero"
+     "6. Nero"
     ],
     "myndir": [
      "glaerusafn/keisarar-romar/10.webp"
@@ -27494,7 +27648,7 @@
     "talar": "leo",
     "lesid": "So he fell over, and got rewarded? That's James HARDEN!",
     "kort": [
-     "5. Nero",
+     "6. Nero",
      "James Harden"
     ],
     "eigin": "hlaer",
@@ -27512,105 +27666,45 @@
     "texti": "They've both got the beard!",
     "hver": "A",
     "talar": "leo",
-    "lesid": "They've both got the beard!"
-   },
-   {
-    "texti": "And number six. Galba. A great career. But he was old when he got the job. And after seven months, it was all over.",
-    "hver": "B",
-    "talar": "sam",
-    "lesid": "And number six. Galba. A great career. But he was old when he got the job. And after seven months, it was all over.",
-    "kort": [
-     "6. Galba"
-    ],
-    "myndir": [
-     "glaerusafn/borgir-evropa/13.webp"
-    ]
-   },
-   {
-    "texti": "Hakeem, the Dream. But in TORONTO.",
-    "hver": "A",
-    "talar": "leo",
-    "lesid": "Hakeem, the Dream. But in TORONTO.",
-    "kort": [
-     "6. Galba",
-     "Hakeem in Toronto"
-    ],
-    "myndir": [
-     "glaerusafn/borgir-n-ameriku/5.webp"
-    ],
-    "svip": "hissa"
-   },
-   {
-    "texti": "Hakeem played for Toronto?",
-    "hver": "B",
-    "talar": "sam",
-    "lesid": "Hakeem played for Toronto?",
-    "eigin": "hissa",
-    "bil": 0.2,
+    "lesid": "They've both got the beard!",
     "svip": "hlaer"
    },
    {
-    "texti": "EXACTLY!",
-    "hver": "A",
-    "talar": "leo",
-    "lesid": "[laugh] EXACTLY!",
-    "eigin": "hlaer",
-    "svip": "hlaer"
-   },
-   {
-    "texti": "Okay. That one's perfect.",
+    "texti": "Okay. That's all six. I'm impressed.",
     "hver": "B",
     "talar": "sam",
-    "lesid": "Okay. That one's perfect.",
+    "lesid": "Okay. That's all six. I'm impressed.",
     "eigin": "hlaer"
    },
    {
-    "texti": "And Julius Caesar?",
+    "texti": "Can I go back to number one?",
     "hver": "A",
     "talar": "leo",
-    "lesid": "And Julius Caesar?",
+    "lesid": "Can I go back to number one?",
     "myndir": [
      "glaerusafn/keisarar-romar/5.webp"
     ]
    },
    {
-    "texti": "He was never an emperor.",
+    "texti": "Why?",
     "hver": "B",
     "talar": "sam",
-    "lesid": "He was never an emperor."
-   },
-   {
-    "texti": "He's Michael Jordan. Everybody who came after him wanted his name.",
-    "hver": "A",
-    "talar": "leo",
-    "lesid": "He's Michael Jordan. Everybody who came after him wanted his name.",
-    "myndir": [
-     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/32.webp"
-    ]
-   },
-   {
-    "texti": "That's true. The emperors DID call themselves Caesar.",
-    "hver": "B",
-    "talar": "sam",
-    "lesid": "That's true. The emperors DID call themselves Caesar.",
+    "lesid": "Why?",
     "svip": "hlaer"
    },
    {
-    "texti": "So he is AIR Caesar!",
+    "texti": "AIR Caesar!",
     "hver": "A",
     "talar": "leo",
-    "lesid": "So he is AIR Caesar!",
+    "lesid": "AIR Caesar!",
     "eigin": "hlaer",
-    "bil": 0.2
+    "bil": 0.3
    },
    {
     "texti": "Get out.",
     "hver": "B",
     "talar": "sam",
     "lesid": "Get out.",
-    "myndir": [
-     "glaerusafn/keisarar-romar/5.webp"
-    ],
     "bil": 0.4
    }
   ],

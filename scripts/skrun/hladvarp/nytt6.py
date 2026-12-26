@@ -64,7 +64,7 @@ for b in ''.join(open(f'/home/claude/verk/{n}.txt').read() for n in SKRAR).split
             if w[0]!='0':q['texti']=f"Age {w[0]}. "+q['texti']; q.update({'lesid':f"Age {w[0]}. "+q['lesid']} if 'lesid' in q else {})
         else:q['myndir']=im(w[0])
         s.append(q)
-    if m9:=re.search(r'keisari nr\. (\d)',v['titill']):v['rod']=10+int(m9[1])
+    if m9:=re.search(r', nr\. (\d)$',v['titill']):v['rod']=10+int(m9[1])
     v['senur']=s;baeta(v,I);d[key]=v;ny.append(key)
 
 import collections

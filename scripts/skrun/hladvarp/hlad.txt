@@ -256,41 +256,41 @@ A: So, no Tycho, no space travel.
 B: Sort of. Yes.
 A _.4 sd/10.1: To the elk.
 B: To the elk.
-## keisarar-romar/2-nba-en | leo | sam | NO RESEARCH | gaurar | Rómarkeisararnir í NBA | Which NBA star is each emperor? | Mannkynssaga,Íþróttir,Fornöld | nba körfubolti lebron james kawhi leonard dennis rodman nikola jokic james harden hakeem olajuwon ágústus tíberíus kalígúla kládíus neró galba fyrstu sex keisararnir podcast hlaðvarp
-B ?Róm: Right. The first six emperors of Rome.
+## keisarar-romar/2-nba-en | leo | sam | NO RESEARCH | gaurar | Rómarkeisararnir í NBA | Which NBA star is each emperor? | Mannkynssaga,Íþróttir,Fornöld | nba körfubolti lebron james kawhi leonard dennis rodman nikola jokic james harden ágústus tíberíus kalígúla kládíus neró júlíus sesar fyrstu sex keisararnir podcast hlaðvarp
+B ?Róm: Right. The first six Caesars of Rome.
 A it/30: I only know basketball.
 B: Fine. I tell you who they were. You tell me which NBA star they are.
 A hlaer: Finally! A test I can PASS!
-B <1. Augustus> K/4: Number one. Augustus. Caesar chose him when he was a teenager. And he stayed on top for forty years.
-A <1. Augustus|LeBron James>: LeBron.
+B <1. Caesar> K/3: Number one is Julius Caesar. He was never an emperor. But he started all of it.
+A <1. Caesar|Michael Jordan> ath/30: He's Michael Jordan. Everybody who came after him wanted his name.
+B: That's true. The emperors DID call themselves Caesar.
+B _.2 a1/2.1: And in the end, he got stabbed twenty-three times.
+A hissa _.2: Twenty-THREE? That's Jordan's NUMBER!
+B hlaer: [laugh] I can't believe that this works.
+B <2. Augustus> K/4: Number two is Augustus. Caesar chose him when he was a teenager. And he stayed on top for forty years.
+A <2. Augustus|LeBron James>: LeBron.
 B: That was fast.
 A: Come on! In high school, they called LeBron the Chosen One. And he's played for more than twenty years!
 B hg/10: And Augustus had a best friend, Agrippa, who won his battles for him.
 A hlaer ~.1: That's Dwyane WADE!
-B <2. Tiberius> K/5: [laugh] Okay. Number two. Tiberius. A brilliant general. He hardly spoke. Then he moved to an island, and never came back.
-A <2. Tiberius|Kawhi Leonard> _.3: It has to be {Kawhi|Kah-why} Leonard.
+B <3. Tiberius> K/5: [laugh] Okay. Number three is Tiberius. A brilliant general. He hardly spoke. Then he moved to an island, and never came back.
+A <3. Tiberius|Kawhi Leonard> _.3: It has to be {Kawhi|Kah-why} Leonard.
 B: Why?
 A: Brilliant. Silent. And you never know if he's playing tonight.
 B hlaer ^: So that's eleven years of load management.
-B <3. Caligula> K/6: Number three. Caligula. The crowd loved him. Then it got weird. He dressed up as a god.
-A <3. Caligula|Dennis Rodman>: Dennis Rodman. New hair color every week. He once wore a wedding dress, to sell a BOOK.
+B <4. Caligula> K/6: Number four is Caligula. The crowd loved him. Then it got weird. He dressed up as a god.
+A <4. Caligula|Dennis Rodman>: Dennis Rodman. New hair color every week. He once wore a wedding dress, to sell a BOOK.
 B hlaer: Rodman won five titles, though. Caligula won some seashells.
-B <4. Claudius> K/7: Number four is Claudius. Nobody believed in him. He was slow. They found him behind a curtain. And he turned out to be brilliant.
-A hissa <4. Claudius|Nikola Jokić> ~.1: {JOKIĆ|Yokitch}! They picked him number forty-one! During a Taco Bell commercial!
+B <5. Claudius> K/7: Number five is Claudius. Nobody believed in him. He was slow. They found him behind a curtain. And he turned out to be brilliant.
+A hissa <5. Claudius|Nikola Jokić> ~.1: {JOKIĆ|Yokitch}! They picked him number forty-one! During a Taco Bell commercial!
 B hissa: That's not real.
 A hlaer ~.1: It IS real! Nobody was watching! And then he was MVP three times!
-B <5. Nero> K/8: Number five is Nero. He drove a chariot at the Olympics. He fell out. And they still gave him the prize.
-A hlaer <5. Nero|James Harden> _.4: So he fell over, and got rewarded? That's James HARDEN!
+B <6. Nero> K/8: Number six is Nero. He drove a chariot at the Olympics. He fell out. And they still gave him the prize.
+A hlaer <6. Nero|James Harden> _.4: So he fell over, and got rewarded? That's James HARDEN!
 B hlaer: [laugh] That's harsh.
 A: They've both got the beard!
-B <6. Galba> ?Róm: And number six. Galba. A great career. But he was old when he got the job. And after seven months, it was all over.
-A <6. Galba|Hakeem in Toronto> ?Toronto: Hakeem, the Dream. But in TORONTO.
-B hissa _.2: Hakeem played for Toronto?
-A hlaer: [laugh] EXACTLY!
-B hlaer: Okay. That one's perfect.
-A K/3: And Julius Caesar?
-B: He was never an emperor.
-A ath/30: He's Michael Jordan. Everybody who came after him wanted his name.
-B: That's true. The emperors DID call themselves Caesar.
-A hlaer _.2: So he is AIR Caesar!
-B K/3 _.4: Get out.
+B hlaer: Okay. That's all six. I'm impressed.
+A K/3: Can I go back to number one?
+B: Why?
+A hlaer _.3: AIR Caesar!
+B _.4: Get out.
