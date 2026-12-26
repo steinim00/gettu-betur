@@ -97,7 +97,9 @@ const endurteikna = (x) => { const e = rot?.querySelector(`[data-nr="${x.nr}"]`)
 let virkt = -1, timi = 0, stopp = false;
 /* Upplesturinn: ein skrá með öllu myndbandinu, og t segir hvenær hver sena byrjar. Einn og sami spilarinn er notaður alls staðar, því
    símar leyfa ekki hljóð fyrr en ýtt hefur verið á skjáinn, og leyfið fylgir spilaranum. */
-const spilari = new Audio(), ROTIN = window.DEMO_PAKKI ? "" : new URL("../", import.meta.url).href; spilari.preload = "auto"; let lyst = "", bannad = false;
+const spilari = new Audio(), ROTIN = window.DEMO_PAKKI ? "" : new URL("../", import.meta.url).href; spilari.preload = "auto"; let lyst = "", bannad = false, reynt = "";
+// iPhone: hljóðið heyrist þótt síminn sé stilltur á hljóðlaust, eins og á TikTok
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch { /* eldri símar */ }
 const THOGN = "data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==";
 function opnaHljod() { bannad = false; vekjaTakt(); if (!lyst) { spilari.src = THOGN; spilari.play().catch(() => {}); } }
 addEventListener("click", () => { if (!lyst) opnaHljod(); }, { once: true, capture: true });
@@ -106,8 +108,11 @@ const synaHljodtakka = () => { const b = rot?.querySelector(".skhljod"); if (b) 
 async function lesaSenu(x) {
   if (!x.t || erHljodlaust()) return false; if (bannad) return null; const fra = x.t[x.sena]; try {
     if (lyst !== x.lykill) { lyst = x.lykill; spilari.src = `${ROTIN}hljod/${x.lykill.replace("/", "-")}.mp3?v=${hljodin[x.lykill]?.h || ""}`; }
-    if (Math.abs(spilari.currentTime - fra) > 0.35) spilari.currentTime = fra; if (spilari.paused) await spilari.play(); return true;
-  } catch (v) { if (v.name === "NotAllowedError") { bannad = true; return null; } if (v.name !== "AbortError") { lyst = ""; return false; } return null; }
+    if (Math.abs(spilari.currentTime - fra) > 0.35) spilari.currentTime = fra; if (spilari.paused) await spilari.play(); reynt = ""; return true;
+  } catch (v) {
+    if (v.name === "NotAllowedError") { bannad = true; return null; } if (v.name === "AbortError") return null; lyst = "";
+    if (reynt !== x.lykill) { reynt = x.lykill; await new Promise((r) => setTimeout(r, 400)); return spjold[virkt] === x && x.t[x.sena] === fra ? lesaSenu(x) : null; } return false; // skráin náðist ekki: ein tilraun enn áður en myndbandið heldur áfram hljóðlaust
+  }
 }
 const spjaldid = () => rot?.isConnected && rot.querySelector(`[data-nr="${virkt}"]`);
 const rolegar = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

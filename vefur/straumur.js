@@ -33,7 +33,7 @@ export function utlit(lykill, format, efni, senur, folk) {
   if (format === "hlad") return { letur: folk === "gaurar" ? "anton" : "titan", stadir: senur.map(() => "") };
   const l = ["kassi", "anton", "lilita"]; for (const [r, x] of EFTIR_EFNI) if (efni.some((e) => r.test(e))) l.push(...x);
   const letur = l[kast(l.length)], lausir = ["listi", "aldur", "tier", "gettu"].includes(format) ? ["nidri", "midja"] : ["nidri", "uppi", "midja"]; let nu = kast(3) ? "nidri" : "midja", eftir = 2 + kast(3), mynd = false;
-  return { letur, stadir: senur.map((s) => { if (s.myndir) mynd = s.myndir.length > 0; if (!eftir--) { nu = nu !== "nidri" ? "nidri" : lausir[1 + kast(lausir.length - 1)]; eftir = (nu === "nidri" ? 2 : 1) + kast(2); } return mynd ? nu : "midja"; }) };
+  return { letur, stadir: senur.map((s) => { if (s.stadur) return s.stadur; if (s.myndir) mynd = s.myndir.length > 0; if (!eftir--) { nu = nu !== "nidri" ? "nidri" : lausir[1 + kast(lausir.length - 1)]; eftir = (nu === "nidri" ? 2 : 1) + kast(2); } return mynd ? nu : "midja"; }) };
 }
 export const merki = (flokkur) => flokkur.split("/").map((f) => "#" + f.toLowerCase().replace(/[^\p{L}\d]+/gu, "")).filter((x, i, l) => x.length > 1 && x !== "#annað" && l.indexOf(x) === i).join(" ");
 

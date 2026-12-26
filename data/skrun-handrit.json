@@ -4138,7 +4138,7 @@
   "leit": "churchill"
  },
  "50-ahrifamiklir-einstakliingar-i-sogunni/39-list-en": {
-  "krokur": "The artist and the writer",
+  "krokur": "The painter with fake names",
   "mal": "en",
   "format": "saga",
   "rodd": 9,
@@ -4146,52 +4146,107 @@
    {
     "texti": "Did you know that Winston Churchill painted more than five hundred pictures?",
     "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp",
-     "glaerusafn/borgir-afriku/16.webp"
-    ]
+     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp",
+     "glaerusafn/churchill-verk/veggur.webp"
+    ],
+    "stadur": "nidri"
    },
    {
     "texti": "He picked up a brush in 1915, right after Gallipoli cost him his job.",
     "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp",
-     "glaerusafn/heimsatlasinn-5-evropa/68.webp"
-    ]
+     "glaerusafn/leidtogar-evropu/5.webp"
+    ],
+    "stadur": "nidri"
    },
    {
-    "texti": "He first showed his art in Paris, under a fake name.",
+    "texti": "In 1921 he showed his art in Paris. But not as Churchill. The artist was called Charles Morin.",
     "myndir": [
-     "glaerusafn/paris-la-ville-des-lumieres/2.webp"
-    ]
+     "glaerusafn/paris-la-ville-des-lumieres/2.webp",
+     "glaerusafn/churchill-verk/morin.webp"
+    ],
+    "stadur": "nidri"
    },
    {
-    "texti": "In 1943 he painted this mosque in Marrakesh, as a gift for Roosevelt. Angelina Jolie later sold it for over eight million pounds.",
+    "texti": "In 1947 he tried the Royal Academy in London. This time, he was Mr. David Winter. And two of his paintings got in.",
+    "myndir": [
+     "glaerusafn/churchill-verk/winter.webp"
+    ],
+    "stadur": "nidri"
+   },
+   {
+    "texti": "He painted his garden in the snow. His goldfish pool. And a whole table of bottles.",
+    "myndir": [
+     "glaerusafn/churchill-verk/solskin.webp",
+     "glaerusafn/churchill-verk/gullfiskar.webp",
+     "glaerusafn/churchill-verk/floskur.webp"
+    ],
+    "stadur": "nidri"
+   },
+   {
+    "texti": "And in the middle of the war, a sunset in Marrakesh, for President Roosevelt.",
     "myndir": [
      "glaerusafn/borgir-afriku/16.webp",
-     "glaerusafn/forsetar-bandarikjanna/18.webp",
-     "glaerusafn/heims-atlasinn-2-afrika/10.webp"
-    ]
+     "glaerusafn/forsetar-bandarikjanna/18.webp"
+    ],
+    "stadur": "nidri"
    },
    {
-    "texti": "And did you know he won a Nobel Prize? Not for peace. For literature.",
-    "myndir": [
-     "glaerusafn/gjaldmidlar/40.webp",
-     "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp"
-    ]
-   },
-   {
-    "texti": "Six books on World War Two, biographies, speeches. He even wrote a novel.",
+    "texti": "So as a painter, he hid his name. As a writer, he had the opposite problem. Somebody else already had it.",
     "myndir": [
      "glaerusafn/nobelsverdlaunahafar-i-bokmenntum-uok/29.webp",
-     "glaerusafn/halldor-laxness/15.webp"
-    ]
+     "glaerusafn/churchill-verk/carvel.webp"
+    ],
+    "stadur": "nidri"
    },
    {
-    "texti": "War reporter, painter, novelist, Nobel winner. And that was the side quest.",
+    "texti": "Winston Churchill was also a famous American novelist. His books sold millions.",
     "myndir": [
-     "glaerusafn/leidtogar-evropu/5.webp",
-     "glaerusafn/borgir-afriku/16.webp",
-     "myndbrot/churchill-2.mp4"
-    ]
+     "glaerusafn/churchill-verk/carvel.webp"
+    ],
+    "stadur": "nidri"
+   },
+   {
+    "texti": "So look at the covers. Our guy signed as Winston SPENCER Churchill.",
+    "myndir": [
+     "glaerusafn/churchill-verk/savrola.webp",
+     "glaerusafn/churchill-verk/nafn.webp"
+    ],
+    "stadur": "nidri"
+   },
+   {
+    "texti": "And then he just kept going. War stories from India and Sudan. A novel. A trip across Africa.",
+    "myndir": [
+     "glaerusafn/churchill-verk/malakand.webp",
+     "glaerusafn/churchill-verk/river.webp",
+     "glaerusafn/churchill-verk/savrola.webp",
+     "glaerusafn/churchill-verk/africa.webp"
+    ],
+    "stadur": "nidri"
+   },
+   {
+    "texti": "A book about his dad. The World Crisis. And six volumes on the Second World War.",
+    "myndir": [
+     "glaerusafn/churchill-verk/randolph.webp",
+     "glaerusafn/churchill-verk/crisis.webp",
+     "glaerusafn/churchill-verk/strid.webp"
+    ],
+    "stadur": "nidri"
+   },
+   {
+    "texti": "In 1953, he won a Nobel Prize. Not for peace. For literature.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/40.webp",
+     "glaerusafn/leidtogar-evropu/5.webp"
+    ],
+    "stadur": "nidri"
+   },
+   {
+    "texti": "Reporter, painter, novelist, Nobel winner. And that was the side quest.",
+    "myndir": [
+     "myndbrot/churchill-2.mp4",
+     "glaerusafn/churchill-verk/veggur.webp"
+    ],
+    "stadur": "nidri"
    }
   ],
   "efni": [
@@ -4199,7 +4254,7 @@
    "Bókmenntir",
    "20. öld"
   ],
-  "leit": "churchill málari listmálari rithöfundur"
+  "leit": "churchill málari listmálari rithöfundur bækur gervinafn dulnefni charles morin david winter savrola"
  },
  "101-ahrifamestu-skaldsogur-sogunnar/0-en": {
   "krokur": "Top 5 books of the ancient world",
