@@ -8495,7 +8495,7 @@
   "krokur": "Six wives, one podcast",
   "mal": "en",
   "format": "hlad",
-  "rodd": 1,
+  "rodd": 0,
   "titill": "Hinrik VIII og konurnar sex",
   "efni": [
    "Leiðtogar",
@@ -8507,254 +8507,455 @@
   "folk": "gellur",
   "senur": [
    {
-    "texti": "Okay. Can we talk about Henry the Eighth's dating history?",
+    "texti": "Zoe. I need to talk about the worst boyfriend ever.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Zoe. I need to talk about the worst boyfriend ever.",
     "myndir": [
      "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/8.webp"
     ],
-    "lesid": "Okay. Can we talk about Henry the Eighth's dating history?"
+    "svip": "hissa"
    },
    {
-    "texti": "Oh no.",
+    "texti": "Kyle?",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "Oh no."
+    "talar": "emma",
+    "lesid": "Kyle?",
+    "eigin": "hissa",
+    "bil": -0.1,
+    "svip": "hlaer"
    },
    {
-    "texti": "Wife number one. Catherine of Aragon. They're married for almost twenty-four years.",
+    "texti": "No! Henry the Eighth.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "No! Henry the Eighth.",
+    "eigin": "hlaer",
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Oh, he's so much worse than Kyle.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "[laugh] Oh, he's so much worse than Kyle.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "Wife number one. Catherine of Aragon. Almost twenty-four years together.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Wife number one. Catherine of Aragon. Almost twenty-four years together.",
     "kort": [
      "Catherine of Aragon"
-    ],
-    "lesid": "Wife number one. Catherine of Aragon. They're married for almost twenty-four years."
+    ]
    },
    {
-    "texti": "That's... kind of sweet?",
+    "texti": "Okay. So that's a real marriage.",
     "hver": "B",
-    "rodd": 7,
-    "lesid": "That's... kind of sweet?"
+    "talar": "emma",
+    "lesid": "Okay. So that's a real marriage.",
+    "svip": "leid"
    },
    {
-    "texti": "He wants a son. They have a daughter. So he asks the Pope for a way out.",
+    "texti": "But he wants a son. And they only have a daughter.",
     "hver": "A",
-    "rodd": 1,
-    "svip": "leid",
-    "lesid": "He wants a son. They have a daughter. So he asks the Pope for a way out."
+    "talar": "bella",
+    "lesid": "But he wants a son. And they only have a daughter.",
+    "eigin": "leid"
    },
    {
-    "texti": "And the Pope says no.",
+    "texti": "So he talks to her about it. Like an adult.",
     "hver": "B",
-    "rodd": 7,
-    "lesid": "And the Pope says no."
+    "talar": "emma",
+    "lesid": "So he talks to her about it. Like an adult.",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "He asks the Pope for a way out!",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "[laugh] He asks the Pope for a way out!",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "And the Pope says...",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "And the Pope says...",
+    "bil": -0.15
+   },
+   {
+    "texti": "No.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "No.",
+    "bil": -0.15,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Good. I love that for him.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Good. I love that for him.",
+    "eigin": "hlaer",
+    "bil": -0.1,
+    "svip": "hissa"
    },
    {
     "texti": "So he starts his own church.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "So he starts his own church.",
     "kort": [
      "Catherine of Aragon",
      "Annulled"
     ],
-    "svip": "hissa",
+    "eigin": "hissa",
     "myndir": [
      "glaerusafn/lundunir-i-vinnslu/10.webp"
     ],
-    "lesid": "So he starts his own church."
+    "svip": "hissa"
    },
    {
-    "texti": "He WHAT?",
+    "texti": "Shut up.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "He what?"
+    "talar": "emma",
+    "lesid": "[gasp] Shut up.",
+    "eigin": "hissa",
+    "svip": "hlaer"
    },
    {
-    "texti": "The Church of England! That's how it started!",
+    "texti": "The Church of England!",
     "hver": "A",
-    "rodd": 1,
-    "lesid": "The Church of England! That's how it started!"
+    "talar": "bella",
+    "lesid": "The Church of England!",
+    "eigin": "hlaer",
+    "svip": "hlaer"
    },
    {
-    "texti": "That is the most expensive breakup ever.",
+    "texti": "Maya, I'm English! My grandma's church is a BREAKUP?",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "That is the most expensive breakup ever."
+    "talar": "emma",
+    "lesid": "Maya, I'm English! My grandma's church is a BREAKUP?",
+    "eigin": "hlaer",
+    "hlatur": "bella",
+    "svip": "hlaer"
    },
    {
-    "texti": "Number two. Anne Boleyn. Another daughter. So he has her head cut off.",
+    "texti": "Your grandma's church is a breakup!",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "[laugh] Your grandma's church is a breakup!",
+    "eigin": "hlaer",
+    "bil": -0.2,
+    "svip": "leid"
+   },
+   {
+    "texti": "Okay, I know the next one. Anne Boleyn. And I'm still angry about it.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Okay, I know the next one. Anne Boleyn. And I'm still angry about it.",
+    "kort": [
+     "Anne Boleyn"
+    ],
+    "eigin": "leid",
+    "myndir": [
+     "glaerusafn/lundunir-i-vinnslu/6.webp"
+    ],
+    "svip": "leid"
+   },
+   {
+    "texti": "Another daughter.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Another daughter.",
+    "eigin": "leid",
+    "svip": "leid"
+   },
+   {
+    "texti": "So he cut off her HEAD.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "So he cut off her HEAD.",
     "kort": [
      "Anne Boleyn",
      "Beheaded"
     ],
-    "svip": "leid",
-    "myndir": [
-     "glaerusafn/lundunir-i-vinnslu/6.webp"
-    ],
-    "lesid": "Number two. Anne Boleyn. Another daughter. So he has her head cut off."
+    "eigin": "leid",
+    "svip": "leid"
    },
    {
-    "texti": "Red flag. HUGE red flag.",
-    "hver": "B",
-    "rodd": 7,
-    "lesid": "Red flag. huge red flag."
-   },
-   {
-    "texti": "And the next day, he gets engaged.",
+    "texti": "And the next day...",
     "hver": "A",
-    "rodd": 1,
-    "svip": "hissa",
+    "talar": "bella",
+    "lesid": "And the next day...",
+    "eigin": "leid",
+    "bil": 0.25,
+    "svip": "hissa"
+   },
+   {
+    "texti": "Don't.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Don't.",
+    "eigin": "hissa",
+    "bil": -0.1,
+    "svip": "hissa"
+   },
+   {
+    "texti": "He got engaged.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "He got engaged.",
+    "eigin": "hissa",
     "myndir": [
      "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/8.webp"
     ],
-    "lesid": "And the next day, he gets engaged."
+    "svip": "hlaer"
    },
    {
-    "texti": "The next DAY?",
+    "texti": "The next DAY? I can't even answer a text the next day!",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "The next day?"
+    "talar": "emma",
+    "lesid": "The next DAY? I can't even answer a text the next day!",
+    "eigin": "hlaer",
+    "hlatur": "bella",
+    "svip": "hlaer"
    },
    {
-    "texti": "Jane Seymour. She finally has a son. And she dies twelve days later.",
+    "texti": "That was Jane. And she finally had a boy.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "That was Jane. And she finally had a boy.",
+    "kort": [
+     "Jane Seymour"
+    ]
+   },
+   {
+    "texti": "Finally!",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Finally!",
+    "svip": "leid"
+   },
+   {
+    "texti": "And twelve days later, she was gone.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "And twelve days later, she was gone.",
     "kort": [
      "Jane Seymour",
      "Died"
     ],
-    "svip": "leid",
-    "lesid": "Jane Seymour. She finally has a son. And she dies twelve days later."
+    "eigin": "leid",
+    "bil": 0.2,
+    "svip": "leid"
    },
    {
-    "texti": "Okay. That's actually sad.",
+    "texti": "Okay. That one's just sad.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "leid",
-    "lesid": "Okay. That's actually sad."
+    "talar": "emma",
+    "lesid": "[sigh] Okay. That one's just sad.",
+    "eigin": "leid",
+    "bil": 0.3
    },
    {
-    "texti": "Number four. He picks Anne of Cleves from a painting.",
+    "texti": "Do you want a funny one?",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Do you want a funny one?",
+    "bil": 0.2
+   },
+   {
+    "texti": "Yes. Please.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Yes. Please.",
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Anne of Cleves. He picked her from a painting.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Anne of Cleves. He picked her from a painting.",
     "kort": [
      "Anne of Cleves"
     ],
-    "lesid": "Number four. He picks Anne of Cleves from a painting."
+    "eigin": "hlaer",
+    "svip": "hlaer"
    },
    {
-    "texti": "Oh my God. He thinks he got catfished.",
+    "texti": "He got CATFISHED!",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "Oh my God. He thinks he got catfished."
+    "talar": "emma",
+    "lesid": "[gasp] He got CATFISHED!",
+    "eigin": "hlaer",
+    "svip": "hlaer"
    },
    {
-    "texti": "They last six months. But she gets a castle, and a lot of money, and she outlives all of them.",
+    "texti": "By a PAINTER!",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "By a PAINTER!",
+    "eigin": "hlaer",
+    "bil": -0.2,
+    "hlatur": "emma",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Wait, I know this. She said fine, let's end it. And she got a castle.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Wait, I know this. She said fine, let's end it. And she got a castle.",
     "kort": [
      "Anne of Cleves",
      "Annulled"
-    ],
-    "svip": "hissa",
-    "lesid": "They last six months. But she gets a castle, and a lot of money, and she outlives all of them."
+    ]
    },
    {
-    "texti": "So she won. She's the winner.",
-    "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "So she won. She's the winner."
-   },
-   {
-    "texti": "Five. Catherine Howard. Probably still a teenager. Also beheaded.",
+    "texti": "And money. And she lived longer than all of them.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "And money. And she lived longer than all of them.",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "That's my favorite wife.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "That's my favorite wife.",
+    "eigin": "hlaer",
+    "svip": "leid"
+   },
+   {
+    "texti": "Then, Catherine Howard. Probably still a teenager.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Then, Catherine Howard. Probably still a teenager.",
+    "kort": [
+     "Catherine Howard"
+    ],
+    "eigin": "leid",
+    "myndir": [
+     "glaerusafn/lundunir-i-vinnslu/6.webp"
+    ],
+    "svip": "leid"
+   },
+   {
+    "texti": "Head?",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Head?",
+    "eigin": "leid",
+    "bil": 0.2,
+    "svip": "leid"
+   },
+   {
+    "texti": "Head.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Head.",
     "kort": [
      "Catherine Howard",
      "Beheaded"
     ],
-    "svip": "leid",
-    "myndir": [
-     "glaerusafn/lundunir-i-vinnslu/6.webp"
-    ],
-    "lesid": "Five. Catherine Howard. Probably still a teenager. Also beheaded."
+    "eigin": "leid",
+    "svip": "leid"
    },
    {
-    "texti": "I don't like this story anymore.",
+    "texti": "I hate this man.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "leid",
-    "lesid": "I don't like this story anymore."
+    "talar": "emma",
+    "lesid": "I hate this man.",
+    "eigin": "leid"
    },
    {
-    "texti": "Six. Catherine Parr. She survives him.",
+    "texti": "And number six. Catherine Parr. She survived him!",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "And number six. Catherine Parr. She survived him!",
     "kort": [
      "Catherine Parr",
      "Survived"
     ],
     "myndir": [
      "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/8.webp"
-    ],
-    "lesid": "Six. Catherine Parr. She survives him."
+    ]
    },
    {
-    "texti": "Please tell me that she's happy.",
+    "texti": "Tell me that she married somebody cute.",
     "hver": "B",
-    "rodd": 7,
-    "lesid": "Please tell me that she's happy."
+    "talar": "emma",
+    "lesid": "Tell me that she married somebody cute.",
+    "svip": "hlaer"
    },
    {
-    "texti": "She marries the guy she liked before the king.",
+    "texti": "The guy she liked BEFORE the king.",
     "hver": "A",
-    "rodd": 1,
-    "svip": "hissa",
-    "lesid": "She marries the guy she liked before the king."
+    "talar": "bella",
+    "lesid": "The guy she liked BEFORE the king.",
+    "eigin": "hlaer",
+    "svip": "hlaer"
    },
    {
-    "texti": "Iconic.",
+    "texti": "YES, Catherine!",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "Iconic."
+    "talar": "emma",
+    "lesid": "[happy] YES, Catherine!",
+    "eigin": "hlaer",
+    "bil": -0.1
    },
    {
-    "texti": "And Anne Boleyn's daughter? The one who should have been a boy?",
+    "texti": "And Anne Boleyn's daughter? The one who wasn't a boy?",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "And Anne Boleyn's daughter? The one who wasn't a boy?",
     "myndir": [
      "glaerusafn/kongar-drottningar-keisarar-ynjur-ii/13.webp"
     ],
-    "lesid": "And Anne Boleyn's daughter? The one who should have been a boy?"
+    "svip": "hissa"
    },
    {
-    "texti": "Don't tell me.",
+    "texti": "Elizabeth!",
     "hver": "B",
-    "rodd": 7,
-    "lesid": "Don't tell me."
+    "talar": "emma",
+    "lesid": "Elizabeth!",
+    "eigin": "hissa",
+    "bil": -0.15
    },
    {
-    "texti": "Elizabeth the First. Queen for forty-four years.",
+    "texti": "Queen for forty-four years.",
     "hver": "A",
-    "rodd": 1,
-    "svip": "hissa",
-    "lesid": "Elizabeth the First. Queen for forty-four years."
+    "talar": "bella",
+    "lesid": "Queen for forty-four years.",
+    "svip": "hlaer"
    },
    {
-    "texti": "I have CHILLS.",
+    "texti": "So the girl won.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "I have chills."
+    "talar": "emma",
+    "lesid": "So the girl won.",
+    "eigin": "hlaer",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "The girl won!",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "The girl won!",
+    "eigin": "hlaer",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "And Kyle still can't find a job.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "And Kyle still can't find a job. [laugh]",
+    "eigin": "hlaer",
+    "hlatur": "bella",
+    "svip": "hlaer"
    }
   ]
  },
@@ -12419,7 +12620,7 @@
   "krokur": "Would you sell your house for a flower?",
   "mal": "en",
   "format": "hlad",
-  "rodd": 5,
+  "rodd": 0,
   "titill": "Túlípanaæðið",
   "efni": [
    "Mannkynssaga",
@@ -12431,213 +12632,312 @@
   "folk": "gaurar",
   "senur": [
    {
-    "texti": "Bro. Would you sell your house for a flower?",
+    "texti": "Sam. I have a business idea.",
     "hver": "A",
-    "rodd": 5,
+    "talar": "adam",
+    "lesid": "Sam. I have a business idea.",
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
-    ],
-    "lesid": "Bro. Would you sell your house for a flower?"
+    ]
    },
    {
-    "texti": "What? No.",
+    "texti": "No.",
     "hver": "B",
-    "rodd": 6,
-    "svip": "hlaer",
-    "lesid": "What? No."
+    "talar": "lewis",
+    "lesid": "No.",
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "You haven't heard it yet!",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "You haven't heard it yet!",
+    "eigin": "hlaer",
+    "bil": -0.05
+   },
+   {
+    "texti": "Is it crypto?",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "Is it crypto?"
+   },
+   {
+    "texti": "It's flowers.",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "It's flowers."
+   },
+   {
+    "texti": "Go on.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "Go on.",
+    "bil": 0.5
    },
    {
     "texti": "The Netherlands. Sixteen thirties. Everybody wants tulips.",
     "hver": "A",
-    "rodd": 5,
+    "talar": "adam",
+    "lesid": "The Netherlands. Sixteen thirties. Everybody wants tulips.",
     "kort": [
      "The Netherlands",
      "1630s"
     ],
     "myndir": [
      "glaerusafn/borgir-evropa/20.webp"
-    ],
-    "lesid": "The Netherlands. Sixteen thirties. Everybody wants tulips."
+    ]
    },
    {
-    "texti": "Flowers. Like, from the gas station.",
-    "hver": "B",
-    "rodd": 6,
-    "lesid": "Flowers. Like, from the gas station."
-   },
-   {
-    "texti": "One bulb could cost ten times what a good craftsman made in a year.",
+    "texti": "And one bulb could cost ten times what a craftsman made in a YEAR.",
     "hver": "A",
-    "rodd": 5,
+    "talar": "adam",
+    "lesid": "And one bulb could cost ten times what a craftsman made in a YEAR.",
     "kort": [
      "One bulb",
      "10 years of work"
     ],
-    "svip": "hissa",
+    "eigin": "hissa",
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp",
      "glaerusafn/51-fraegustu-listaverk-sogunnar/42.webp"
-    ],
-    "lesid": "One bulb could cost ten times what a good craftsman made in a year."
+    ]
    },
    {
-    "texti": "For an ONION?",
+    "texti": "For an onion.",
     "hver": "B",
-    "rodd": 6,
-    "svip": "hlaer",
+    "talar": "lewis",
+    "lesid": "For an onion.",
     "myndir": [
      "glaerusafn/graenmeti-fleira/8.webp"
     ],
-    "lesid": "For an onion?"
+    "svip": "hlaer"
    },
    {
-    "texti": "The most famous one went for ten thousand guilders.",
+    "texti": "It's not an onion, bro!",
     "hver": "A",
-    "rodd": 5,
+    "talar": "adam",
+    "lesid": "It's not an onion, bro!",
+    "eigin": "hlaer",
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "It's a very confident onion.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "It's a very confident onion.",
+    "eigin": "hlaer",
+    "hlatur": "adam",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "The best one went for ten thousand guilders. White, with red flames!",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "[laugh] The best one went for ten thousand guilders. White, with red flames!",
     "kort": [
      "Semper Augustus",
      "10,000 guilders"
     ],
+    "eigin": "hlaer",
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
+    ]
+   },
+   {
+    "texti": "Oh, I know about the flames. You're going to hate this.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "Oh, I know about the flames. You're going to hate this."
+   },
+   {
+    "texti": "What?",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "What?"
+   },
+   {
+    "texti": "It was a virus. The flower was sick.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "It was a virus. The flower was sick.",
+    "kort": [
+     "The flames",
+     "A virus"
     ],
-    "lesid": "The most famous one went for ten thousand guilders."
-   },
-   {
-    "texti": "Okay, but was it pretty?",
-    "hver": "B",
-    "rodd": 6,
-    "lesid": "Okay, but was it pretty?"
-   },
-   {
-    "texti": "White, with red flames. And guess what made the flames.",
-    "hver": "A",
-    "rodd": 5,
-    "lesid": "White, with red flames. And guess what made the flames."
-   },
-   {
-    "texti": "Magic.",
-    "hver": "B",
-    "rodd": 6,
-    "lesid": "Magic."
-   },
-   {
-    "texti": "A virus. The flower was sick.",
-    "hver": "A",
-    "rodd": 5,
-    "svip": "hissa",
     "myndir": [
      "glaerusafn/madurinn-thath/2.webp"
     ],
-    "lesid": "A virus. The flower was sick."
+    "svip": "hissa"
    },
    {
-    "texti": "They paid extra for a SICK flower?",
-    "hver": "B",
-    "rodd": 6,
-    "svip": "hlaer",
+    "texti": "They paid EXTRA for a sick flower?",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "[gasp] They paid EXTRA for a sick flower?",
+    "eigin": "hissa",
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
     ],
-    "lesid": "They paid extra for a sick flower?"
+    "svip": "hlaer"
    },
    {
-    "texti": "And most of the time, there was no flower. They sold pieces of paper to each other. In bars.",
+    "texti": "Limited edition.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "Limited edition.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "Okay, but listen. Most of the time, they didn't even HAVE the flowers. They sat in bars, and sold each other pieces of paper.",
     "hver": "A",
-    "rodd": 5,
+    "talar": "adam",
+    "lesid": "Okay, but listen. Most of the time, they didn't even HAVE the flowers. They sat in bars, and sold each other pieces of paper.",
     "kort": [
      "The wind trade",
      "No flowers"
     ],
     "myndir": [
      "glaerusafn/erlendir-myndlistamenn/37.webp"
-    ],
-    "lesid": "And most of the time, there was no flower. They sold pieces of paper to each other. In bars."
+    ]
    },
    {
-    "texti": "Bro. That's crypto.",
+    "texti": "So they were drunk...",
     "hver": "B",
-    "rodd": 6,
-    "lesid": "Bro. That's crypto."
+    "talar": "lewis",
+    "lesid": "So they were drunk..."
    },
    {
-    "texti": "They called it the wind trade.",
+    "texti": "Yeah.",
     "hver": "A",
-    "rodd": 5,
-    "lesid": "They called it the wind trade."
+    "talar": "adam",
+    "lesid": "Yeah.",
+    "bil": -0.15
    },
    {
-    "texti": "Okay, now I feel attacked.",
+    "texti": "Buying onions that they'd never seen...",
     "hver": "B",
-    "rodd": 6,
-    "svip": "hlaer",
-    "lesid": "Okay, now I feel attacked."
+    "talar": "lewis",
+    "lesid": "Buying onions that they'd never seen...",
+    "bil": -0.05,
+    "svip": "hlaer"
    },
    {
-    "texti": "Then, February 1637. An auction in Haarlem. And the story goes that nobody buys.",
+    "texti": "Yeah!",
     "hver": "A",
-    "rodd": 5,
-    "kort": [
-     "February 1637",
-     "Crash"
-    ],
-    "svip": "leid",
-    "myndir": [
-     "glaerusafn/borgir-evropa/20.webp"
-    ],
-    "lesid": "Then, February 1637. An auction in Haarlem. And the story goes that nobody buys."
+    "talar": "adam",
+    "lesid": "Yeah!",
+    "eigin": "hlaer",
+    "bil": -0.15,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "From a guy in a bar.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "From a guy in a bar.",
+    "eigin": "hlaer",
+    "bil": -0.05,
+    "hlatur": "adam",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "It sounds bad when YOU say it!",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "It sounds bad when YOU say it!",
+    "eigin": "hlaer",
+    "hlatur": "lewis",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Leo. How much crypto do you have?",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "Leo. How much crypto do you have?",
+    "svip": "leid"
+   },
+   {
+    "texti": "We're not talking about me.",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "We're not talking about me.",
+    "eigin": "leid",
+    "bil": 0.5,
+    "svip": "hlaer"
    },
    {
     "texti": "Oh no.",
     "hver": "B",
-    "rodd": 6,
-    "svip": "leid",
-    "lesid": "Oh no."
+    "talar": "lewis",
+    "lesid": "[laugh] Oh no.",
+    "eigin": "hlaer",
+    "svip": "leid"
    },
    {
-    "texti": "The prices crash.",
+    "texti": "So! February 1637. An auction in Haarlem. And the story goes that nobody buys.",
     "hver": "A",
-    "rodd": 5,
+    "talar": "adam",
+    "lesid": "So! February 1637. An auction in Haarlem. And the story goes that nobody buys.",
+    "kort": [
+     "February 1637",
+     "Crash"
+    ],
+    "eigin": "leid",
+    "myndir": [
+     "glaerusafn/borgir-evropa/20.webp"
+    ]
+   },
+   {
+    "texti": "The prices crash. Everybody's poor. Everybody's crying...",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "The prices crash. Everybody's poor. Everybody's crying...",
+    "eigin": "leid",
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
-    ],
-    "lesid": "The prices crash."
+    ]
    },
    {
-    "texti": "And everybody loses their house?",
+    "texti": "No, they're not.",
     "hver": "B",
-    "rodd": 6,
-    "svip": "leid",
-    "myndir": [
-     "glaerusafn/51-fraegustu-listaverk-sogunnar/42.webp"
-    ],
-    "lesid": "And everybody loses their house?"
+    "talar": "lewis",
+    "lesid": "No, they're not.",
+    "bil": -0.2,
+    "svip": "hissa"
    },
    {
-    "texti": "That's the thing. Not really! That story comes from a book, two hundred years later.",
+    "texti": "What do you mean, no?",
     "hver": "A",
-    "rodd": 5,
+    "talar": "adam",
+    "lesid": "What do you mean, no?",
+    "eigin": "hissa"
+   },
+   {
+    "texti": "That story comes from a book. Two hundred years later.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "That story comes from a book. Two hundred years later.",
     "kort": [
      "The myth",
      "1841"
     ],
-    "svip": "hissa",
     "myndir": [
-     "glaerusafn/erlendir-myndlistamenn/37.webp"
-    ],
-    "lesid": "That's the thing. Not really! That story comes from a book, two hundred years later."
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/42.webp"
+    ]
    },
    {
-    "texti": "Wait. So what happened?",
-    "hver": "B",
-    "rodd": 6,
-    "svip": "hissa",
-    "lesid": "Wait. So what happened?"
-   },
-   {
-    "texti": "A historian checked. She found almost nobody who went broke.",
+    "texti": "So who lost everything?",
     "hver": "A",
-    "rodd": 5,
+    "talar": "adam",
+    "lesid": "So who lost everything?"
+   },
+   {
+    "texti": "A historian checked. Almost nobody.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "A historian checked. Almost nobody.",
     "kort": [
      "The truth",
      "Almost nobody"
@@ -12645,30 +12945,77 @@
     "myndir": [
      "glaerusafn/erlendir-myndlistamenn/39.webp"
     ],
-    "lesid": "A historian checked. She found almost nobody who went broke."
+    "svip": "leid"
+   },
+   {
+    "texti": "I've been telling that story at parties for YEARS!",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "I've been telling that story at parties for YEARS!",
+    "eigin": "leid",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "I know. I was there.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "I know. I was there.",
+    "eigin": "hlaer",
+    "hlatur": "adam",
+    "svip": "hlaer"
    },
    {
     "texti": "So the real scam was the story about the scam.",
-    "hver": "B",
-    "rodd": 6,
-    "svip": "hlaer",
-    "lesid": "So the real scam was the story about the scam."
-   },
-   {
-    "texti": "Bro. Write that down.",
     "hver": "A",
-    "rodd": 5,
-    "lesid": "Bro. Write that down."
+    "talar": "adam",
+    "lesid": "So the real scam was the story about the scam.",
+    "bil": 0.3,
+    "svip": "hissa"
    },
    {
-    "texti": "I'll sell it to you. Ten thousand guilders.",
+    "texti": "Okay. That's a good line.",
     "hver": "B",
-    "rodd": 6,
-    "svip": "hlaer",
+    "talar": "lewis",
+    "lesid": "Okay. That's a good line.",
+    "eigin": "hissa",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Yeah? I'll sell it to you.",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "Yeah? I'll sell it to you.",
+    "eigin": "hlaer",
     "myndir": [
      "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
     ],
-    "lesid": "I'll sell it to you. Ten thousand guilders."
+    "bil": -0.1
+   },
+   {
+    "texti": "How much?",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "How much?",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Ten thousand guilders.",
+    "hver": "A",
+    "talar": "adam",
+    "lesid": "Ten thousand guilders.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "I'll give you an onion.",
+    "hver": "B",
+    "talar": "lewis",
+    "lesid": "I'll give you an onion.",
+    "myndir": [
+     "glaerusafn/graenmeti-fleira/8.webp"
+    ],
+    "bil": 0.2,
+    "hlatur": "adam",
+    "svip": "hlaer"
    }
   ]
  },
@@ -12676,7 +13023,7 @@
   "krokur": "Eleven days. No Agatha.",
   "mal": "en",
   "format": "hlad",
-  "rodd": 1,
+  "rodd": 0,
   "titill": "Agatha Christie hverfur",
   "efni": [
    "Bókmenntir",
@@ -12688,25 +13035,25 @@
   "folk": "gellur",
   "senur": [
    {
-    "texti": "Okay. The queen of murder mysteries goes missing. In real life.",
+    "texti": "Okay, Zoe. A true crime story. But nobody dies.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Okay, Zoe. A true crime story. But nobody dies.",
     "myndir": [
      "glaerusafn/fraegir-rithofundar/61.webp"
-    ],
-    "lesid": "Okay. The queen of murder mysteries goes missing. In real life."
+    ]
    },
    {
-    "texti": "Excuse me?",
+    "texti": "That's not how true crime works.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hissa",
-    "lesid": "Excuse me?"
+    "talar": "emma",
+    "lesid": "That's not how true crime works."
    },
    {
-    "texti": "December, 1926. Her mom died that spring. And her husband wants a divorce.",
+    "texti": "Agatha Christie. The queen of murder mysteries. In 1926, she disappears.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Agatha Christie. The queen of murder mysteries. In 1926, she disappears.",
     "kort": [
      "Agatha Christie",
      "1926"
@@ -12714,75 +13061,131 @@
     "myndir": [
      "glaerusafn/umhverfis-jordina-a-80-stodum-ii/12.webp"
     ],
-    "lesid": "December, 1926. Her mom died that spring. And her husband wants a divorce."
+    "svip": "hissa"
    },
    {
-    "texti": "Oh, Agatha.",
+    "texti": "Wait. The mystery writer is the mystery?",
     "hver": "B",
-    "rodd": 7,
-    "svip": "leid",
+    "talar": "emma",
+    "lesid": "Wait. The mystery writer is the mystery?",
+    "eigin": "hissa",
     "myndir": [
      "glaerusafn/fraegir-rithofundar/61.webp"
     ],
-    "lesid": "Oh, Agatha."
+    "svip": "hlaer"
    },
    {
-    "texti": "He's in love with somebody else. Nancy Neele. Remember that name.",
+    "texti": "The mystery writer is the MYSTERY!",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "The mystery writer is the MYSTERY!",
+    "eigin": "hlaer",
+    "bil": -0.15
+   },
+   {
+    "texti": "Okay. Who hates her?",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Okay. Who hates her?",
+    "svip": "leid"
+   },
+   {
+    "texti": "Nobody. But her husband wants a divorce.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Nobody. But her husband wants a divorce.",
+    "kort": [
+     "The husband",
+     "Wants a divorce"
+    ],
+    "eigin": "leid"
+   },
+   {
+    "texti": "It's him. Case closed.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "It's him. Case closed.",
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "You always say that it's the husband!",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "[laugh] You always say that it's the husband!",
+    "eigin": "hlaer",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Because it's ALWAYS the husband!",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Because it's ALWAYS the husband!",
+    "eigin": "hlaer",
+    "bil": -0.15,
+    "svip": "leid"
+   },
+   {
+    "texti": "He's in love with somebody else. Nancy Neele.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "He's in love with somebody else. Nancy Neele.",
     "kort": [
      "Nancy Neele",
      "The other woman"
     ],
-    "svip": "leid",
-    "lesid": "He's in love with somebody else. Nancy Neele. Remember that name."
+    "eigin": "leid"
    },
    {
-    "texti": "I'm writing it down.",
+    "texti": "Nancy Neele. Okay. I'm writing that down.",
     "hver": "B",
-    "rodd": 7,
-    "lesid": "I'm writing it down."
+    "talar": "emma",
+    "lesid": "Nancy Neele. Okay. I'm writing that down."
    },
    {
-    "texti": "They have a fight. That night, she drives away.",
+    "texti": "They have a fight. She drives off into the night. And in the morning...",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "They have a fight. She drives off into the night. And in the morning...",
     "myndir": [
      "glaerusafn/100-fraegar-uppfinningar/67.webp"
-    ],
-    "lesid": "They have a fight. That night, she drives away."
+    ]
    },
    {
-    "texti": "Good for her.",
+    "texti": "They find the car.",
     "hver": "B",
-    "rodd": 7,
-    "lesid": "Good for her."
+    "talar": "emma",
+    "lesid": "They find the car.",
+    "bil": -0.15,
+    "svip": "hissa"
    },
    {
-    "texti": "In the morning they find the car. Next to a quarry. No Agatha.",
+    "texti": "They find the car. Next to a quarry. And it's empty.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "They find the car. Next to a quarry. And it's empty.",
     "kort": [
      "The car",
      "Empty"
     ],
-    "svip": "hissa",
+    "eigin": "hissa",
     "myndir": [
      "glaerusafn/riki-i-evropu-herud/6.webp"
     ],
-    "lesid": "In the morning they find the car. Next to a quarry. No Agatha."
+    "svip": "hissa"
    },
    {
     "texti": "No!",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hissa",
-    "lesid": "No!"
+    "talar": "emma",
+    "lesid": "[gasp] No!",
+    "eigin": "hissa"
    },
    {
-    "texti": "More than a thousand police officers. Fifteen thousand volunteers. Airplanes!",
+    "texti": "More than a thousand police officers. Fifteen thousand volunteers. And airplanes!",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "More than a thousand police officers. Fifteen thousand volunteers. And airplanes!",
     "kort": [
      "The search",
      "15,000 people"
@@ -12790,40 +13193,80 @@
     "myndir": [
      "myndbrot/flug-1909.mp4"
     ],
-    "lesid": "More than a thousand police officers. Fifteen thousand volunteers. Airplanes!"
+    "svip": "hlaer"
    },
    {
-    "texti": "AIRPLANES?",
+    "texti": "I got lost at a festival once, and nobody even called me.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "airplanes?"
+    "talar": "emma",
+    "lesid": "I got lost at a festival once, and nobody even called me.",
+    "eigin": "hlaer",
+    "hlatur": "bella",
+    "svip": "hlaer"
    },
    {
-    "texti": "And the man who wrote Sherlock Holmes takes one of her gloves. To a psychic.",
+    "texti": "I called you!",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "[laugh] I called you!",
+    "eigin": "hlaer",
+    "bil": -0.15,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "ONCE.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "ONCE.",
+    "eigin": "hlaer",
+    "bil": -0.1
+   },
+   {
+    "texti": "Anyway! Conan Doyle wants to help. The Sherlock Holmes guy.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Anyway! Conan Doyle wants to help. The Sherlock Holmes guy.",
     "kort": [
      "Conan Doyle",
-     "Has a glove"
+     "Wants to help"
     ],
     "myndir": [
      "glaerusafn/fraegir-rithofundar/45.webp",
      "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/54.webp"
-    ],
-    "lesid": "And the man who wrote Sherlock Holmes takes one of her gloves. To a psychic."
+    ]
    },
    {
-    "texti": "SHERLOCK used a psychic?",
+    "texti": "Finally. A professional.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "sherlock used a psychic?"
+    "talar": "emma",
+    "lesid": "Finally. A professional."
    },
    {
-    "texti": "Eleven days later, they find her. In a spa hotel.",
+    "texti": "He takes one of her gloves. To a psychic.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "He takes one of her gloves. To a psychic.",
+    "kort": [
+     "Conan Doyle",
+     "Asks a psychic"
+    ],
+    "bil": 0.2,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "SHERLOCK! No!",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "SHERLOCK! No!",
+    "eigin": "hlaer",
+    "hlatur": "bella",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Day eleven. They find her. In a spa hotel.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Day eleven. They find her. In a spa hotel.",
     "kort": [
      "Found!",
      "Day 11"
@@ -12831,81 +13274,103 @@
     "myndir": [
      "glaerusafn/evropskar-borgir-v-bretland/16.webp"
     ],
-    "lesid": "Eleven days later, they find her. In a spa hotel."
+    "svip": "hissa"
    },
    {
-    "texti": "A SPA?",
+    "texti": "Everybody's out in the cold, and she's in a SPA?",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hissa",
-    "lesid": "A spa?"
+    "talar": "emma",
+    "lesid": "Everybody's out in the cold, and she's in a SPA?",
+    "eigin": "hissa"
    },
    {
-    "texti": "And guess what name she used.",
+    "texti": "And look at your notes. Guess what name she used.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "And look at your notes. Guess what name she used.",
     "myndir": [
      "glaerusafn/fraegir-rithofundar/61.webp"
     ],
-    "lesid": "And guess what name she used."
+    "svip": "hissa"
    },
    {
-    "texti": "No. No. Don't.",
+    "texti": "No.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "No. No. Don't."
+    "talar": "emma",
+    "lesid": "No.",
+    "eigin": "hissa",
+    "bil": 0.5,
+    "svip": "hlaer"
    },
    {
-    "texti": "Mrs. Neele.",
+    "texti": "Yes.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Yes.",
+    "eigin": "hlaer",
+    "bil": -0.05,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "She called herself MRS. NEELE?",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "She called herself MRS. NEELE?",
     "kort": [
      "Mrs. Neele",
      "Oh no she didn't"
     ],
-    "svip": "hissa",
-    "lesid": "Mrs. Neele."
+    "eigin": "hlaer",
+    "svip": "hlaer"
    },
    {
-    "texti": "OH MY GOD. She's a genius.",
+    "texti": "Mrs. Neele!",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "[laugh] Mrs. Neele!",
+    "eigin": "hlaer",
+    "bil": -0.2,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "So she's not missing. She's petty!",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "OH MY god. She's a genius."
+    "talar": "emma",
+    "lesid": "So she's not missing. She's petty!",
+    "eigin": "hlaer"
    },
    {
     "texti": "Two doctors said that she had really lost her memory.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
     "lesid": "Two doctors said that she had really lost her memory."
    },
    {
-    "texti": "Mm-hmm. Sure.",
+    "texti": "Sure. I lose my memory, too, when my boss calls.",
     "hver": "B",
-    "rodd": 7,
-    "lesid": "Mm-hmm. Sure."
+    "talar": "emma",
+    "lesid": "Sure. I lose my memory, too, when my boss calls.",
+    "hlatur": "bella",
+    "svip": "hlaer"
    },
    {
-    "texti": "And in her autobiography? Not one word about it.",
+    "texti": "And in her whole autobiography? Not one word about it.",
     "hver": "A",
-    "rodd": 1,
-    "myndir": [
-     "glaerusafn/fraegir-rithofundar/61.webp"
-    ],
-    "lesid": "And in her autobiography? Not one word about it."
+    "talar": "bella",
+    "lesid": "And in her whole autobiography? Not one word about it.",
+    "eigin": "hlaer"
    },
    {
     "texti": "And the husband?",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hissa",
+    "talar": "emma",
     "lesid": "And the husband?"
    },
    {
-    "texti": "Divorced. She married an archaeologist. Thirteen years younger.",
+    "texti": "Divorced. And then she married an archaeologist. Thirteen years younger.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Divorced. And then she married an archaeologist. Thirteen years younger.",
     "kort": [
      "The ending",
      "Happy"
@@ -12913,30 +13378,49 @@
     "myndir": [
      "glaerusafn/mannvirki-i/6.webp"
     ],
-    "lesid": "Divorced. She married an archaeologist. Thirteen years younger."
+    "svip": "hlaer"
    },
    {
     "texti": "YES, Agatha!",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "yes, Agatha!"
+    "talar": "emma",
+    "lesid": "[happy] YES, Agatha!",
+    "eigin": "hlaer",
+    "bil": -0.1
    },
    {
-    "texti": "And sold more than two billion books.",
+    "texti": "And she sold more than two billion books.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "And she sold more than two billion books.",
     "myndir": [
      "glaerusafn/fraegir-rithofundar/61.webp"
-    ],
-    "lesid": "And sold more than two billion books."
+    ]
    },
    {
-    "texti": "Best. Revenge. Ever.",
+    "texti": "So it WAS the husband.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "Best. Revenge. Ever."
+    "talar": "emma",
+    "lesid": "So it WAS the husband.",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Nobody died, Zoe!",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Nobody died, Zoe!",
+    "eigin": "hlaer",
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "His reputation died.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "His reputation died.",
+    "eigin": "hlaer",
+    "hlatur": "bella",
+    "svip": "hlaer"
    }
   ]
  },
@@ -13020,7 +13504,7 @@
   "krokur": "She ran for president. From jail.",
   "mal": "en",
   "format": "hlad",
-  "rodd": 1,
+  "rodd": 0,
   "titill": "Victoria Woodhull",
   "efni": [
    "Konur",
@@ -13032,238 +13516,379 @@
   "folk": "gellur",
   "senur": [
    {
-    "texti": "Okay. Who was the first woman to run for president of the United States?",
+    "texti": "Zoe. Quick question. The first woman to run for president of the United States.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Zoe. Quick question. The first woman to run for president of the United States.",
     "myndir": [
      "glaerusafn/girls-just-wanna-have-fun/3.webp"
-    ],
-    "lesid": "Okay. Who was the first woman to run for president of the United States?"
+    ]
    },
    {
-    "texti": "Hillary Clinton?",
+    "texti": "Easy. Hillary Clinton.",
     "hver": "B",
-    "rodd": 7,
+    "talar": "emma",
+    "lesid": "Easy. Hillary Clinton.",
     "myndir": [
      "glaerusafn/girls-just-wanna-have-fun/21.webp"
     ],
-    "lesid": "Hillary Clinton?"
+    "svip": "hlaer"
    },
    {
-    "texti": "Nope. 1872.",
+    "texti": "Nope! 1872.",
     "hver": "A",
-    "rodd": 1,
-    "svip": "hissa",
+    "talar": "bella",
+    "lesid": "Nope! 1872.",
+    "eigin": "hlaer",
     "myndir": [
      "glaerusafn/girls-just-wanna-have-fun/3.webp"
     ],
-    "lesid": "Nope. 1872."
+    "bil": -0.1,
+    "svip": "hissa"
    },
    {
-    "texti": "Eighteen WHAT?",
+    "texti": "Eighteen... no. No, you're making that up.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "Eighteen what?"
+    "talar": "emma",
+    "lesid": "Eighteen... no. No, you're making that up.",
+    "eigin": "hissa"
    },
    {
-    "texti": "Victoria Woodhull. She grew up poor in Ohio.",
+    "texti": "Victoria Woodhull. From a poor family in Ohio.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Victoria Woodhull. From a poor family in Ohio.",
     "kort": [
      "Victoria Woodhull",
      "From Ohio"
     ],
     "myndir": [
      "glaerusafn/heimsatlasinn-3-n-amerika/58.webp"
-    ],
-    "lesid": "Victoria Woodhull. She grew up poor in Ohio."
+    ]
    },
    {
-    "texti": "Okay. And then?",
+    "texti": "And what did she do? Was she a lawyer?",
     "hver": "B",
-    "rodd": 7,
-    "lesid": "Okay. And then?"
+    "talar": "emma",
+    "lesid": "And what did she do? Was she a lawyer?"
    },
    {
-    "texti": "First, she talked to ghosts. For money.",
+    "texti": "She talked to ghosts.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "She talked to ghosts.",
     "kort": [
      "First job",
      "Talks to ghosts"
     ],
-    "svip": "hissa",
     "myndir": [
      "glaerusafn/girls-just-wanna-have-fun/3.webp"
     ],
-    "lesid": "First, she talked to ghosts. For money."
+    "svip": "hissa"
    },
    {
-    "texti": "Excuse me?",
+    "texti": "I'm sorry. She WHAT?",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "Excuse me?"
+    "talar": "emma",
+    "lesid": "I'm sorry. She WHAT?",
+    "eigin": "hissa",
+    "bil": 0.45,
+    "svip": "hlaer"
    },
    {
-    "texti": "And one of the richest men in America loved it.",
+    "texti": "For money!",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "[laugh] For money!",
+    "eigin": "hlaer",
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Okay. Now I'm listening.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Okay. Now I'm listening.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "And her biggest fan was Vanderbilt. One of the richest men in America.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "And her biggest fan was Vanderbilt. One of the richest men in America.",
     "kort": [
      "Vanderbilt",
-     "Believes her"
-    ],
-    "lesid": "And one of the richest men in America loved it."
+     "Big fan"
+    ]
    },
    {
-    "texti": "Of course he did.",
+    "texti": "Let me guess. The ghosts told him to give her money.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "Of course he did."
+    "talar": "emma",
+    "lesid": "Let me guess. The ghosts told him to give her money.",
+    "bil": -0.1,
+    "svip": "hlaer"
    },
    {
-    "texti": "So he helped her and her sister open an office on Wall Street. The first women ever.",
+    "texti": "Kind of! He helped her and her sister open an office. On Wall Street.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Kind of! He helped her and her sister open an office. On Wall Street.",
     "kort": [
      "1870",
      "Wall Street"
     ],
-    "svip": "hissa",
+    "eigin": "hlaer",
     "myndir": [
      "myndbrot/gata-new-york.mp4"
     ],
-    "lesid": "So he helped her and her sister open an office on Wall Street. The first women ever."
+    "svip": "hlaer"
    },
    {
-    "texti": "From ghosts to STOCKS?",
+    "texti": "So the first women on Wall Street were two sisters and a GHOST?",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "From ghosts to stocks?"
+    "talar": "emma",
+    "lesid": "So the first women on Wall Street were two sisters and a GHOST?",
+    "eigin": "hlaer",
+    "hlatur": "bella",
+    "svip": "hlaer"
    },
    {
-    "texti": "Then they started their own newspaper.",
+    "texti": "I want that on a T-shirt!",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "[laugh] I want that on a T-shirt!",
+    "eigin": "hlaer",
+    "bil": -0.15
+   },
+   {
+    "texti": "And then she got rich.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "And then she got rich."
+   },
+   {
+    "texti": "She got rich, AND she started a newspaper.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "She got rich, AND she started a newspaper.",
     "kort": [
      "Newspaper",
      "Her own"
-    ],
-    "lesid": "Then they started their own newspaper."
+    ]
    },
    {
-    "texti": "I love them.",
+    "texti": "And then she took a nap. Please tell me that she took a nap.",
     "hver": "B",
-    "rodd": 7,
-    "lesid": "I love them."
+    "talar": "emma",
+    "lesid": "And then she took a nap. Please tell me that she took a nap.",
+    "hlatur": "bella",
+    "svip": "hlaer"
    },
    {
-    "texti": "And then she ran for president. Women couldn't even vote!",
+    "texti": "And then she ran for president.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "And then she ran for president.",
     "kort": [
      "1872",
      "For president"
     ],
     "myndir": [
      "myndbrot/kosning-3.mp4"
-    ],
-    "lesid": "And then she ran for president. Women couldn't even vote!"
+    ]
    },
    {
-    "texti": "She couldn't vote for HERSELF?",
+    "texti": "But women couldn't vote in 1872.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hissa",
-    "lesid": "She couldn't vote for herself?"
+    "talar": "emma",
+    "lesid": "But women couldn't vote in 1872."
    },
    {
-    "texti": "And her vice president was Frederick Douglass. But nobody told him.",
+    "texti": "Nope.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "Nope.",
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "So she couldn't even vote for HERSELF?",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "So she couldn't even vote for HERSELF?",
+    "eigin": "hlaer",
+    "hlatur": "bella",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Nope!",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Nope!",
+    "eigin": "hlaer",
+    "bil": -0.1,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "I love her. She has no plan.",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "I love her. She has no plan.",
+    "eigin": "hlaer"
+   },
+   {
+    "texti": "Oh, it gets better. She needs a vice president. So she picks Frederick Douglass.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Oh, it gets better. She needs a vice president. So she picks Frederick Douglass.",
+    "kort": [
+     "Vice president",
+     "Frederick Douglass"
+    ],
+    "myndir": [
+     "glaerusafn/girls-just-wanna-have-fun/3.webp"
+    ],
+    "svip": "hissa"
+   },
+   {
+    "texti": "THE Frederick Douglass? And he said yes?",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "THE Frederick Douglass? And he said yes?",
+    "eigin": "hissa"
+   },
+   {
+    "texti": "Nobody asked him.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Nobody asked him.",
     "kort": [
      "Vice president",
      "Nobody asked him"
     ],
-    "svip": "hissa",
-    "myndir": [
-     "glaerusafn/girls-just-wanna-have-fun/3.webp"
-    ],
-    "lesid": "And her vice president was Frederick Douglass. But nobody told him."
+    "bil": 0.3,
+    "svip": "hlaer"
    },
    {
-    "texti": "You can't just DO that!",
+    "texti": "Maya! You can't just DO that!",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "You can't just DO that!"
+    "talar": "emma",
+    "lesid": "[laugh] Maya! You can't just DO that!",
+    "eigin": "hlaer",
+    "svip": "hlaer"
    },
    {
-    "texti": "And on election day? She was in jail.",
+    "texti": "She did!",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "She did!",
+    "eigin": "hlaer",
+    "bil": -0.15
+   },
+   {
+    "texti": "Okay. So, election day. She's at home, with snacks...",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Okay. So, election day. She's at home, with snacks...",
+    "svip": "hissa"
+   },
+   {
+    "texti": "She's in jail.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "She's in jail.",
     "kort": [
      "Election day",
      "In jail"
     ],
-    "svip": "leid",
-    "myndir": [
-     "glaerusafn/girls-just-wanna-have-fun/3.webp"
-    ],
-    "lesid": "And on election day? She was in jail."
+    "eigin": "hissa",
+    "bil": -0.15,
+    "svip": "hissa"
    },
    {
-    "texti": "For WHAT?",
+    "texti": "For running?",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hissa",
-    "lesid": "For what?"
+    "talar": "emma",
+    "lesid": "[gasp] For running?",
+    "eigin": "hissa"
    },
    {
-    "texti": "Her newspaper told everybody about a famous preacher and his affair.",
+    "texti": "For gossip. Her newspaper wrote about a famous preacher and his affair.",
     "hver": "A",
-    "rodd": 1,
-    "lesid": "Her newspaper told everybody about a famous preacher and his affair."
+    "talar": "bella",
+    "lesid": "For gossip. Her newspaper wrote about a famous preacher and his affair.",
+    "svip": "hlaer"
    },
    {
-    "texti": "She spilled the TEA!",
+    "texti": "She went to jail for TEA? This is my hero.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "She spilled the tea!"
+    "talar": "emma",
+    "lesid": "She went to jail for TEA? This is my hero.",
+    "eigin": "hlaer",
+    "hlatur": "bella",
+    "svip": "hlaer"
    },
    {
-    "texti": "Also, she was too young to be president. By a year.",
+    "texti": "Also, she was too young to be president.",
     "hver": "A",
-    "rodd": 1,
-    "lesid": "Also, she was too young to be president. By a year."
+    "talar": "bella",
+    "lesid": "Also, she was too young to be president.",
+    "svip": "hlaer"
    },
    {
-    "texti": "Okay, so nothing was legal.",
+    "texti": "Oh, of COURSE she was.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "hlaer",
-    "lesid": "Okay, so nothing was legal."
+    "talar": "emma",
+    "lesid": "Oh, of COURSE she was.",
+    "eigin": "hlaer",
+    "bil": -0.1
    },
    {
-    "texti": "And Hillary Clinton? That was a hundred and forty-four years later.",
+    "texti": "So. Hillary Clinton? That was a hundred and forty-four years later.",
     "hver": "A",
-    "rodd": 1,
+    "talar": "bella",
+    "lesid": "So. Hillary Clinton? That was a hundred and forty-four years later.",
     "myndir": [
      "glaerusafn/girls-just-wanna-have-fun/21.webp",
      "glaerusafn/girls-just-wanna-have-fun/3.webp"
     ],
-    "lesid": "And Hillary Clinton? That was a hundred and forty-four years later."
+    "bil": 0.2,
+    "svip": "leid"
    },
    {
-    "texti": "That is a very long time.",
+    "texti": "Okay. That's not funny. That's just long.",
     "hver": "B",
-    "rodd": 7,
-    "svip": "leid",
-    "lesid": "That is a very long time."
+    "talar": "emma",
+    "lesid": "Okay. That's not funny. That's just long.",
+    "eigin": "leid",
+    "bil": 0.3,
+    "svip": "leid"
+   },
+   {
+    "texti": "Yeah.",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "Yeah.",
+    "eigin": "leid",
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Do you think the ghosts saw that coming?",
+    "hver": "B",
+    "talar": "emma",
+    "lesid": "Do you think the ghosts saw that coming?",
+    "eigin": "hlaer",
+    "bil": 0.4,
+    "svip": "hlaer"
+   },
+   {
+    "texti": "Zoe!",
+    "hver": "A",
+    "talar": "bella",
+    "lesid": "[laugh] Zoe!",
+    "eigin": "hlaer",
+    "bil": -0.1
    }
   ]
  },
