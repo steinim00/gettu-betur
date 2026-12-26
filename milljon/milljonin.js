@@ -57,7 +57,7 @@ function teiknaMilljon() {
 <div class="svor${m.ny ? " nyju" : ""}">${m.svor.map((s, i) => `<button class="svar${m.ut.includes(s) ? " ut" : ""}${m.stada === "laest" ? (s === m.valid ? " laest" : "") : m.stada && s === m.rett ? " rett" : m.stada && s === m.valid ? " rangt" : ""}" data-svar="${i}" aria-pressed="${s === m.valid}" ${m.stada ? "disabled" : ""}><b>${"ABCD"[i]}</b><span>${s}</span></button>`).join("")}</div>
 ${m.lid ? `<div class="lid">${m.lid}</div>` : ""}
 <div class="hjalp">${h("helm", "50:50")}${h("lid", "Spyrja liðið")}${h("skipta", "Ný spurning")}</div>
-<div class="nedst">${m.stada === "laest" ? "" : m.stada ? `<button class="takki" data-afram>Áfram</button>` : m.valid ? `<button class="takki" data-laesa>Læsa svari</button>` : m.nr ? `<button class="lina" data-haetta>Hætta með ${kr(UPPH[m.nr - 1])}</button>` : ""}</div>`); m.ny = false;
+<div class="nedst">${m.stada === "laest" ? "" : m.stada ? `<button class="takki" data-afram>Áfram</button>` : m.valid ? `<button class="takki" data-laesa>Læsa svari<small>eða tvísmelltu á svarið</small></button>` : m.nr ? `<button class="lina" data-haetta>Hætta með ${kr(UPPH[m.nr - 1])}</button>` : ""}</div>`); m.ny = false;
 }
 function hjalpa(k) {
   if (!m.hjalp[k] || m.stada) return; m.hjalp[k] = 0;
@@ -107,13 +107,17 @@ function afram() {
 
 
 document.getElementById("heim").onclick = () => { clearInterval(tif); clearTimeout(kynning.t); if (m || svid.querySelector(".kynning")) velja(); else parent.location.hash = "heim"; };
+let tvi = {};
 svid.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return; const d = b.dataset;
   if (d.flokkur) kynning(d.flokkur);
   else if ("sleppa" in d) { clearTimeout(kynning.t); byrjaMilljon(flokkur); }
   else if ("aftur" in d) byrjaMilljon(flokkur);
   else if ("velja" in d) velja();
-  else if (d.svar) { m.valid = m.svor[+d.svar]; teiknaMilljon(); svid.querySelector("[data-laesa]").scrollIntoView({ block: "nearest" }); svid.querySelector(`[data-svar="${d.svar}"]`).focus({ preventScroll: true }); }
+  else if (d.svar) {
+    // Tvísmellur á sama svar er lokasvar. Skrunað er ekki fyrr en ljóst er að seinni smellurinn kom ekki, annars lenti hann á öðru svari
+    const nu = performance.now(), s = m.svor[+d.svar]; clearTimeout(tvi.t); if (tvi.s === s && tvi.q === m.q && nu - tvi.n < 450) { tvi = {}; m.valid = s; return laesa(); }
+    m.valid = s; tvi = { s, q: m.q, n: nu, t: setTimeout(() => svid.querySelector("[data-laesa]")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 480) }; teiknaMilljon(); svid.querySelector(`[data-svar="${d.svar}"]`).focus({ preventScroll: true }); }
   else if (d.hjalp) hjalpa(d.hjalp);
   else if ("hljod" in d) { minni.set("hljod:af", hljodAf() ? 0 : 1); teiknaMilljon(); }
   else if ("laesa" in d) laesa();
