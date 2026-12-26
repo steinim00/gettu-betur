@@ -65,7 +65,27 @@ def framburdur(t):
     t = re.sub(r"(?<![\w])\d{1,12}(?![\w])", lambda m: tala(int(m[0])), t)
     t = t.replace("(", ", ").replace(")", ", ").replace(" – ", ", ").replace(" - ", ", ").replace("/", " ")
     t = re.sub(r"\s*,(\s*[,.])+", lambda m: "." if "." in m[0] else ",", t); return re.sub(r"\s+([,.])", r"\1", re.sub(r"\s+", " ", t)).strip(" ,")
+# ---------- Enska: raddirnar lesa 1453 sem „one thousand four hundred and fifty-three“ og 1945 sem „nineteen hundred and forty-five“, svo ártöl og stórar tölur eru skrifuð út ----------
+ONE = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(); TEN = ". . twenty thirty forty fifty sixty seventy eighty ninety".split()
+def number(n):
+    if n < 20: return ONE[n]
+    if n < 100: return TEN[n//10] + ("-" + ONE[n % 10] if n % 10 else "")
+    if n < 1000: return ONE[n//100] + " hundred" + (" and " + number(n % 100) if n % 100 else "")
+    h, r = (n//10**6, n % 10**6) if n >= 10**6 else (n//1000, n % 1000)
+    return number(h) + (" million" if n >= 10**6 else " thousand") + ((" and " if r < 100 else " ") + number(r) if r else "")
+def year(n):
+    a, b = divmod(n, 100)
+    if n < 100 or n % 1000 == 0 or 2000 <= n < 2010: return number(n)
+    return number(a) + (" hundred" if not b else (" oh " if n > 1000 else " hundred and ") + ONE[b] if b < 10 else " " + number(b))
+def enska(t):
+    t = re.sub(r"\b\d{1,3}(?:,\d{3})+\b", lambda m: number(int(m[0].replace(",", ""))), t)
+    t = re.sub(r"\b(\d{3})(?= (?:BC|AD)\b)|(?<=\baround )(\d{3})(?=,)", lambda m: year(int(m[1] or m[2])), t)
+    return re.sub(r"(?<![\d.,])[12]\d{3}(?![\d]|[.,]\d)", lambda m: year(int(m[0])), t)
+
 if __name__ == "__main__":
+    for a, b in [("In 1900 he", "In nineteen hundred he"), ("1905.", "nineteen oh five."), ("December 14th, 1911,", "December 14th, nineteen eleven,"), ("in 1453, and", "in fourteen fifty-three, and"), ("In 1800", "In eighteen hundred"), ("in 2001.", "in two thousand and one."), ("in 2006", "in two thousand and six"), ("in 2015", "in twenty fifteen"), ("the year 2640.", "the year twenty-six forty."), ("490 BC", "four ninety BC"), ("2,200 people", "two thousand two hundred people"), ("hold 1,178.", "hold one thousand one hundred and seventy-eight."), ("170 men", "170 men")]:
+        assert enska(a) == b, (a, enska(a))
+
     for a, b in [("Hann fæddist 17. júní 1811.", "Hann fæddist sautjánda júní átján hundruð og ellefu."), ("Árið 1945", "Árið nítján hundruð fjörutíu og fimm"), ("á 20. öld", "á tuttugustu öld"), ("í lok 18. aldar", "í lok átjándu aldar"), ("Hinrik VIII var", "Hinrik áttundi var"), ("Eiður (1978- ) var", "Eiður, nítján hundruð sjötíu og átta, var"), ("Hann dó 44 f. Kr.", "Hann dó fjörutíu og fjögur fyrir Krist"), ("3.776 m hátt", "þrjú þúsund sjö hundruð sjötíu og sex metrar hátt"), ("er 17,2 km", "er sautján komma tveir kílómetrar"), ("árið 2010", "árið tvö þúsund og tíu"), ("1914-1918", "nítján hundruð og fjórtán til nítján hundruð og átján")]:
         assert framburdur(a) == b, (a, framburdur(a))
     print("í lagi")

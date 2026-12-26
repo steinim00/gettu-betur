@@ -4,7 +4,7 @@
    Raddirnar: https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models  (vits-piper-is_IS-salka-medium og -steinn-medium,
    hvor í sinni möppu, salka/ og steinn/, og kokoro-en-v0_19 í kokoro/ fyrir ensku). Lína má hafa "lesid" ef hún á að vera lesin öðruvísi en hún er skrifuð."""
 import sys, json, os, hashlib, subprocess, numpy as np, sherpa_onnx
-from framburdur import framburdur
+from framburdur import framburdur, enska
 from klippihljod import setja_hljod, lidur
 mappa = sys.argv[1]; HRADI = float((sys.argv[2:] or [1.45])[0]); ROT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../"); BIL = 0.06; HRADI_EN = 1.3
 # Enska: rodd er númer í Kokoro. 1 bella, 3 sarah, 5 adam, 6 michael (bandarískar), 7 emma, 8 isabella, 9 george, 10 lewis (breskar)
@@ -17,7 +17,8 @@ jafna = lambda a: a / max(1e-4, np.sqrt(np.mean(a ** 2))) * 0.12  # raddirnar ja
 fyrri = json.load(open(ROT + "data/skrun-hljod.json")) if os.path.exists(ROT + "data/skrun-hljod.json") else {}
 KLIPP = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "klippihljod.py"), "rb").read()).hexdigest()  # breytist hljóðin er allt blandað upp á nýtt
 # Aðeins það sem breyttist er lesið aftur: h er fingrafar af því sem heyrist
-fingrafar = lambda m: hashlib.md5(json.dumps([m["rodd"], [[s.get(q) for q in ("texti", "lesid", "bid", "rodd", "fra", "svar", "tier", "nr", "aldur")] + [len(s.get("myndir") or [])] for s in m["senur"]], m["krokur"], m["format"], m.get("taktur"), KLIPP]).encode()).hexdigest()[:8]
+lesnar = lambda m: [s.get("lesid") or s["texti"] for s in m["senur"]]
+fingrafar = lambda m: hashlib.md5(json.dumps([m["rodd"], [[s.get(q) for q in ("texti", "lesid", "bid", "rodd", "fra", "svar", "tier", "nr", "aldur")] + [len(s.get("myndir") or [])] for s in m["senur"]], m["krokur"], m["format"], m.get("taktur"), KLIPP] + [enska(t) for t in lesnar(m) if m.get("mal") == "en" and enska(t) != t]).encode()).hexdigest()[:8]
 def lina(tts, texti, sid, hradi, rodd="en"):  # hver lína er geymd í raddmöppunni, svo aðeins nýjar línur séu lesnar
     f = f"{mappa}/linur/{hashlib.md5(json.dumps([rodd, texti, sid, hradi]).encode()).hexdigest()}.npy"
     if not os.path.exists(f): os.makedirs(os.path.dirname(f), exist_ok=True); np.save(f, np.array(tts.generate(texti, sid=sid, speed=hradi).samples, dtype=np.float32))
@@ -33,7 +34,7 @@ for k, m in json.load(open(ROT + "data/skrun-handrit.json")).items():
         t.append(round(n / sr, 2)); texti = s.get("lesid") or s["texti"]
         if s.get("bid"): b = [np.zeros(int(sr * s["bid"]), np.float32)]
         else:
-            r = lina(tts, texti, s.get("rodd", m["rodd"]), HRADI_EN) if en else lina(tts, framburdur(texti), 0, HRADI, n0)
+            r = lina(tts, enska(texti), s.get("rodd", m["rodd"]), HRADI_EN) if en else lina(tts, framburdur(texti), 0, HRADI, n0)
             b = [np.zeros(int(sr * lidur(s, m)), np.float32), jafna(snyrta(r, sr)), np.zeros(int(sr * (0.22 if s.get("fra") else BIL)), np.float32)]
         hl += b; n += sum(map(len, b))
     t.append(round(n / sr, 2)); a = np.concatenate(hl) * 1.5; a = setja_hljod(a, m, t, sr) if en else a; a = np.tanh(a * 0.9) * 0.98; a = (a * 32767).astype(np.int16)
