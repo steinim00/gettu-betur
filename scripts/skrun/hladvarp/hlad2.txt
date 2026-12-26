@@ -1,0 +1,283 @@
+## kongar-drottningar-keisarar-ynjur-ii/6-hlad-en | bella | emma
+A H/6: Okay, Zoe, I need to talk to you about the worst boyfriend ever.
+B hissa: Oh no. Is it Kyle again? Is this about Kyle?
+A hlaer: No! It's not Kyle, it's Henry the Eighth.
+B hlaer: Haha, okay, so he's actually worse than Kyle. Go on then. Spill the tea!
+A <Catherine of Aragon>: So, wife number one is Catherine of Aragon, and they're together for, like, almost twenty-four years.
+B: Oh, wow. Okay, so that's, like, a proper marriage.
+A leid: Right? But he really wants a son, and all they have is a daughter. So he goes to the Pope, and he's like, hey, can I get out of this?
+B: And the Pope says...
+A: The Pope says no.
+B hlaer: Good! Good for him. I love that.
+A hissa <Catherine of Aragon|Annulled> WAB: Yeah, except then Henry just goes and starts his own church.
+B hissa: Shut up. No, he didn't.
+A hlaer: He did! That's the Church of England!
+B hlaer ^: Wait, wait, wait. My grandma goes to that church! You're telling me my grandma's church is a breakup?
+A hlaer: Haha, yes! Your grandma's church is a breakup!
+B leid <Anne Boleyn> TOWER: Okay, I know the next one, that's Anne Boleyn, and honestly, I'm still angry about it.
+A leid: Yeah. So she has a baby, and it's another girl.
+B leid <Anne Boleyn|Beheaded>: And so he cuts her head off.
+A leid: And then, the very next day...
+B hissa: Don't. Don't say it.
+A hissa H/6: He gets engaged.
+B hlaer ^: The next day? Maya, it takes me, like, three days to answer a text!
+A <Jane Seymour>: So that's Jane, Jane Seymour, and she's the one who finally has the boy.
+B: Finally! Okay, so, happy ending?
+A leid <Jane Seymour|Died>: No, she died, like, twelve days later.
+B leid: Oh. Oh, that's actually really sad.
+A: I know. Um, do you want a funny one?
+B: Yes, please. Quickly.
+A hlaer <Anne of Cleves>: Okay, so, Anne of Cleves. He picks her from a painting, and then she shows up, and he's like, um, no, that's not her.
+B hlaer: Haha, no! He got catfished by a painting!
+A <Anne of Cleves|Annulled>: Yeah! So she just goes, fine, let's end it, and she gets a castle!
+B hlaer: Oh, she's smart. That's my favorite wife.
+A: And then she outlives all of them.
+A leid <Catherine Howard> TOWER: And then there's Catherine Howard, who was probably still a teenager.
+B leid: Oh no. Head?
+A leid <Catherine Howard|Beheaded>: Yeah. Head.
+B leid: Ugh, I hate this man.
+A <Catherine Parr|Survived> H/6: But then number six, Catherine Parr, she actually survives him, and she marries the guy she liked before the king!
+B hlaer: Yes, Catherine! Oh, I love that for her.
+A ELIS: And you know Anne Boleyn's daughter? The one who wasn't a boy?
+B hissa: Oh my God. Elizabeth!
+A: Yeah! She was queen for forty-four years.
+B hlaer: So the girl won. The girl actually won.
+A hlaer: The girl won! And that's the tea.
+## girls-just-wanna-have-fun/1-en | bella | emma
+A gi/1: Okay, quick question. Who was the first woman to run for president of the United States?
+B gi/19: Um, easy. Hillary Clinton.
+A hlaer gi/1: Nope! It was in {1872|eighteen seventy-two}.
+B hissa: Eighteen... no. No, hang on, you're making that up.
+A <Victoria Woodhull|From Ohio> OHIO: I'm not! Her name's Victoria Woodhull, and she's from this really poor family in Ohio.
+B: Okay, so what was she, like, a lawyer or something?
+A <First job|Talks to ghosts> gi/1: Um, so, she talked to ghosts.
+B hissa: I'm sorry, she what?
+A hlaer: Haha, yeah, for money! That was her job!
+B hlaer: Okay, no, spill all the tea. All of it.
+A <Vanderbilt|Big fan>: So her biggest fan is Vanderbilt, who's, like, one of the richest men in America.
+B: Oh, let me guess. The ghosts told him to give her money.
+A hlaer <1870|Wall Street> %gata-new-york: I mean, kind of! He helps her and her sister open an office on Wall Street.
+B hlaer ^: Wait, so the first women on Wall Street were two sisters and a ghost?
+A hlaer: Haha, yes! I want that on a T-shirt.
+A <Newspaper|Her own>: And then she gets rich, and she starts her own newspaper.
+B: Right, and then she has a nap. Please tell me that she has a nap.
+A <1872|For president> %kosning-3: No! Then she runs for president.
+B: Okay, but, hold on, women couldn't even vote in {1872|eighteen seventy-two}.
+A: Nope.
+B hlaer ^: So she couldn't even vote for herself?
+A hlaer: She could not vote for herself!
+B hlaer: Oh, I love her. She has absolutely no plan.
+A <Vice president|Frederick Douglass> gi/1: No, it gets better, because she needs a vice president, right? So she picks Frederick Douglass.
+B hissa: The Frederick Douglass? And he said yes?
+A <Vice president|Nobody asked him>: So, um... nobody asked him.
+B hlaer: Haha, Maya! You can't just do that!
+A hlaer: Well, she did!
+B: Okay, so, election day. I'm imagining snacks, friends, the whole thing.
+A hissa <Election day|In jail>: She's in jail.
+B hissa: What? For running?
+A: No, for gossip! Her newspaper wrote about this famous preacher, and how he was having an affair.
+B hlaer ^: She went to jail for tea? Oh my God, she's my hero.
+A: Also, she was actually too young to be president.
+B hlaer: Of course she was!
+A gi/19+gi/1: So, yeah. Hillary Clinton was, like, a hundred and forty-four years later.
+B leid: Oh. Okay, that's not even funny. That's just really long.
+A leid: Yeah.
+B hlaer ^: Do you think the ghosts saw that coming?
+A hlaer: Haha, Zoe!
+B hlaer: What? That's the tea!
+## fraegir-rithofundar/59-en | bella | emma
+A fr/59: Okay, so I have a true crime story for you, but, um, nobody dies.
+B: That's... not really how true crime works, Maya.
+A: Do you want the tea or not?
+B hlaer: Yes! Obviously! Spill it!
+A <Agatha Christie|1926> #1122: Okay, so, Agatha Christie, queen of the murder mystery, right? In {1926|nineteen twenty-six}, she just disappears.
+B hissa fr/59: Wait, so the mystery writer is the mystery?
+A hlaer: The mystery writer is the mystery!
+B: Oh, this is good. Okay, who hates her?
+A leid <The husband|Wants a divorce>: Nobody, really. But her husband wants a divorce.
+B: It's him. It's the husband. Done.
+A hlaer: Haha, you always say it's the husband!
+B hlaer: Because it's always the husband!
+A leid <Nancy Neele|The other woman>: Well, he's in love with somebody else, and her name is Nancy {Neele|Neel}.
+B: Nancy {Neele|Neel}. Okay, hang on, I'm writing that down.
+A #1497: So they have this big fight, and she drives off into the night, and then, in the morning...
+B: They find the car.
+A hissa <The car|Empty> #146: Yeah, they find the car, right next to a quarry, and it's empty.
+B hissa: No! Oh, I've got goosebumps.
+A <The search|15,000 people> %flug-1909: And everybody goes looking for her. Like, a thousand police officers, fifteen thousand volunteers, airplanes...
+B hlaer ^: Airplanes? I got lost at a festival once, and nobody even called me.
+A hlaer: I called you!
+B hlaer: Once! You called me once!
+A <Conan Doyle|Asks a psychic> #1540+#1526: Anyway! So then Conan Doyle, the Sherlock Holmes guy, he wants to help, so he takes one of her gloves... to a psychic.
+B hlaer: Haha, what? Sherlock, no!
+A <Found!|Day 11> YORK: And then, day eleven, they find her, and she's in a spa hotel.
+B hissa: So everyone's out there in the freezing cold, and she's at the spa?
+A fr/59: Okay, so now look at your notes, and guess what name she used.
+B hissa: No.
+A hlaer: Yes.
+B hlaer <Mrs. Neele|Oh no she didn't>: No! She called herself Mrs. {Neele|Neel}?
+A hlaer: Mrs. {Neele|Neel}!
+B hlaer: Oh, so she's not missing. She's just petty!
+A: I mean, two doctors did say that she'd really lost her memory.
+B ^: Sure. Yeah. I lose my memory too, when my boss calls.
+A: And in her whole autobiography, there's not one word about it.
+B: Okay, and what about the husband?
+A <The ending|Happy> #1580: Oh, they got divorced, and then she married an archaeologist who was, like, thirteen years younger.
+B hlaer: Yes, Agatha! Get it!
+A fr/59: And she's sold more than two billion books.
+B: So it was the husband.
+A hlaer: Zoe, nobody died!
+B hlaer ^: His reputation died.
+A hlaer: Haha, okay, fine. And that's the tea.
+## jurtir-og-blom-ii-i-mannkynssogunni-og-listum/2-en | leo | sam
+A ju/2: Right. Tulips. I've done no research.
+B: You never do any research.
+A hlaer: No, and that's why people love me.
+B <The Netherlands|1630s> #1388: So, we're in the Netherlands, it's the sixteen thirties, and something goes very, very wrong. Go on, guess.
+A: Is it the plague?
+B: It's not always the plague, Leo.
+A: I mean, it's usually the plague.
+B leid: Well... okay, there was also some plague.
+A hlaer !flauta: Yes! One nil! Come on!
+B ju/2: But the actual story is flowers. Suddenly, everybody wants tulips.
+A: What, like when everyone went and got an air fryer?
+B <One bulb|10 years of work> #1425: Yeah, except one bulb could cost, like, ten times what a craftsman made in a year.
+A hissa #1400: For an onion?
+B: It's not an onion.
+A !badum ^: It's an onion with a good agent, mate.
+B hlaer <Semper Augustus|10,000 guilders> ju/2: Haha, and the best one went for ten thousand guilders. It was white, with these sort of red flames on it.
+A: For that money, I'd want it to do a trick.
+B <The flames|A virus> #169: Well, it sort of did, because the flames, that was a virus.
+A hissa ju/2: Hang on, so they paid extra for a sick one?
+B: Limited edition.
+A ^: My cousin sells cars like that.
+B <The wind trade|No flowers> #1415: And the thing is, most of the time, there wasn't even a flower. They'd just sit in the pub and sell each other bits of paper.
+A !badum: I mean, so far, that's just a normal Thursday.
+B <February 1637|Crash> #1388: And then, February {1637|sixteen thirty-seven}, there's this auction in Haarlem, and the story goes that nobody buys anything.
+A leid ju/2: And everybody loses everything, and they all jump in the canals.
+B: No.
+A: No?
+B <The myth|1841> #1425: No, that bit's from a book, two hundred years later.
+A hissa: What, somebody lied? In a history book?
+B <The truth|Almost nobody> #1417: Yeah, so a historian actually checked, and she found almost nobody who went broke.
+A: So... nothing happened.
+B: Basically, yeah.
+A hlaer: We've just done a whole episode about nothing?
+B hlaer: Well, about onions.
+A hlaer ju/2: Haha! You said it! You said onions!
+B #1400: Oh, no. No, we're cutting that.
+## svipmyndir-af-sumar-olympium/8-en | leo | sam
+B so/7: Right, so, the Olympics, {1904|nineteen oh four}, in St. Louis. Guess what goes wrong.
+A: Is it the plague?
+B: It's {1904|nineteen oh four}, Leo.
+A: So... yes?
+B <The marathon|32 runners> #1096: It's the marathon. So, thirty-two men, it's boiling hot, and the roads are just full of dust.
+A: Lovely. And there's water, right?
+B <Water|One well>: There's one well. About halfway.
+A hlaer ^: Haha, that's not a race, that's a hostage situation.
+B so/7: So the first man back in the stadium is this guy called Fred Lorz.
+A: Oh, good for Fred!
+B <Fred Lorz|Took a car> #96: Yeah, so, Fred took a car.
+A hissa: He did what?
+B: He got cramps, so he got a lift, for, like, eleven miles.
+A hlaer !badum: Okay, but that's not cheating. That's just public transport.
+B: And everybody's cheering, and the president's daughter puts a wreath on his head.
+A hlaer: I love Fred. Fred is my king.
+B <Thomas Hicks|Rat poison> so/8: And then there's Thomas Hicks, who can hardly stand up, so his trainers give him strychnine.
+A: Sorry, what's strychnine?
+B: It's rat poison.
+A hissa: What, as a snack?
+B: With raw eggs. And brandy.
+A !badum: I mean, that's just a wedding breakfast.
+B hlaer ^: So now he's seeing things, they're almost carrying him over the line, and he wins!
+A hissa: On rat poison! And Fred's out because of a car?
+B <Carvajal|Had a nap> ?Havana: And then there's my favorite, Carvajal, who's a postman from Cuba, and on the way there, he loses all of his money gambling.
+A hlaer: Haha, oh, I like him already.
+B av/15: So he's starving, and he finds some apples, and they're rotten, so he gets sick. So he just lies down and has a nap.
+A: What, in the middle of the race?
+B: Yeah, in the middle of the race.
+A: And he comes last.
+B: He comes fourth.
+A hissa: Fourth?
+B <Mashiani|Chased by a dog> hu/23.1: And there's a runner from South Africa who got chased a mile off the road by a dog.
+A so/7: Can I just ask you something?
+B: Yeah, go on.
+A hlaer: Why did we ever change it?
+B hlaer: Leo, only fourteen people finished!
+A hlaer #96 !flauta: Fifteen, with Fred!
+## visindasaga-4-stjornufraedi/6-en | leo | sam
+B v4/6: Okay, so, Tycho Brahe. He's Danish, it's the fifteen hundreds, and he's an astronomer.
+A: Right, so what did he do? Look up?
+B r/0: Well, yeah, for his whole life, and with just his eyes, because there weren't any telescopes yet.
+A: So... he looked up.
+B leid: Yes, Leo. He looked up.
+A hlaer !flauta: One nil.
+B <The nose|Gone> v4/6: So when he's twenty, he loses a part of his nose.
+A: Is it the plague?
+B: No, it's a sword.
+A hissa: What, in a war?
+B: No, in a fight with his cousin. And the story goes that it was about maths.
+A hlaer: Haha, about maths? Wait, who was right?
+B: Nobody knows.
+A hlaer: Well, then what was the point?
+B: So then he gets a metal one, and he just sort of glues it on.
+A: Oh, please say it was gold.
+B <The nose|Brass>: Well, everybody said it was gold, but then they dug him up and checked, and it was brass.
+A hlaer: Hang on, he lied about his own nose?
+B <The island|From the king> ?Danmörk: And then the king gives him an island, with a castle, just so that he can look at the stars.
+A !badum: I look at the stars. Nobody's ever given me a shed.
+B v4/6: And, um, he had a pet elk.
+A hissa: Go on.
+B <The elk|Loved beer> sd/10.1: So the story goes that it went to a dinner party, drank loads of beer, and then fell down the stairs.
+A leid: Oh, no.
+B leid: Yeah. Dead.
+A !badum: That is the most Danish thing I've ever heard.
+B <The end|Too polite> ?Prag: And then, he's at this big dinner in Prague, and he really needs the toilet, but it's rude to leave the table, so he just stays.
+A: Good man. And?
+B: And he dies.
+A hissa: What, because he needed a wee?
+B hlaer: Because he had manners! Eleven days later, he was dead.
+A hlaer v4/6: Haha, mate, I've been twice during this episode!
+B hlaer ^: Yeah, we know, Leo.
+B <Kepler|Got the notes> v4/8: But his notes went to his assistant, Johannes Kepler, and Kepler used them to work out how all of the planets move.
+A: So, no Tycho, no space travel.
+B: I mean, sort of, yeah.
+A sd/10.1: To the elk.
+B: To the elk.
+## keisarar-romar/2-nba-en | leo | sam
+B ?Róm: Right, so today, it's the first six Caesars of Rome.
+A it/30: Okay, but I only know basketball.
+B: Fine. So I'll tell you who they were, and you tell me which NBA star they are.
+A hlaer: Oh, finally! A test I can actually pass!
+B <1. Caesar> K/3: Okay, number one, Julius Caesar. So he was never actually an emperor, but he started the whole thing.
+A <1. Caesar|Michael Jordan> ath/30: Oh, that's Michael Jordan. Easy. Everyone who came after him wanted to be him.
+B: That's actually true, the emperors did call themselves Caesar.
+B a1/2.1: And then in the end, he got stabbed twenty-three times.
+A hissa: Wait, twenty-three? That's Jordan's number!
+B hlaer: Haha, no! I can't believe this works.
+B <2. Augustus> K/4: Okay, number two, Augustus. So Caesar picks him when he's just a teenager, and then he stays on top for, like, forty years.
+A <2. Augustus|LeBron James>: LeBron.
+B: That was quick.
+A: Come on! They called LeBron the Chosen One when he was still in high school! And he's played for more than twenty years!
+B hg/10: Yeah, and Augustus had this best friend, Agrippa, who won all of his battles for him.
+A hlaer: That's Dwyane Wade! That's literally Dwyane Wade!
+B <3. Tiberius> K/5: Haha, okay, okay. Number three is Tiberius. Brilliant general, hardly ever spoke, and then one day he moves to an island and never comes back.
+A <3. Tiberius|Kawhi Leonard>: Oh, that's {Kawhi|Kah-why} Leonard.
+B: Why?
+A !badum: Because he's brilliant, he's silent, and you never know if he's playing tonight.
+B <4. Caligula> K/6: Okay, number four, Caligula. So at first, the crowd loves him, and then it gets really weird, and he starts dressing up as a god.
+A <4. Caligula|Dennis Rodman>: Dennis Rodman. New hair color every week, and he once wore a wedding dress to sell a book.
+B hlaer ^: Okay, but Rodman won five titles. Caligula won some seashells.
+B <5. Claudius> K/7: So then number five is Claudius, and nobody believes in him. They find him hiding behind a curtain, and then he turns out to be brilliant.
+A hissa <5. Claudius|Nikola Jokić>: Oh! Oh, {Jokić|Yo-kitch}! He was picked number forty-one, during a Taco Bell commercial!
+B hissa: No, that's not real.
+A hlaer: It is real! Nobody was even watching! And then he was MVP three times!
+B <6. Nero> K/8: Okay, last one, Nero. So he drives a chariot at the Olympics, and he falls out, and they still give him the prize.
+A hlaer <6. Nero|James Harden> ^: So he fell over, and he got rewarded for it? Mate, that's James Harden!
+B hlaer: Haha, oh, that's harsh.
+A: And they've both got the beard!
+B hlaer: Okay, that's all six. I'm actually impressed.
+A K/3: Can I just go back to number one?
+B: Yeah, why?
+A hlaer !badum: Because now he's Air Caesar!
+B: Get out.
