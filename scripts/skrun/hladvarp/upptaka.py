@@ -15,7 +15,7 @@ if __name__=='__main__':
     for b in open('/home/claude/verk/hlad.txt').read().split('## ')[1:]:
         h,*l=b.strip().split('\n');k,rA,rB=[x.strip() for x in h.split('|')][:3]
         for x in l:
-            q,t=x.split(': ',1);r=rA if q[0]=='A' else rB;f=lykill(r,t)
+            q,t=x.split(': ',1);t=re.sub(r'\{[^|]*\|([^}]*)\}',r'\1',t);r=rA if q[0]=='A' else rB;f=lykill(r,t)
             if os.path.exists(f):continue
             if time.time()-t0>float(sys.argv[1]):print('meira eftir');sys.exit()
             R=tala.rodd(r,None);bestur=None;tt=enska(re.sub(r'\b([A-Z]{3,})\b',lambda m:m[1].lower(),t));o=len(t.split())
