@@ -10596,5 +10596,2320 @@
     ]
    }
   ]
+ },
+ "landkonnudir/11-en": {
+  "krokur": "Top 5 things that went wrong",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 6,
+  "titill": "Ferdinand Magellan",
+  "efni": [
+   "Landkönnuðir",
+   "Mannkynssaga",
+   "1500–1800"
+  ],
+  "leit": "magellan hnattsigling filippseyjar kyrrahaf elcano victoria mactan",
+  "senur": [
+   {
+    "texti": "Did you know that Magellan never made it around the world? Top five things that went wrong.",
+    "myndir": [
+     "glaerusafn/landkonnudir/13.webp",
+     "glaerusafn/fraeg-skip/2.webp"
+    ]
+   },
+   {
+    "texti": "His own king said no. Magellan was Portuguese. So he sailed for the king of Spain instead.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/32.webp",
+     "glaerusafn/landkonnudir/13.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/30.webp"
+    ]
+   },
+   {
+    "texti": "Mutiny. Three of his captains turned on him. One was killed, one was beheaded, and one was left behind on the coast.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/fraeg-skip/8.webp",
+     "glaerusafn/landkonnudir/13.webp",
+     "glaerusafn/fraeg-skip/12.webp"
+    ]
+   },
+   {
+    "texti": "Two of his five ships were gone before they even reached the Pacific. One was wrecked. The other one just turned around, and went home.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/fraeg-skip/9.webp",
+     "glaerusafn/fraeg-skip/3.webp"
+    ]
+   },
+   {
+    "texti": "The Pacific. He gave it the name. It means peaceful. Crossing it took more than three months, and about thirty men died.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iv-heimshofin/13.webp",
+     "glaerusafn/erlend-landafraedi-iii-eyjar/43.webp",
+     "glaerusafn/fraeg-skip/9.webp"
+    ]
+   },
+   {
+    "texti": "He joined a fight in the Philippines. And he was killed. April 27th, 1521.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iii-eyjar/46.webp",
+     "glaerusafn/eldfjoll/9.webp",
+     "glaerusafn/heims-atlasinn-1-asia/47.webp"
+    ]
+   },
+   {
+    "texti": "About two hundred and seventy men left Spain.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-5-evropa/30.webp",
+     "glaerusafn/fraeg-skip/3.webp"
+    ]
+   },
+   {
+    "texti": "One ship came home, with eighteen or nineteen of them. The captain was Elcano. Justice for Elcano.",
+    "lesid": "One ship came home, with eighteen or nineteen of them. The captain was El-kah-no. Justice for El-kah-no.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/2.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/32-2.webp"
+    ]
+   }
+  ]
+ },
+ "fraegir-hestar/0-en": {
+  "krokur": "Top 5 horses in history",
+  "mal": "en",
+  "format": "listi",
+  "rodd": 3,
+  "titill": "Frægustu hestarnir",
+  "efni": [
+   "Dýr",
+   "Mannkynssaga",
+   "Herforingjar"
+  ],
+  "leit": "hestar búkefalos marengo copenhagen trigger sleipnir wellington napóleon alexander roy rogers",
+  "senur": [
+   {
+    "texti": "Did you know that one horse got a whole city named after him? Top five horses in history.",
+    "myndir": [
+     "glaerusafn/fraegir-hestar/2.webp",
+     "glaerusafn/spendyr-iii-hofdyr/31.webp"
+    ]
+   },
+   {
+    "texti": "Trigger. The movie star. He made film after film with the cowboy Roy Rogers.",
+    "nr": 5,
+    "myndir": [
+     "glaerusafn/fraegir-hestar/6.webp"
+    ]
+   },
+   {
+    "texti": "Sleipnir, from the Viking myths. Eight legs. He belonged to Odin. And his mother was Loki. Yes. His mother.",
+    "lesid": "Slape-near, from the Viking myths. Eight legs. He belonged to Odin. And his mother was Loki. Yes. His mother.",
+    "nr": 4,
+    "myndir": [
+     "glaerusafn/fraegir-hestar/10.webp",
+     "glaerusafn/norraen-godafraedi/19.webp",
+     "glaerusafn/norraen-godafraedi/8.webp"
+    ]
+   },
+   {
+    "texti": "Copenhagen. The Duke of Wellington rode him at Waterloo. After the battle the duke gave him a pat. He kicked back, and just missed the duke's head.",
+    "nr": 3,
+    "myndir": [
+     "glaerusafn/fraegir-hestar/5.webp",
+     "glaerusafn/fraegir-hershofdingjar/35.webp"
+    ]
+   },
+   {
+    "texti": "Marengo. Napoleon's horse. His skeleton is still standing in a museum in London. Without two of his hooves. One became a snuff box.",
+    "nr": 2,
+    "myndir": [
+     "glaerusafn/fraegir-hestar/4.webp",
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/15.webp"
+    ]
+   },
+   {
+    "texti": "Bucephalus. Nobody could ride him. Then a young Alexander saw why. The horse was scared of his own shadow.",
+    "lesid": "Byoo-seff-a-lus. Nobody could ride him. Then a young Alexander saw why. The horse was scared of his own shadow.",
+    "nr": 1,
+    "myndir": [
+     "glaerusafn/fraegir-hestar/2.webp",
+     "glaerusafn/fraegir-hershofdingjar/7.webp",
+     "glaerusafn/spendyr-iii-hofdyr/31.webp"
+    ]
+   },
+   {
+    "texti": "So he turned him around, and jumped on. When the horse died, Alexander named a city after him.",
+    "myndir": [
+     "glaerusafn/strid-atok/4.webp",
+     "glaerusafn/fraegir-hestar/2.webp"
+    ]
+   },
+   {
+    "texti": "Which one would you ride?",
+    "myndir": [
+     "glaerusafn/fraegir-hestar/5.webp"
+    ]
+   }
+  ]
+ },
+ "visindasaga-3-liffraedi/7-en": {
+  "krokur": "You know something, John Snow",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 9,
+  "titill": "John Snow og kóleran",
+  "efni": [
+   "Vísindi",
+   "Mannkynssaga",
+   "19. öld"
+  ],
+  "leit": "john snow kólera london broad street soho sjúkdómar vatnsdæla",
+  "senur": [
+   {
+    "texti": "Did you know that one of the biggest moments in medicine was about a water pump?",
+    "myndir": [
+     "glaerusafn/lundunir-i-vinnslu/2.webp",
+     "glaerusafn/visindasaga-3-liffraedi/9.webp"
+    ]
+   },
+   {
+    "texti": "London, 1854. People in Soho are dying of cholera. A hundred and twenty-seven, in just three days.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/33.webp",
+     "glaerusafn/visindasaga-3-liffraedi/9.webp"
+    ]
+   },
+   {
+    "texti": "The doctors blame bad air. Basically: the smell.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/7.webp",
+     "glaerusafn/umhverfis-jordina-a-80-stodum-ii/12.webp"
+    ]
+   },
+   {
+    "texti": "John Snow thinks that it's the water. So he goes from door to door, and puts every death on a map.",
+    "myndir": [
+     "glaerusafn/visindasaga-3-liffraedi/9.webp",
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/30.webp",
+     "glaerusafn/riki-i-evropu-herud/6.webp"
+    ]
+   },
+   {
+    "texti": "And there it is. They're all crowded around one pump. On Broad Street.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/33.webp",
+     "glaerusafn/mannvirki-iii-1500-1900/8.webp"
+    ]
+   },
+   {
+    "texti": "The workers at the brewery next door? Nobody got sick. They were drinking beer.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/53.webp"
+    ]
+   },
+   {
+    "texti": "September 8th. They take the handle off the pump. The outbreak was already slowing down. Now it's over.",
+    "myndir": [
+     "glaerusafn/visindasaga-3-liffraedi/9.webp",
+     "glaerusafn/umhverfis-jordina-a-80-stodum-i/82.webp"
+    ]
+   },
+   {
+    "texti": "Later they found out how it started. Water from a sick baby's diapers had leaked into the well.",
+    "myndir": [
+     "glaerusafn/madurinn-thath/2.webp",
+     "glaerusafn/100-fraegar-uppfinningar/33.webp"
+    ]
+   },
+   {
+    "texti": "And the officials? They put the handle back, and said that it was bad air. The truth was too gross.",
+    "myndir": [
+     "glaerusafn/umhverfis-jordina-a-80-stodum-ii/12.webp",
+     "glaerusafn/lundunir-i-vinnslu/2.webp"
+    ]
+   },
+   {
+    "texti": "Today everybody knows that he was right.",
+    "myndir": [
+     "glaerusafn/visindasaga-3-liffraedi/9.webp"
+    ]
+   }
+  ]
+ },
+ "seinni-heimsstyrjoldin/16-en": {
+  "krokur": "27 friends. None of them real.",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 10,
+  "titill": "Njósnarinn Garbo",
+  "efni": [
+   "Mannkynssaga",
+   "Herforingjar",
+   "20. öld"
+  ],
+  "leit": "garbo juan pujol njósnari d-day innrásin normandí seinni heimsstyrjöldin fortitude calais",
+  "senur": [
+   {
+    "texti": "Did you know that a guy with a tourist guide helped win D-Day?",
+    "myndir": [
+     "glaerusafn/20-oldin-i-myndum/16.webp",
+     "glaerusafn/borgir-evropa/48-2.webp"
+    ]
+   },
+   {
+    "texti": "His name is Juan Pujol. He's Spanish, and he hates the Nazis. So he goes to the British, to be a spy. Three times. They're not interested.",
+    "lesid": "His name is Wahn Poo-hole. He's Spanish, and he hates the Nazis. So he goes to the British, to be a spy. Three times. They're not interested.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-iv-spann/2-2.webp",
+     "glaerusafn/heimsatlasinn-5-evropa/30.webp",
+     "glaerusafn/seinni-heimsstyrjoldin/2.webp"
+    ]
+   },
+   {
+    "texti": "So he becomes a German spy instead. On purpose. To lie to them.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/2.webp",
+     "glaerusafn/100-fraegar-uppfinningar/78.webp"
+    ]
+   },
+   {
+    "texti": "He tells them that he's in London. He's in Lisbon. With a guidebook from the library.",
+    "myndir": [
+     "glaerusafn/umhverfis-jordina-a-80-stodum-ii/12.webp",
+     "glaerusafn/borgir-evropa/48.webp",
+     "glaerusafn/borgir-evropa/48-2.webp"
+    ]
+   },
+   {
+    "texti": "He writes that people in Glasgow would do anything for a liter of wine. Bro had never been to Scotland.",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-v-bretland/4-2.webp",
+     "glaerusafn/matur-vin/37.webp",
+     "glaerusafn/evropskar-borgir-v-bretland/4.webp"
+    ]
+   },
+   {
+    "texti": "The Germans love him. Now the British want him too. They call him Garbo.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/12.webp",
+     "glaerusafn/surt-sykurlaust/12.webp"
+    ]
+   },
+   {
+    "texti": "He invents twenty-seven spies. Not one of them is real. And Germany pays for all of them. 340,000 dollars.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/16.webp",
+     "glaerusafn/gjaldmidlar/20.webp"
+    ]
+   },
+   {
+    "texti": "June 1944. D-Day. He tells the Germans: this is a trick. The real attack is coming at Calais.",
+    "myndir": [
+     "glaerusafn/20-oldin-i-myndum/16.webp",
+     "glaerusafn/evropskar-borgir-i-frakkland/12.webp",
+     "glaerusafn/seinni-heimsstyrjoldin/2.webp"
+    ]
+   },
+   {
+    "texti": "They believe him. Twenty-one divisions stay there, and wait. All summer.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/8.webp",
+     "glaerusafn/seinni-heimsstyrjoldin/13.webp",
+     "glaerusafn/evropskar-borgir-i-frakkland/12.webp"
+    ]
+   },
+   {
+    "texti": "Germany gives him a medal. And then Britain gives him a medal. The same year.",
+    "myndir": [
+     "glaerusafn/seinni-heimsstyrjoldin/2.webp",
+     "glaerusafn/seinni-heimsstyrjoldin/11.webp"
+    ]
+   },
+   {
+    "texti": "Then he faked his own death. And showed up again in 1984.",
+    "myndir": [
+     "glaerusafn/20-oldin-i-myndum/16.webp",
+     "glaerusafn/haestu-tindar-heimsalfanna/2.webp"
+    ]
+   }
+  ]
+ },
+ "bordspil-og-leikir/4-en": {
+  "krokur": "The woman they left out",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 1,
+  "titill": "Monopoly",
+  "efni": [
+   "Súrt og sykurlaust",
+   "Konur",
+   "20. öld"
+  ],
+  "leit": "monopoly matador spil borðspil elizabeth magie darrow parker brothers landlord's game",
+  "senur": [
+   {
+    "texti": "Did you know that Monopoly was made to show you how unfair monopolies are?",
+    "myndir": [
+     "glaerusafn/bordspil-og-leikir/6.webp",
+     "glaerusafn/bordspil-og-leikir/3.webp"
+    ]
+   },
+   {
+    "texti": "1904. Elizabeth Magie gets a patent for The Landlord's Game. It's about rent, and how it makes the rich richer.",
+    "myndir": [
+     "glaerusafn/william-shakespeare/4.webp",
+     "glaerusafn/bordspil-og-leikir/6.webp"
+    ]
+   },
+   {
+    "texti": "It has two sets of rules. In one, everybody wins together. In the other one, you crush your friends.",
+    "myndir": [
+     "glaerusafn/bordspil-og-leikir/8.webp",
+     "glaerusafn/bordspil-og-leikir/6.webp",
+     "glaerusafn/gjaldmidlar/16.webp"
+    ]
+   },
+   {
+    "texti": "Guess which one people liked.",
+    "myndir": [
+     "glaerusafn/bordspil-og-leikir/6.webp"
+    ]
+   },
+   {
+    "texti": "For years people make their own boards at home. Students. Quakers in Atlantic City. And they call it Monopoly.",
+    "myndir": [
+     "glaerusafn/bordspil-og-leikir/9.webp",
+     "glaerusafn/bordspil-og-leikir/7.webp",
+     "glaerusafn/borgir-n-ameriku/3.webp"
+    ]
+   },
+   {
+    "texti": "Then a man called Charles Darrow sells it to Parker Brothers. And says that he invented it.",
+    "myndir": [
+     "glaerusafn/bordspil-og-leikir/6.webp",
+     "glaerusafn/gjaldmidlar/20.webp",
+     "glaerusafn/gjaldmidlar/19.webp"
+    ]
+   },
+   {
+    "texti": "And Magie? They buy her patent, in 1935. For five hundred dollars.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/16.webp",
+     "glaerusafn/gjaldmidlar/18.webp"
+    ]
+   },
+   {
+    "texti": "She went to the newspapers, and showed them her old boards. But they kept selling his version.",
+    "myndir": [
+     "glaerusafn/bordspil-og-leikir/6.webp",
+     "glaerusafn/gjaldmidlar/19.webp"
+    ]
+   },
+   {
+    "texti": "So, in the game about greed, the bank won.",
+    "myndir": [
+     "glaerusafn/bordspil-og-leikir/6.webp",
+     "glaerusafn/gjaldmidlar/20.webp"
+    ]
+   }
+  ]
+ },
+ "fraegir-rithofundar/30-en": {
+  "krokur": "Minutes from death",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 8,
+  "titill": "Fjodor Dostojevskíj",
+  "efni": [
+   "Bókmenntir",
+   "19. öld"
+  ],
+  "leit": "dostojevskí dostoevsky rússland síbería fjárhættuspil gambler idjótinn karamazov",
+  "senur": [
+   {
+    "texti": "Did you know that one of Russia's greatest writers was minutes from being shot?",
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/32.webp",
+     "glaerusafn/erlendir-myndlistamenn/43.webp"
+    ]
+   },
+   {
+    "texti": "1849. Dostoevsky is in his twenties. His crime? Reading banned books with his friends, and passing them around.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/9.webp",
+     "glaerusafn/fraegir-rithofundar/32.webp"
+    ]
+   },
+   {
+    "texti": "The sentence: death by firing squad.",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/43.webp"
+    ]
+   },
+   {
+    "texti": "December. A square in Saint Petersburg. They take them three by three. He's in the next group.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/9-3.webp",
+     "glaerusafn/erlendir-myndlistamenn/43.webp",
+     "glaerusafn/borgir-evropa/9-2.webp"
+    ]
+   },
+   {
+    "texti": "Then a cart comes in. With a letter from the Tsar. Nobody dies today.",
+    "myndir": [
+     "glaerusafn/lista-munasofn/26.webp",
+     "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/18.webp"
+    ]
+   },
+   {
+    "texti": "Instead he gets four years in a prison camp in Siberia. In chains. With one book: the New Testament.",
+    "myndir": [
+     "glaerusafn/lond-eftir-staerd/2.webp",
+     "glaerusafn/islensk-fjoll/168.webp",
+     "glaerusafn/fraegir-rithofundar/32.webp"
+    ]
+   },
+   {
+    "texti": "Later he loses his money in casinos. He promises a whole new novel by November. He hasn't started.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/51.webp",
+     "glaerusafn/fraegir-rithofundar/32.webp"
+    ]
+   },
+   {
+    "texti": "So he gets help from a stenographer. Anna. They finish it in twenty-six days. It's called The Gambler. I'm not joking.",
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/32.webp",
+     "glaerusafn/borgir-evropa/9-3.webp"
+    ]
+   },
+   {
+    "texti": "And then he married Anna.",
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/32.webp"
+    ]
+   },
+   {
+    "texti": "After that, he wrote The Idiot, and The Brothers Karamazov. So what's your excuse?",
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/32.webp",
+     "glaerusafn/borgir-evropa/9.webp"
+    ]
+   }
+  ]
+ },
+ "fraegar-bryr/4-en": {
+  "krokur": "He bought a bridge",
+  "mal": "en",
+  "format": "saga",
+  "rodd": 5,
+  "titill": "Lundúnabrúin í Arizona",
+  "efni": [
+   "Borgir og mannvirki",
+   "Súrt og sykurlaust",
+   "20. öld"
+  ],
+  "leit": "london bridge lundúnabrú arizona lake havasu mcculloch brú",
+  "senur": [
+   {
+    "texti": "Did you know that London Bridge is in the desert? In Arizona.",
+    "myndir": [
+     "glaerusafn/fraegar-bryr/6.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/74.webp"
+    ]
+   },
+   {
+    "texti": "In the sixties, London has a problem. The old bridge can't handle the traffic. So they put it up for sale.",
+    "myndir": [
+     "glaerusafn/umhverfis-jordina-a-80-stodum-ii/12.webp",
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/30.webp",
+     "glaerusafn/lundunir-i-vinnslu/5.webp"
+    ]
+   },
+   {
+    "texti": "Robert McCulloch buys it. An American who got rich on chainsaws. For almost two and a half million dollars.",
+    "myndir": [
+     "glaerusafn/heimsatlasinn-3-n-amerika/74-2.webp",
+     "glaerusafn/gjaldmidlar/20.webp",
+     "glaerusafn/gjaldmidlar/16.webp"
+    ]
+   },
+   {
+    "texti": "He threw in an extra sixty thousand. A thousand for every year of his life.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/20.webp",
+     "glaerusafn/fraegar-bryr/6.webp"
+    ]
+   },
+   {
+    "texti": "Why? He's building a new town in the middle of nowhere. And he needs people to come.",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/50.webp",
+     "glaerusafn/islensk-fjoll/44.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/74-2.webp"
+    ]
+   },
+   {
+    "texti": "So they take the bridge apart, and ship it to America.",
+    "myndir": [
+     "glaerusafn/umhverfis-jordina-a-80-stodum-ii/12.webp",
+     "glaerusafn/lista-munasofn/7.webp",
+     "glaerusafn/heimsatlasinn-3-n-amerika/74.webp"
+    ]
+   },
+   {
+    "texti": "One problem. There's no river. So they build the bridge on dry land. And then they dig a canal under it.",
+    "myndir": [
+     "glaerusafn/islensk-fjoll/44.webp",
+     "glaerusafn/fraegar-bryr/6.webp"
+    ]
+   },
+   {
+    "texti": "Some people say that he thought he was buying Tower Bridge. He always said no.",
+    "myndir": [
+     "glaerusafn/fraegar-bryr/9.webp"
+    ]
+   },
+   {
+    "texti": "And it worked. Hundreds of thousands of people go there every year.",
+    "myndir": [
+     "glaerusafn/fraegar-bryr/6.webp",
+     "glaerusafn/erlend-landafraedi-ii-fljot-og-ar/50.webp"
+    ]
+   },
+   {
+    "texti": "Worst impulse buy ever? Or the best one?",
+    "myndir": [
+     "glaerusafn/fraegar-bryr/6.webp"
+    ]
+   }
+  ]
+ },
+ "strid-atok/31-en": {
+  "krokur": "Christmas Eve, 1914",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 10,
+  "titill": "Jólafriðurinn 1914",
+  "efni": [
+   "Mannkynssaga",
+   "20. öld"
+  ],
+  "leit": "christmas truce jólafriðurinn jól fyrri heimsstyrjöldin skotgrafir fótbolti",
+  "hinn": "The other trench",
+  "senur": [
+   {
+    "texti": "Merry Christmas, Englishmen!",
+    "fra": "F",
+    "rodd": 8,
+    "timi": "Dec 24",
+    "myndir": [
+     "glaerusafn/strid-atok/33.webp"
+    ]
+   },
+   {
+    "texti": "Is this a trap?",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "We have candles. And little trees.",
+    "fra": "F",
+    "rodd": 8
+   },
+   {
+    "texti": "We can hear you singing.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Now you!",
+    "fra": "F",
+    "rodd": 8
+   },
+   {
+    "texti": "Fine. But we're terrible.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Come out. No guns.",
+    "fra": "F",
+    "rodd": 8,
+    "timi": "Dec 25",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/16.webp"
+    ]
+   },
+   {
+    "texti": "You first.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Halfway?",
+    "fra": "F",
+    "rodd": 8
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 9,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "Okay. Halfway.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Tobacco?",
+    "fra": "F",
+    "rodd": 8
+   },
+   {
+    "texti": "I'll give you a button for it.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Deal. Does anybody over there cut hair?",
+    "fra": "F",
+    "rodd": 8
+   },
+   {
+    "texti": "Actually, yes.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Can we bury our dead?",
+    "fra": "F",
+    "rodd": 8,
+    "myndir": [
+     "glaerusafn/strid-atok/33.webp"
+    ]
+   },
+   {
+    "texti": "Of course. Let's do it together.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Same time next year?",
+    "fra": "F",
+    "rodd": 8
+   },
+   {
+    "texti": "I don't think they'll let us.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "True story. About a hundred thousand British and German soldiers stopped fighting. And one of them really did get a haircut.",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/16.webp",
+     "glaerusafn/strid-atok/33.webp"
+    ]
+   },
+   {
+    "texti": "Did they play football? Probably, in a few places. Historians still argue about it.",
+    "myndir": [
+     "glaerusafn/strid-atok/33.webp",
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/16.webp"
+    ]
+   },
+   {
+    "texti": "The next Christmas there were strict orders: no more friends. And the war went on, all the way to November 1918.",
+    "myndir": [
+     "glaerusafn/merkileg-artol-i-mannkynssogunni-i/16.webp",
+     "glaerusafn/strid-atok/33.webp"
+    ]
+   }
+  ]
+ },
+ "norraen-godafraedi/10-en": {
+  "krokur": "Asgard, one morning",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 9,
+  "titill": "Þór í brúðarkjól",
+  "efni": [
+   "Goðafræði",
+   "Bókmenntir"
+  ],
+  "leit": "þór thor loki freyja þrymur þrymskviða mjölnir hamar heimdallur ásgarður edda norræn",
+  "hinn": "Loki",
+  "senur": [
+   {
+    "texti": "Where's my hammer?",
+    "fra": "G",
+    "rodd": 6,
+    "myndir": [
+     "glaerusafn/norraen-godafraedi/12.webp"
+    ]
+   },
+   {
+    "texti": "Where did you put it?",
+    "fra": "F",
+    "rodd": 10,
+    "myndir": [
+     "glaerusafn/norraen-godafraedi/19.webp"
+    ]
+   },
+   {
+    "texti": "SOMEBODY STOLE IT.",
+    "fra": "G",
+    "rodd": 6,
+    "lesid": "Somebody stole it."
+   },
+   {
+    "texti": "Okay. I'll borrow Freyja's flying cloak.",
+    "lesid": "Okay. I'll borrow Freya's flying cloak.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Found it. A giant called Thrym has it. Eight leagues under the ground.",
+    "lesid": "Found it. A giant called Thrim has it. Eight leagues under the ground.",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "Later",
+    "myndir": [
+     "glaerusafn/norraen-godafraedi/19.webp"
+    ]
+   },
+   {
+    "texti": "What does he want?",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "To marry Freyja.",
+    "lesid": "To marry Freya.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Did you ask her?",
+    "fra": "G",
+    "rodd": 6,
+    "myndir": [
+     "glaerusafn/norraen-godafraedi/18.webp"
+    ]
+   },
+   {
+    "texti": "She got so angry that her necklace flew off.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "So that's a no.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "Heimdall has an idea. You'll hate it.",
+    "fra": "F",
+    "rodd": 10,
+    "myndir": [
+     "glaerusafn/norraen-godafraedi/15.webp"
+    ]
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 6,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "You're the bride.",
+    "fra": "F",
+    "rodd": 10,
+    "myndir": [
+     "glaerusafn/norraen-godafraedi/12.webp"
+    ]
+   },
+   {
+    "texti": "NO WAY.",
+    "fra": "G",
+    "rodd": 6,
+    "lesid": "No way."
+   },
+   {
+    "texti": "I'll be your bridesmaid.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "Stop eating! They're watching!",
+    "fra": "F",
+    "rodd": 10,
+    "timi": "At the wedding",
+    "myndir": [
+     "glaerusafn/norraen-godafraedi/19.webp"
+    ]
+   },
+   {
+    "texti": "I'm hungry.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "I told him that you haven't eaten for eight days. Because you were so excited.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "And my eyes?",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "I said that you haven't slept, either.",
+    "fra": "F",
+    "rodd": 10
+   },
+   {
+    "texti": "They're bringing the hammer. To bless the bride.",
+    "fra": "F",
+    "rodd": 10,
+    "myndir": [
+     "glaerusafn/norraen-godafraedi/12.webp"
+    ]
+   },
+   {
+    "texti": "Finally.",
+    "fra": "G",
+    "rodd": 6
+   },
+   {
+    "texti": "And that's how Thor got his hammer back. The giant did not enjoy the wedding.",
+    "myndir": [
+     "glaerusafn/norraen-godafraedi/12.webp",
+     "glaerusafn/norraen-godafraedi/19.webp"
+    ]
+   },
+   {
+    "texti": "It's from a real poem, in the old Icelandic Edda. It's called Þrymskviða.",
+    "lesid": "It's from a real poem, in the old Icelandic Edda. It's called Thrims-kveetha.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/18.webp",
+     "glaerusafn/norraen-godafraedi/12.webp"
+    ]
+   }
+  ]
+ },
+ "fraeg-atvik-ur-ithrottasogunni/17-en": {
+  "krokur": "Tennis, 1973",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 1,
+  "titill": "Barátta kynjanna",
+  "efni": [
+   "Konur",
+   "Mannréttindi",
+   "20. öld"
+  ],
+  "leit": "battle of the sexes billie jean king bobby riggs tennis houston jafnrétti",
+  "hinn": "Bobby Riggs",
+  "senur": [
+   {
+    "texti": "I'm fifty-five. And I can still beat any woman in tennis.",
+    "fra": "F",
+    "rodd": 5,
+    "timi": "May",
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/17-2.webp"
+    ]
+   },
+   {
+    "texti": "Sure, Bobby.",
+    "fra": "G",
+    "rodd": 3
+   },
+   {
+    "texti": "I just beat Margaret Court. One of the best in the world. 6–2, 6–1.",
+    "fra": "F",
+    "rodd": 5
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 3,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "You're next.",
+    "fra": "F",
+    "rodd": 5
+   },
+   {
+    "texti": "Fine. I'll play.",
+    "fra": "G",
+    "rodd": 3,
+    "myndir": [
+     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/19.webp"
+    ]
+   },
+   {
+    "texti": "I'm coming in a rickshaw. Pulled by models.",
+    "fra": "F",
+    "rodd": 5,
+    "timi": "Sep 20",
+    "myndir": [
+     "glaerusafn/borgir-n-ameriku/7.webp"
+    ]
+   },
+   {
+    "texti": "I'm coming on a throne. Carried by four guys with no shirts.",
+    "fra": "G",
+    "rodd": 3
+   },
+   {
+    "texti": "I got you a giant lollipop.",
+    "fra": "F",
+    "rodd": 5
+   },
+   {
+    "texti": "I got you a pig.",
+    "fra": "G",
+    "rodd": 3
+   },
+   {
+    "texti": "A pig?",
+    "fra": "F",
+    "rodd": 5
+   },
+   {
+    "texti": "Think about it, Bobby.",
+    "fra": "G",
+    "rodd": 3
+   },
+   {
+    "texti": "What just happened?",
+    "fra": "F",
+    "rodd": 5,
+    "timi": "After the match",
+    "myndir": [
+     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/19.webp"
+    ]
+   },
+   {
+    "texti": "6–4. 6–3. 6–3.",
+    "fra": "G",
+    "rodd": 3
+   },
+   {
+    "texti": "True story. Billie Jean King was twenty-nine. More than thirty thousand people were there, and about ninety million watched on TV.",
+    "myndir": [
+     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/19.webp",
+     "glaerusafn/borgir-n-ameriku/7.webp"
+    ]
+   },
+   {
+    "texti": "The winner got a hundred thousand dollars. The loser got nothing.",
+    "myndir": [
+     "glaerusafn/paris-la-ville-des-lumieres/17-2.webp",
+     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/19.webp"
+    ]
+   },
+   {
+    "texti": "She thought that losing would set women back fifty years. So she didn't lose.",
+    "myndir": [
+     "glaerusafn/fraeg-atvik-ur-ithrottasogunni/19.webp"
+    ]
+   }
+  ]
+ },
+ "skak-skakmenn/11-en": {
+  "krokur": "Reykjavík, 1972",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 6,
+  "titill": "Einvígi aldarinnar",
+  "efni": [
+   "Mannkynssaga",
+   "Súrt og sykurlaust",
+   "20. öld"
+  ],
+  "leit": "fischer spassky skák einvígi aldarinnar reykjavík laugardalshöll kalda stríðið kissinger",
+  "hinn": "Boris Spassky",
+  "senur": [
+   {
+    "texti": "The opening ceremony has started. Where are you?",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "July 1",
+    "myndir": [
+     "glaerusafn/borgir-a-nordurlondum/13.webp"
+    ]
+   },
+   {
+    "texti": "Not there. The prize is too small.",
+    "fra": "G",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/skak-skakmenn/13.webp"
+    ]
+   },
+   {
+    "texti": "A rich British guy just doubled it.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "And Henry Kissinger called me.",
+    "fra": "G",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/fridarverdlaunahafar-nobels/19.webp"
+    ]
+   },
+   {
+    "texti": "So you're coming?",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Fine.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "You lost a bishop. And the game.",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "Game 1",
+    "myndir": [
+     "glaerusafn/islenskir-arkitektar/25.webp"
+    ]
+   },
+   {
+    "texti": "The cameras are too loud.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "Where are you NOW?",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "Game 2",
+    "myndir": [
+     "glaerusafn/skak-skakmenn/11.webp"
+    ]
+   },
+   {
+    "texti": "I said no cameras.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "You just lost without playing.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "Put us in a small room in the back. No people.",
+    "fra": "G",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/skak-skakmenn/13.webp"
+    ]
+   },
+   {
+    "texti": "...",
+    "fra": "F",
+    "rodd": 9,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "Okay.",
+    "fra": "F",
+    "rodd": 9
+   },
+   {
+    "texti": "I win.",
+    "fra": "G",
+    "rodd": 5,
+    "timi": "Game 3",
+    "myndir": [
+     "glaerusafn/islensk-myndlistarsaga/62-2.webp"
+    ]
+   },
+   {
+    "texti": "I win again.",
+    "fra": "G",
+    "rodd": 5,
+    "timi": "Game 6"
+   },
+   {
+    "texti": "That was so good that I clapped.",
+    "fra": "F",
+    "rodd": 9,
+    "myndir": [
+     "glaerusafn/skak-skakmenn/11.webp"
+    ]
+   },
+   {
+    "texti": "You're a true sportsman.",
+    "fra": "G",
+    "rodd": 5
+   },
+   {
+    "texti": "I'm calling to say that I give up.",
+    "fra": "F",
+    "rodd": 9,
+    "timi": "Sep 1",
+    "myndir": [
+     "glaerusafn/borgir-a-nordurlondum/13.webp"
+    ]
+   },
+   {
+    "texti": "True story. Fischer won, twelve and a half to eight and a half. The Soviets had held the title for twenty-four years.",
+    "myndir": [
+     "glaerusafn/skak-skakmenn/13.webp",
+     "glaerusafn/islensk-myndlistarsaga/62-2.webp"
+    ]
+   },
+   {
+    "texti": "He never defended it. And at the end of his life, he moved back to Iceland, and became an Icelandic citizen.",
+    "myndir": [
+     "glaerusafn/islenskir-arkitektar/25.webp",
+     "glaerusafn/borgir-a-nordurlondum/13.webp",
+     "glaerusafn/skak-skakmenn/14.webp"
+    ]
+   }
+  ]
+ },
+ "visindasaga-1-edlis-og-efnafraedi/38-en": {
+  "krokur": "Germany, November 1895",
+  "mal": "en",
+  "format": "spjall",
+  "rodd": 8,
+  "titill": "Röntgen og fyrsta myndin",
+  "efni": [
+   "Vísindi",
+   "Uppfinningar",
+   "19. öld"
+  ],
+  "leit": "röntgen x-ray röntgengeislar würzburg anna bertha hönd nóbel",
+  "hinn": "Anna Bertha",
+  "senur": [
+   {
+    "texti": "Dinner's ready.",
+    "fra": "F",
+    "rodd": 7,
+    "timi": "Nov 8",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/40.webp"
+    ]
+   },
+   {
+    "texti": "Something is glowing.",
+    "fra": "G",
+    "rodd": 9,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/72.webp"
+    ]
+   },
+   {
+    "texti": "In the oven?",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "In my lab. Across the room. And I covered the lamp!",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Are you ever coming home?",
+    "fra": "F",
+    "rodd": 7,
+    "timi": "A week later"
+   },
+   {
+    "texti": "I eat here now. I sleep here too.",
+    "fra": "G",
+    "rodd": 9,
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/40.webp"
+    ]
+   },
+   {
+    "texti": "What did you find?",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "No idea. I call it X.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "That's the name? X?",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "X means unknown.",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "Put your hand here. Don't move.",
+    "fra": "G",
+    "rodd": 9,
+    "timi": "Six weeks later",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/64.webp"
+    ]
+   },
+   {
+    "texti": "Why?",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "...",
+    "fra": "G",
+    "rodd": 9,
+    "bid": 1.2,
+    "punktar": 1
+   },
+   {
+    "texti": "Look! Your bones!",
+    "fra": "G",
+    "rodd": 9,
+    "myndir": [
+     "glaerusafn/madurinn-thath/4.webp"
+    ]
+   },
+   {
+    "texti": "I have seen my death!",
+    "fra": "F",
+    "rodd": 7
+   },
+   {
+    "texti": "So... you don't like it?",
+    "fra": "G",
+    "rodd": 9
+   },
+   {
+    "texti": "True story. That was his wife's hand. And she really said that.",
+    "myndir": [
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/40.webp",
+     "glaerusafn/100-fraegar-uppfinningar/64.webp"
+    ]
+   },
+   {
+    "texti": "In 1901 he got the very first Nobel Prize in Physics. And he didn't patent it. He wanted everybody to be able to use it.",
+    "myndir": [
+     "glaerusafn/halldor-laxness/15.webp",
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/40.webp"
+    ]
+   },
+   {
+    "texti": "So the next time you break your arm: thank Wilhelm.",
+    "myndir": [
+     "glaerusafn/madurinn-thath/4.webp",
+     "glaerusafn/visindasaga-1-edlis-og-efnafraedi/40.webp"
+    ]
+   }
+  ]
+ },
+ "konur-i-visindum/0-en": {
+  "krokur": "Guess who? Science edition",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 7,
+  "titill": "Ada Lovelace",
+  "efni": [
+   "Vísindi",
+   "Konur",
+   "Uppfinningar",
+   "19. öld"
+  ],
+  "leit": "ada lovelace babbage byron tölva forritun analytical engine",
+  "senur": [
+   {
+    "texti": "Guess who. Five clues.",
+    "myndir": []
+   },
+   {
+    "texti": "My father was a famous poet. He left when I was a baby, and I never knew him.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "My mother was scared that I would be like him. So she gave me math.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "At twelve, I wanted to build a flying machine. With steam.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "At seventeen, I met a man who was building a machine that could count.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "In 1843 I wrote down, step by step, how a machine like that could do a calculation. A lot of people call it the first computer program.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Ada Lovelace.",
+    "svar": "Ada Lovelace",
+    "myndir": [
+     "glaerusafn/konur-i-visindum/2.webp"
+    ]
+   },
+   {
+    "texti": "Her father was Lord Byron. And the man with the machine was Charles Babbage.",
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/20.webp",
+     "glaerusafn/konur-i-visindum/2.webp"
+    ]
+   },
+   {
+    "texti": "The big machine was never finished. But she already wrote that one day, a machine might make music.",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/22.webp",
+     "glaerusafn/saga-tolvunnar/3.webp"
+    ]
+   },
+   {
+    "texti": "She also lost thousands of pounds on horses. Nobody's perfect.",
+    "myndir": [
+     "glaerusafn/fraegir-hestar/7.webp",
+     "glaerusafn/konur-i-visindum/2.webp"
+    ]
+   },
+   {
+    "texti": "Historians still argue about who was first. But there's a programming language named after her. It's called Ada.",
+    "myndir": [
+     "glaerusafn/saga-tolvunnar/7.webp",
+     "glaerusafn/konur-i-visindum/2.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": []
+   }
+  ]
+ },
+ "erlend-landafraedi-iii-eyjar/21-en": {
+  "krokur": "Guess the island",
+  "mal": "en",
+  "format": "gettu",
+  "rodd": 6,
+  "titill": "Páskaeyja",
+  "efni": [
+   "Borgir og mannvirki",
+   "Mannkynssaga"
+  ],
+  "leit": "easter island páskaeyja rapa nui moai chile styttur kyrrahaf",
+  "senur": [
+   {
+    "texti": "Guess the island. Five clues.",
+    "myndir": []
+   },
+   {
+    "texti": "My closest neighbors live about two thousand kilometers away.",
+    "nr": 1,
+    "myndir": []
+   },
+   {
+    "texti": "I belong to Chile. But Chile is three and a half thousand kilometers away.",
+    "nr": 2,
+    "myndir": []
+   },
+   {
+    "texti": "My people carved a strange kind of writing. Today nobody can read it.",
+    "nr": 3,
+    "myndir": []
+   },
+   {
+    "texti": "A Dutch captain found me on a Sunday, in 1722. So he named me after that day.",
+    "nr": 4,
+    "myndir": []
+   },
+   {
+    "texti": "I have almost nine hundred giant statues. They look like heads. But most of them have bodies too.",
+    "nr": 5,
+    "myndir": []
+   },
+   {
+    "texti": "",
+    "myndir": [],
+    "bid": 3
+   },
+   {
+    "texti": "Easter Island.",
+    "svar": "Easter Island",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iii-eyjar/23-3.webp"
+    ]
+   },
+   {
+    "texti": "The people who live there call it Rapa Nui.",
+    "lesid": "The people who live there call it Rapa Noo-ee.",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iii-eyjar/23.webp",
+     "glaerusafn/erlend-landafraedi-iii-eyjar/23-2.webp"
+    ]
+   },
+   {
+    "texti": "The old stories say that the statues walked. Scientists tried it with ropes, and rocked one from side to side. And it works.",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iii-eyjar/23-3.webp",
+     "glaerusafn/erlend-landafraedi-iii-eyjar/43.webp"
+    ]
+   },
+   {
+    "texti": "In 1862, slave ships took about half of the people. By 1877 there were only a hundred and eleven left.",
+    "myndir": [
+     "glaerusafn/fraeg-skip/13.webp",
+     "glaerusafn/erlend-landafraedi-iii-eyjar/23-2.webp"
+    ]
+   },
+   {
+    "texti": "But they're still there. And so are the statues.",
+    "myndir": [
+     "glaerusafn/erlend-landafraedi-iii-eyjar/23-3.webp",
+     "glaerusafn/fanar-heimsins/316.webp"
+    ]
+   },
+   {
+    "texti": "How many clues did you need?",
+    "myndir": []
+   }
+  ]
+ },
+ "saga-tolvunnar/4-en": {
+  "krokur": "He broke the code",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 10,
+  "titill": "Alan Turing",
+  "efni": [
+   "Vísindi",
+   "Uppfinningar",
+   "Mannréttindi",
+   "20. öld"
+  ],
+  "leit": "alan turing enigma bletchley park tölva gervigreind dulmál seinni heimsstyrjöldin",
+  "senur": [
+   {
+    "texti": "Age 13. First day at a new school. And there's a strike. No trains. So he rides his bike. Almost a hundred kilometers.",
+    "aldur": "13",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/46.webp",
+     "glaerusafn/saga-tolvunnar/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 23. He describes a machine that can follow any set of instructions. Basically, he describes the computer.",
+    "aldur": "23",
+    "myndir": [
+     "glaerusafn/saga-tolvunnar/6.webp",
+     "glaerusafn/100-fraegar-uppfinningar/22.webp"
+    ]
+   },
+   {
+    "texti": "Age 27. War. He goes to a secret place called Bletchley Park, to break Enigma. The German code.",
+    "aldur": "27",
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/78.webp",
+     "glaerusafn/seinni-heimsstyrjoldin/12.webp",
+     "glaerusafn/100-fraegar-uppfinningar/78.webp"
+    ]
+   },
+   {
+    "texti": "He designs a machine that helps them read German messages. One historian says that his work made the war two years shorter.",
+    "myndir": [
+     "glaerusafn/saga-tolvunnar/7.webp",
+     "glaerusafn/100-fraegar-uppfinningar/78.webp"
+    ]
+   },
+   {
+    "texti": "He also chained his mug to the radiator, so that nobody could steal it. And cycled in a gas mask. Because of hay fever.",
+    "myndir": [
+     "glaerusafn/honnunarsagan/16-2.webp",
+     "glaerusafn/100-fraegar-uppfinningar/46.webp"
+    ]
+   },
+   {
+    "texti": "Age 38. He asks: can machines think? And comes up with a test. We still talk about it.",
+    "aldur": "38",
+    "myndir": [
+     "glaerusafn/saga-tolvunnar/13.webp",
+     "glaerusafn/saga-tolvunnar/6.webp"
+    ]
+   },
+   {
+    "texti": "Age 39. The police find out that he's gay. In Britain, that's a crime. The court makes him take hormones, or go to prison.",
+    "aldur": "39",
+    "myndir": [
+     "glaerusafn/saga-tolvunnar/6.webp",
+     "glaerusafn/umhverfis-jordina-a-80-stodum-ii/12.webp"
+    ]
+   },
+   {
+    "texti": "Age 41. He dies. Way too young.",
+    "aldur": "41",
+    "myndir": [
+     "glaerusafn/saga-tolvunnar/6.webp"
+    ]
+   },
+   {
+    "texti": "In 2009 the government said sorry. In 2013 he got a royal pardon.",
+    "myndir": [
+     "glaerusafn/surt-sykurlaust/12.webp",
+     "glaerusafn/umhverfis-jordina-a-80-stodum-ii/12.webp",
+     "glaerusafn/saga-tolvunnar/6.webp"
+    ]
+   },
+   {
+    "texti": "And since 2021, he's on the fifty-pound note. It came out on his birthday.",
+    "myndir": [
+     "glaerusafn/gjaldmidlar/43.webp",
+     "glaerusafn/saga-tolvunnar/7.webp"
+    ]
+   }
+  ]
+ },
+ "konur-i-visindum/10-en": {
+  "krokur": "She gave them names",
+  "mal": "en",
+  "format": "aldur",
+  "rodd": 7,
+  "titill": "Jane Goodall",
+  "efni": [
+   "Vísindi",
+   "Dýr",
+   "Konur",
+   "20. öld"
+  ],
+  "leit": "jane goodall simpansar simpansi apar tansanía gombe leakey david greybeard",
+  "senur": [
+   {
+    "texti": "Age 1. Jane Goodall gets a toy chimpanzee from her dad. She still had it in her sixties.",
+    "aldur": "1",
+    "myndir": [
+     "glaerusafn/borgir-evropa/7.webp",
+     "glaerusafn/spendyr-i-primatar/24.webp"
+    ]
+   },
+   {
+    "texti": "Age 23. She goes to Kenya, and calls a famous scientist. He gives her a job.",
+    "aldur": "23",
+    "myndir": [
+     "glaerusafn/fanar-heimsins/219.webp",
+     "glaerusafn/heims-atlasinn-2-afrika/21-2.webp",
+     "glaerusafn/konur-i-visindum/12.webp"
+    ]
+   },
+   {
+    "texti": "Age 26. He sends her to the forest in Tanzania, to live near the chimpanzees. She has to bring her mom. The boss says that she can't go alone.",
+    "aldur": "26",
+    "myndir": [
+     "glaerusafn/heims-atlasinn-2-afrika/25.webp",
+     "glaerusafn/lond-eftir-staerd/32.webp",
+     "glaerusafn/spendyr-i-primatar/24.webp"
+    ]
+   },
+   {
+    "texti": "One of them takes some grass, and uses it to fish for termites. He's using a tool! People thought that only humans did that.",
+    "myndir": [
+     "glaerusafn/spendyr-i-primatar/24.webp",
+     "glaerusafn/konur-i-visindum/12.webp"
+    ]
+   },
+   {
+    "texti": "Age 28. She starts a PhD at Cambridge. With no degree.",
+    "aldur": "28",
+    "myndir": [
+     "glaerusafn/evropskar-borgir-v-bretland/20.webp",
+     "glaerusafn/haskolar/4.webp"
+    ]
+   },
+   {
+    "texti": "Other scientists gave animals numbers. She gave them names. Like David Greybeard.",
+    "myndir": [
+     "glaerusafn/konur-i-visindum/12.webp",
+     "glaerusafn/spendyr-i-primatar/24.webp"
+    ]
+   },
+   {
+    "texti": "Age 43. She starts her own institute, to protect them.",
+    "aldur": "43",
+    "myndir": [
+     "glaerusafn/heims-atlasinn-2-afrika/25.webp",
+     "glaerusafn/konur-i-visindum/12.webp"
+    ]
+   },
+   {
+    "texti": "Age 70. She travels almost three hundred days a year, to talk about nature.",
+    "aldur": "70",
+    "myndir": [
+     "glaerusafn/flugfelog/35-2.webp",
+     "glaerusafn/konur-i-visindum/12.webp"
+    ]
+   },
+   {
+    "texti": "Age 91. October 2025. She dies in her sleep. She was on tour. Still working.",
+    "aldur": "91",
+    "myndir": [
+     "glaerusafn/konur-i-visindum/12.webp"
+    ]
+   },
+   {
+    "texti": "Be like Jane.",
+    "myndir": [
+     "glaerusafn/spendyr-i-primatar/24.webp",
+     "glaerusafn/konur-i-visindum/12.webp"
+    ]
+   }
+  ]
+ },
+ "sjukdomar/3-en": {
+  "krokur": "Plague cures tier list",
+  "mal": "en",
+  "format": "tier",
+  "rodd": 5,
+  "titill": "Lækningar við svartadauða",
+  "efni": [
+   "Vísindi",
+   "Mannkynssaga",
+   "Miðaldir"
+  ],
+  "leit": "svarti dauði black death plague pest kýlapest lækningar sóttkví dubrovnik miðaldir",
+  "senur": [
+   {
+    "texti": "Ranking medieval plague cures, from S tier to F. Spoiler: most of them don't work.",
+    "myndir": [
+     "glaerusafn/sjukdomar/4.webp",
+     "glaerusafn/spendyr-iv-nagdyr/3.webp"
+    ]
+   },
+   {
+    "texti": "Quarantine. In 1377 the city of Ragusa, today Dubrovnik, said that people from plague areas had to wait for a month before they could come in.",
+    "myndir": [
+     "glaerusafn/borgir-evropa/35.webp",
+     "glaerusafn/fraeg-skip/2.webp",
+     "glaerusafn/borgir-evropa/35.webp"
+    ]
+   },
+   {
+    "texti": "S tier. The only one on this list that helped.",
+    "tier": "S",
+    "tierMynd": "glaerusafn/borgir-evropa/35.webp"
+   },
+   {
+    "texti": "Running away. If you were rich, you just left for the countryside.",
+    "myndir": [
+     "glaerusafn/william-shakespeare/4.webp"
+    ]
+   },
+   {
+    "texti": "A tier for you. F tier for the village that you ran to.",
+    "tier": "A",
+    "tierMynd": "glaerusafn/william-shakespeare/4.webp"
+   },
+   {
+    "texti": "Nice smells. People burned herbs, because they thought that the air made you sick.",
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-i-i-islenskri-floru/15.webp",
+     "glaerusafn/jurtir-og-blom-i-i-islenskri-floru/6-2.webp",
+     "glaerusafn/jurtir-og-blom-i-i-islenskri-floru/11-3.webp"
+    ]
+   },
+   {
+    "texti": "B. At least it smelled good.",
+    "tier": "B",
+    "tierMynd": "glaerusafn/jurtir-og-blom-i-i-islenskri-floru/15.webp"
+   },
+   {
+    "texti": "Bloodletting. You're sick, and you're weak. So the doctor takes some of your blood.",
+    "myndir": [
+     "glaerusafn/madurinn-thath/9.webp",
+     "glaerusafn/madurinn-thath/4.webp"
+    ]
+   },
+   {
+    "texti": "C. Please stop helping.",
+    "tier": "C",
+    "tierMynd": "glaerusafn/madurinn-thath/9.webp"
+   },
+   {
+    "texti": "The chicken. You take a live chicken, pluck its butt, and tie it to the sick person. Yes. Really.",
+    "myndir": [
+     "glaerusafn/sjukdomar/5.webp",
+     "glaerusafn/sjukdomar/4.webp"
+    ]
+   },
+   {
+    "texti": "F. For everybody. Also for the chicken.",
+    "tier": "F",
+    "tierMynd": "glaerusafn/sjukdomar/5.webp"
+   },
+   {
+    "texti": "The real problem? Bacteria, in fleas, on rats. They found that out in 1894.",
+    "myndir": [
+     "glaerusafn/spendyr-iv-nagdyr/3.webp",
+     "glaerusafn/sjukdomar/27-2.webp"
+    ]
+   },
+   {
+    "texti": "Which one would you have tried?",
+    "myndir": [
+     "glaerusafn/sjukdomar/4.webp"
+    ]
+   }
+  ]
+ },
+ "jurtir-og-blom-ii-i-mannkynssogunni-og-listum/2-en": {
+  "krokur": "Would you sell your house for a flower?",
+  "mal": "en",
+  "format": "hlad",
+  "rodd": 5,
+  "titill": "Túlípanaæðið",
+  "efni": [
+   "Mannkynssaga",
+   "Súrt og sykurlaust",
+   "1500–1800"
+  ],
+  "leit": "tulip mania túlípanar túlípanaæði holland amsterdam haarlem bóla rafmynt podcast hlaðvarp",
+  "thattur": "BRO, HISTORY",
+  "folk": "gaurar",
+  "senur": [
+   {
+    "texti": "Bro. Would you sell your house for a flower?",
+    "hver": "A",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
+    ],
+    "lesid": "Bro. Would you sell your house for a flower?"
+   },
+   {
+    "texti": "What? No.",
+    "hver": "B",
+    "rodd": 6,
+    "svip": "hlaer",
+    "lesid": "What? No."
+   },
+   {
+    "texti": "The Netherlands. Sixteen thirties. Everybody wants tulips.",
+    "hver": "A",
+    "rodd": 5,
+    "kort": [
+     "The Netherlands",
+     "1630s"
+    ],
+    "myndir": [
+     "glaerusafn/borgir-evropa/20.webp"
+    ],
+    "lesid": "The Netherlands. Sixteen thirties. Everybody wants tulips."
+   },
+   {
+    "texti": "Flowers. Like, from the gas station.",
+    "hver": "B",
+    "rodd": 6,
+    "lesid": "Flowers. Like, from the gas station."
+   },
+   {
+    "texti": "One bulb could cost ten times what a good craftsman made in a year.",
+    "hver": "A",
+    "rodd": 5,
+    "kort": [
+     "One bulb",
+     "10 years of work"
+    ],
+    "svip": "hissa",
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp",
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/42.webp"
+    ],
+    "lesid": "One bulb could cost ten times what a good craftsman made in a year."
+   },
+   {
+    "texti": "For an ONION?",
+    "hver": "B",
+    "rodd": 6,
+    "svip": "hlaer",
+    "myndir": [
+     "glaerusafn/graenmeti-fleira/8.webp"
+    ],
+    "lesid": "For an onion?"
+   },
+   {
+    "texti": "The most famous one went for ten thousand guilders.",
+    "hver": "A",
+    "rodd": 5,
+    "kort": [
+     "Semper Augustus",
+     "10,000 guilders"
+    ],
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
+    ],
+    "lesid": "The most famous one went for ten thousand guilders."
+   },
+   {
+    "texti": "Okay, but was it pretty?",
+    "hver": "B",
+    "rodd": 6,
+    "lesid": "Okay, but was it pretty?"
+   },
+   {
+    "texti": "White, with red flames. And guess what made the flames.",
+    "hver": "A",
+    "rodd": 5,
+    "lesid": "White, with red flames. And guess what made the flames."
+   },
+   {
+    "texti": "Magic.",
+    "hver": "B",
+    "rodd": 6,
+    "lesid": "Magic."
+   },
+   {
+    "texti": "A virus. The flower was sick.",
+    "hver": "A",
+    "rodd": 5,
+    "svip": "hissa",
+    "myndir": [
+     "glaerusafn/madurinn-thath/2.webp"
+    ],
+    "lesid": "A virus. The flower was sick."
+   },
+   {
+    "texti": "They paid extra for a SICK flower?",
+    "hver": "B",
+    "rodd": 6,
+    "svip": "hlaer",
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
+    ],
+    "lesid": "They paid extra for a sick flower?"
+   },
+   {
+    "texti": "And most of the time, there was no flower. They sold pieces of paper to each other. In bars.",
+    "hver": "A",
+    "rodd": 5,
+    "kort": [
+     "The wind trade",
+     "No flowers"
+    ],
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/37.webp"
+    ],
+    "lesid": "And most of the time, there was no flower. They sold pieces of paper to each other. In bars."
+   },
+   {
+    "texti": "Bro. That's crypto.",
+    "hver": "B",
+    "rodd": 6,
+    "lesid": "Bro. That's crypto."
+   },
+   {
+    "texti": "They called it the wind trade.",
+    "hver": "A",
+    "rodd": 5,
+    "lesid": "They called it the wind trade."
+   },
+   {
+    "texti": "Okay, now I feel attacked.",
+    "hver": "B",
+    "rodd": 6,
+    "svip": "hlaer",
+    "lesid": "Okay, now I feel attacked."
+   },
+   {
+    "texti": "Then, February 1637. An auction in Haarlem. And the story goes that nobody buys.",
+    "hver": "A",
+    "rodd": 5,
+    "kort": [
+     "February 1637",
+     "Crash"
+    ],
+    "svip": "leid",
+    "myndir": [
+     "glaerusafn/borgir-evropa/20.webp"
+    ],
+    "lesid": "Then, February 1637. An auction in Haarlem. And the story goes that nobody buys."
+   },
+   {
+    "texti": "Oh no.",
+    "hver": "B",
+    "rodd": 6,
+    "svip": "leid",
+    "lesid": "Oh no."
+   },
+   {
+    "texti": "The prices crash.",
+    "hver": "A",
+    "rodd": 5,
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
+    ],
+    "lesid": "The prices crash."
+   },
+   {
+    "texti": "And everybody loses their house?",
+    "hver": "B",
+    "rodd": 6,
+    "svip": "leid",
+    "myndir": [
+     "glaerusafn/51-fraegustu-listaverk-sogunnar/42.webp"
+    ],
+    "lesid": "And everybody loses their house?"
+   },
+   {
+    "texti": "That's the thing. Not really! That story comes from a book, two hundred years later.",
+    "hver": "A",
+    "rodd": 5,
+    "kort": [
+     "The myth",
+     "1841"
+    ],
+    "svip": "hissa",
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/37.webp"
+    ],
+    "lesid": "That's the thing. Not really! That story comes from a book, two hundred years later."
+   },
+   {
+    "texti": "Wait. So what happened?",
+    "hver": "B",
+    "rodd": 6,
+    "svip": "hissa",
+    "lesid": "Wait. So what happened?"
+   },
+   {
+    "texti": "A historian checked. She found almost nobody who went broke.",
+    "hver": "A",
+    "rodd": 5,
+    "kort": [
+     "The truth",
+     "Almost nobody"
+    ],
+    "myndir": [
+     "glaerusafn/erlendir-myndlistamenn/39.webp"
+    ],
+    "lesid": "A historian checked. She found almost nobody who went broke."
+   },
+   {
+    "texti": "So the real scam was the story about the scam.",
+    "hver": "B",
+    "rodd": 6,
+    "svip": "hlaer",
+    "lesid": "So the real scam was the story about the scam."
+   },
+   {
+    "texti": "Bro. Write that down.",
+    "hver": "A",
+    "rodd": 5,
+    "lesid": "Bro. Write that down."
+   },
+   {
+    "texti": "I'll sell it to you. Ten thousand guilders.",
+    "hver": "B",
+    "rodd": 6,
+    "svip": "hlaer",
+    "myndir": [
+     "glaerusafn/jurtir-og-blom-ii-i-mannkynssogunni-og-listum/4.webp"
+    ],
+    "lesid": "I'll sell it to you. Ten thousand guilders."
+   }
+  ]
+ },
+ "fraegir-rithofundar/59-en": {
+  "krokur": "Eleven days. No Agatha.",
+  "mal": "en",
+  "format": "hlad",
+  "rodd": 1,
+  "titill": "Agatha Christie hverfur",
+  "efni": [
+   "Bókmenntir",
+   "Konur",
+   "20. öld"
+  ],
+  "leit": "agatha christie hvarf 1926 harrogate poirot marple conan doyle podcast hlaðvarp",
+  "thattur": "TEA TIME MACHINE",
+  "folk": "gellur",
+  "senur": [
+   {
+    "texti": "Okay. The queen of murder mysteries goes missing. In real life.",
+    "hver": "A",
+    "rodd": 1,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/61.webp"
+    ],
+    "lesid": "Okay. The queen of murder mysteries goes missing. In real life."
+   },
+   {
+    "texti": "Excuse me?",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hissa",
+    "lesid": "Excuse me?"
+   },
+   {
+    "texti": "December, 1926. Her mom died that spring. And her husband wants a divorce.",
+    "hver": "A",
+    "rodd": 1,
+    "kort": [
+     "Agatha Christie",
+     "1926"
+    ],
+    "myndir": [
+     "glaerusafn/umhverfis-jordina-a-80-stodum-ii/12.webp"
+    ],
+    "lesid": "December, 1926. Her mom died that spring. And her husband wants a divorce."
+   },
+   {
+    "texti": "Oh, Agatha.",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "leid",
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/61.webp"
+    ],
+    "lesid": "Oh, Agatha."
+   },
+   {
+    "texti": "He's in love with somebody else. Nancy Neele. Remember that name.",
+    "hver": "A",
+    "rodd": 1,
+    "kort": [
+     "Nancy Neele",
+     "The other woman"
+    ],
+    "svip": "leid",
+    "lesid": "He's in love with somebody else. Nancy Neele. Remember that name."
+   },
+   {
+    "texti": "I'm writing it down.",
+    "hver": "B",
+    "rodd": 7,
+    "lesid": "I'm writing it down."
+   },
+   {
+    "texti": "They have a fight. That night, she drives away.",
+    "hver": "A",
+    "rodd": 1,
+    "myndir": [
+     "glaerusafn/100-fraegar-uppfinningar/67.webp"
+    ],
+    "lesid": "They have a fight. That night, she drives away."
+   },
+   {
+    "texti": "Good for her.",
+    "hver": "B",
+    "rodd": 7,
+    "lesid": "Good for her."
+   },
+   {
+    "texti": "In the morning they find the car. Next to a quarry. No Agatha.",
+    "hver": "A",
+    "rodd": 1,
+    "kort": [
+     "The car",
+     "Empty"
+    ],
+    "svip": "hissa",
+    "myndir": [
+     "glaerusafn/riki-i-evropu-herud/6.webp"
+    ],
+    "lesid": "In the morning they find the car. Next to a quarry. No Agatha."
+   },
+   {
+    "texti": "No!",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hissa",
+    "lesid": "No!"
+   },
+   {
+    "texti": "More than a thousand police officers. Fifteen thousand volunteers. Airplanes!",
+    "hver": "A",
+    "rodd": 1,
+    "kort": [
+     "The search",
+     "15,000 people"
+    ],
+    "myndir": [
+     "glaerusafn/20-oldin-i-myndum/2.webp"
+    ],
+    "lesid": "More than a thousand police officers. Fifteen thousand volunteers. Airplanes!"
+   },
+   {
+    "texti": "AIRPLANES?",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hlaer",
+    "lesid": "airplanes?"
+   },
+   {
+    "texti": "And the man who wrote Sherlock Holmes takes one of her gloves. To a psychic.",
+    "hver": "A",
+    "rodd": 1,
+    "kort": [
+     "Conan Doyle",
+     "Has a glove"
+    ],
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/45.webp",
+     "glaerusafn/101-ahrifamestu-skaldsogur-sogunnar/54.webp"
+    ],
+    "lesid": "And the man who wrote Sherlock Holmes takes one of her gloves. To a psychic."
+   },
+   {
+    "texti": "SHERLOCK used a psychic?",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hlaer",
+    "lesid": "sherlock used a psychic?"
+   },
+   {
+    "texti": "Eleven days later, they find her. In a spa hotel.",
+    "hver": "A",
+    "rodd": 1,
+    "kort": [
+     "Found!",
+     "Day 11"
+    ],
+    "myndir": [
+     "glaerusafn/evropskar-borgir-v-bretland/16.webp"
+    ],
+    "lesid": "Eleven days later, they find her. In a spa hotel."
+   },
+   {
+    "texti": "A SPA?",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hissa",
+    "lesid": "A spa?"
+   },
+   {
+    "texti": "And guess what name she used.",
+    "hver": "A",
+    "rodd": 1,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/61.webp"
+    ],
+    "lesid": "And guess what name she used."
+   },
+   {
+    "texti": "No. No. Don't.",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hlaer",
+    "lesid": "No. No. Don't."
+   },
+   {
+    "texti": "Mrs. Neele.",
+    "hver": "A",
+    "rodd": 1,
+    "kort": [
+     "Mrs. Neele",
+     "Oh no she didn't"
+    ],
+    "svip": "hissa",
+    "lesid": "Mrs. Neele."
+   },
+   {
+    "texti": "OH MY GOD. She's a genius.",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hlaer",
+    "lesid": "OH MY god. She's a genius."
+   },
+   {
+    "texti": "Two doctors said that she had really lost her memory.",
+    "hver": "A",
+    "rodd": 1,
+    "lesid": "Two doctors said that she had really lost her memory."
+   },
+   {
+    "texti": "Mm-hmm. Sure.",
+    "hver": "B",
+    "rodd": 7,
+    "lesid": "Mm-hmm. Sure."
+   },
+   {
+    "texti": "And in her autobiography? Not one word about it.",
+    "hver": "A",
+    "rodd": 1,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/61.webp"
+    ],
+    "lesid": "And in her autobiography? Not one word about it."
+   },
+   {
+    "texti": "And the husband?",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hissa",
+    "lesid": "And the husband?"
+   },
+   {
+    "texti": "Divorced. She married an archaeologist. Thirteen years younger.",
+    "hver": "A",
+    "rodd": 1,
+    "kort": [
+     "The ending",
+     "Happy"
+    ],
+    "myndir": [
+     "glaerusafn/mannvirki-i/6.webp"
+    ],
+    "lesid": "Divorced. She married an archaeologist. Thirteen years younger."
+   },
+   {
+    "texti": "YES, Agatha!",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hlaer",
+    "lesid": "yes, Agatha!"
+   },
+   {
+    "texti": "And sold more than two billion books.",
+    "hver": "A",
+    "rodd": 1,
+    "myndir": [
+     "glaerusafn/fraegir-rithofundar/61.webp"
+    ],
+    "lesid": "And sold more than two billion books."
+   },
+   {
+    "texti": "Best. Revenge. Ever.",
+    "hver": "B",
+    "rodd": 7,
+    "svip": "hlaer",
+    "lesid": "Best. Revenge. Ever."
+   }
+  ]
  }
 }
