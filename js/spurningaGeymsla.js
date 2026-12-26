@@ -7,6 +7,9 @@
 //   - Við samstillingu er lesið 1 skjal (meta) + talning (~3 lestrar) + aðeins breyttu spurningarnar.
 //   - Skriftur (scripts/) sem breyta mörgum spurningum setja alltFra (sjá scripts/samstilla-spurningayfirlit.js)
 //     og þá er allt sótt upp á nýtt. Ef fjöldi spurninga stemmir ekki er líka allt sótt.
+//   - Nýr vafri (eða alltFra) sækir ekki öll skjölin heldur PAKKANN: allt safnið þjappað í 1-2 skjöl, minnisblod/spurningapakki-N
+//     (aðeins admin má lesa þar, svörin eru með). meta.pakki = { t, hladid, n, v } segir hvort hann sé til og hve nýr. Fyrsti vafrinn
+//     sem er með allt safnið skrifar pakkann, og aftur þegar PAKKI_BREYTT spurningar hafa breyst. Kostar fáeina lestra í stað ~20.000.
 // Virkar á milli tækja (sími/tölva) því breytingaskráin er í gagnagrunninum.
 import { db } from "./firebase-config.js";
 import {
@@ -21,10 +24,13 @@ import {
   getCountFromServer,
   serverTimestamp,
   deleteField,
+  writeBatch,
+  Bytes,
   Timestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const LYKILL = "gb_spurningasafn_v1";
+const PAKKI_BREYTT = 200, PAKKABITI = 900000;
 const HAMARKSALDUR_MS = 30 * 24 * 3600 * 1000;
 const META = doc(db, "meta", "spurningaBreytingar");
 
@@ -72,17 +78,42 @@ function idb(hamur, f) {
   });
 }
 
+const ur = (c) => ({ t: c.t || 0, hladid: c.hladid || 0, q: new Map(c.q.map(([id, g]) => [id, inn(g)])), a: c.a ? new Map(c.a) : null });
+const semTexti = (c) => JSON.stringify({ t: c.t, hladid: c.hladid, q: [...c.q].map(([id, g]) => [id, ut(g)]), a: c.a ? [...c.a] : null });
+
+const pakkaskjal = (i) => doc(db, "minnisblod", `spurningapakki-${i}`);
+const straumur = async (gogn, s) => new Uint8Array(await new Response(new Blob([gogn]).stream().pipeThrough(s)).arrayBuffer());
+
+async function saekjaPakka(p) {
+  try {
+    const skjol = (await Promise.all(Array.from({ length: p.n }, (_, i) => getDoc(pakkaskjal(i))))).map((d) => d.data());
+    if (skjol.some((d) => d?.v !== p.v)) return null; // verið að skrifa nýjan
+    const bitar = await new Blob(skjol.map((d) => d.b.toUint8Array())).arrayBuffer();
+    return ur(JSON.parse(new TextDecoder().decode(await straumur(bitar, new DecompressionStream("gzip")))));
+  } catch (villa) {
+    console.warn("Spurningapakki", villa);
+    return null;
+  }
+}
+
+async function vistaPakka(c) {
+  if (typeof CompressionStream !== "function") return;
+  try {
+    const { t, hladid } = c, g = await straumur(semTexti(c), new CompressionStream("gzip")), n = Math.ceil(g.length / PAKKABITI), v = Date.now(), b = writeBatch(db);
+    for (let i = 0; i < n; i++) b.set(pakkaskjal(i), { v, b: Bytes.fromUint8Array(g.slice(i * PAKKABITI, (i + 1) * PAKKABITI)) });
+    b.set(META, { pakki: { t, hladid, n, v } }, { merge: true });
+    await b.commit();
+  } catch (villa) {
+    console.warn("Gat ekki vistað spurningapakkann", villa);
+  }
+}
+
 async function lesaGeymslu() {
   if (minni) return minni;
   try {
     const c = JSON.parse(localStorage.getItem(LYKILL) || (await idb("readonly", (g) => g.get(LYKILL))) || "null");
     if (!c) return null;
-    minni = {
-      t: c.t || 0,
-      hladid: c.hladid || 0,
-      q: new Map(c.q.map(([id, g]) => [id, inn(g)])),
-      a: c.a ? new Map(c.a) : null
-    };
+    minni = ur(c);
     return minni;
   } catch (villa) {
     console.warn(villa);
@@ -92,12 +123,7 @@ async function lesaGeymslu() {
 
 async function vistaGeymslu() {
   if (!minni) return;
-  const texti = JSON.stringify({
-        t: minni.t,
-        hladid: minni.hladid,
-        q: [...minni.q].map(([id, g]) => [id, ut(g)]),
-        a: minni.a ? [...minni.a] : null
-      });
+  const texti = semTexti(minni);
   try {
     localStorage.setItem(LYKILL, texti);
   } catch (villa) {
@@ -128,16 +154,17 @@ export function samstillaSpurningasafn({ medSvorum = false, alltFerskt = false }
     const meta = metaSnap.exists() ? metaSnap.data() : {};
     sidastaMeta = meta;
     const vatnsbord = meta.uppfaert?.toMillis?.() || 0;
-    const c = alltFerskt ? null : await lesaGeymslu();
+    const alltFra = meta.alltFra?.toMillis?.() || 0, pakki = meta.pakki;
+    const gilt = (x) => !!x && Date.now() - x.hladid <= HAMARKSALDUR_MS && alltFra <= x.t;
+    const breyttFra = (fra) => Object.entries(meta.breytt || {}).filter(([, t]) => (t?.toMillis?.() || 0) > fra).map(([id]) => id);
+    let c = alltFerskt ? null : await lesaGeymslu();
+    // Vanti safnið, svörin eða margar breytingar er pakkinn ódýrari en skjölin hvert fyrir sig
+    if (!alltFerskt && gilt(pakki) && (!gilt(c) || (medSvorum && !c.a) || (pakki.t > c.t && breyttFra(c.t).length > 20))) c = (await saekjaPakka(pakki)) || c;
     const fjoldi = talning.data().count;
-    let allt = !c || Date.now() - c.hladid > HAMARKSALDUR_MS || (meta.alltFra?.toMillis?.() || 0) > c.t;
+    let allt = !gilt(c);
 
     if (!allt) {
-      const breytt = new Set(ohreint);
-      Object.entries(meta.breytt || {}).forEach(([id, t]) => {
-        if ((t?.toMillis?.() || 0) > c.t) breytt.add(id);
-      });
-      const ids = [...breytt];
+      const ids = [...new Set([...ohreint, ...breyttFra(c.t)])];
       ohreint.clear();
       const vantarSvor = medSvorum && !c.a;
       const [nyjarQ, nyjarA, allarA] = await Promise.all([
@@ -166,7 +193,7 @@ export function samstillaSpurningasafn({ medSvorum = false, alltFerskt = false }
         medSvorum ? getDocs(collection(db, "answers")) : Promise.resolve(null)
       ]);
       minni = {
-        t: Math.max(vatnsbord, meta.alltFra?.toMillis?.() || 0),
+        t: Math.max(vatnsbord, alltFra),
         hladid: Date.now(),
         q: new Map(qs.docs.map((d) => [d.id, d.data()])),
         a: as ? new Map(as.docs.map((d) => [d.id, d.data().correctAnswers || []])) : null
@@ -174,6 +201,7 @@ export function samstillaSpurningasafn({ medSvorum = false, alltFerskt = false }
       ohreint.clear();
     }
     await vistaGeymslu();
+    if (minni.a && (!gilt(pakki) || breyttFra(pakki.t).length > PAKKI_BREYTT)) vistaPakka(minni);
     return minni;
   })();
   samstillingIGangi = { lofordi, medSvorum };
