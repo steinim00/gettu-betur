@@ -61,7 +61,7 @@ const ohreint = new Set(); // breytt í þessum flipa - sótt aftur við næstu 
 let sidastaMeta = null;
 
 // localStorage rúmar um 5 MB. Komist safnið ekki fyrir þar fer það í IndexedDB, annars væri það sótt allt í hvert sinn (þúsundir lestra).
-function idb(hamur, f) {
+export function idb(hamur, f) {
   return new Promise((r) => {
     try {
       const o = indexedDB.open("gb-spurningasafn", 1);
@@ -124,6 +124,11 @@ async function lesaGeymslu() {
 async function vistaGeymslu() {
   if (!minni) return;
   const texti = semTexti(minni);
+  // Stórt safn fer strax í IndexedDB, annars fyllir það localStorage og aðrar geymslur síðunnar vistast ekki (og eru þá sóttar aftur og aftur)
+  if (texti.length > 1500000 && (await idb("readwrite", (g) => g.put(texti, LYKILL)))) {
+    try { localStorage.removeItem(LYKILL); } catch (v) { /* lokað fyrir geymslu */ }
+    return;
+  }
   try {
     localStorage.setItem(LYKILL, texti);
   } catch (villa) {
@@ -143,6 +148,10 @@ async function saekjaEftirIds(safn, ids) {
 }
 
 let samstillingIGangi = null;
+const TALNING_MS = 60 * 60 * 1000; // talningin kostar ~11 lestra, svo hún er aðeins gerð hafi eitthvað breyst eða klukkutími sé liðinn
+const TALID = "gb-bankatalid";
+const sidastTalid = () => { try { return Number(localStorage.getItem(TALID)) || 0; } catch (villa) { return 0; } };
+const merkjaTalid = () => { try { localStorage.setItem(TALID, String(Date.now())); } catch (villa) { /* talið aftur næst */ } };
 
 // Skilar { q: Map(id -> gögn), a: Map(id -> correctAnswers) | null }.
 // medSvorum: sækir líka answers (Verkefni-flipinn). alltFerskt: hunsar geymsluna.
@@ -150,22 +159,28 @@ export function samstillaSpurningasafn({ medSvorum = false, alltFerskt = false }
   // Samhliða köll deila einni samstillingu (nema beðið sé um meira en sú sem er í gangi).
   if (samstillingIGangi && !alltFerskt && (!medSvorum || samstillingIGangi.medSvorum)) return samstillingIGangi.lofordi;
   const lofordi = (async () => {
-    const [metaSnap, talning] = await Promise.all([getDoc(META), getCountFromServer(collection(db, "questions"))]);
+    const metaSnap = await getDoc(META);
     const meta = metaSnap.exists() ? metaSnap.data() : {};
     sidastaMeta = meta;
     const vatnsbord = meta.uppfaert?.toMillis?.() || 0;
     const alltFra = meta.alltFra?.toMillis?.() || 0, pakki = meta.pakki;
     const gilt = (x) => !!x && Date.now() - x.hladid <= HAMARKSALDUR_MS && alltFra <= x.t;
     const breyttFra = (fra) => Object.entries(meta.breytt || {}).filter(([, t]) => (t?.toMillis?.() || 0) > fra).map(([id]) => id);
-    let c = alltFerskt ? null : await lesaGeymslu();
+    let c = alltFerskt ? null : await lesaGeymslu(), urPakka = false;
     // Vanti safnið, svörin eða margar breytingar er pakkinn ódýrari en skjölin hvert fyrir sig
-    if (!alltFerskt && gilt(pakki) && (!gilt(c) || (medSvorum && !c.a) || (pakki.t > c.t && breyttFra(c.t).length > 20))) c = (await saekjaPakka(pakki)) || c;
-    const fjoldi = talning.data().count;
+    if (!alltFerskt && gilt(pakki) && (!gilt(c) || (medSvorum && !c.a) || (pakki.t > c.t && breyttFra(c.t).length > 20))) {
+      const p = await saekjaPakka(pakki);
+      if (p) { c = p; urPakka = true; }
+    }
     let allt = !gilt(c);
+    const telja = !allt && (urPakka || vatnsbord > c.t || Date.now() - sidastTalid() > TALNING_MS);
+    const fjoldi = telja ? (await getCountFromServer(collection(db, "questions"))).data().count : null;
+    const breyttHer = [...ohreint];
+    ohreint.clear();
 
-    if (!allt) {
-      const ids = [...new Set([...ohreint, ...breyttFra(c.t)])];
-      ohreint.clear();
+    // Sækir það sem breyttist frá því að c var vistað. Skilar hvort fjöldinn stemmi á eftir.
+    const uppfaera = async () => {
+      const ids = [...new Set([...breyttHer, ...breyttFra(c.t)])];
       const vantarSvor = medSvorum && !c.a;
       const [nyjarQ, nyjarA, allarA] = await Promise.all([
         ids.length ? saekjaEftirIds("questions", ids) : Promise.resolve(new Map()),
@@ -183,9 +198,15 @@ export function samstillaSpurningasafn({ medSvorum = false, alltFerskt = false }
       if (allarA) c.a = new Map(allarA.docs.map((d) => [d.id, d.data().correctAnswers || []]));
       c.t = Math.max(c.t, vatnsbord);
       minni = c;
-      // Fjöldinn stemmir ekki eftir breytingarnar (t.d. skrifta sem skráði ekki breytingar) - sækja allt.
-      if (c.q.size !== fjoldi) allt = true;
+      return fjoldi === null || c.q.size === fjoldi;
+    };
+    if (!allt && !(await uppfaera())) {
+      // Fjöldinn stemmir ekki (t.d. skrifta sem skráði ekki breytingar). Pakkinn er reyndur fyrst (fáeinir lestrar), svo allt sótt (~20.000).
+      const p = !urPakka && gilt(pakki) ? await saekjaPakka(pakki) : null;
+      if (p) c = p;
+      allt = !p || !(await uppfaera());
     }
+    if (telja && !allt) merkjaTalid();
 
     if (allt) {
       const [qs, as] = await Promise.all([
@@ -198,10 +219,11 @@ export function samstillaSpurningasafn({ medSvorum = false, alltFerskt = false }
         q: new Map(qs.docs.map((d) => [d.id, d.data()])),
         a: as ? new Map(as.docs.map((d) => [d.id, d.data().correctAnswers || []])) : null
       };
-      ohreint.clear();
+      merkjaTalid();
     }
     await vistaGeymslu();
-    if (minni.a && (!gilt(pakki) || breyttFra(pakki.t).length > PAKKI_BREYTT)) vistaPakka(minni);
+    // Hafi þurft að sækja allt dugði pakkinn ekki. Nýr er vistaður svo næsti vafri þurfi þess ekki líka.
+    if (minni.a && (allt || !gilt(pakki) || breyttFra(pakki.t).length > PAKKI_BREYTT)) vistaPakka(minni);
     return minni;
   })();
   samstillingIGangi = { lofordi, medSvorum };

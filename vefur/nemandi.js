@@ -4,7 +4,7 @@ import { db } from "../js/firebase-config.js";
 import { baetaVid, plus } from "./bidrod.js";
 import { anGlaera, vekjaVerkefni } from "../js/verkefnayfirlit.js";
 import { samraema, erSvarRett } from "../js/yfirferd.js";
-import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, query, where, orderBy, limit, increment, arrayUnion, deleteField, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, getCountFromServer, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, query, where, orderBy, limit, increment, arrayUnion, deleteField, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { HVER_ER, ms, stort, erHradi, erProfid, erYfirfarid, aukasafn, glaeruslug, verkefnidUrSlug, yfirlitVerkefna, glaerurVerkefnis } from "./reglur.js";
 import { daglykill, eldriHeimsoknir, SVOR_FRA } from "./runa.js";
 import { lina, gamlirDagar } from "./ferill.js";
@@ -61,7 +61,9 @@ async function svorin(uid, teljari, meiraEnIds) {
   const baeta = (docs) => docs.forEach((d) => { ids.add(d.id); const t = ms(d.data().answeredAt); sidast = Math.max(sidast, t); });
   if (Array.isArray(g?.ids) && !meiraEnIds) {
     ids = new Set(g.ids); sidast = g.sidast || 0; const ny = (await getDocs(query(safn, where("answeredAt", ">", Timestamp.fromMillis(sidast))))).docs; baeta(ny); fravik = g.fravik || 0;
-    if (ids.size - teljari !== fravik) ids = null; else if (nyleg) nyleg = [...ny.map((d) => [d.id, ms(d.data().answeredAt)]), ...nyleg.filter(([id]) => !ny.some((d) => d.id === id))];
+    // Stemmi teljarinn ekki eru svörin talin (1 lestur) áður en þau eru sótt öll aftur. Oftast er það bara teljarinn sem náði ekki að vistast.
+    if (ids.size - teljari !== fravik) { if ((await getCountFromServer(safn)).data().count === ids.size) fravik = ids.size - teljari; else ids = null; }
+    if (ids && nyleg) nyleg = [...ny.map((d) => [d.id, ms(d.data().answeredAt)]), ...nyleg.filter(([id]) => !ny.some((d) => d.id === id))];
   }
   if (!ids) { ids = new Set(); sidast = 0; allt = (await getDocs(safn)).docs; baeta(allt); fravik = ids.size - teljari; nyleg = allt.map((d) => [d.id, ms(d.data().answeredAt)]); }
   if (!nyleg) nyleg = (await getDocs(query(safn, orderBy("answeredAt", "desc"), limit(60)))).docs.map((d) => [d.id, ms(d.data().answeredAt)]);

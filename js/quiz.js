@@ -9,6 +9,7 @@ import {
   where,
   documentId,
   getDocs,
+  getCountFromServer,
   doc,
   getDoc,
   setDoc as _setDoc,
@@ -4209,8 +4210,13 @@ async function saekjaSvaradIds() {
       sidast = Math.max(sidast, d.data().answeredAt?.toMillis?.() ?? 0);
     });
     // Fjöldinn stemmir ekki við teljarann (t.d. "byrja aftur" á öðru tæki) - sækja allt.
+    // Svörin eru talin fyrst (1 lestur), því oftast er það teljarinn sem er á eftir en ekki svörin.
     fravik = geymt.fravik || 0;
-    if (ids.size - vantar !== fravik) ids = null;
+    if (ids.size - vantar !== fravik) {
+      const fjoldi = (await getCountFromServer(collection(db, "users", notandi.uid, "attempts"))).data().count;
+      if (fjoldi === ids.size) fravik = ids.size - vantar;
+      else ids = null;
+    }
   }
   if (!ids) {
     const allt = await getDocs(collection(db, "users", notandi.uid, "attempts"));

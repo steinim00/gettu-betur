@@ -2,6 +2,7 @@ import { db } from "./firebase-config.js";
 import { vaktaInnskraningu, skraUt } from "./auth.js";
 import { samraema, erSvarRett } from "./yfirferd.js";
 import { pakkaVerkefni } from "./verkefnayfirlit.js";
+import { svorNemanda } from "./svarageymsla.js";
 import { samstillaSpurningasafn, spurningaSnap, svaraSnap, merkjaBreyttar, spurningaIdUrSlod, hreinsaSpurningasafn } from "./spurningaGeymsla.js";
 import {
   collection,
@@ -285,6 +286,7 @@ utskraBtn.addEventListener("click", () => skraUt());
 endurhladaBtn.addEventListener("click", () => hladaAllt());
 document.getElementById("saekjaAlltBtn").addEventListener("click", async () => {
   const stada = document.getElementById("saekjaAlltStada");
+  if (!confirm("Þetta les allt spurningasafnið, um 20.000 lestra af 50.000 á dag. Halda áfram?")) return;
   stada.textContent = "Sæki…";
   hreinsaSpurningasafn();
   await samstillaSpurningasafn({ alltFerskt: true, medSvorum: spurningayfirlitHladid });
@@ -2515,18 +2517,9 @@ function byggjaNyjustuSvor(uid) {
         stada.textContent = "Engar spurningar svaraðar ennþá.";
         return;
       }
-      const ids = snap.docs.map((d) => d.id);
-      const spurningar = new Map();
-      const svor = new Map();
-      for (let i = 0; i < ids.length; i += 30) {
-        const hluti = ids.slice(i, i + 30);
-        const [qs, as] = await Promise.all([
-          getDocs(query(collection(db, "questions"), where(documentId(), "in", hluti))),
-          getDocs(query(collection(db, "answers"), where(documentId(), "in", hluti)))
-        ]);
-        qs.forEach((d) => spurningar.set(d.id, d.data()));
-        as.forEach((d) => svor.set(d.id, d.data().correctAnswers || []));
-      }
+      // Spurningarnar og réttu svörin eru þegar geymd í vafranum
+      const { q: spurningar, a } = await samstillaSpurningasafn({ medSvorum: true });
+      const svor = a || new Map();
       snap.docs.forEach((d) => {
         const { svar, answeredAt } = d.data();
         const spurning = spurningar.get(d.id);
@@ -2826,38 +2819,24 @@ function birtaNotendaRadir() {
 async function hladaSvaralista(uid, svaedi) {
   svaedi.innerHTML = "<p>Sæki gögn…</p>";
 
-  const [attemptsSnap, verkefnaSnap] = await Promise.all([
-    getDocs(collection(db, "users", uid, "attempts")),
-    getDocs(collection(db, "verkefni"))
+  // Aðeins ný svör eru sótt, og spurningarnar og réttu svörin eru þegar geymd í vafranum (áður ~3 lestrar á hvert svar nemandans)
+  const [svorin, safn] = await Promise.all([
+    svorNemanda(uid, notendaRadir.find((r) => r.uid === uid)?.fjoldiSvarad || 0),
+    samstillaSpurningasafn({ medSvorum: true })
   ]);
 
-  if (attemptsSnap.empty) {
+  if (!svorin.length) {
     svaedi.innerHTML = "<p>Engar spurningar svaraðar ennþá.</p>";
     return;
   }
 
-  const verkefnaTitlar = new Map(verkefnaSnap.docs.map((d) => [d.id, d.data().title]));
-  const questionIds = attemptsSnap.docs.map((d) => d.id);
-
-  const spurningaKort = new Map();
-  const svaraKort = new Map();
-  for (let i = 0; i < questionIds.length; i += 30) {
-    const biti = questionIds.slice(i, i + 30);
-    const [spurningarBiti, svorBiti] = await Promise.all([
-      getDocs(query(collection(db, "questions"), where(documentId(), "in", biti))),
-      getDocs(query(collection(db, "answers"), where(documentId(), "in", biti)))
-    ]);
-    spurningarBiti.forEach((d) => spurningaKort.set(d.id, d.data()));
-    svorBiti.forEach((d) => svaraKort.set(d.id, d.data()));
-  }
-
-  const radir = attemptsSnap.docs
-    .map((d) => {
-      const { svar, answeredAt } = d.data();
-      const spurning = spurningaKort.get(d.id);
-      const rettSvor = [...(svaraKort.get(d.id)?.correctAnswers || [])];
+  const verkefnaTitlar = notendaVerkefnaTitlar;
+  const radir = svorin
+    .map(([qid, svar, hvenaer]) => {
+      const spurning = safn.q.get(qid);
+      const rettSvor = [...(safn.a?.get(qid) || [])];
       return {
-        qid: d.id,
+        qid,
         verkefniId: spurning?.verkefniId || null,
         texti: spurning?.text || "(spurning fannst ekki - hefur verið eytt)",
         verkefni: verkefnaTitlar.get(spurning?.verkefniId) || "Ótengdar spurningar",
@@ -2865,7 +2844,7 @@ async function hladaSvaralista(uid, svaedi) {
         pass: svar === SLEPPT_MERKI,
         rett: svar !== SLEPPT_MERKI && erSvarRett(svar, rettSvor),
         rettSvor,
-        hvenaer: answeredAt?.toMillis?.() ?? null
+        hvenaer: hvenaer || null
       };
     })
     .sort((a, b) => (b.hvenaer ?? 0) - (a.hvenaer ?? 0));
@@ -4720,7 +4699,7 @@ async function hladaSpurningayfirlit() {
   teiknaSkuffuSpurningar();
 }
 
-// Sækir attempts-undirsöfn nemendanna (ekki admin) einu sinni og geymir í 30
+// Svör nemendanna (ekki admin), geymd í vafranum svo aðeins ný svör séu sótt (sjá svarageymsla.js). Talningin gildir í 30
 // mínútur - notað til að sýna hversu margir hafa svarað hverri spurningu.
 let svarafjoldaCache = null;
 function saekjaSvarafjolda() {
@@ -4732,17 +4711,10 @@ function saekjaSvarafjolda() {
     const nemendur = notendurSnap.docs.filter((d) => d.data().role !== "admin" && !d.data().sameinadVid);
     const svaradPerSpurning = new Map();
     const sleptPerSpurning = new Map();
-    const attemptSnaps = await Promise.all(
-      nemendur.map((n) => getDocs(collection(db, "users", n.id, "attempts")))
-    );
-    attemptSnaps.forEach((snap) => {
-      snap.forEach((a) => {
-        if (a.data().svar === SLEPPT_MERKI) {
-          sleptPerSpurning.set(a.id, (sleptPerSpurning.get(a.id) || 0) + 1);
-        } else {
-          svaradPerSpurning.set(a.id, (svaradPerSpurning.get(a.id) || 0) + 1);
-        }
-      });
+    const svorin = await Promise.all(nemendur.map((n) => svorNemanda(n.id, n.data().fjoldiSvarad || 0)));
+    svorin.flat().forEach(([id, svar]) => {
+      const m = svar === SLEPPT_MERKI ? sleptPerSpurning : svaradPerSpurning;
+      m.set(id, (m.get(id) || 0) + 1);
     });
     return { svaradPerSpurning, sleptPerSpurning, fjoldiNemenda: nemendur.length };
   })();
