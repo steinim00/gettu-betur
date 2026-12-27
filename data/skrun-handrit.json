@@ -53844,7 +53844,7 @@
     "hver": "B",
     "talar": "emma",
     "lesid": "Um, three. Why?",
-    "bil": 0.14
+    "bil": 0.12
    },
    {
     "texti": "So Nellie Bly went around the whole world with one bag.",
@@ -53856,7 +53856,7 @@
      "One bag"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "One bag? What did she wear?",
@@ -53865,7 +53865,7 @@
     "lesid": "One bag? What did she wear?",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.11
    },
    {
     "texti": "One dress! For seventy-two days!",
@@ -53878,7 +53878,7 @@
     ],
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.05
    },
    {
     "texti": "Haha, no! No, I'd be single forever.",
@@ -53886,7 +53886,7 @@
     "talar": "emma",
     "lesid": "Haha, no! No, I'd be single forever.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Okay, so, you know the book, Around the World in Eighty Days?",
@@ -53896,14 +53896,14 @@
     "myndir": [
      "glaerusafn/fraegir-rithofundar/35.webp"
     ],
-    "bil": 0.14
+    "bil": 0.08
    },
    {
     "texti": "Yeah, with the balloon.",
     "hver": "B",
     "talar": "emma",
     "lesid": "Yeah, with the balloon.",
-    "bil": 0.14
+    "bil": 0.13
    },
    {
     "texti": "There's actually no balloon in the book. But yes, that one.",
@@ -53911,7 +53911,7 @@
     "talar": "bella",
     "lesid": "There's actually no balloon in the book. But yes, that one.",
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.09
    },
    {
     "texti": "Wait, what? There's no balloon?",
@@ -53919,7 +53919,7 @@
     "talar": "emma",
     "lesid": "Wait, what? There's no balloon?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "Focus! So it's 1889, she writes for a newspaper, and she goes to her boss, and she's like, I can do it faster.",
@@ -53933,7 +53933,7 @@
     "myndir": [
      "myndbrot/gata-new-york.mp4"
     ],
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "And he says yes, obviously.",
@@ -53950,7 +53950,7 @@
     "lesid": "He says, um, no. You're a woman, you'd need a man to protect you, and you'd have way too many suitcases.",
     "eigin": "leid",
     "svip": "hissa",
-    "bil": 0.17
+    "bil": 0.12
    },
    {
     "texti": "Oh no, he didn't.",
@@ -53959,7 +53959,7 @@
     "lesid": "Oh no, he didn't.",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "He did! So she says, fine, send a man. And I'll go for another newspaper, and I'll beat him.",
@@ -53968,7 +53968,7 @@
     "lesid": "He did! So she says, fine, send a man. And I'll go for another newspaper, and I'll beat him.",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.04
    },
    {
     "texti": "Oh, I love her. I want that on my wall.",
@@ -53978,7 +53978,7 @@
     "eigin": "hlaer",
     "hlatur": "bella",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.04
    },
    {
     "texti": "So she goes! And in France, she stops for tea, at Jules Verne's house.",
@@ -53993,7 +53993,7 @@
      "glaerusafn/fraegir-rithofundar/35.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14,
+    "bil": 0.04,
     "te": 1
    },
    {
@@ -54002,7 +54002,7 @@
     "talar": "emma",
     "lesid": "The guy who wrote the book?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Yeah! And he's really sweet, but he says, if you do it in seventy-nine days, I'll clap.",
@@ -54010,7 +54010,7 @@
     "talar": "bella",
     "lesid": "Yeah! And he's really sweet, but he says, if you do it in seventy-nine days, I'll clap.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Haha, okay, so he's not convinced.",
@@ -54018,7 +54018,7 @@
     "talar": "emma",
     "lesid": "Haha, okay, so he's not convinced.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "So it's boats, and it's trains, and then she gets to Hong Kong, on Christmas Day. And the man at the desk says, oh. You're going to lose.",
@@ -54029,7 +54029,7 @@
      "glaerusafn/100-fraegar-uppfinningar/34.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Lose? Lose what? Who's she racing?",
@@ -54038,7 +54038,7 @@
     "lesid": "Lose? Lose what? Who's she racing?",
     "eigin": "hissa",
     "svip": "hissa",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "There's another girl.",
@@ -54059,7 +54059,7 @@
     "talar": "emma",
     "lesid": "Shut up.",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.04
    },
    {
     "texti": "A magazine sent her the other way around. On the same day! And nobody told Nellie!",
@@ -54067,7 +54067,7 @@
     "talar": "bella",
     "lesid": "A magazine sent her the other way around. On the same day! And nobody told Nellie!",
     "svip": "leid",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Oh, that's cold. That's so cold.",
@@ -54075,14 +54075,14 @@
     "talar": "emma",
     "lesid": "Oh, that's cold. That's so cold.",
     "eigin": "leid",
-    "bil": 0.17
+    "bil": 0.05
    },
    {
     "texti": "And the other girl's already been there. Three days ago.",
     "hver": "A",
     "talar": "bella",
     "lesid": "And the other girl's already been there. Three days ago.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Okay, so what does she do? Is she crying? I'd be crying.",
@@ -54090,7 +54090,7 @@
     "talar": "emma",
     "lesid": "Okay, so what does she do? Is she crying? I'd be crying.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.08
    },
    {
     "texti": "Well, she's already bought a monkey.",
@@ -54103,7 +54103,7 @@
     ],
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Sorry, she bought a what?",
@@ -54113,7 +54113,7 @@
     "eigin": "hlaer",
     "hlatur": "bella",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "A monkey! In Singapore! He's called McGinty!",
@@ -54122,7 +54122,7 @@
     "lesid": "A monkey! In Singapore! He's called McGinty!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Of course he is. So now it's one dress, and a monkey.",
@@ -54130,7 +54130,7 @@
     "talar": "emma",
     "lesid": "Of course he is. So now it's one dress, and a monkey.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.16
    },
    {
     "texti": "So the boat to San Francisco is late, and then there's all this snow. So her boss pays for her own private train.",
@@ -54150,7 +54150,7 @@
     "lesid": "Oh, so now he believes in her!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "Right? And she's back in seventy-two days. And there are thousands of people, just screaming.",
@@ -54165,7 +54165,7 @@
     "myndir": [
      "myndbrot/gata-new-york.mp4"
     ],
-    "bil": 0.08
+    "bil": 0.11
    },
    {
     "texti": "And the other girl?",
@@ -54173,7 +54173,7 @@
     "talar": "emma",
     "lesid": "And the other girl?",
     "svip": "leid",
-    "bil": 0.14
+    "bil": 0.06
    },
    {
     "texti": "Four and a half days later. In the rain.",
@@ -54186,7 +54186,7 @@
     ],
     "eigin": "leid",
     "svip": "leid",
-    "bil": 0.17
+    "bil": 0.26
    },
    {
     "texti": "Oh no. Did anyone clap?",
@@ -54194,7 +54194,7 @@
     "talar": "emma",
     "lesid": "Oh no. Did anyone clap?",
     "eigin": "leid",
-    "bil": 0.17
+    "bil": 0.09
    },
    {
     "texti": "Not a lot. But you know who did clap? Jules Verne. He sent a message.",
@@ -54213,7 +54213,7 @@
     "talar": "emma",
     "lesid": "Haha, good! He promised!",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.05
    },
    {
     "texti": "So, next weekend. One bag?",
@@ -54224,7 +54224,7 @@
      "glaerusafn/fraegir-rithofundar/35.webp"
     ],
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Two bags. And a monkey.",
@@ -54233,7 +54233,7 @@
     "lesid": "Two bags. And a monkey.",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "And that's the tea.",
@@ -54241,7 +54241,7 @@
     "talar": "bella",
     "lesid": "And that's the tea.",
     "eigin": "hlaer",
-    "bil": 0.08,
+    "bil": 0.02,
     "te": 1
    }
   ]
@@ -54279,7 +54279,7 @@
     "lesid": "I'm listening. How big is the necklace?",
     "eigin": "hlaer",
     "svip": "hissa",
-    "bil": 0.08
+    "bil": 0.05
    },
    {
     "texti": "Six hundred and forty-seven diamonds.",
@@ -54292,7 +54292,7 @@
     ],
     "eigin": "hissa",
     "svip": "hissa",
-    "bil": 0.08
+    "bil": 0.16
    },
    {
     "texti": "Six hundred... that's not a necklace. That's a curtain.",
@@ -54301,7 +54301,7 @@
     "lesid": "Six hundred... that's not a necklace. That's a curtain.",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.12
    },
    {
     "texti": "Haha, it kind of was! So the jewelers want to sell it to the queen, Marie Antoinette. And she says no.",
@@ -54309,14 +54309,14 @@
     "talar": "bella",
     "lesid": "Haha, it kind of was! So the jewelers want to sell it to the queen, Marie Antoinette. And she says no.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.05
    },
    {
     "texti": "Wait, she said no? I thought she bought everything.",
     "hver": "B",
     "talar": "emma",
     "lesid": "Wait, she said no? I thought she bought everything.",
-    "bil": 0.14
+    "bil": 0.17
    },
    {
     "texti": "I know! But she says, we need a ship more than we need a necklace.",
@@ -54330,7 +54330,7 @@
     "hver": "B",
     "talar": "emma",
     "lesid": "Oh. Okay, that's actually really sensible.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "So now there's this cardinal. Super rich. And the queen can't stand him, and he'd do anything to be her friend.",
@@ -54344,14 +54344,14 @@
     "myndir": [
      "glaerusafn/mannvirki-iii-1500-1900/9.webp"
     ],
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Oh no. He's desperate.",
     "hver": "B",
     "talar": "emma",
     "lesid": "Oh no. He's desperate.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "So desperate. And then he meets Jeanne. She's got no money, and she tells him, oh, the queen? She's my best friend.",
@@ -54373,7 +54373,7 @@
     "eigin": "hlaer",
     "hlatur": "bella",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.06
    },
    {
     "texti": "She's never even talked to her!",
@@ -54382,7 +54382,7 @@
     "lesid": "She's never even talked to her!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Oh, I like Jeanne. She's terrible. I like her.",
@@ -54390,7 +54390,7 @@
     "talar": "emma",
     "lesid": "Oh, I like Jeanne. She's terrible. I like her.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.06
    },
    {
     "texti": "So Jeanne starts bringing him letters, from the queen. Really nice letters.",
@@ -54398,7 +54398,7 @@
     "talar": "bella",
     "lesid": "So Jeanne starts bringing him letters, from the queen. Really nice letters.",
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.05
    },
    {
     "texti": "Who's writing them?",
@@ -54407,7 +54407,7 @@
     "lesid": "Who's writing them?",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.1
    },
    {
     "texti": "Jeanne's boyfriend!",
@@ -54416,7 +54416,7 @@
     "lesid": "Jeanne's boyfriend!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.06
    },
    {
     "texti": "Haha, no! The cardinal's getting catfished!",
@@ -54424,7 +54424,7 @@
     "talar": "emma",
     "lesid": "Haha, no! The cardinal's getting catfished!",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "And then he wants to meet her. So Jeanne finds a girl who looks a bit like the queen, and puts her in the garden. At night.",
@@ -54439,7 +54439,7 @@
      "glaerusafn/mannvirki-iii-1500-1900/9.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "No. And he falls for it?",
@@ -54448,7 +54448,7 @@
     "lesid": "No. And he falls for it?",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.1
    },
    {
     "texti": "She gives him a rose! And he almost faints!",
@@ -54467,7 +54467,7 @@
     "eigin": "hlaer",
     "hlatur": "bella",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "So then the queen writes, please buy me that necklace. It's a secret. I'll pay you back.",
@@ -54479,7 +54479,7 @@
      "By the queen"
     ],
     "svip": "leid",
-    "bil": 0.14
+    "bil": 0.08
    },
    {
     "texti": "Oh, no, no, no. Sir. Block her.",
@@ -54487,7 +54487,7 @@
     "talar": "emma",
     "lesid": "Oh, no, no, no. Sir. Block her.",
     "eigin": "leid",
-    "bil": 0.17
+    "bil": 0.05
    },
    {
     "texti": "He buys it. He gives it to Jeanne. And it's gone. Her husband takes it to London, and he sells it, diamond by diamond.",
@@ -54495,7 +54495,7 @@
     "talar": "bella",
     "lesid": "He buys it. He gives it to Jeanne. And it's gone. Her husband takes it to London, and he sells it, diamond by diamond.",
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.13
    },
    {
     "texti": "So when does he find out?",
@@ -54503,7 +54503,7 @@
     "talar": "emma",
     "lesid": "So when does he find out?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.15
    },
    {
     "texti": "When the jewelers go to the palace, to ask for their money. And the queen's like, um... what necklace?",
@@ -54518,7 +54518,7 @@
      "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp"
     ],
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.08
    },
    {
     "texti": "Haha, oh, I just died. I just died for him.",
@@ -54526,14 +54526,14 @@
     "talar": "emma",
     "lesid": "Haha, oh, I just died. I just died for him.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.04
    },
    {
     "texti": "And the king looks at the letters, and he's so angry, because they're signed, Marie Antoinette of France. And queens only sign with their first name!",
     "hver": "A",
     "talar": "bella",
     "lesid": "And the king looks at the letters, and he's so angry, because they're signed, Marie Antoinette of France. And queens only sign with their first name!",
-    "bil": 0.14
+    "bil": 0.13
    },
    {
     "texti": "So the cardinal should've known.",
@@ -54541,7 +54541,7 @@
     "talar": "emma",
     "lesid": "So the cardinal should've known.",
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.24
    },
    {
     "texti": "Everybody knew! They arrested him at the palace, right before church. In front of the whole court.",
@@ -54556,10 +54556,10 @@
     "bil": 0.08
    },
    {
-    "texti": "And Jeanne? Please tell me that Jeanne got away.",
+    "texti": "Okay, what about Jeanne? Please tell me that she got away.",
     "hver": "B",
     "talar": "emma",
-    "lesid": "And Jeanne? Please tell me that Jeanne got away.",
+    "lesid": "Okay, what about Jeanne? Please tell me that she got away.",
     "svip": "leid",
     "bil": 0.14
    },
@@ -54570,7 +54570,7 @@
     "lesid": "She went to prison. But then she escaped, dressed as a boy.",
     "eigin": "leid",
     "svip": "hlaer",
-    "bil": 0.17
+    "bil": 0.2
    },
    {
     "texti": "Of course she did!",
@@ -54578,7 +54578,7 @@
     "talar": "emma",
     "lesid": "Of course she did!",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.09
    },
    {
     "texti": "But here's the sad bit. The queen didn't do anything. And nobody believed her.",
@@ -54589,7 +54589,7 @@
      "glaerusafn/kongar-drottningar-keisarar-ynjur-iii/13.webp"
     ],
     "svip": "leid",
-    "bil": 0.14
+    "bil": 0.18
    },
    {
     "texti": "Wait, really? But she's the only one who said no!",
@@ -54598,7 +54598,7 @@
     "lesid": "Wait, really? But she's the only one who said no!",
     "eigin": "leid",
     "svip": "leid",
-    "bil": 0.17
+    "bil": 0.15
    },
    {
     "texti": "Yeah. Everybody just thought, there she goes again, with her diamonds. And four years later, there's the revolution.",
@@ -54610,7 +54610,7 @@
      "glaerusafn/merkileg-artol-i-mannkynssogunni-i/12.webp"
     ],
     "svip": "leid",
-    "bil": 0.17
+    "bil": 0.2
    },
    {
     "texti": "Oh. So the one time that she doesn't go shopping...",
@@ -54619,7 +54619,7 @@
     "lesid": "Oh. So the one time that she doesn't go shopping...",
     "eigin": "leid",
     "svip": "leid",
-    "bil": 0.17
+    "bil": 0.19
    },
    {
     "texti": "It's the one that ruins her.",
@@ -54635,7 +54635,7 @@
     "talar": "emma",
     "lesid": "Okay, that's dark. That's really dark tea.",
     "svip": "hlaer",
-    "bil": 0.14,
+    "bil": 0.04,
     "te": 1
    },
    {
@@ -54644,7 +54644,7 @@
     "talar": "bella",
     "lesid": "That's the tea, though.",
     "eigin": "hlaer",
-    "bil": 0.08,
+    "bil": 0.11,
     "te": 1
    }
   ]
@@ -54681,7 +54681,7 @@
     "talar": "emma",
     "lesid": "Ooh. Is he cute?",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "So cute. He's a lord, he's a poet, and he's got the hair.",
@@ -54693,7 +54693,7 @@
      "Poet"
     ],
     "svip": "leid",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Oh no. A poet. I've dated a poet.",
@@ -54701,7 +54701,7 @@
     "talar": "emma",
     "lesid": "Oh no. A poet. I've dated a poet.",
     "eigin": "leid",
-    "bil": 0.17
+    "bil": 0.1
    },
    {
     "texti": "So he goes to Cambridge, right? And he wants to bring his dog. And they say, sorry, no dogs.",
@@ -54711,7 +54711,7 @@
     "myndir": [
      "glaerusafn/spendyr-ii-randyr/29.webp"
     ],
-    "bil": 0.14
+    "bil": 0.05
    },
    {
     "texti": "Okay, fair enough.",
@@ -54719,7 +54719,7 @@
     "talar": "emma",
     "lesid": "Okay, fair enough.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.11
    },
    {
     "texti": "So he reads the rules. And it says no dogs. It doesn't say anything about bears.",
@@ -54735,7 +54735,7 @@
      "glaerusafn/spendyr-ii-randyr/29.webp"
     ],
     "svip": "hissa",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "No. No, he didn't.",
@@ -54744,7 +54744,7 @@
     "lesid": "No. No, he didn't.",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.03
    },
    {
     "texti": "He got a bear!",
@@ -54753,7 +54753,7 @@
     "lesid": "He got a bear!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.06
    },
    {
     "texti": "Haha, a real bear? In his room?",
@@ -54762,7 +54762,7 @@
     "lesid": "Haha, a real bear? In his room?",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.03
    },
    {
     "texti": "On a chain! He took it for walks! And he said that it should try to become a professor.",
@@ -54781,7 +54781,7 @@
     "eigin": "hlaer",
     "hlatur": "bella",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.09
    },
    {
     "texti": "And then he writes this book, and he wakes up one morning, and he's famous. Like, boy band famous. Women are fainting.",
@@ -54795,14 +54795,14 @@
     "myndir": [
      "glaerusafn/fraegir-rithofundar/20.webp"
     ],
-    "bil": 0.14
+    "bil": 0.16
    },
    {
     "texti": "Oh, this is going to end so badly.",
     "hver": "B",
     "talar": "emma",
     "lesid": "Oh, this is going to end so badly.",
-    "bil": 0.14
+    "bil": 0.05
    },
    {
     "texti": "And then there's Lady Caroline Lamb. And she's married.",
@@ -54822,7 +54822,7 @@
     "talar": "emma",
     "lesid": "There it is! Spill the tea!",
     "eigin": "hlaer",
-    "bil": 0.08,
+    "bil": 0.02,
     "te": 1
    },
    {
@@ -54830,7 +54830,7 @@
     "hver": "A",
     "talar": "bella",
     "lesid": "So she says that he's mad, bad, and dangerous to know.",
-    "bil": 0.14
+    "bil": 0.08
    },
    {
     "texti": "And she runs away?",
@@ -54838,7 +54838,7 @@
     "talar": "emma",
     "lesid": "And she runs away?",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.11
    },
    {
     "texti": "She runs right at him!",
@@ -54847,7 +54847,7 @@
     "lesid": "She runs right at him!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Haha, yeah. Yeah, that's how it works.",
@@ -54856,7 +54856,7 @@
     "lesid": "Haha, yeah. Yeah, that's how it works.",
     "eigin": "hlaer",
     "svip": "leid",
-    "bil": 0.08
+    "bil": 0.04
    },
    {
     "texti": "So they're together for a few months, and then he gets bored.",
@@ -54874,7 +54874,7 @@
     "lesid": "Ugh. The poet always gets bored.",
     "eigin": "leid",
     "svip": "hissa",
-    "bil": 0.17
+    "bil": 0.05
    },
    {
     "texti": "But she doesn't. She dresses up as a boy, to get into his house.",
@@ -54887,7 +54887,7 @@
     ],
     "eigin": "hissa",
     "svip": "hissa",
-    "bil": 0.08
+    "bil": 0.1
    },
    {
     "texti": "Oh, honey, no. Put the phone down.",
@@ -54896,7 +54896,7 @@
     "lesid": "Oh, honey, no. Put the phone down.",
     "eigin": "hissa",
     "svip": "hissa",
-    "bil": 0.08
+    "bil": 0.09
    },
    {
     "texti": "And then she makes a big fire. And she burns a little Byron.",
@@ -54905,7 +54905,7 @@
     "lesid": "And then she makes a big fire. And she burns a little Byron.",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "Haha, okay, no, that's therapy. I respect that.",
@@ -54913,7 +54913,7 @@
     "talar": "emma",
     "lesid": "Haha, okay, no, that's therapy. I respect that.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.09
    },
    {
     "texti": "So there's one scandal after another, and he leaves England, and he never comes back. And at his house in Switzerland, tourists look at him with telescopes.",
@@ -54928,7 +54928,7 @@
      "glaerusafn/borgir-evropa/37.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.1
    },
    {
     "texti": "What, from across the lake?",
@@ -54937,7 +54937,7 @@
     "lesid": "What, from across the lake?",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "From the hotel! The hotel had telescopes!",
@@ -54946,7 +54946,7 @@
     "lesid": "From the hotel! The hotel had telescopes!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Oh my God. That's just Instagram.",
@@ -54954,7 +54954,7 @@
     "talar": "emma",
     "lesid": "Oh my God. That's just Instagram.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "And a friend comes to visit him in Italy, and there are, like, eight dogs, three monkeys, five cats, and an eagle. Just walking around the house.",
@@ -54976,7 +54976,7 @@
     "eigin": "hlaer",
     "hlatur": "bella",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.1
    },
    {
     "texti": "And then he goes to Greece, to help them get free. And he gets a fever, and he dies. He was thirty-six.",
@@ -54988,7 +54988,7 @@
      "glaerusafn/borgir-evropa/23.webp"
     ],
     "svip": "leid",
-    "bil": 0.17
+    "bil": 0.05
    },
    {
     "texti": "Oh. Oh no. I was just starting to like him.",
@@ -54996,7 +54996,7 @@
     "talar": "emma",
     "lesid": "Oh. Oh no. I was just starting to like him.",
     "eigin": "leid",
-    "bil": 0.17
+    "bil": 0.05
    },
    {
     "texti": "But he had a daughter. And her mom was so scared that she'd turn out like him that she taught her math instead. Lots of math.",
@@ -55010,7 +55010,7 @@
     "myndir": [
      "glaerusafn/konur-i-visindum/2.webp"
     ],
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Okay, and did it work?",
@@ -55018,7 +55018,7 @@
     "talar": "emma",
     "lesid": "Okay, and did it work?",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.27
    },
    {
     "texti": "It's Ada Lovelace. She wrote the first computer program.",
@@ -55031,7 +55031,7 @@
     ],
     "eigin": "hlaer",
     "svip": "hissa",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Wait, what? The computer lady's dad is the bear guy?",
@@ -55040,7 +55040,7 @@
     "lesid": "Wait, what? The computer lady's dad is the bear guy?",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "The computer lady's dad is the bear guy!",
@@ -55049,7 +55049,7 @@
     "lesid": "The computer lady's dad is the bear guy!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Okay, that's the best tea you've ever made.",
@@ -55057,7 +55057,7 @@
     "talar": "emma",
     "lesid": "Okay, that's the best tea you've ever made.",
     "eigin": "hlaer",
-    "bil": 0.08,
+    "bil": 0.02,
     "te": 1
    }
   ]
@@ -55091,7 +55091,7 @@
     "hver": "A",
     "talar": "leo",
     "lesid": "Oh no. I've got a nap at three.",
-    "bil": 0.14
+    "bil": 0.16
    },
    {
     "texti": "No, you'll like him. He's called Diogenes, and he lives in a jar.",
@@ -55103,7 +55103,7 @@
      "Lives in a jar"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.11
    },
    {
     "texti": "He lives in a what?",
@@ -55111,7 +55111,7 @@
     "talar": "leo",
     "lesid": "He lives in a what?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "In a big jar. In Athens. In the middle of town.",
@@ -55121,21 +55121,21 @@
     "myndir": [
      "glaerusafn/borgir-evropa/23.webp"
     ],
-    "bil": 0.14
+    "bil": 0.12
    },
    {
     "texti": "What's the rent on that?",
     "hver": "A",
     "talar": "leo",
     "lesid": "What's the rent on that?",
-    "bil": 0.14
+    "bil": 0.09
    },
    {
     "texti": "There's no rent, Leo. He thinks you don't need anything. No house, no money, nothing.",
     "hver": "B",
     "talar": "sam",
     "lesid": "There's no rent, Leo. He thinks you don't need anything. No house, no money, nothing.",
-    "bil": 0.14
+    "bil": 0.19
    },
    {
     "texti": "So he's a student.",
@@ -55143,14 +55143,14 @@
     "talar": "leo",
     "lesid": "So he's a student.",
     "hljod": "badum",
-    "bil": 0.14
+    "bil": 0.18
    },
    {
     "texti": "And he's got one thing, which is a cup. And then he sees a kid, drinking out of his hands.",
     "hver": "B",
     "talar": "sam",
     "lesid": "And he's got one thing, which is a cup. And then he sees a kid, drinking out of his hands.",
-    "bil": 0.14
+    "bil": 0.12
    },
    {
     "texti": "Okay?",
@@ -55158,7 +55158,7 @@
     "talar": "leo",
     "lesid": "Okay?",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "So he throws the cup away. And he goes, a child has beaten me!",
@@ -55171,13 +55171,13 @@
     ],
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
-    "texti": "Haha, he's losing to children! I love him!",
+    "texti": "Wait, he's losing to children? I love him!",
     "hver": "A",
     "talar": "leo",
-    "lesid": "Haha, he's losing to children! I love him!",
+    "lesid": "Wait, he's losing to children? I love him!",
     "eigin": "hlaer",
     "bil": 0.08
    },
@@ -55193,14 +55193,14 @@
     "myndir": [
      "glaerusafn/erlendir-myndlistamenn/26.webp"
     ],
-    "bil": 0.14
+    "bil": 0.1
    },
    {
     "texti": "I mean... yeah. That's me.",
     "hver": "A",
     "talar": "leo",
     "lesid": "I mean... yeah. That's me.",
-    "bil": 0.14
+    "bil": 0.15
    },
    {
     "texti": "And everybody claps. And then Diogenes walks in, with a chicken. And he's pulled off all the feathers.",
@@ -55208,7 +55208,7 @@
     "talar": "sam",
     "lesid": "And everybody claps. And then Die-ojeneez walks in, with a chicken. And he's pulled off all the feathers.",
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.19
    },
    {
     "texti": "No.",
@@ -55217,7 +55217,7 @@
     "lesid": "No.",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.03
    },
    {
     "texti": "And he holds it up, and he goes, look! A human!",
@@ -55235,7 +55235,7 @@
     "lesid": "Haha, oh, that's the best thing anyone's ever done with a chicken!",
     "eigin": "hlaer",
     "hljod": "badum",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "And they had to change it! They had to add, with flat nails!",
@@ -55245,14 +55245,14 @@
     "myndir": [
      "glaerusafn/erlendir-myndlistamenn/26.webp"
     ],
-    "bil": 0.14
+    "bil": 0.12
    },
    {
     "texti": "What, because of the chicken?",
     "hver": "A",
     "talar": "leo",
     "lesid": "What, because of the chicken?",
-    "bil": 0.14
+    "bil": 0.13
    },
    {
     "texti": "Because of the chicken.",
@@ -55260,7 +55260,7 @@
     "talar": "sam",
     "lesid": "Because of the chicken.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.1
    },
    {
     "texti": "So he's beaten by a kid, and Plato's beaten by a chicken. What a league.",
@@ -55268,7 +55268,7 @@
     "talar": "leo",
     "lesid": "So he's beaten by a kid, and Plato's beaten by a chicken. What a league.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.12
    },
    {
     "texti": "And then he walks around in the middle of the day, with a lamp. And people ask him, what are you doing?",
@@ -55282,14 +55282,14 @@
     "hver": "A",
     "talar": "leo",
     "lesid": "Is he looking for his cup?",
-    "bil": 0.14
+    "bil": 0.08
    },
    {
     "texti": "He says, I'm looking for an honest man.",
     "hver": "B",
     "talar": "sam",
     "lesid": "He says, I'm looking for an honest man.",
-    "bil": 0.14
+    "bil": 0.15
    },
    {
     "texti": "Did he try the pub?",
@@ -55319,21 +55319,21 @@
     "talar": "leo",
     "lesid": "At the jar?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "At the jar. And Diogenes is lying in the sun. And Alexander says, ask me for anything you want.",
     "hver": "B",
     "talar": "sam",
     "lesid": "At the jar. And Die-ojeneez is lying in the sun. And Alexander says, ask me for anything you want.",
-    "bil": 0.14
+    "bil": 0.07
    },
    {
     "texti": "A house! Say a house!",
     "hver": "A",
     "talar": "leo",
     "lesid": "A house! Say a house!",
-    "bil": 0.14
+    "bil": 0.1
    },
    {
     "texti": "And he says, yeah, could you move a bit? You're standing in my sun.",
@@ -55344,7 +55344,7 @@
      "glaerusafn/heimspeki-heimspekingar/11.webp"
     ],
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.11
    },
    {
     "texti": "Haha, one nil! One nil to the man in the jar!",
@@ -55353,14 +55353,14 @@
     "lesid": "Haha, one nil! One nil to the man in the jar!",
     "eigin": "hlaer",
     "hljod": "flauta",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "And Alexander laughs, and he says, if I weren't Alexander, I'd want to be him.",
     "hver": "B",
     "talar": "sam",
     "lesid": "And Alexander laughs, and he says, if I weren't Alexander, I'd want to be him.",
-    "bil": 0.14
+    "bil": 0.05
    },
    {
     "texti": "And the other guy says, same?",
@@ -55404,7 +55404,7 @@
     "talar": "leo",
     "lesid": "Sit in a jar.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.1
    },
    {
     "texti": "He says, I'm good at telling people what to do. So sell me to that guy. He needs a boss.",
@@ -55413,7 +55413,7 @@
     "lesid": "He says, I'm good at telling people what to do. So sell me to that guy. He needs a boss.",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "Haha, stop it. Did he sell himself?",
@@ -55421,28 +55421,28 @@
     "talar": "leo",
     "lesid": "Haha, stop it. Did he sell himself?",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.09
    },
    {
     "texti": "He did! And he taught the man's kids. For years.",
     "hver": "B",
     "talar": "sam",
     "lesid": "He did! And he taught the man's kids. For years.",
-    "bil": 0.14
+    "bil": 0.11
    },
    {
     "texti": "So he gets a job, a house, and a family. By insulting everybody.",
     "hver": "A",
     "talar": "leo",
     "lesid": "So he gets a job, a house, and a family. By insulting everybody.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Pretty much, yeah.",
     "hver": "B",
     "talar": "sam",
     "lesid": "Pretty much, yeah.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Sam, I've been doing that for thirty years. Where's my jar?",
@@ -55450,7 +55450,7 @@
     "talar": "leo",
     "lesid": "Sam, I've been doing that for thirty years. Where's my jar?",
     "hljod": "badum",
-    "bil": 0.14
+    "bil": 0.15
    }
   ]
  },
@@ -55484,21 +55484,21 @@
     "hver": "A",
     "talar": "leo",
     "lesid": "One. Waterloo. I know the song.",
-    "bil": 0.14
+    "bil": 0.45
    },
    {
     "texti": "No, but there's one that nobody talks about.",
     "hver": "B",
     "talar": "sam",
     "lesid": "No, but there's one that nobody talks about.",
-    "bil": 0.14
+    "bil": 0.29
    },
    {
     "texti": "Okay. Who won it?",
     "hver": "A",
     "talar": "leo",
     "lesid": "Okay. Who won it?",
-    "bil": 0.14
+    "bil": 0.28
    },
    {
     "texti": "Rabbits.",
@@ -55513,7 +55513,7 @@
      "glaerusafn/spendyr-iv-nagdyr/15.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.27
    },
    {
     "texti": "Sorry, what?",
@@ -55522,7 +55522,7 @@
     "lesid": "Sorry, what?",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.27
    },
    {
     "texti": "Rabbits! He lost to rabbits!",
@@ -55534,7 +55534,7 @@
      "glaerusafn/spendyr-iv-nagdyr/15.webp"
     ],
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.05
    },
    {
     "texti": "Haha, one nil! One nil to the rabbits!",
@@ -55543,7 +55543,7 @@
     "lesid": "Haha, one nil! One nil to the rabbits!",
     "eigin": "hlaer",
     "hljod": "flauta",
-    "bil": 0.08
+    "bil": 0.03
    },
    {
     "texti": "So it's 1807, he's just made peace with Russia, and he's in a really good mood. And he goes, let's have a rabbit hunt.",
@@ -55557,14 +55557,14 @@
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
     ],
-    "bil": 0.14
+    "bil": 0.18
    },
    {
     "texti": "Like you do.",
     "hver": "A",
     "talar": "leo",
     "lesid": "Like you do.",
-    "bil": 0.14
+    "bil": 0.45
    },
    {
     "texti": "So his best man has to fix it. He's called Berthier. And he gets hundreds of rabbits. Some people say thousands.",
@@ -55582,14 +55582,14 @@
     "hver": "A",
     "talar": "leo",
     "lesid": "Thousands? For one lunch?",
-    "bil": 0.14
+    "bil": 0.26
    },
    {
     "texti": "So everybody's there. All the big generals. They've got the guns, they've got the food, it's a lovely day. And they open the cages.",
     "hver": "B",
     "talar": "sam",
     "lesid": "So everybody's there. All the big generals. They've got the guns, they've got the food, it's a lovely day. And they open the cages.",
-    "bil": 0.14
+    "bil": 0.11
    },
    {
     "texti": "And the rabbits run away.",
@@ -55607,7 +55607,7 @@
      "glaerusafn/spendyr-iv-nagdyr/15.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.45
    },
    {
     "texti": "What do you mean, no?",
@@ -55616,7 +55616,7 @@
     "lesid": "What do you mean, no?",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.1
    },
    {
     "texti": "They run at Napoleon.",
@@ -55636,7 +55636,7 @@
     "talar": "leo",
     "lesid": "Haha, no! Why?",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.05
    },
    {
     "texti": "Because Berthier didn't get wild rabbits. That's too much work. So he bought them. From farmers.",
@@ -55647,14 +55647,14 @@
      "The mistake",
      "Farm rabbits"
     ],
-    "bil": 0.14
+    "bil": 0.45
    },
    {
     "texti": "So they're pets.",
     "hver": "A",
     "talar": "leo",
     "lesid": "So they're pets.",
-    "bil": 0.14
+    "bil": 0.09
    },
    {
     "texti": "So they're pets! And they haven't had breakfast. And they see a man in a big hat, and they think...",
@@ -55662,7 +55662,7 @@
     "talar": "sam",
     "lesid": "So they're pets! And they haven't had breakfast. And they see a man in a big hat, and they think...",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.45
    },
    {
     "texti": "That's the waiter!",
@@ -55687,7 +55687,7 @@
     "hver": "A",
     "talar": "leo",
     "lesid": "So what do they do? Do they bite him?",
-    "bil": 0.14
+    "bil": 0.19
    },
    {
     "texti": "They're climbing up his legs! They're in his coat! And the generals have to hit them with sticks.",
@@ -55699,7 +55699,7 @@
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
     ],
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.06
    },
    {
     "texti": "This man beat Austria.",
@@ -55707,14 +55707,14 @@
     "talar": "leo",
     "lesid": "This man beat Austria.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.09
    },
    {
     "texti": "He beat Austria, he beat Prussia, he beat Russia.",
     "hver": "B",
     "talar": "sam",
     "lesid": "He beat Austria, he beat Prussia, he beat Russia.",
-    "bil": 0.14
+    "bil": 0.12
    },
    {
     "texti": "And then he lost to Easter.",
@@ -55722,7 +55722,7 @@
     "talar": "leo",
     "lesid": "And then he lost to Easter.",
     "hljod": "badum",
-    "bil": 0.14
+    "bil": 0.05
    },
    {
     "texti": "So he runs to his carriage. But the rabbits split up.",
@@ -55733,7 +55733,7 @@
      "glaerusafn/spendyr-iii-hofdyr/31.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.15
    },
    {
     "texti": "They did what?",
@@ -55741,7 +55741,7 @@
     "talar": "leo",
     "lesid": "They did what?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.11
    },
    {
     "texti": "They split up into two groups, and go around. Left and right. Which is exactly what he used to do.",
@@ -55749,7 +55749,7 @@
     "talar": "sam",
     "lesid": "They split up into two groups, and go around. Left and right. Which is exactly what he used to do.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.12
    },
    {
     "texti": "Haha, they've read his book!",
@@ -55758,7 +55758,7 @@
     "lesid": "Haha, they've read his book!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.11
    },
    {
     "texti": "And some of them jump into the carriage! And he's throwing them out of the window, while it's driving away!",
@@ -55773,28 +55773,28 @@
     "hver": "A",
     "talar": "leo",
     "lesid": "Okay, stop. Is this true? Be honest.",
-    "bil": 0.14
+    "bil": 0.1
    },
    {
     "texti": "So, there was a general who was there at the time, and he wrote it down, many years later. And he loved a good story.",
     "hver": "B",
     "talar": "sam",
     "lesid": "So, there was a general who was there at the time, and he wrote it down, many years later. And he loved a good story.",
-    "bil": 0.14
+    "bil": 0.09
    },
    {
     "texti": "So, maybe.",
     "hver": "A",
     "talar": "leo",
     "lesid": "So, maybe.",
-    "bil": 0.14
+    "bil": 0.09
    },
    {
     "texti": "Maybe. The rabbits never said anything.",
     "hver": "B",
     "talar": "sam",
     "lesid": "Maybe. The rabbits never said anything.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Because they'd signed something.",
@@ -55803,7 +55803,7 @@
     "lesid": "Because they'd signed something.",
     "hljod": "badum",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "And you know what the best bit is? Eight years later, there's Waterloo. And everybody says, that was the end of him.",
@@ -55814,14 +55814,14 @@
     "myndir": [
      "glaerusafn/50-ahrifamiklir-einstakliingar-i-sogunni/31.webp"
     ],
-    "bil": 0.08
+    "bil": 0.06
    },
    {
     "texti": "No. No, mate. He was never the same after the rabbits.",
     "hver": "A",
     "talar": "leo",
     "lesid": "No. No, mate. He was never the same after the rabbits.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "You can't put that on a history test, Leo.",
@@ -55829,7 +55829,7 @@
     "talar": "sam",
     "lesid": "You can't put that on a history test, Leo.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.16
    },
    {
     "texti": "Watch me.",
@@ -55837,7 +55837,7 @@
     "talar": "leo",
     "lesid": "Watch me.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.09
    }
   ]
  },
@@ -55872,7 +55872,7 @@
     "talar": "leo",
     "lesid": "Hang on. That's the same year as the marathon with the rat poison.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.11
    },
    {
     "texti": "Haha, yeah! It was a bad year for sports.",
@@ -55881,7 +55881,7 @@
     "lesid": "Haha, yeah! It was a bad year for sports.",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.06
    },
    {
     "texti": "It was a great year for sports!",
@@ -55889,7 +55889,7 @@
     "talar": "leo",
     "lesid": "It was a great year for sports!",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "So eighty-eight guys start. The bikes weigh a ton. There's one gear. And they ride at night.",
@@ -55904,7 +55904,7 @@
      "glaerusafn/ithrottir-og-ithrottamot-pptm/61.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.12
    },
    {
     "texti": "At night? Why at night?",
@@ -55912,21 +55912,21 @@
     "talar": "leo",
     "lesid": "At night? Why at night?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.04
    },
    {
     "texti": "Because it's about four hundred kilometers in one go.",
     "hver": "B",
     "talar": "sam",
     "lesid": "Because it's about four hundred kilometers in one go.",
-    "bil": 0.14
+    "bil": 0.17
    },
    {
     "texti": "Okay. And how do you make sure that nobody cheats? In the dark?",
     "hver": "A",
     "talar": "leo",
     "lesid": "Okay. And how do you make sure that nobody cheats? In the dark?",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "So, that's the thing, Leo.",
@@ -55934,7 +55934,7 @@
     "talar": "sam",
     "lesid": "So, that's the thing, Leo.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.28
    },
    {
     "texti": "Oh, here we go.",
@@ -55942,7 +55942,7 @@
     "talar": "leo",
     "lesid": "Oh, here we go.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.04
    },
    {
     "texti": "Some of them took the train.",
@@ -55957,7 +55957,7 @@
      "glaerusafn/100-fraegar-uppfinningar/34.webp"
     ],
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.11
    },
    {
     "texti": "Haha, it's always public transport!",
@@ -55966,7 +55966,7 @@
     "lesid": "Haha, it's always public transport!",
     "eigin": "hlaer",
     "hljod": "badum",
-    "bil": 0.08
+    "bil": 0.04
    },
    {
     "texti": "And one guy, they said, had a string tied to a car. And on the other end, there was a cork. And he held it in his teeth.",
@@ -55986,7 +55986,7 @@
     "lesid": "In his teeth?",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "In his teeth! And the car just pulled him along!",
@@ -55994,14 +55994,14 @@
     "talar": "sam",
     "lesid": "In his teeth! And the car just pulled him along!",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.12
    },
    {
     "texti": "That's not cheating. That's fishing.",
     "hver": "A",
     "talar": "leo",
     "lesid": "That's not cheating. That's fishing.",
-    "bil": 0.14
+    "bil": 0.08
    },
    {
     "texti": "But the fans were worse. So they want their guy to win, right? The local guy. So they stand on a hill, about two hundred of them, with sticks.",
@@ -56012,14 +56012,14 @@
      "The fans",
      "Were worse"
     ],
-    "bil": 0.14
+    "bil": 0.07
    },
    {
     "texti": "To cheer.",
     "hver": "A",
     "talar": "leo",
     "lesid": "To cheer.",
-    "bil": 0.14
+    "bil": 0.05
    },
    {
     "texti": "To beat up everybody else.",
@@ -56027,7 +56027,7 @@
     "talar": "sam",
     "lesid": "To beat up everybody else.",
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.06
    },
    {
     "texti": "What? While they're riding?",
@@ -56035,7 +56035,7 @@
     "talar": "leo",
     "lesid": "What? While they're riding?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.09
    },
    {
     "texti": "While they're riding! They let their guy through, and then they close the road!",
@@ -56043,7 +56043,7 @@
     "talar": "sam",
     "lesid": "While they're riding! They let their guy through, and then they close the road!",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.05
    },
    {
     "texti": "Haha, offside! Ref!",
@@ -56052,7 +56052,7 @@
     "lesid": "Haha, offside! Ref!",
     "eigin": "hlaer",
     "hljod": "flauta",
-    "bil": 0.08
+    "bil": 0.06
    },
    {
     "texti": "So the race boss drives up, and he's shooting. In the air. With a gun.",
@@ -56062,14 +56062,14 @@
     "myndir": [
      "glaerusafn/100-fraegar-uppfinningar/37.webp"
     ],
-    "bil": 0.14
+    "bil": 0.13
    },
    {
     "texti": "Of course he is. What's the prize for this? Is it just staying alive?",
     "hver": "A",
     "talar": "leo",
     "lesid": "Of course he is. What's the prize for this? Is it just staying alive?",
-    "bil": 0.14
+    "bil": 0.09
    },
    {
     "texti": "And somebody throws nails all over the road. So everybody's got flat tires.",
@@ -56090,14 +56090,14 @@
     "hver": "A",
     "talar": "leo",
     "lesid": "Did anybody just ride a bike?",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Hold on. So they get to Paris. Only twenty-seven of them. And the winner's Garin, who also won the first one.",
     "hver": "B",
     "talar": "sam",
     "lesid": "Hold on. So they get to Paris. Only twenty-seven of them. And the winner's Garin, who also won the first one.",
-    "bil": 0.14
+    "bil": 0.12
    },
    {
     "texti": "Good for him. Clean guy?",
@@ -56105,7 +56105,7 @@
     "talar": "leo",
     "lesid": "Good for him. Clean guy?",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.08
    },
    {
     "texti": "Um... no.",
@@ -56114,7 +56114,7 @@
     "lesid": "Um... no.",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "Haha, I knew it! Was he on the train?",
@@ -56129,14 +56129,14 @@
     "hver": "B",
     "talar": "sam",
     "lesid": "So people say. And they think about it for four months. And then they throw out the winner.",
-    "bil": 0.14
+    "bil": 0.06
    },
    {
     "texti": "So the second guy wins.",
     "hver": "A",
     "talar": "leo",
     "lesid": "So the second guy wins.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "They throw out the second guy.",
@@ -56144,7 +56144,7 @@
     "talar": "sam",
     "lesid": "They throw out the second guy.",
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.06
    },
    {
     "texti": "The third guy?",
@@ -56152,7 +56152,7 @@
     "talar": "leo",
     "lesid": "The third guy?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "Third guy. Out. Fourth guy. Out.",
@@ -56160,7 +56160,7 @@
     "talar": "sam",
     "lesid": "Third guy. Out. Fourth guy. Out.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.1
    },
    {
     "texti": "Haha, who's left? The nails?",
@@ -56180,7 +56180,7 @@
      "Henri Cornet",
      "19 years old"
     ],
-    "bil": 0.14
+    "bil": 0.13
    },
    {
     "texti": "And he didn't cheat?",
@@ -56188,7 +56188,7 @@
     "talar": "leo",
     "lesid": "And he didn't cheat?",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.18
    },
    {
     "texti": "Well, he got a warning. Somebody gave him a ride in a car.",
@@ -56197,7 +56197,7 @@
     "lesid": "Well, he got a warning. Somebody gave him a ride in a car.",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.09
    },
    {
     "texti": "Haha, so the most honest man in the race only took a car a little bit!",
@@ -56205,7 +56205,7 @@
     "talar": "leo",
     "lesid": "Haha, so the most honest man in the race only took a car a little bit!",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.14
    },
    {
     "texti": "And the boss says, that's it. The Tour's dead. This was the last one.",
@@ -56219,21 +56219,21 @@
     "hver": "A",
     "talar": "leo",
     "lesid": "And was it?",
-    "bil": 0.14
+    "bil": 0.23
    },
    {
     "texti": "They did it again the next year.",
     "hver": "B",
     "talar": "sam",
     "lesid": "They did it again the next year.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Good. And did they fix it?",
     "hver": "A",
     "talar": "leo",
     "lesid": "Good. And did they fix it?",
-    "bil": 0.14
+    "bil": 0.4
    },
    {
     "texti": "Well, they stopped riding at night.",
@@ -56241,7 +56241,7 @@
     "talar": "sam",
     "lesid": "Well, they stopped riding at night.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.13
    },
    {
     "texti": "And that's why nobody's ever cheated in the Tour de France again.",
@@ -56249,14 +56249,14 @@
     "talar": "leo",
     "lesid": "And that's why nobody's ever cheated in the Tour de France again.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.17
    },
    {
     "texti": "Leo. We're going to get letters.",
     "hver": "B",
     "talar": "sam",
     "lesid": "Leo. We're going to get letters.",
-    "bil": 0.14
+    "bil": 0.27
    }
   ]
  },
@@ -56291,7 +56291,7 @@
     "talar": "leo",
     "lesid": "Finally! Yes! I know this one. They die.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.2
    },
    {
     "texti": "Haha, no, it's about the two guys who dug them up. Marsh and Cope.",
@@ -56299,14 +56299,14 @@
     "talar": "sam",
     "lesid": "Haha, no, it's about the two guys who dug them up. Marsh and Cope.",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.27
    },
    {
     "texti": "They sound like a law firm.",
     "hver": "A",
     "talar": "leo",
     "lesid": "They sound like a law firm.",
-    "bil": 0.14
+    "bil": 0.26
    },
    {
     "texti": "So they start out as friends. They even name animals after each other.",
@@ -56317,14 +56317,14 @@
      "Marsh and Cope",
      "Best friends"
     ],
-    "bil": 0.14
+    "bil": 0.16
    },
    {
     "texti": "Aw. What did he get?",
     "hver": "A",
     "talar": "leo",
     "lesid": "Aw. What did he get?",
-    "bil": 0.14
+    "bil": 0.27
    },
    {
     "texti": "One of them got a giant sea snake thing.",
@@ -56332,7 +56332,7 @@
     "talar": "sam",
     "lesid": "One of them got a giant sea snake thing.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.25
    },
    {
     "texti": "That's not friendship. That's a hint.",
@@ -56341,7 +56341,7 @@
     "lesid": "That's not friendship. That's a hint.",
     "eigin": "hlaer",
     "hljod": "badum",
-    "bil": 0.08
+    "bil": 0.02
    },
    {
     "texti": "So Cope puts together this big sea monster, with a really long tail. And he's so proud. And he shows it to Marsh.",
@@ -56352,14 +56352,14 @@
      "Cope",
      "Wrong end"
     ],
-    "bil": 0.14
+    "bil": 0.18
    },
    {
     "texti": "Okay.",
     "hver": "A",
     "talar": "leo",
     "lesid": "Okay.",
-    "bil": 0.14
+    "bil": 0.45
    },
    {
     "texti": "And Marsh says, um, mate? You've put the head on the tail.",
@@ -56376,7 +56376,7 @@
     "lesid": "No.",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.16
    },
    {
     "texti": "He'd put the head on the wrong end!",
@@ -56385,7 +56385,7 @@
     "lesid": "He'd put the head on the wrong end!",
     "eigin": "hlaer",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.13
    },
    {
     "texti": "Haha, oh, no! He's built it backwards!",
@@ -56393,7 +56393,7 @@
     "talar": "leo",
     "lesid": "Haha, oh, no! He's built it backwards!",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.12
    },
    {
     "texti": "And he's already printed it! It's in a magazine! So he tries to buy every single copy.",
@@ -56403,14 +56403,14 @@
     "myndir": [
      "glaerusafn/100-fraegar-uppfinningar/14.webp"
     ],
-    "bil": 0.14
+    "bil": 0.23
    },
    {
     "texti": "Did he get them all?",
     "hver": "A",
     "talar": "leo",
     "lesid": "Did he get them all?",
-    "bil": 0.14
+    "bil": 0.19
    },
    {
     "texti": "Marsh kept his.",
@@ -56418,7 +56418,7 @@
     "talar": "sam",
     "lesid": "Marsh kept his.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.23
    },
    {
     "texti": "Haha, one nil! Of course he kept it!",
@@ -56427,7 +56427,7 @@
     "lesid": "Haha, one nil! Of course he kept it!",
     "eigin": "hlaer",
     "hljod": "flauta",
-    "bil": 0.08
+    "bil": 0.1
    },
    {
     "texti": "And now it's war. They go out west, and they're both digging like crazy. And they're paying people to spy on each other.",
@@ -56442,7 +56442,7 @@
      "glaerusafn/100-fraegar-uppfinningar/34.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.18
    },
    {
     "texti": "Bone spies?",
@@ -56450,14 +56450,14 @@
     "talar": "leo",
     "lesid": "Bone spies?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.16
    },
    {
     "texti": "Bone spies. They steal each other's workers. They steal each other's bones.",
     "hver": "B",
     "talar": "sam",
     "lesid": "Bone spies. They steal each other's workers. They steal each other's bones.",
-    "bil": 0.14
+    "bil": 0.23
    },
    {
     "texti": "How do you steal a dinosaur? Where do you put it?",
@@ -56472,7 +56472,7 @@
     "talar": "sam",
     "lesid": "One time, the two teams meet, and they just start throwing rocks at each other.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.13
    },
    {
     "texti": "Haha, grown men! With hats!",
@@ -56480,7 +56480,7 @@
     "talar": "leo",
     "lesid": "Haha, grown men! With hats!",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.16
    },
    {
     "texti": "And when Marsh's team was done with a place, they'd smash up what was left. Some people say with dynamite. So the other guy wouldn't get it.",
@@ -56495,7 +56495,7 @@
      "glaerusafn/100-fraegar-uppfinningar/48.webp"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.15
    },
    {
     "texti": "They blew up dinosaurs?",
@@ -56503,14 +56503,14 @@
     "talar": "leo",
     "lesid": "They blew up dinosaurs?",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.2
    },
    {
     "texti": "They blew up dinosaurs.",
     "hver": "B",
     "talar": "sam",
     "lesid": "They blew up dinosaurs.",
-    "bil": 0.14
+    "bil": 0.18
    },
    {
     "texti": "So that's what killed them.",
@@ -56519,7 +56519,7 @@
     "lesid": "So that's what killed them.",
     "hljod": "badum",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.31
    },
    {
     "texti": "But the thing is, Leo, it kind of worked. Before them, America had, like, nine kinds of dinosaurs. And they named more than a hundred.",
@@ -56530,14 +56530,14 @@
     "myndir": [
      "glaerusafn/visindasaga-6-natturufraedi/7.webp"
     ],
-    "bil": 0.08
+    "bil": 0.03
    },
    {
     "texti": "Which ones? Any good ones?",
     "hver": "A",
     "talar": "leo",
     "lesid": "Which ones? Any good ones?",
-    "bil": 0.14
+    "bil": 0.34
    },
    {
     "texti": "Stegosaurus. Triceratops. Those are Marsh's.",
@@ -56549,7 +56549,7 @@
      "Triceratops"
     ],
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.22
    },
    {
     "texti": "Those are the good ones! Those are the only ones I know!",
@@ -56557,7 +56557,7 @@
     "talar": "leo",
     "lesid": "Those are the good ones! Those are the only ones I know!",
     "eigin": "hissa",
-    "bil": 0.08
+    "bil": 0.09
    },
    {
     "texti": "Yeah, but they were in such a hurry, half of the names were wrong. They kept finding the same animal, and calling it something new.",
@@ -56571,21 +56571,21 @@
     "hver": "A",
     "talar": "leo",
     "lesid": "I do that with people at parties.",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "So Marsh wins, on points. But by the end, they've both spent all of their money. And everybody's sick of them.",
     "hver": "B",
     "talar": "sam",
     "lesid": "So Marsh wins, on points. But by the end, they've both spent all of their money. And everybody's sick of them.",
-    "bil": 0.14
+    "bil": 0.09
    },
    {
     "texti": "So they shake hands.",
     "hver": "A",
     "talar": "leo",
     "lesid": "So they shake hands.",
-    "bil": 0.14
+    "bil": 0.09
    },
    {
     "texti": "No. So Cope dies first. And he gives his own head to science. So they can measure his brain, and see if it's bigger than Marsh's.",
@@ -56593,7 +56593,7 @@
     "talar": "sam",
     "lesid": "No. So Cope dies first. And he gives his own head to science. So they can measure his brain, and see if it's bigger than Marsh's.",
     "svip": "hissa",
-    "bil": 0.14
+    "bil": 0.07
    },
    {
     "texti": "He's dead, and he's still going?",
@@ -56602,7 +56602,7 @@
     "lesid": "He's dead, and he's still going?",
     "eigin": "hissa",
     "svip": "hlaer",
-    "bil": 0.08
+    "bil": 0.07
    },
    {
     "texti": "He's dead, and he's still going!",
@@ -56610,14 +56610,14 @@
     "talar": "sam",
     "lesid": "He's dead, and he's still going!",
     "eigin": "hlaer",
-    "bil": 0.08
+    "bil": 0.04
    },
    {
     "texti": "And what did Marsh say?",
     "hver": "A",
     "talar": "leo",
     "lesid": "And what did Marsh say?",
-    "bil": 0.14
+    "bil": 0.05
    },
    {
     "texti": "Nothing. He never sent his.",
@@ -56625,7 +56625,7 @@
     "talar": "sam",
     "lesid": "Nothing. He never sent his.",
     "svip": "hlaer",
-    "bil": 0.14
+    "bil": 0.04
    },
    {
     "texti": "Haha, one all! Did they at least put the head on the right end?",
@@ -56634,7 +56634,7 @@
     "lesid": "Haha, one all! Did they at least put the head on the right end?",
     "eigin": "hlaer",
     "hljod": "badum",
-    "bil": 0.08
+    "bil": 0.09
    }
   ]
  }
