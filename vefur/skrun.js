@@ -1,7 +1,7 @@
 // Skrun: endalaus straumur af lesefni og myndböndum úr glærunum, og létt krossaspurning við og við. Eitt spjald fyllir skjáinn og strokið er upp í það næsta.
 // Hvað kemur næst ræðst í straumur.js: slembið, en hallast að flokkum, áhuga og kyni þess sem horfir.
 // KVÓTI: hér er ekkert lesið úr gagnagrunninum og ekkert skrifað. Krossarnir eru í data/skrun-krossar.json og áhorfið er geymt á tækinu.
-import { eg, saekja, hladaYfirlit, hladaStokk, safnid, fjoldiSp, runan, falid, myndaslod, blanda } from "./gogn.js";
+import { eg, saekja, hladaYfirlit, hladaStokk, safnid, fjoldiSp, runan, falid, myndaslod, blanda, alvoru, varThjalfari } from "./gogn.js";
 import { litur, grafik, hljod, erHljodlaust, mutatakki, skilabod } from "./leikur.js";
 import { saekjaMynd, saekjaBrot, brotaslod, erBrot, kyrrmynd } from "./myndir.js";
 import { geislar } from "./teikningar.js";
@@ -55,7 +55,8 @@ async function naesta() {
   // Valið úr leitinni: aðeins það sem fannst, og svo spjald sem segir að þetta sé allt
   if (flokkur === "leit") return leitrod.length ? myndband(leitrod.shift()) : spjold.at(-1)?.teg === "lok" ? null : { teg: "lok" };
   if (deilt) { const k = deilt; deilt = ""; if (handrit[k]) return myndband(k); }
-  const t = tegund(spjold.filter((x) => x.teg !== "kross").length); if (t === "pasa") return { teg: "pasa" };
+  if (!flokkur && spjold.length === 1 && (alvoru || (!eg && varThjalfari()))) return { teg: "yt", ...YT_PRUFA };
+  const t = tegund(spjold.filter((x) => x.teg !== "kross" && x.teg !== "yt").length); if (t === "pasa") return { teg: "pasa" };
   return (t === "moli" && (await moli())) || naestaMyndband();
 }
 // Alltaf fjögur spjöld tilbúin fyrir neðan, svo hægt sé að strjúka hratt. Nýju spjaldi er ekki bætt við á meðan strokið er, þá hikstar skrunið.
@@ -77,6 +78,7 @@ const merkimidi = (x) => `<span class="skmidi">${h(safnid(x.slug)?.titill || "Hr
 function innihald(x) {
   if (x.teg === "pasa") return `<div class="skmidja"><h2>${PASA} spjöld búin</h2><p>${svorud ? `Þú fékkst ${rett} af ${svorud} rétt á leiðinni.` : "Vel gert. Taktu nokkrar spurningar eða haltu áfram."}</p><button class="takki" data-spila="hradapakki">Taka Hraðapakka</button><button class="lina-takki" data-sk="afram">Halda áfram</button>${falid("skrun") ? '<button class="textatakki" data-aftur="skrun">Setja Explore aftur á forsíðuna</button>' : ""}</div>`;
   if (x.teg === "lok") return `<div class="skmidja"><h2>Þetta var allt</h2><p>${h(leitnafn)}: ${leitfjoldi === 1 ? "eitt myndband" : `${leitfjoldi} myndbönd`}.</p><button class="takki" data-sk="leit">Leita að öðru</button><button class="lina-takki" data-skfl="">Halda áfram</button></div>`;
+  if (x.teg === "yt") return `<div class="skyt"><div class="skytkassi"></div></div><div class="skytum"><span><b>${h(x.titill)}</b><small>${h(x.ras)} á YouTube</small></span><button class="takki" data-sk="nidur">Næsta</button></div>`;
   if (x.teg === "kross") {
     const { q, d } = x; return `<span class="skbak">${x.mynd ? `<img src="${h(myndaslod(x.mynd))}" alt="" style="object-position:${Math.max(0, midjur[x.mynd] ?? 50)}% 25%">` : ""}</span><div class="skkross"><span class="skmidi">Manstu?</span><h2>${h(q[1])}</h2><div class="skkostir">${x.kostir.map((k) => `<button data-sk="kross" data-e="${h(k)}" class="${!d ? "" : k === q[2] ? "rett" : k === d ? "rangt" : "dauft"}" ${d ? "disabled" : ""}>${h(k)}</button>`).join("")}</div><p role="status">${d ? (d === q[2] ? "Rétt!" : `Rétt svar: ${h(q[2])}`) : "Eða strjúktu upp"}</p></div>`;
   }
@@ -128,6 +130,20 @@ function skjotaInnKross() {
 function svaraKrossi(x, k) { if (x.d) return; x.d = k; svorud++; const r = k === x.q[2]; if (r) rett++; hljod(r ? "rett" : "rangt"); endurteikna(x); setTimeout(() => spjold[her] === x && !fingur && !aferd && fletta(1), r ? 1300 : 2400); }
 const endurteikna = (x) => { const e = rot?.querySelector(`[data-nr="${x.nr}"]`); if (e) { e.querySelector(".skinni").innerHTML = innihald(x); maela(e); } };
 
+/* ---------- Myndband af YouTube ----------
+   PRUFA: aðeins þjálfarinn sér það, alltaf sem spjald nr. 2. Spilari YouTube er óbreyttur og ekkert liggur ofan á honum, það er skilyrði hjá þeim.
+   Hann er aðeins á síðunni á meðan spjaldið er á skjánum, svo ekkert er sótt frá YouTube fyrr. Strokið er á svæðunum fyrir ofan og neðan. */
+const YT_PRUFA = { id: "LNaSsSbuWd4", titill: "Fall breska heimsveldisins á 30 sekúndum", ras: "The Rest Is History" }, YT = "https://www.youtube-nocookie.com";
+const iSimi = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // iPhone leyfir ekki sjálfvirka spilun með hljóði
+const ytRammi = () => rot?.querySelector(".skytkassi iframe"), ytSkipun = (func) => ytRammi()?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [] }), YT);
+function ytSpila(e, x) {
+  const f = document.createElement("iframe"); f.title = x.titill; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
+  f.src = `${YT}/embed/${x.id}?autoplay=1&mute=${iSimi || erHljodlaust() ? 1 : 0}&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  f.onload = () => f.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1 }), YT); e.querySelector(".skytkassi").replaceChildren(f);
+}
+// Þegar myndbandið er búið kemur næsta spjald, eins og í okkar myndböndum
+addEventListener("message", (e) => { if (e.origin !== YT || e.source !== ytRammi()?.contentWindow) return; let d; try { d = JSON.parse(e.data); } catch { return; } const s = d.event === "onStateChange" ? d.info : d.info?.playerState; if (s === 0 && spjold[virkt]?.teg === "yt" && her === virkt && !fingur && !aferd) fletta(1); });
+
 /* ---------- Myndböndin ----------
    Aðeins spjaldið sem er á skjánum spilast. Senan er mynd sem rennur hægt til hliðar og texti sem birtist orð fyrir orð. */
 let virkt = -1, timi = 0, stopp = false;
@@ -166,9 +182,10 @@ const rolegar = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Hljóðlaust myndbrot sem spilast í hring. Kyrrmyndin sést á meðan það hleðst, og áfram ef síminn vill ekki spila það.
 function myndbrot(s) { const v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.preload = "auto"; v.poster = myndaslod(kyrrmynd(s)); v.disablePictureInPicture = true; v.setAttribute("aria-hidden", "true"); return v; }
 const brotin = (e, spila) => e?.querySelectorAll(".skein video").forEach((v) => (spila && !rolegar() ? v.play().catch(() => {}) : v.pause()));
-function stodva(burt) { clearTimeout(timi); timi = 0; spilari.pause(); takturAf(); if (spjaldid()) { spjaldid().classList.add("stopp"); spjaldid().classList.toggle("burt", !!burt); brotin(spjaldid(), false); } }
+function stodva(burt) { clearTimeout(timi); timi = 0; spilari.pause(); takturAf(); ytSkipun("pauseVideo"); if (spjaldid()) { spjaldid().classList.add("stopp"); spjaldid().classList.toggle("burt", !!burt); brotin(spjaldid(), false); } }
 function virkja(nr) {
-  if (nr === virkt) return; stodva(true); skraHorf(spjold[virkt]); virkt = nr; stopp = false; const x = spjold[nr], e = spjaldid(); if (!x || !e) return;
+  if (nr === virkt) return; stodva(true); ytRammi()?.remove(); skraHorf(spjold[virkt]); virkt = nr; stopp = false; const x = spjold[nr], e = spjaldid(); if (!x || !e) return;
+  if (x.teg === "yt") ytSpila(e, x);
   if (x.senur) { if (!x.sest) { x.sest = true; fraKross++; } if (x.buid) { x.sena = 0; x.buid = false; } spilaSenu(); }
   synaHljodtakka();
 }
@@ -234,7 +251,7 @@ function spilaSenu(afram_ = false) {
       /* síminn stöðvaði hljóðið (símtal, annað app): byrjað aftur */ x.p = [sena, Math.max(0, Math.min(0.99, p))]; synaOrd(p); lina(e, x, p); if (p >= 0.995 || (les && spilari.ended)) { if (sena + 1 >= x.senur.length) spilari.pause(); return afram(); } timi = setTimeout(vakta, 50); }; vakta();
   });
 }
-addEventListener("gb-hljod", () => { stodva(); if (rot?.isConnected && !stopp && !spjold[virkt]?.buid) spilaSenu(); synaHljodtakka(); });
+addEventListener("gb-hljod", () => { if (spjold[virkt]?.teg === "yt") return ytSkipun(erHljodlaust() ? "mute" : "unMute"); stodva(); if (rot?.isConnected && !stopp && !spjold[virkt]?.buid) spilaSenu(); synaHljodtakka(); });
 document.addEventListener("visibilitychange", () => (document.hidden ? (stodva(), skraHorf(spjold[virkt])) : spjold[virkt]?.buid || spilaSenu(true))); addEventListener("hashchange", () => { if (location.hash !== "#skrun") { stodva(); skraHorf(spjold[virkt]); stika(false); } });
 // Stikan efst í símanum verður svört eins og myndbandið, svo ekkert grænt standi út af
 const stika = (a) => document.querySelector('meta[name="theme-color"]')?.setAttribute("content", a && innerWidth < 760 ? "#1d1a16" : "#12823f");

@@ -636,3 +636,6 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 @media(min-width:760px){.skkross{top:44px}}
 /* Merkingarnar sjást líka á ljósum myndum */
 .sk-saga .skhlid span,.skum,.skdagur{text-shadow:0 1px 3px rgb(0 0 0/.75),0 0 10px rgb(0 0 0/.45)}
+/* Myndband af YouTube í Explore: spilarinn í miðju, strokið fyrir ofan og neðan */
+.sk-yt{background:#1d1a16}.sk-yt .skgeislar{display:none}.skyt{flex:1;min-height:0;display:grid;place-items:center;container-type:size}.skytkassi{width:min(100cqw,100cqh*9/16);height:min(100cqh,100cqw*16/9);background:#000;border-radius:14px;overflow:hidden}.skytkassi iframe{display:block;width:100%;height:100%;border:0}
+.skytum{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:96px;padding:14px 18px calc(18px + env(safe-area-inset-bottom));color:#fff}.skytum span{display:grid;gap:3px;min-width:0}.skytum b{font-size:18px;line-height:1.25}.skytum small{font-size:15px}.skytum .takki{flex:none;width:auto;margin:0}
