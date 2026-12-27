@@ -1,6 +1,7 @@
 // Nemandinn sjálfur: hans efni sótt og svörin vistuð í sömu reiti og gamla síðan (js/quiz.js), svo tölurnar haldi áfram
 // þar sem frá var horfið. Aldrei notað fyrir þjálfarann og aldrei þegar síðan er skoðuð „sem nemandi“.
 import { db } from "../js/firebase-config.js";
+import { nemapakki, nemapakkiFljott } from "../js/nemapakki.js";
 import { baetaVid, plus } from "./bidrod.js";
 import { anGlaera, vekjaVerkefni } from "../js/verkefnayfirlit.js";
 import { samraema, erSvarRett } from "../js/yfirferd.js";
@@ -43,8 +44,8 @@ const skapur = (lykill, mest) => {
 };
 const spskapur = skapur("gb-spurningar-v1", 500), svskapur = skapur("gb-rett-v1", 500);
 async function einSpurning(id) {
-  const c = spskapur.fa(id); if (c) return c; const g = (await getDoc(doc(db, "questions", id))).data();
-  return spskapur.setja(id, g ? { text: g.text || "", image: g.image || "", imageCredit: g.imageCredit || "", verkefniId: g.verkefniId || "", handvirk: !!g.handvirk, active: g.active !== false } : { text: "", active: false });
+  const p = (await nemapakkiFljott())?.get(id), c = !p && spskapur.fa(id); if (c) return c; const g = p || (await getDoc(doc(db, "questions", id))).data();
+  const ut = (g ? { text: g.text || "", image: g.image || "", imageCredit: g.imageCredit || "", verkefniId: g.verkefniId || "", handvirk: !!g.handvirk, active: g.active !== false } : { text: "", active: false }); return p ? ut : spskapur.setja(id, ut); // pakkinn er þegar geymdur
 }
 // Gömlu geymslurnar héldu heilu söfnunum og fylltu vafrann
 try { Object.keys(localStorage).filter((k) => k.startsWith("gb_vspurn_v1_") && Date.now() - (lesa(k)?.t || 0) > HALFTIMI).forEach((k) => localStorage.removeItem(k)); } catch { /* skiptir ekki máli */ }
@@ -70,7 +71,7 @@ async function svorin(uid, teljari, meiraEnIds) {
   nyleg = nyleg.sort((a, b) => b[1] - a[1]).slice(0, 60); geyma(k, { ids: [...ids], sidast, fravik }); geyma(kn, nyleg); return { ids, nyleg, allt };
 }
 
-let fyrirfram = null; export const undirbua = () => { if (!fyrirfram) { fyrirfram = Promise.all([verkefnin(), virkar()]); fyrirfram.catch(() => (fyrirfram = null)); } return fyrirfram; };
+let fyrirfram = null; export const undirbua = () => { if (!fyrirfram) { nemapakki(); fyrirfram = Promise.all([verkefnin(), virkar()]); fyrirfram.catch(() => (fyrirfram = null)); } return fyrirfram; };
 export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () => {} } = {}) {
   const eg = doc(db, "users", uid), sjaanleg = () => document.visibilityState === "visible";
   // KVÓTI (20.000 skrif á dag alls): allt sem fer á notendaskjalið safnast í eina biðröð og er sent í EINU skrifi, í síðasta lagi eftir mínútu

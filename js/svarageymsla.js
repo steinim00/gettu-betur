@@ -1,6 +1,6 @@
 // Svör nemendanna geymd í vafra þjálfarans (IndexedDB), svo stjórnborðið sæki aðeins ný svör en ekki öll svör allra í hvert sinn.
 import { db } from "./firebase-config.js";
-import { idb } from "./spurningaGeymsla.js";
+import { idb } from "./vafrageymsla.js";
 import { samstillaSvor } from "./svorasamstilling.js";
 import { collection, getDocs, getCountFromServer, query, where, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 

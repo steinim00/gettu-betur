@@ -21,7 +21,7 @@ registerHooks({
 });
 const geymsla = new Map(); globalThis.localStorage = { getItem: (k) => geymsla.get(k) ?? null, setItem: (k, v) => geymsla.set(k, v), removeItem: (k) => geymsla.delete(k) };
 let nr = 0; const nyrVafri = () => { geymsla.clear(); return sidan(); }, sidan = () => import(`../js/spurningaGeymsla.js?${nr++}`); // sidan: sami vafri, síðan opnuð aftur
-const N = 3000, baeta = (id) => { G.skjol.set(`questions/${id}`, { text: "Sp " + id, active: true }); G.skjol.set(`answers/${id}`, { correctAnswers: [id] }); };
+const N = 3000, baeta = (id) => { G.skjol.set(`questions/${id}`, { text: "Sp " + id, active: true, verkefniId: "v", createdAt: new Timi(5) }); G.skjol.set(`answers/${id}`, { correctAnswers: [id] }); };
 const kostar = async (f) => { G.lestrar = 0; const r = await f(); await new Promise((x) => setTimeout(x, 60)); return [G.lestrar, r]; };
 const META = "meta/spurningaBreytingar", saekja = (m) => () => m.samstillaSpurningasafn({ medSvorum: true });
 beforeEach(() => { G.skjol.clear(); for (let i = 0; i < N; i++) baeta("q" + i); G.skjol.set(META, { breytt: {}, uppfaert: new Timi(1000) }); });
@@ -53,6 +53,17 @@ test("scripts/banki.js les pakkann en ekki allan bankann", async () => {
   await kostar(saekja(await nyrVafri())); const t = G.skjol.get(META).pakki.t; baeta("ny"); G.skjol.get(META).breytt = { ny: new Timi(t + 5) };
   const s = (sl) => ({ exists: G.skjol.has(sl), data: () => { const d = G.skjol.get(sl); return d?.b ? { ...d, b: d.b.u } : d; } }), db = { doc: (sl) => ({ sl, get: async () => s(sl) }), getAll: async (...r) => r.map((x) => s(x.sl)) };
   const { l, lestrar } = await createRequire(import.meta.url)("../scripts/banki.js").saekjaBanka(db); assert.equal(l.length, N + 1); assert.ok(lestrar < 10); assert.deepEqual(l.find((x) => x.id === "ny").svor, ["ny"]);
+});
+
+test("pakki nemenda: 3 lestrar fyrir allar spurningarnar, engin svör, engin próf", async () => {
+  G.skjol.set("questions/prof", { text: "Próf", active: true, verkefniId: "p", handvirk: true }); G.skjol.set("questions/ov", { text: "Óvirk", active: false, verkefniId: "v" });
+  await kostar(saekja(await nyrVafri())); const m = await import(`../js/nemapakki.js?${nr++}`), [a, p] = await kostar(m.nemapakki);
+  assert.ok(a <= 3, `${a} lestrar`); assert.equal(p.size, N); assert.equal(p.get("q7").text, "Sp q7"); assert.equal(p.get("q7").createdAt.toMillis(), 5); assert.ok(!p.has("prof") && !p.has("ov"));
+  assert.ok(![...p.values()].some((g) => "correctAnswers" in g)); const [b] = await kostar(m.nemapakki); assert.equal(b, 0);
+});
+test("pakki nemenda: enginn pakki til gefur null, svo lesið er eins og áður", async () => { const m = await import(`../js/nemapakki.js?${nr++}`); assert.equal(await m.nemapakki(), null); });
+test("pakki nemenda er ekki skrifaður aftur ef ekkert breyttist", async () => {
+  await kostar(saekja(await nyrVafri())); const v = G.skjol.get("meta/nemapakki").v; await kostar(saekja(await nyrVafri())); assert.equal(G.skjol.get("meta/nemapakki").v, v);
 });
 
 /* ---------- Svör nemenda ---------- */

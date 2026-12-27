@@ -12,6 +12,8 @@
 //     sem er með allt safnið skrifar pakkann, og aftur þegar PAKKI_BREYTT spurningar hafa breyst. Kostar fáeina lestra í stað ~20.000.
 // Virkar á milli tækja (sími/tölva) því breytingaskráin er í gagnagrunninum.
 import { db } from "./firebase-config.js";
+import { idb, ut, inn, thjappa, afthjappa } from "./vafrageymsla.js";
+import { vistaNemapakka } from "./nemapakki.js";
 import {
   collection,
   doc,
@@ -34,62 +36,20 @@ const PAKKI_BREYTT = 200, PAKKABITI = 900000;
 const HAMARKSALDUR_MS = 30 * 24 * 3600 * 1000;
 const META = doc(db, "meta", "spurningaBreytingar");
 
-// Timestamp þolir ekki JSON - geymt sem { __ts: ms } og vakið aftur.
-function ut(v) {
-  if (v instanceof Timestamp) return { __ts: v.toMillis() };
-  if (Array.isArray(v)) return v.map(ut);
-  if (v && typeof v === "object") {
-    const o = {};
-    for (const k of Object.keys(v)) o[k] = ut(v[k]);
-    return o;
-  }
-  return v;
-}
-function inn(v) {
-  if (Array.isArray(v)) return v.map(inn);
-  if (v && typeof v === "object") {
-    if (typeof v.__ts === "number" && Object.keys(v).length === 1) return Timestamp.fromMillis(v.__ts);
-    const o = {};
-    for (const k of Object.keys(v)) o[k] = inn(v[k]);
-    return o;
-  }
-  return v;
-}
-
 let minni = null; // { t (vatnsborð, ms netþjóns), hladid (ms), q: Map, a: Map|null }
 const ohreint = new Set(); // breytt í þessum flipa - sótt aftur við næstu samstillingu
 let sidastaMeta = null;
-
-// localStorage rúmar um 5 MB. Komist safnið ekki fyrir þar fer það í IndexedDB, annars væri það sótt allt í hvert sinn (þúsundir lestra).
-export function idb(hamur, f) {
-  return new Promise((r) => {
-    try {
-      const o = indexedDB.open("gb-spurningasafn", 1);
-      o.onupgradeneeded = () => o.result.createObjectStore("g");
-      o.onerror = () => r(null);
-      o.onsuccess = () => {
-        const t = o.result.transaction("g", hamur), b = f(t.objectStore("g"));
-        t.oncomplete = () => { o.result.close(); r(b.result ?? null); };
-        t.onerror = t.onabort = () => { o.result.close(); r(null); };
-      };
-    } catch (villa) {
-      r(null);
-    }
-  });
-}
 
 const ur = (c) => ({ t: c.t || 0, hladid: c.hladid || 0, q: new Map(c.q.map(([id, g]) => [id, inn(g)])), a: c.a ? new Map(c.a) : null });
 const semTexti = (c) => JSON.stringify({ t: c.t, hladid: c.hladid, q: [...c.q].map(([id, g]) => [id, ut(g)]), a: c.a ? [...c.a] : null });
 
 const pakkaskjal = (i) => doc(db, "minnisblod", `spurningapakki-${i}`);
-const straumur = async (gogn, s) => new Uint8Array(await new Response(new Blob([gogn]).stream().pipeThrough(s)).arrayBuffer());
 
 async function saekjaPakka(p) {
   try {
     const skjol = (await Promise.all(Array.from({ length: p.n }, (_, i) => getDoc(pakkaskjal(i))))).map((d) => d.data());
     if (skjol.some((d) => d?.v !== p.v)) return null; // verið að skrifa nýjan
-    const bitar = await new Blob(skjol.map((d) => d.b.toUint8Array())).arrayBuffer();
-    return ur(JSON.parse(new TextDecoder().decode(await straumur(bitar, new DecompressionStream("gzip")))));
+    return ur(JSON.parse(await afthjappa(skjol.map((d) => d.b.toUint8Array()))));
   } catch (villa) {
     console.warn("Spurningapakki", villa);
     return null;
@@ -99,13 +59,18 @@ async function saekjaPakka(p) {
 async function vistaPakka(c) {
   if (typeof CompressionStream !== "function") return;
   try {
-    const { t, hladid } = c, g = await straumur(semTexti(c), new CompressionStream("gzip")), n = Math.ceil(g.length / PAKKABITI), v = Date.now(), b = writeBatch(db);
+    const { t, hladid } = c, g = await thjappa(semTexti(c)), n = Math.ceil(g.length / PAKKABITI), v = Date.now(), b = writeBatch(db);
     for (let i = 0; i < n; i++) b.set(pakkaskjal(i), { v, b: Bytes.fromUint8Array(g.slice(i * PAKKABITI, (i + 1) * PAKKABITI)) });
     b.set(META, { pakki: { t, hladid, n, v } }, { merge: true });
     await b.commit();
   } catch (villa) {
     console.warn("Gat ekki vistað spurningapakkann", villa);
   }
+}
+
+async function uppfaeraNemapakka({ q, t }) {
+  const v = await vistaNemapakka(q);
+  if (v) await setDoc(META, { nemapakki: { v, t } }, { merge: true }).catch((villa) => console.warn(villa));
 }
 
 async function lesaGeymslu() {
@@ -224,6 +189,9 @@ export function samstillaSpurningasafn({ medSvorum = false, alltFerskt = false }
     await vistaGeymslu();
     // Hafi þurft að sækja allt dugði pakkinn ekki. Nýr er vistaður svo næsti vafri þurfi þess ekki líka.
     if (minni.a && (allt || !gilt(pakki) || breyttFra(pakki.t).length > PAKKI_BREYTT)) vistaPakka(minni);
+    // Pakki nemendanna (án svara): endurnýjaður hafi eitthvað breyst, mest á klukkutíma fresti, og alltaf innan viku. 3 skrif.
+    const nem = meta.nemapakki || { v: 0, t: 0 }, aldur = Date.now() - nem.v;
+    if (aldur > 7 * 24 * 3600 * 1000 || (vatnsbord > nem.t && aldur > TALNING_MS)) uppfaeraNemapakka(minni);
     return minni;
   })();
   samstillingIGangi = { lofordi, medSvorum };

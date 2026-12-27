@@ -2,6 +2,7 @@ import { db } from "./firebase-config.js";
 import { vaktaInnskraningu, skraUt } from "./auth.js";
 import { samraema, erSvarRett } from "./yfirferd.js";
 import { anGlaera, vekjaVerkefni, fjoldiGlaera, vantarGlaerur } from "./verkefnayfirlit.js";
+import { nemapakkiFljott } from "./nemapakki.js";
 import { samstillaSpurningasafn, spurningaSnap, merkjaBreyttar as _merkjaBreyttar } from "./spurningaGeymsla.js";
 import {
   collection,
@@ -4145,6 +4146,21 @@ async function saekjaVirkarVerkefnis(verkefniId) {
     }
   } catch (villa) {
     console.warn(villa);
+  }
+  // Pakkinn (js/nemapakki.js) geymir spurningarnar þegar. Aðeins það sem vantar í hann er sótt, í stað alls verkefnisins.
+  const pakki = await nemapakkiFljott(6000);
+  if (pakki) {
+    const ids = Object.entries(await saekjaSpurningaYfirlit()).filter(([, v]) => v === verkefniId).map(([id]) => id);
+    const vantar = ids.filter((id) => !pakki.has(id)), sott = new Map();
+    for (let i = 0; i < vantar.length; i += 30) {
+      const s = await getDocs(query(collection(db, "questions"), where(documentId(), "in", vantar.slice(i, i + 30))));
+      s.forEach((d) => d.data().active === true && sott.set(d.id, d.data()));
+    }
+    const docs = ids.map((id) => [id, pakki.get(id) || sott.get(id)]).filter(([, g]) => g && g.verkefniId === verkefniId).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([id, g]) => ({ id, data: () => g }));
+    if (docs.length) {
+      verkefnaSpurningarMinni.set(verkefniId, { t: Date.now(), docs });
+      return docs;
+    }
   }
   const snap = await getDocs(
     query(collection(db, "questions"), where("verkefniId", "==", verkefniId), where("active", "==", true))
