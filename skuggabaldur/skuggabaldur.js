@@ -1,0 +1,109 @@
+// Skuggabaldur: ein persóna eða eitt land og ein staðreynd um það. Leikur dagsins er sá sami hjá öllum og svo má halda áfram eins lengi og maður vill. Því fáránlegri sem hún er því fleiri stig (10, 30, 60, 85 eða 100).
+(() => {
+let k, ramma = 0, lota = { n: 0, stig: 0 }; const LOK = SKUGGALOK;
+// Hver staðreynd á sín lykilorð. Orð í svarinu þarf að byrja á stofninum, broddar og íslenskir stafir skipta ekki máli
+const ord = (t) => " " + t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").replace(/[^a-z0-9]+/g, " ").trim();
+const spurningar = () => SKUGGAR.map((p) => ({ id: p.n, q: p.n, timi: 45, h: p.h, l: p.l }));
+// Fjöldi innsláttarvillna milli tveggja orða (víxlaðir stafir telja sem ein)
+function villur(a, b) {
+  const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) m[i][j] = Math.min(m[i][j], m[i - 2][j - 2] + 1); }
+  return m[a.length][b.length];
+}
+const nalaegt = (w, x) => x.length >= 5 && w[0] === x[0] && [-1, 0, 1].some((d) => w.length >= x.length + d && villur(w.slice(0, x.length + d), x) <= (x.length >= 8 ? 2 : 1));
+const FYLLI = new Set("hann hans hafa hafdi hefur voru vard verid their theim theirra thar thad thessi sem med fyrir eftir ekki eins mjog land landid sinn sina sinu sinni margir mikid mikil gera gerdi einu einn eina var saga segir sagt".split(" "));
+// Tillaga: staðreyndin sem passar best við það sem er skrifað. `rumt` tekur líka með svör sem líkjast orðalaginu
+function tillaga(t, rumt) {
+  const o = ord(t), w = o.trim().split(" ").filter(Boolean), efni = w.filter((x) => x.length > 3 && !FYLLI.has(x)); if (o.trim().length < 2) return null; let best = null;
+  for (const f of k.x.l) {
+    const stofnar = f.k.flat(2).map((x) => ord(x).trim()), texti = ord(f.t).trim().split(" ").filter((x) => x.length > 3 && !FYLLI.has(x)), er = (x) => (o + " ").includes(" " + x), profa = (h) => f.k.some((l) => l.every((u) => u.some((x) => h(ord(x).trim()))));
+    const hitta = efni.filter((x) => texti.some((y) => y.slice(0, 4) === x.slice(0, 4)) || stofnar.some((y) => x.startsWith(y))).length, hluti = efni.length ? hitta / efni.length : 0;
+    const grunnur = profa(er) ? 1 : profa((x) => er(x) || w.some((y) => nalaegt(y, x))) ? 0.8 : rumt && hitta && hluti >= 0.5 ? 0.5 : 0; if (!grunnur) continue;
+    const n = grunnur + 0.8 * hluti + 0.4 * (hitta / Math.max(3, texti.length)) + f.s / 2000; if (!best || n > best.n) best = { n, f };
+  }
+  return best?.f || null;
+}
+// Spurningar sem hafa ekki komið nýlega ganga fyrir.
+const sedar = () => { try { return JSON.parse(localStorage.getItem("leikir:skuggar")) || []; } catch { return []; } };
+const velja = () => { const s = sedar(); return GB.stokka(spurningar()).filter((x) => x.id !== k?.x?.id).sort((a, b) => s.indexOf(a.id) - s.indexOf(b.id))[0]; };
+function merkja(id) { try { localStorage.setItem("leikir:skuggar", JSON.stringify([...sedar().filter((x) => x !== id), id])); } catch { /* þá getur hún komið aftur */ } }
+
+const STIG = [10, 30, 60, 85, 100], runa = () => LOK.tolur()[1][1];
+// Tíu er lágt og dauft, hundrað er fagnaðarlæti
+const HLJOD = {
+  0: () => { GB.tonn(130, 0, 1.1, 0.18, 'triangle', 60); },
+  10: () => { GB.tonn(150, 0.05, 0.35, 0.16, "triangle", 120); GB.tonn(110, 0.4, 0.9, 0.18, "triangle", 62); }, 30: () => GB.tonn(294, 0, 0.5, 0.1), 60: () => [294, 370].forEach((x, i) => GB.tonn(x, i * 0.12, 0.6, 0.1)),
+  85: () => [294, 370, 440, 587].forEach((x, i) => GB.tonn(x, i * 0.1, 0.8, 0.1)),
+  100: () => { GB.tonn(220, 0, 1.1, 0.13, "sawtooth", 660); GB.tonn(660, 1.05, 1.3, 0.12, "sawtooth", 300); GB.tonn(49, 0, 1.6, 0.4, "sine", 41); [587, 740, 880, 1175, 1480].forEach((x, i) => GB.tonn(x, 0.15 + i * 0.09, 1.4, 0.08)); },
+};
+// Einn skjár allan leikinn: landslagið fyllir hann, spurningin er efst og reiturinn neðst
+function skjar() {
+  GB.syna(`<div class="bio"><div class="hud"><div class="rammi"><small>Tími</small><b id="artal"></b></div><div class="midja"><span>${k.dagur ? `Leikur #${LOK.dagsnr(k.dagur) + 1}` : `Spurning ${lota.n + 1}`}</span></div><div class="rammi"><small>Stig</small><b id="stigin">0</b></div></div>
+<p class="oldnafn" aria-hidden="true"></p><div class="bola" aria-hidden="true"></div><div id="spjaldid"></div></div>`);
+  ALDIR.svid.opna((i, hl, p) => { const a = document.getElementById("artal"); if (!a) return; a.textContent = ALDIR.ar(i, hl).replace("Árið ", ""); document.getElementById("stigin").textContent = Math.round((k.s || 0) * p); if (document.querySelector("[data-hamur=ferd]")) LOK.framvinda(GB.svid, k, p); const t = document.querySelector(".bola em"); if (t) t.textContent = ALDIR.ar(i, hl); }); scrollTo(0, 0);
+}
+const hamur = (h) => { document.querySelector(".bio").dataset.hamur = h; stilla(); };
+// Myndin færist upp þegar lyklaborðið þarf plássið, svo ferðalangurinn sjáist alltaf
+function stilla() { ALDIR.svid.hlidra(document.querySelector("[data-hamur=spurn] .botn")?.getBoundingClientRect().top || 0); }
+
+function byrja() {
+  haetta(); k = null; lota = { n: 0, stig: 0 }; ALDIR.svid.opna(); ALDIR.svid.setja(0); ALDIR.svid.hlidra(0); const d = LOK.idag(), buid = LOK.dagar()[d];
+  GB.syna(`<div class="bio" data-hamur="byrjun"><div class="titill"><h1>Skuggabaldur</h1><p>Ný spurning á hverjum degi</p><p>Því fáránlegra svar, því lengra kemstu í gegnum aldirnar.</p><p class="gult">Kemstu alla leið í ragnarök?</p></div>
+<div class="botn"><details class="hvernig"><summary>Hvernig á að spila</summary><div class="rammi"><p>Þú færð eina persónu eða eitt land og 45 sekúndur. Þú mátt spila eins margar spurningar í röð og þú vilt. Nefndu eins fáránlega staðreynd og þú getur, en hún verður að vera sönn. Ef leikurinn kannast við svarið stingur hann upp á staðreynd og þú staðfestir með því að svara aftur.</p><ul class="stigin">${[...STIG].reverse().map((s) => `<li class="l${s}"><b>${s}</b>${LOK.vera(s)}${LOK.VIDBROGD[s]}</li>`).join("")}</ul></div></details>
+${buid ? `<button class="takki stor" data-slump>Spila áfram <i aria-hidden="true">▶</i></button><button class="lina" data-dagur="${d}">Sjá niðurstöðu dagsins</button>` : `<button class="takki stor" data-dagur="${d}">Byrja <i aria-hidden="true">▶</i></button>`}<p class="undirmal">Leikur #${LOK.dagsnr(d) + 1} · Runa ${runa()}</p></div></div>`);
+}
+function hefja(x, dagur) { k = { x, dagur }; merkja(x.id); skjar(); ALDIR.svid.setja(0); spyrja(); }
+const leikaDag = (d) => hefja(LOK.gata(d, spurningar()), d);
+// Dagur sem er búinn sýnir niðurstöðuna aftur, annars hefst leikurinn
+function opnaDag(d) {
+  const g = LOK.dagar()[d], x = g && spurningar().find((x) => x.id === g.q); if (!x) return leikaDag(d);
+  k = { x, dagur: d, id: g.id, s: g.s, svar: g.t, nanar: x.l.find((f) => f.t === g.t)?.n }; skjar(); ALDIR.svid.setja(k.s); hamur("lok"); LOK.syna(k);
+}
+function spyrja() {
+  const x = k.x; k.eftir = x.timi; k.tillaga = null;
+  document.getElementById("spjaldid").innerHTML = `<div class="rammi spjald"><p>Nefndu fáránlega staðreynd</p><h1>${x.q}</h1><small>því fáránlegra, því lengra ▶</small></div>
+<div class="botn"><p class="sbod" id="kbod" role="status"></p><form id="kform" class="sform"><canvas id="tungl" width="17" height="17" aria-hidden="true"></canvas><b id="sek"></b><label class="sr" for="ksvar">Svar</label><input id="ksvar" maxlength="140" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="takki">Svara</button></form><div class="timi" aria-hidden="true"><i></i></div>
+<div class="undir"><button data-hljodsk>${GB.hljodAf() ? "Hljóð af" : "Hljóð á"}</button><button data-sleppa>Sleppa</button></div></div>`;
+  hamur("spurn"); scrollTo(0, 0); const inn = document.getElementById("ksvar"); inn.focus({ preventScroll: true });
+  inn.addEventListener("input", () => { k.tillaga = null; bod(""); }); document.getElementById("kform").addEventListener("submit", (e) => { e.preventDefault(); svara(inn.value); }); GB.segja(`Nefndu fáránlega staðreynd: ${x.q}`);
+  k.t = performance.now(); cancelAnimationFrame(ramma); ramma = requestAnimationFrame(tikk);
+}
+const bod = (h) => { document.getElementById("kbod").innerHTML = h; stilla(); };
+const samthykkja = () => { const f = k.tillaga; if (f) skila(f.s, f.t, f.n); };
+// Tunglið er klukkan: skugginn sígur yfir það þar til tíminn er búinn
+function tikk(t) {
+  const e = document.getElementById("tungl"); if (!e || !k) return; const adur = Math.ceil(k.eftir); k.eftir -= Math.min(1, Math.max(0, t - k.t) / 1000); k.t = t; const s = Math.max(0, Math.ceil(k.eftir));
+  const f = Math.round((Math.max(0, k.eftir) / k.x.timi) * 34) / 34; if (e.f !== f) PIXLAR.tungl(e, (e.f = f)); const n = document.getElementById("sek"); n.textContent = s; n.classList.toggle("naumt", s <= 5); document.querySelector(".timi i").style.width = `${(Math.max(0, k.eftir) / k.x.timi) * 100}%`; if (s < adur && s <= 5 && s) GB.tonn(196, 0, 0.12, 0.16, "triangle");
+  if (k.eftir <= 0) return k.tillaga ? samthykkja() : skila(0, "Tíminn rann út."); ramma = requestAnimationFrame(tikk);
+}
+// Enter sendir svarið. Ef leikurinn kannast við það kemur rétt orðuð tillaga í reitinn og annað enter staðfestir hana
+function svara(t) {
+  if (!t.trim()) return; if (k.tillaga) return samthykkja(); const inn = document.getElementById("ksvar"), f = tillaga(t) || tillaga(t, true);
+  if (f) { k.tillaga = f; if (ord(f.t) === ord(t)) return samthykkja(); inn.value = f.t; inn.setSelectionRange(0, 0); inn.scrollLeft = 0; bod(`Áttirðu við <b>„${f.t}“</b>? Ýttu aftur á ${matchMedia("(pointer:coarse)").matches ? "Svara" : "enter"} til að staðfesta.`); return GB.tonn(440, 0, 0.18, 0.08); }
+  bod("Þekki þessa ekki. Prófaðu aðra!"); inn.classList.remove("hrist"); void inn.offsetWidth; inn.classList.add("hrist"); GB.tonn(130, 0, 0.18, 0.12, "triangle", 98); inn.select();
+}
+// Svarið fylgir ferðalangnum á göngunni og dómurinn birtist þegar komið er á áfangastað
+function skila(s, svar, nanar = "") {
+  cancelAnimationFrame(ramma); document.activeElement?.blur(); Object.assign(k, { s, svar: s ? svar : "", nanar }); lota.n++; lota.stig += s; k.lota = lota; LOK.vista(k); const nu = k, b = document.querySelector(".bola"), o = document.querySelector(".oldnafn"); document.getElementById("spjaldid").innerHTML = s ? `${LOK.domur(k, true)}</div>` : ""; hamur("ferd"); scrollTo(0, 0);
+  if (s) { b.className = `bola l${s}`; b.innerHTML = `<i></i><i></i><i></i><span>„${svar}“</span><em></em>`; HLJOD[s](); if (s === 100) { navigator.vibrate?.([60, 40, 60, 40, 220]); document.querySelector(".bio").classList.add("fagna"); } }
+  const lok = () => { if (k !== nu || !b.isConnected) return; hamur("lok"); LOK.syna(k); if (s) GB.tonn(588, 0, 0.6, 0.1); else HLJOD[0](); };
+  ALDIR.svid.ganga(s, () => {
+    if (k !== nu || !b.isConnected) return; b.innerHTML = o.innerHTML = ""; if (s < 100) return lok();
+    hamur("ulfur"); GB.tonn(46, 0, 1.7, 0.4, "sawtooth", 74); GB.tonn(69, 0.3, 1.4, 0.18, "sawtooth", 104); ALDIR.svid.gleypa(lok, () => { GB.tonn(150, 0, 0.16, 0.5, "square", 40); GB.tonn(38, 0.05, 1.5, 0.45, "sine", 28); navigator.vibrate?.([140, 60, 260]); });
+  }, (i) => { GB.tonn(196 * 1.122 ** i, 0, 0.5, 0.09); const y = (document.querySelector(".svarspjald")?.getBoundingClientRect().bottom || 0) + 16, efst = b.querySelector("span")?.getBoundingClientRect().top || 0; o.style.top = `${y - document.querySelector(".bio").getBoundingClientRect().top}px`; o.innerHTML = efst - y > 60 ? `<span>${ALDIR.LISTI[i].nafn}</span>` : ""; });
+}
+const TAKN = { 0: "⬛", 10: "⬜", 30: "🟦", 60: "🟪", 85: "🟥", 100: "🟨" };
+async function deila(b, glugga) {
+  const heiti = b.textContent, u = await LOK.senda(`Skuggabaldur ${k.dagur ? `#${LOK.dagsnr(k.dagur) + 1}` : "aukaspurning"}: ${TAKN[k.s]} ${k.s} stig, komst ${ALDIR.LISTI[ALDIR.nr(k.s)].a}`, glugga);
+  if (u === "deilt" || (!u && glugga)) return; b.textContent = u ? "Afritað" : "Náði ekki að afrita"; setTimeout(() => { if (b.isConnected) b.textContent = heiti; }, 2000);
+}
+function haetta() { cancelAnimationFrame(ramma); ALDIR.svid.loka(); }
+// Ýtt á skjáinn eða enter á meðan gengið er: beint á áfangastað
+const flyta = (e) => { if (document.querySelector("[data-hamur=ferd],[data-hamur=ulfur]") && (e.type === "pointerdown" || e.key === "Enter" || e.key === " ")) { if (!e.repeat) ALDIR.svid.sleppa(); e.preventDefault(); } };
+addEventListener("pointerdown", flyta); addEventListener("keydown", flyta);
+// Sviðið fyllir það sem lyklaborðið skilur eftir
+const haed = () => { const h = window.visualViewport?.height || innerHeight, e = document.documentElement; e.style.setProperty("--vh", `${h}px`); e.classList.toggle("lagt", h < 600); };
+haed(); window.visualViewport?.addEventListener("resize", () => { haed(); if (document.querySelector("[data-hamur=spurn]")) { scrollTo(0, 0); stilla(); } });
+GB.skra("skuggabaldur", { nafn: "Skuggabaldur", litur: "#1b2862", flokkar: false, mynd: `<image href="${PIXLAR.kottur(100)}" x="-4" y="4" width="96" height="80" style="image-rendering:pixelated"/>`, byrja, haetta,
+  smellur: (d, b) => { if (d.dagur) opnaDag(d.dagur); else if (d.afturDagur) leikaDag(d.afturDagur); else if ("slump" in d) hefja(velja()); else if ("afrita" in d) deila(b); else if ("nidur" in d) document.querySelector(".uppgjor").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); else if ("sleppa" in d) skila(0, "Þú slepptir þessari."); else if ("deila" in d) deila(b, true); else if ("hljodsk" in d) { GB.minni.set("hljod:af", GB.hljodAf() ? 0 : 1); b.textContent = GB.hljodAf() ? "Hljóð af" : "Hljóð á"; } }, get stada() { return k; } });
+})();

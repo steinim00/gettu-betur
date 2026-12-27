@@ -41,9 +41,9 @@ export let tenging = pakki ? "syni" : varInni ? "saeki" : "oinnskradur"; // syni
 export const opin = () => tenging === "syni" || tenging === "tengt";
 // Explore (heitir skrun í kóðanum) er opið öllum nemendum. SKRUN_OPID = false felur það fyrir öllum nema þjálfaranum.
 export const SKRUN_OPID = true, serSkrun = (uid) => SKRUN_OPID || (!uid && !eg && (opin() || varThjalfari()));
-// Milljónin (milljon/) er á sama hátt aðeins fyrir þjálfarann og þá sem eru taldir upp hér
-const MILLJON_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
-export const serMilljon = () => (eg ? MILLJON_NEMENDUR.includes(eg.uid) : opin() || varThjalfari());
+// Leikirnir (milljon/ og skuggabaldur/) eru á sama hátt aðeins fyrir þjálfarann og þá sem eru taldir upp hér
+const LEIKJA_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
+export const serLeiki = () => (eg ? LEIKJA_NEMENDUR.includes(eg.uid) : opin() || varThjalfari());
 // Það sem þarf ekki notandaskjalið er sótt um leið og innskráningin er staðfest, ekki á eftir skjalinu
 async function flyta() {
   const [m, { auth }] = await Promise.all([varThjalfari() ? import("./alvoru.js") : import("./nemandi.js"), import("../js/firebase-config.js")]);

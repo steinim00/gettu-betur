@@ -1,7 +1,7 @@
-// Milljónin: sjálfstæður leikur í ramma á #milljon (vefur/sidur.js). KVÓTI: hér er engin tenging við gagnagrunninn, hvorki lestur né skrif.
+// Milljónin: sjálfstæður leikur í ramma á #leikir/milljon (vefur/sidur.js). KVÓTI: hér er engin tenging við gagnagrunninn, hvorki lestur né skrif.
 // Met, hljóðstilling og hvaða spurningar hafa komið geymast aðeins í vafranum.
 (() => {
-if (top === self) return location.replace("../#milljon"); // aðeins til inni á síðunni, þar er athugað hver má sjá leikinn
+if (top === self) return location.replace("../#leikir/milljon"); // aðeins til inni á síðunni, þar er athugað hver má sjá leikinn
 const svid = document.getElementById("svid"), rodd = document.getElementById("rodd"), FLOKKAR = ["Allt", ...Object.keys(MILLJON)];
 const minni = { get: (k) => { try { return +localStorage.getItem("gb-milljon:" + k) || 0; } catch { return 0; } }, set: (k, v) => { try { localStorage.setItem("gb-milljon:" + k, v); } catch { /* metið geymist þá ekki */ } } };
 const stokka = (l) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
@@ -18,7 +18,7 @@ const hreinsa = () => document.querySelector(".kosning")?.remove();
 function velja() {
   hreinsa();
   m = null; flokkur = ""; ljos("");
-  syna(`<h1>Milljónin</h1><div class="flokkar">${FLOKKAR.map((f) => { const v = minni.get("milljon:" + f); return `<button class="flokkur${f === "Allt" ? " allt" : ""}" data-flokkur="${f}"><span>${f}</span><small>${v ? `Met: ${kr(v)}` : ""}</small></button>`; }).join("")}</div>`); scrollTo(0, 0);
+  syna(`<h1>Viltu finna milljón?</h1><div class="flokkar">${FLOKKAR.map((f) => { const v = minni.get("milljon:" + f); return `<button class="flokkur${f === "Allt" ? " allt" : ""}" data-flokkur="${f}"><span>${f}</span><small>${v ? `Met: ${kr(v)}` : ""}</small></button>`; }).join("")}</div>`); scrollTo(0, 0);
 }
 // Sigurvegarinn velur verðlaun, þó ekki peninga. „Nefndin“ er grín: óskin er hvorki send né geymd
 const PENINGAR = /pening|mill?jon|mill?jar[ðd]|\bmill?(a|u|ur|jar[ðd].*)?\b|\bmilla?r?\b|\bkron(a|u|ur|um)\b|\bkr\b|\bkall(inn|ar|a)?\b|cash|money|monn?[iy]|\bevr(a|u|ur|um)\b|\beuro|dollar|\bpund\b|se[ðd]l|\baur|\bfe\b|storfe|fjarmagn|\blaun\b|bitcoin|rafmynt|million|þusund|\d{3}/;
@@ -132,7 +132,7 @@ function afram() {
 }
 
 
-document.getElementById("heim").onclick = () => { clearInterval(tif); clearTimeout(kynning.t); if (m || svid.querySelector(".kynning")) velja(); else parent.location.hash = "heim"; };
+document.getElementById("heim").onclick = () => { clearInterval(tif); clearTimeout(kynning.t); if (m || svid.querySelector(".kynning")) velja(); else parent.location.hash = "leikir"; };
 let tvi = {};
 svid.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || b.disabled) return; const d = b.dataset;
