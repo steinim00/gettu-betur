@@ -78,7 +78,7 @@ const merkimidi = (x) => `<span class="skmidi">${h(safnid(x.slug)?.titill || "Hr
 function innihald(x) {
   if (x.teg === "pasa") return `<div class="skmidja"><h2>${PASA} spjöld búin</h2><p>${svorud ? `Þú fékkst ${rett} af ${svorud} rétt á leiðinni.` : "Vel gert. Taktu nokkrar spurningar eða haltu áfram."}</p><button class="takki" data-spila="hradapakki">Taka Hraðapakka</button><button class="lina-takki" data-sk="afram">Halda áfram</button>${falid("skrun") ? '<button class="textatakki" data-aftur="skrun">Setja Explore aftur á forsíðuna</button>' : ""}</div>`;
   if (x.teg === "lok") return `<div class="skmidja"><h2>Þetta var allt</h2><p>${h(leitnafn)}: ${leitfjoldi === 1 ? "eitt myndband" : `${leitfjoldi} myndbönd`}.</p><button class="takki" data-sk="leit">Leita að öðru</button><button class="lina-takki" data-skfl="">Halda áfram</button></div>`;
-  if (x.teg === "yt") return `<div class="skyt"><div class="skytkassi"></div></div><div class="skytum"><span><b>${h(x.titill)}</b><small>${h(x.ras)} á YouTube</small></span><button class="takki" data-sk="nidur">Næsta</button></div>`;
+  if (x.teg === "yt") return `<div class="skyt"><div class="skytkassi"></div></div><div class="skytum"><button class="skytloka" data-slod="heim" aria-label="Loka, á forsíðu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><span><b>${h(x.titill)}</b><small>${h(x.ras)} á YouTube</small></span><button data-sk="upp" aria-label="Fyrra spjald">${takn("upp")}</button><button data-sk="nidur" aria-label="Næsta spjald">${takn("nidur")}</button></div>`;
   if (x.teg === "kross") {
     const { q, d } = x; return `<span class="skbak">${x.mynd ? `<img src="${h(myndaslod(x.mynd))}" alt="" style="object-position:${Math.max(0, midjur[x.mynd] ?? 50)}% 25%">` : ""}</span><div class="skkross"><span class="skmidi">Manstu?</span><h2>${h(q[1])}</h2><div class="skkostir">${x.kostir.map((k) => `<button data-sk="kross" data-e="${h(k)}" class="${!d ? "" : k === q[2] ? "rett" : k === d ? "rangt" : "dauft"}" ${d ? "disabled" : ""}>${h(k)}</button>`).join("")}</div><p role="status">${d ? (d === q[2] ? "Rétt!" : `Rétt svar: ${h(q[2])}`) : "Eða strjúktu upp"}</p></div>`;
   }
@@ -132,8 +132,8 @@ const endurteikna = (x) => { const e = rot?.querySelector(`[data-nr="${x.nr}"]`)
 
 /* ---------- Myndband af YouTube ----------
    PRUFA: aðeins þjálfarinn sér það, alltaf sem spjald nr. 2. Spilari YouTube er óbreyttur og ekkert liggur ofan á honum, það er skilyrði hjá þeim.
-   Hann er aðeins á síðunni á meðan spjaldið er á skjánum, svo ekkert er sótt frá YouTube fyrr. Strokið er á svæðunum fyrir ofan og neðan. */
-const YT_PRUFA = { id: "LNaSsSbuWd4", titill: "Fall breska heimsveldisins á 30 sekúndum", ras: "The Rest Is History" }, YT = "https://www.youtube-nocookie.com";
+   Hann er aðeins á síðunni á meðan spjaldið er á skjánum, svo ekkert er sótt frá YouTube fyrr. Það fyllir skjáinn: hausinn hverfur á meðan og takkarnir eru í línu neðst. */
+const YT_PRUFA = { id: "LNaSsSbuWd4", titill: "Fall breska heimsveldisins", ras: "The Rest Is History" }, YT = "https://www.youtube-nocookie.com";
 const iSimi = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // iPhone leyfir ekki sjálfvirka spilun með hljóði
 const ytRammi = () => rot?.querySelector(".skytkassi iframe"), ytSkipun = (func) => ytRammi()?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [] }), YT);
 function ytSpila(e, x) {
@@ -184,7 +184,7 @@ function myndbrot(s) { const v = document.createElement("video"); v.muted = v.lo
 const brotin = (e, spila) => e?.querySelectorAll(".skein video").forEach((v) => (spila && !rolegar() ? v.play().catch(() => {}) : v.pause()));
 function stodva(burt) { clearTimeout(timi); timi = 0; spilari.pause(); takturAf(); ytSkipun("pauseVideo"); if (spjaldid()) { spjaldid().classList.add("stopp"); spjaldid().classList.toggle("burt", !!burt); brotin(spjaldid(), false); } }
 function virkja(nr) {
-  if (nr === virkt) return; stodva(true); ytRammi()?.remove(); skraHorf(spjold[virkt]); virkt = nr; stopp = false; const x = spjold[nr], e = spjaldid(); if (!x || !e) return;
+  if (nr === virkt) return; stodva(true); ytRammi()?.remove(); rot?.classList.toggle("ytspj", spjold[nr]?.teg === "yt"); skraHorf(spjold[virkt]); virkt = nr; stopp = false; const x = spjold[nr], e = spjaldid(); if (!x || !e) return;
   if (x.teg === "yt") ytSpila(e, x);
   if (x.senur) { if (!x.sest) { x.sest = true; fraKross++; } if (x.buid) { x.sena = 0; x.buid = false; } spilaSenu(); }
   synaHljodtakka();
