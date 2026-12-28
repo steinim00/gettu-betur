@@ -12,8 +12,13 @@ export const TILBUIN = [
   ["Zzz … ha? Er þetta þú? 😴", "Bikarinn sofnaði á meðan hann beið. Tíu spurningar og hann glaðvaknar.", "sofandi"],
   ["Bikarinn dansar! 🕺", "Þú stendur þig svo vel að hann datt af hillunni. Hann sér ekki eftir neinu.", "gladur"],
   ["Hárið á Steina er í hættu 🚨", "Ef þið komist í sjónvarpið þarf hann að aflita það. Þið vitið hvað þarf að gera.", "ljoshaerdur"],
-  ["Bikarinn pantaði aflitunarefni 🧴", "Hann hefur fulla trú á ykkur. Steini er aðeins stressaðri.", "ljoshaerdur"]
+  ["Bikarinn pantaði aflitunarefni 🧴", "Hann hefur fulla trú á ykkur. Steini er aðeins stressaðri.", "ljoshaerdur"],
+  ["Hættu að skrolla. Skrollaðu hér. 📱", "Alveg jafn ávanabindandi, nema þú manst eitthvað á eftir.", "solgleraugu", "skrun"],
+  ["Bara eitt myndband enn 🍿", "Sagði bikarinn fyrir tveimur tímum. Nú veit hann allt of mikið um Churchill.", "hissa", "skrun"],
+  ["Skuggabaldur er vaknaður 🐾", "Nefndu eins fáránlega staðreynd og þú getur. Ragnarök bíða á endanum.", "hissa", "leikir/skuggabaldur"],
+  ["Viltu finna milljón? 💰", "Fimmtán spurningar. Milljónin er ekki alvöru en montrétturinn er það.", "gladur", "leikir/milljon"]
 ];
+// Fjórða gildið er hvað opnast þegar ýtt er á tilkynninguna. Vanti það opnast forsíðan.
 
 const eintala = (n) => n % 10 === 1 && n % 100 !== 11;
 export const dagafjoldi = (n) => `${n} ${eintala(n) ? "dagur" : "dagar"}`;
@@ -67,10 +72,22 @@ const OUTFIT = (n) => [
   ["Outfit fyrir sjónvarpið: 0 👠", `Spurningar sem bíða: nokkrar. Byrjum á þeim, ${n}, og förum svo í fataskápinn 💖`, "hissa"]
 ];
 const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju 👀`, `„${s}“ situr enn við borðið og bíður eftir þér.`, "hissa"], [`„${s}“ spurði um þig 😳`, `Bikarinn vissi ekki hverju hann ætti að svara, ${n}. Þetta var vandræðalegt.`, "leidur"]];
-export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, sed = [] }, slembi = Math.random) {
+// Explore (doomscrollið) mega allir sjá, leikina aðeins þau sem hafa aðgang að þeim (leikir)
+const SKRUN = (n) => [
+  [`Skrollaðu með tilgang, ${n} 📱`, "Bikarinn er búinn að fylla Explore af myndböndum. Þumallinn þinn er tilbúinn.", "solgleraugu", "skrun"],
+  ["Þetta er ekki doomscroll 🧠", `Þetta er undirbúningur, ${n}. Bikarinn kvittar fyrir það ef einhver spyr.`, "gladur", "skrun"],
+  [`${n}, fimm mínútur í Explore? 🍿`, "Bikarinn ætlaði líka að horfa á eitt. Það var í gær.", "sofandi", "skrun"]
+];
+const LEIKIR = (n) => [
+  [`Skuggabaldur spurði um þig, ${n} 🐾`, "Hann heldur að þú kunnir enga nógu fáránlega staðreynd. Ætlarðu að taka þessu?", "full", "leikir/skuggabaldur"],
+  [`${n}, ragnarök eru í dag 🌋`, "Sjö staðreyndir og þú kemst þangað í Skuggabaldri. Taktu með þér nesti.", "hissa", "leikir/skuggabaldur"],
+  [`${n}, þín bíður milljón 💰`, "Hún er ekki alvöru. En bikarinn lofar að vera mjög hrifinn.", "gladur", "leikir/milljon"]
+];
+export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, leikir = false, sed = [] }, slembi = Math.random) {
   const hopur = runa.lengd >= 2 && !runa.buid ? "runa" : dagar < 2 ? "stud" : dagar < 7 ? "dagar" : "lengi";
   const l = HOPAR[hopur](nafn, dagar, runa.lengd).map((x, i) => [hopur + i, x]); if (safn && safn.length <= 26 && hopur !== "runa") SAFN(nafn, safn).forEach((x, i) => l.push(["safn" + i, x]));
+  if (hopur !== "runa") SKRUN(nafn).forEach((x, i) => l.push(["skrun" + i, x])); if (leikir && hopur !== "runa") LEIKIR(nafn).forEach((x, i) => l.push(["leikir" + i, x]));
   if (lid) HAR(nafn).forEach((x, i) => l.push(["har" + i, x])); if (OUTFITHOPUR.has(an(nafn.split(" ")[0]))) OUTFIT(nafn.split(" ")[0]).forEach((x, i) => l.push(["outfit" + i, x]));
-  const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap]] = val[Math.floor(slembi() * val.length)];
-  return { titill, texti, skap, lykill };
+  const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap, slod = ""]] = val[Math.floor(slembi() * val.length)];
+  return { titill, texti, skap, slod, lykill };
 }

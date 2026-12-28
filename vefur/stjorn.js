@@ -1,7 +1,7 @@
 // Stjórnborðið. Alvöru nemendur þegar þjálfarinn er innskráður, sýnigögn í sýnishorninu.
 // Tilkynningar fara aðeins út ef stillingar.js er útfyllt og þjálfarinn staðfestir.
 import { reiknaRunu } from "./runa.js";
-import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, framvindaISafni, hladaYfirlit, safnid } from "./gogn.js";
+import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, framvindaISafni, hladaYfirlit, safnid, maLeiki } from "./gogn.js";
 import { framhlid, hljod, skilabod } from "./leikur.js";
 import { senda, synaHer, tilbuid } from "./app.js";
 import { erInni, virknitexti } from "./virkni.js";
@@ -40,10 +40,14 @@ let val = { nem: "", leit: "" };
 const smaspil = (slugs, n = 5) => `<div class="smaspil" aria-hidden="true">${slugs.slice(0, n).map((s, i, l) => `<span style="--i:${i - (Math.min(n, l.length) - 1) / 2}">${framhlid(safnid(s))}</span>`).join("")}</div>`;
 const til = { hverjir: [], ...FYRSTA, slod: "", viss: false };
 // Hvaða hnipp hver nemandi hefur fengið, svo sami textinn komi ekki strax aftur. Aðeins geymt í þessum vafra.
+const OPNAST = [["", "Forsíðan"], ["skrun", "Explore"], ["leikir/skuggabaldur", "Skuggabaldur"], ["leikir/milljon", "Viltu finna milljón?"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]];
+// Leikirnir eru aðeins opnir sumum. Hjá hinum myndi tilkynningin bara opna forsíðuna.
+const anLeikja = () => { const l = til.slod.startsWith("leikir") ? nemendur().filter((n) => til.hverjir.includes(n.id) && !maLeiki(n.id)) : []; return l.length ? `Sjá ekki leikina og lenda á forsíðunni: ${l.map((n) => n.nafn).join(", ")}` : ""; };
+const synaSlod = (rot) => { rot.querySelectorAll("[data-tilslod]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.tilslod === til.slod)); const e = rot.querySelector("#anleikja"); if (e) e.textContent = anLeikja(); };
 function nyttHnipp(n) {
   let m = {}; try { m = JSON.parse(localStorage.getItem("gb-hnipp") || "{}"); } catch { /* byrjað upp á nýtt */ }
   const [slug] = Object.entries(n.virkni || {}).filter(([s, v]) => s !== "hradapakki" && v?.sidast && safnid(s)).sort((a, b) => b[1].sidast - a[1].sidast)[0] || [];
-  const { lykill, ...x } = hnipp({ nafn: n.nafn, dagar: dagar(n), runa: reiknaRunu(n.dagar), safn: slug ? safnid(slug).titill : "", lid: iLidinu(n.nafn), sed: m[n.id] || [] });
+  const { lykill, ...x } = hnipp({ nafn: n.nafn, dagar: dagar(n), runa: reiknaRunu(n.dagar), safn: slug ? safnid(slug).titill : "", lid: iLidinu(n.nafn), leikir: maLeiki(n.id), sed: m[n.id] || [] });
   m[n.id] = [...(m[n.id] || []).filter((k) => k !== lykill), lykill]; try { localStorage.setItem("gb-hnipp", JSON.stringify(m)); } catch { /* skiptir ekki máli */ } return x;
 }
 const skapmynd = (s) => (window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.ikon || "" : new URL(`ikon/skap-${s}.png`, import.meta.url).href);
@@ -69,7 +73,7 @@ const S = {
     til.hverjir = til.hverjir.filter(nemandi); const valdir = nemendur().filter((n) => til.hverjir.includes(n.id)), an = tilbuid && alvoru ? valdir.filter((n) => !n.taeki?.length) : [];
     return `<h2>Til hverra?</h2><div class="nemrod">${[...lidid(), ...adrir()].map((n) => nemspil(n.nafn, til.hverjir.includes(n.id), `data-til="${h(n.id)}"`, "Fær")).join("")}<button class="textatakki" data-til="*">${valdir.length === nemendur().length ? "Velja engan" : "Velja alla"}</button></div>${an.length ? `<p>Ekki með kveikt á tilkynningum: ${h(an.map((n) => n.nafn).join(", "))}</p>` : ""}
     <div class="tilkbord tilkform"><div class="siminn"><div class="skjar"><span class="hak1" aria-hidden="true"></span><b class="L klukkan" aria-hidden="true">${new Date().toTimeString().slice(0, 5)}</b><div class="tilk"><img src="${skapmynd(til.skap)}" alt=""><div><label class="sr" for="tiltitill">Fyrirsögn</label><input id="tiltitill" maxlength="60" value="${h(til.titill)}"><label class="sr" for="tiltexti">Skilaboð</label><textarea id="tiltexti" rows="3" maxlength="180">${h(til.texti)}</textarea></div></div><p class="smaletur">Skrifaðu beint í tilkynninguna</p></div></div>
-    <div class="tilkval"><h2>Eða veldu tilbúna</h2><div class="hugm">${TILBUIN.map(([t, x, s], i) => `<button data-hugm="${i}" style="--c:${["#c62b24", "#2350d8", "#7a2f9e", "#c4500a"][(i + (i >> 2)) % 4]};--r:${[-2, 1.5, 1, -1.5][i % 4]}deg"><img src="${skapmynd(s)}" alt=""><b class="L">${t}</b><span>${x}</span></button>`).join("")}</div><h2>Hvað opnast?</h2><div class="flisar" role="group" aria-label="Hvað opnast">${[["", "Forsíðan"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]].map(([i, n]) => `<button data-tilslod="${i}" aria-pressed="${til.slod === i}">${n}</button>`).join("")}</div>
+    <div class="tilkval"><h2>Eða veldu tilbúna</h2><div class="hugm">${TILBUIN.map(([t, x, s], i) => `<button data-hugm="${i}" style="--c:${["#c62b24", "#2350d8", "#7a2f9e", "#c4500a"][(i + (i >> 2)) % 4]};--r:${[-2, 1.5, 1, -1.5][i % 4]}deg"><img src="${skapmynd(s)}" alt=""><b class="L">${t}</b><span>${x}</span></button>`).join("")}</div><h2>Hvað opnast?</h2><div class="flisar" role="group" aria-label="Hvað opnast">${OPNAST.map(([i, n]) => `<button data-tilslod="${i}" aria-pressed="${til.slod === i}">${n}</button>`).join("")}</div><p id="anleikja" role="status">${h(anLeikja())}</p>
     <div class="tilksenda">${tilbuid && alvoru ? `<button class="takki" data-senda="1" ${valdir.length > an.length ? "" : "disabled"}>${til.viss ? `Já, senda á ${valdir.length - an.length}` : "Senda"}</button>` : ""}<button class="${tilbuid ? "lina-takki" : "takki"}" data-senda="her">Prófa á þessu tæki</button></div>${tilbuid ? "" : "<p>Sendingar til nemenda eru ekki tengdar enn.</p>"}</div></div>`;
   }
 };
@@ -97,10 +101,10 @@ export function stjornsmellur(b, { fara, endurteikna, rot }) {
   if (d.nem) { val.nem = d.nem; if (rot.querySelector("#nemhond")) { rot.querySelectorAll("[data-nem]").forEach((x) => x.setAttribute("aria-pressed", x === b)); teiknaUthlutun(rot); } else fara("stjorn/uthluta"); return true; }
   if (d.uth) { const inn = val.nem === "*" ? nemendur() : [nemandi(val.nem)], til = !inn.every((n) => n.uthlutad.includes(d.uth)); hljod(til ? "rett" : "spil"); b.disabled = true;
     Promise.all(inn.map((n) => setjaUthlutun(n.id, d.uth, til))).then(() => { if (!til && inn.some((n) => n.uthlutad?.includes(d.uth) && n.urVerkefni?.includes(d.uth))) skilabod("Þetta er úthlutað verkefni. Því er breytt á gamla stjórnborðinu."); }, (e) => { console.error(e); skilabod("Náði ekki að vista. Reyndu aftur."); }).then(() => rot.querySelector("#nemhond") && teiknaUthlutun(rot)); return true; }
-  if (d.ytt) { const n = nemandi(d.ytt); Object.assign(til, { hverjir: [d.ytt], ...nyttHnipp(n), slod: "", viss: false }); fara("stjorn/tilkynning"); return true; }
+  if (d.ytt) { const n = nemandi(d.ytt); Object.assign(til, { hverjir: [d.ytt], ...nyttHnipp(n), viss: false }); fara("stjorn/tilkynning"); return true; }
   if (d.til) { const allir = nemendur().map((n) => n.id); til.hverjir = d.til === "*" ? (til.hverjir.length === allir.length ? [] : allir) : til.hverjir.includes(d.til) ? til.hverjir.filter((x) => x !== d.til) : [...til.hverjir, d.til]; til.viss = false; hljod("spil"); endurteikna(); return true; }
-  if (d.hugm) { const [t, x, s] = TILBUIN[+d.hugm]; Object.assign(til, { titill: t, texti: x, skap: s, viss: false }); rot.querySelector(".tilk img").src = skapmynd(s); rot.querySelector("#tiltitill").value = t; rot.querySelector("#tiltexti").value = x; hljod("spil"); rot.querySelector(".tilk").animate([{ transform: "translateY(-40px) scale(.9)" }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,1.6,.4,1)" }); return true; }
-  if (d.tilslod !== undefined) { til.slod = d.tilslod; til.viss = false; rot.querySelectorAll("[data-tilslod]").forEach((x) => x.setAttribute("aria-pressed", x === b)); hljod("spil"); return true; }
+  if (d.hugm) { const [t, x, s, o = ""] = TILBUIN[+d.hugm]; Object.assign(til, { titill: t, texti: x, skap: s, slod: o, viss: false }); synaSlod(rot); rot.querySelector(".tilk img").src = skapmynd(s); rot.querySelector("#tiltitill").value = t; rot.querySelector("#tiltexti").value = x; hljod("spil"); rot.querySelector(".tilk").animate([{ transform: "translateY(-40px) scale(.9)" }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,1.6,.4,1)" }); return true; }
+  if (d.tilslod !== undefined) { til.slod = d.tilslod; til.viss = false; synaSlod(rot); hljod("spil"); return true; }
   if (d.senda) { sendaTilkynningu(d.senda, b, endurteikna); return true; }
   if (d.dom) { const [p, i, r] = d.dom.split("/"); stada.prof[p][i] = +r; vista(); hljod(+r ? "rett" : "spil"); endurteikna(); return true; }
   if (d.skila) { stada.profBuin.push(d.skila); vista(); hljod("rett"); skilabod("Prófið er yfirfarið"); endurteikna(); return true; }

@@ -43,7 +43,8 @@ export const opin = () => tenging === "syni" || tenging === "tengt";
 export const SKRUN_OPID = true, serSkrun = (uid) => SKRUN_OPID || (!uid && !eg && (opin() || varThjalfari()));
 // Leikirnir (milljon/ og skuggabaldur/) eru á sama hátt aðeins fyrir þjálfarann og þá sem eru taldir upp hér
 const LEIKJA_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
-export const serLeiki = () => (eg ? LEIKJA_NEMENDUR.includes(eg.uid) : opin() || varThjalfari());
+export const maLeiki = (uid) => LEIKJA_NEMENDUR.includes(uid);
+export const serLeiki = () => (eg ? maLeiki(eg.uid) : opin() || varThjalfari());
 // Það sem þarf ekki notandaskjalið er sótt um leið og innskráningin er staðfest, ekki á eftir skjalinu
 async function flyta() {
   const [m, { auth }] = await Promise.all([varThjalfari() ? import("./alvoru.js") : import("./nemandi.js"), import("../js/firebase-config.js")]);
