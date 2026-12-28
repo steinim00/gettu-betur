@@ -29,20 +29,25 @@ const HOPAR = {
   stud: (n) => [
     [`Þú ert í stuði, ${n}!`, "Bikarinn klappar með báðum eyrunum. Eina lotu enn?", "gladur"],
     [`Psst, ${n}!`, "Bikarinn fann spurningar sem hann heldur að þú getir. Viltu sanna það?", "hissa"],
-    [`${n}, ertu að gera eitthvað?`, "Nú, ekkert merkilegra en spurningar? Frábært, komdu þá.", "gladur"]
+    [`${n}, ertu að gera eitthvað?`, "Nú, ekkert merkilegra en spurningar? Frábært, komdu þá.", "gladur"],
+    ["Bikarinn er að monta sig af þér", `Hann er búinn að segja öllum hinum bikurunum frá þér, ${n}. Ekki klikka núna.`, "gladur"]
   ],
   dagar: (n, d) => [
     [`${n}? Halló?`, `Bikarinn sá þig síðast fyrir ${ifyrir(d)} og er farinn að tala við blómin.`, "hissa"],
     [`Bikarinn saknar þín, ${n}`, "Hann segist vera með ryk í auganu. Það er ekkert ryk hérna.", "leidur"],
     [`Ég er ekki í fýlu, ${n}`, "Ég sit bara hérna. Einn. Með allar þessar spurningar.", "full"],
     [`${n}, þetta tekur þrjár mínútur`, "Bikarinn tók tímann. Tvisvar. Hann hafði ekkert annað að gera.", "full"],
-    [`Allt í góðu, ${n}`, `${dagafjoldi(d)}. Hver er svo sem að telja? (Ég. Ég er að telja.)`, "leidur"]
+    [`Allt í góðu, ${n}`, `${dagafjoldi(d)}. Hver er svo sem að telja? (Ég. Ég er að telja.)`, "leidur"],
+    ["Haltu bara áfram að skrolla", `Það verður örugglega spurt um þetta myndband í sjónvarpinu, ${n}.`, "full"],
+    ["Spurningarnar svara sér ekki sjálfar", `Bikarinn reyndi, ${n}. Það gekk ekki vel.`, "hissa"]
   ],
   lengi: (n) => [
     [`${n}, manstu eftir mér?`, "Gylltur, með stór eyru, alltaf til í spurningar. Við byrjum rólega.", "leidur"],
     [`Uss, bikarinn sefur, ${n}`, "Hann sofnaði við að bíða eftir þér. Ein lota og hann vaknar með látum.", "sofandi"],
     [`Þessi hnipp virka greinilega ekki`, `Bikarinn ætlar að hætta að trufla þig, ${n}. Nema þú kíkir við? Bara smá?`, "leidur"],
-    [`Bikarinn er kominn með nýtt áhugamál`, `Hann safnar ryki. Bjargaðu honum, ${n}.`, "sofandi"]
+    [`Bikarinn er kominn með nýtt áhugamál`, `Hann safnar ryki. Bjargaðu honum, ${n}.`, "sofandi"],
+    ["Jæja. Bless þá.", `Bikarinn er byrjaður að pakka. Mjög hægt, svo þú náir að stoppa hann, ${n}.`, "leidur"],
+    [`Ertu að ghosta bikar, ${n}?`, "Það hefur enginn gert áður. Hann er eiginlega smá upp með sér.", "hissa"]
   ]
 };
 const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju`, `„${s}“ situr enn við borðið og bíður eftir þér.`, "hissa"], [`„${s}“ spurði um þig`, `Bikarinn vissi ekki hverju hann ætti að svara, ${n}. Þetta var vandræðalegt.`, "leidur"]];
