@@ -8,7 +8,7 @@ function doPost(e) {
     if (!erThjalfari(g.idToken)) return svar({ ok: false, villa: 'Aðeins þjálfarinn má senda' });
     const taeki = (g.taeki || []).filter(function (t) { return typeof t === 'string' && t; }).slice(0, 200);
     if (!taeki.length) return svar({ ok: false, villa: 'Ekkert tæki valið' });
-    return svar(senda(taeki, String(g.titill || 'Gettu betur').slice(0, 80), String(g.texti || '').slice(0, 300), APP_SLOD.test(g.slod || '') ? g.slod || '' : '', /^[a-z]{1,12}$/.test(g.skap || '') ? g.skap : ''));
+    return svar(senda(taeki, String(g.titill || 'Gettu betur').slice(0, 80), String(g.texti || '').slice(0, 300), APP_SLOD.test(g.slod || '') ? g.slod || '' : '', /^[a-z]{1,12}$/.test(g.skap || '') ? g.skap : '', /^[a-z0-9]{1,20}$/.test(g.id || '') ? g.id : ''));
   } catch (villa) {
     return svar({ ok: false, villa: String(villa) });
   }
@@ -21,13 +21,13 @@ function erThjalfari(idToken) {
   return r.getResponseCode() === 200;
 }
 
-function senda(taeki, titill, texti, slod, skap) {
+function senda(taeki, titill, texti, slod, skap, id) {
   const lykill = ScriptApp.getOAuthToken();
   const svor = UrlFetchApp.fetchAll(taeki.map(function (t) {
     return {
       url: 'https://fcm.googleapis.com/v1/projects/' + VERKEFNI + '/messages:send', method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { Authorization: 'Bearer ' + lykill, 'x-goog-user-project': VERKEFNI },
-      payload: JSON.stringify({ message: { token: t, data: { titill: titill, texti: texti, slod: slod, skap: skap }, webpush: { headers: { Urgency: 'high', TTL: '86400' } } } })
+      payload: JSON.stringify({ message: { token: t, data: { titill: titill, texti: texti, slod: slod, skap: skap, id: id }, webpush: { headers: { Urgency: 'high', TTL: '86400' } } } })
     };
   }));
   const villur = svor.filter(function (r) { return r.getResponseCode() !== 200; });

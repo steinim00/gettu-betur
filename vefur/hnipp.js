@@ -92,3 +92,6 @@ export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = fals
   const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap, slod = ""]] = val[Math.floor(slembi() * val.length)];
   return { titill, texti, skap, slod, lykill };
 }
+// Sömu textar sem snið fyrir handvirkar sendingar. {nafn} er sett inn við sendingu. Textar sem þurfa dagafjölda eða runu eru aðeins í „Ýta við“.
+const N = "{nafn}", harid = TILBUIN.filter((x) => x[2] === "ljoshaerdur"), reels = TILBUIN.filter((x) => x[3] === "skrun/horfa"), leikir = TILBUIN.filter((x) => String(x[3]).startsWith("leikir"));
+export const SNID = [["Outfit", OUTFIT(N)], ["Hárið", [...HAR(N), ...harid]], ["Reels", [...SKRUN(N), ...reels]], ["Leikir", [...LEIKIR(N), ...leikir]], ["Sakna þín", [...HOPAR.dagar(N, 3).filter(([t, x]) => !/\d/.test(t + x)), ...HOPAR.lengi(N)]], ["Hrós", HOPAR.stud(N)], ["Annað", TILBUIN.filter((x) => ![...harid, ...reels, ...leikir].includes(x))]];

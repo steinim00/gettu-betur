@@ -11,6 +11,10 @@ export const tilbuid = !!(PUSH_LYKILL && SENDINGARSLOD);
 const merkid = "1" + PUSH_LYKILL;
 const kveikt = () => { try { return localStorage.getItem("gb-tilkynningar") === merkid; } catch { return false; } }, muna = (a) => { try { a ? localStorage.setItem("gb-tilkynningar", merkid) : localStorage.setItem("gb-tilkynningar", "0"); } catch { /* skiptir ekki máli */ } };
 
+// Ýtt á tilkynningu: auðkennið kemur í slóðinni (?t=) eða skilaboði frá þjónustuvinnunni og bíður þar til nemandinn er kominn inn
+let bidur = "", skraOpnun = null; const opnud = (id) => { if (/^t[a-z0-9]{1,16}$/.test(id || "")) bidur = id; if (bidur && skraOpnun) { skraOpnun(bidur); bidur = ""; } };
+{ const u = new URLSearchParams(location.search), id = u.get("t"); if (id) { u.delete("t"); history.replaceState(history.state, "", location.pathname + (u.size ? "?" + u : "") + location.hash); opnud(id); } }
+export function tengjaOpnun(gera) { skraOpnun = gera; opnud(); }
 let bod = null, uppfaera = () => {}, skraning = null;
 // Spilið á forsíðunni: sést þangað til appið er sett upp eða spilið er tekið af
 export async function saekjaApp(fara) { if (!bod) return fara("app"); bod.prompt(); await bod.userChoice; bod = null; uppfaera(); }
@@ -24,7 +28,7 @@ export function raesaAppid(endurteikna, fara, ma) {
   uppfaera = endurteikna; if (syni) return; vaktaUtgafu(ma);
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); bod = e; uppfaera(); });
   addEventListener("appinstalled", () => { bod = null; uppfaera(); });
-  if ("serviceWorker" in navigator) { skraning = navigator.serviceWorker.register(ROT + "sw.js").catch((v) => { console.warn(v); return null; }); navigator.serviceWorker.addEventListener("message", (e) => e.data?.slod && fara(e.data.slod)); }
+  if ("serviceWorker" in navigator) { skraning = navigator.serviceWorker.register(ROT + "sw.js").catch((v) => { console.warn(v); return null; }); navigator.serviceWorker.addEventListener("message", (e) => { opnud(e.data?.id); if (e.data?.slod) fara(e.data.slod); }); }
 }
 
 const skref = (l) => `<ol class="skref">${l.map((s) => `<li>${s}</li>`).join("")}</ol>`;
@@ -76,9 +80,9 @@ export async function synaHer(titill, texti, slod = "", skap = "gladur") {
   await (await navigator.serviceWorker.ready).showNotification(titill || "Gettu betur", { body: texti, icon: `${IKON}skap-${skap}.png`, badge: IKON + "takn-96.png", lang: "is", vibrate: [180, 90, 180], data: { slod } }); return true;
 }
 // Sendir á tækin í gegnum Apps Script. Skriptan staðfestir sjálf að sendandinn sé þjálfarinn.
-export async function senda({ taeki, titill, texti, slod, skap }) {
+export async function senda({ taeki, titill, texti, slod, skap, id = "" }) {
   const { u } = await eldur(); if (!u) throw new Error("innskraning");
-  const s = await (await fetch(SENDINGARSLOD, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ idToken: await u.getIdToken(), taeki, titill, texti, slod, skap }) })).json();
+  const s = await (await fetch(SENDINGARSLOD, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ idToken: await u.getIdToken(), taeki, titill, texti, slod, skap, id }) })).json();
   if (!s.ok) throw new Error(s.villa || "Óþekkt villa"); return s;
 }
 export async function appsmellur(hvad, skilabod) {
