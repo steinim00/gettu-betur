@@ -16,21 +16,39 @@ export const TILBUIN = [
 const eintala = (n) => n % 10 === 1 && n % 100 !== 11;
 export const dagafjoldi = (n) => `${n} ${eintala(n) ? "dagur" : "dagar"}`;
 const ifyrir = (n) => `${n} ${eintala(n) ? "degi" : "dögum"}`;
-// Persónulegt hnipp þegar ýtt er á „Ýta við“. dagar = síðan nemandinn sást síðast, runa = það sem reiknaRunu skilar
-export function hnipp({ nafn, dagar = Infinity, runa = {} }, slembi = Math.random) {
-  const l = runa.lengd >= 2 && !runa.buid ? [
-    [`${dagafjoldi(runa.lengd)} í röð, ${nafn}!`, "Bikarinn heldur niðri í sér andanum. Svaraðu tíu spurningum í dag og bjargaðu rununni.", "hissa"],
-    [`${nafn}, runan þín kallar!`, `Hún er orðin ${dagafjoldi(runa.lengd)} og vill svo gjarnan verða stærri. Tíu svör og hún er sæl.`, "gladur"]
-  ] : dagar < 2 ? [
-    [`Þú ert í stuði, ${nafn}!`, "Bikarinn klappar með báðum eyrunum. Eina lotu enn?", "gladur"],
-    [`Psst, ${nafn}!`, "Bikarinn fann nokkrar spurningar sem hann heldur að þú getir. Viltu sanna það?", "hissa"]
-  ] : dagar < 7 ? [
-    [`${nafn}? Halló?`, `Bikarinn sá þig síðast fyrir ${ifyrir(dagar)} og er farinn að tala við blómin. Fimm mínútur?`, "hissa"],
-    [`Bikarinn saknar þín, ${nafn}`, "Hann segist vera með ryk í auganu. Nokkrar spurningar myndu alveg bjarga deginum.", "leidur"],
-    [`Ég er ekki í fýlu, ${nafn}`, "Ég sit bara hérna. Einn. Með allar þessar spurningar. Kíkirðu við?", "full"]
-  ] : [
-    [`${nafn}, manstu eftir mér?`, "Gylltur, með stór eyru, alltaf til í spurningar. Komdu, við byrjum rólega.", "leidur"],
-    [`Uss, bikarinn sefur, ${nafn}`, "Hann sofnaði við að bíða eftir þér. Ein lota og hann vaknar með látum.", "sofandi"]
-  ];
-  const [titill, texti, skap] = l[Math.floor(slembi() * l.length)]; return { titill: titill.slice(0, 40), texti, skap };
+// Persónulegt hnipp þegar ýtt er á „Ýta við“. dagar = síðan nemandinn sást síðast, runa = það sem reiknaRunu skilar, safn = heiti þess sem hann var síðast í.
+// Sami brandarinn virkar illa tvisvar (sjá blog.duolingo.com/hi-its-duo-the-ai-behind-the-meme): sed eru lyklar þess sem hann hefur fengið, elst fyrst,
+// og það sem hann hefur ekki séð gengur alltaf fyrir, svo það sem er lengst síðan hann sá.
+const HOPAR = {
+  runa: (n, d, r) => [
+    [`${dagafjoldi(r)} í röð, ${n}!`, "Bikarinn heldur niðri í sér andanum. Tíu svör í dag og runan er hólpin.", "hissa"],
+    [`${n}, runan þín kallar!`, `Hún er orðin ${dagafjoldi(r)} og langar að verða stór.`, "gladur"],
+    ["Ekki segja rununni frá þessu", `En hún er orðin ansi föl, ${n}. Tíu svör og hún hressist.`, "leidur"],
+    [`${n}. ${dagafjoldi(r)}. Hugsaðu málið.`, "Bikarinn ætlar ekki að segja neitt. Hann horfir bara á þig.", "full"]
+  ],
+  stud: (n) => [
+    [`Þú ert í stuði, ${n}!`, "Bikarinn klappar með báðum eyrunum. Eina lotu enn?", "gladur"],
+    [`Psst, ${n}!`, "Bikarinn fann spurningar sem hann heldur að þú getir. Viltu sanna það?", "hissa"],
+    [`${n}, ertu að gera eitthvað?`, "Nú, ekkert merkilegra en spurningar? Frábært, komdu þá.", "gladur"]
+  ],
+  dagar: (n, d) => [
+    [`${n}? Halló?`, `Bikarinn sá þig síðast fyrir ${ifyrir(d)} og er farinn að tala við blómin.`, "hissa"],
+    [`Bikarinn saknar þín, ${n}`, "Hann segist vera með ryk í auganu. Það er ekkert ryk hérna.", "leidur"],
+    [`Ég er ekki í fýlu, ${n}`, "Ég sit bara hérna. Einn. Með allar þessar spurningar.", "full"],
+    [`${n}, þetta tekur þrjár mínútur`, "Bikarinn tók tímann. Tvisvar. Hann hafði ekkert annað að gera.", "full"],
+    [`Allt í góðu, ${n}`, `${dagafjoldi(d)}. Hver er svo sem að telja? (Ég. Ég er að telja.)`, "leidur"]
+  ],
+  lengi: (n) => [
+    [`${n}, manstu eftir mér?`, "Gylltur, með stór eyru, alltaf til í spurningar. Við byrjum rólega.", "leidur"],
+    [`Uss, bikarinn sefur, ${n}`, "Hann sofnaði við að bíða eftir þér. Ein lota og hann vaknar með látum.", "sofandi"],
+    [`Þessi hnipp virka greinilega ekki`, `Bikarinn ætlar að hætta að trufla þig, ${n}. Nema þú kíkir við? Bara smá?`, "leidur"],
+    [`Bikarinn er kominn með nýtt áhugamál`, `Hann safnar ryki. Bjargaðu honum, ${n}.`, "sofandi"]
+  ]
+};
+const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju`, `„${s}“ situr enn við borðið og bíður eftir þér.`, "hissa"], [`„${s}“ spurði um þig`, `Bikarinn vissi ekki hverju hann ætti að svara, ${n}. Þetta var vandræðalegt.`, "leidur"]];
+export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", sed = [] }, slembi = Math.random) {
+  const hopur = runa.lengd >= 2 && !runa.buid ? "runa" : dagar < 2 ? "stud" : dagar < 7 ? "dagar" : "lengi";
+  const l = HOPAR[hopur](nafn, dagar, runa.lengd).map((x, i) => [hopur + i, x]); if (safn && safn.length <= 26 && hopur !== "runa") SAFN(nafn, safn).forEach((x, i) => l.push(["safn" + i, x]));
+  const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap]] = val[Math.floor(slembi() * val.length)];
+  return { titill: titill.slice(0, 40), texti, skap, lykill };
 }

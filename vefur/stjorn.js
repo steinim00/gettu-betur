@@ -39,6 +39,13 @@ let val = { nem: "", leit: "" };
 
 const smaspil = (slugs, n = 5) => `<div class="smaspil" aria-hidden="true">${slugs.slice(0, n).map((s, i, l) => `<span style="--i:${i - (Math.min(n, l.length) - 1) / 2}">${framhlid(safnid(s))}</span>`).join("")}</div>`;
 const til = { hverjir: [], ...FYRSTA, slod: "", viss: false };
+// Hvaða hnipp hver nemandi hefur fengið, svo sami textinn komi ekki strax aftur. Aðeins geymt í þessum vafra.
+function nyttHnipp(n) {
+  let m = {}; try { m = JSON.parse(localStorage.getItem("gb-hnipp") || "{}"); } catch { /* byrjað upp á nýtt */ }
+  const [slug] = Object.entries(n.virkni || {}).filter(([s, v]) => s !== "hradapakki" && v?.sidast && safnid(s)).sort((a, b) => b[1].sidast - a[1].sidast)[0] || [];
+  const { lykill, ...x } = hnipp({ nafn: n.nafn, dagar: dagar(n), runa: reiknaRunu(n.dagar), safn: slug ? safnid(slug).titill : "", sed: m[n.id] || [] });
+  m[n.id] = [...(m[n.id] || []).filter((k) => k !== lykill), lykill]; try { localStorage.setItem("gb-hnipp", JSON.stringify(m)); } catch { /* skiptir ekki máli */ } return x;
+}
 const skapmynd = (s) => (window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.ikon || "" : new URL(`ikon/skap-${s}.png`, import.meta.url).href);
 export function stjorninntak(e) { const k = { tiltitill: "titill", tiltexti: "texti" }[e.id]; if (k) { til[k] = e.value; til.viss = false; } }
 const domar = (p) => (stada.prof[p.id] ??= p.svor.map(([, r, s]) => (r === s ? 1 : null)));
@@ -90,7 +97,7 @@ export function stjornsmellur(b, { fara, endurteikna, rot }) {
   if (d.nem) { val.nem = d.nem; if (rot.querySelector("#nemhond")) { rot.querySelectorAll("[data-nem]").forEach((x) => x.setAttribute("aria-pressed", x === b)); teiknaUthlutun(rot); } else fara("stjorn/uthluta"); return true; }
   if (d.uth) { const inn = val.nem === "*" ? nemendur() : [nemandi(val.nem)], til = !inn.every((n) => n.uthlutad.includes(d.uth)); hljod(til ? "rett" : "spil"); b.disabled = true;
     Promise.all(inn.map((n) => setjaUthlutun(n.id, d.uth, til))).then(() => { if (!til && inn.some((n) => n.uthlutad?.includes(d.uth) && n.urVerkefni?.includes(d.uth))) skilabod("Þetta er úthlutað verkefni. Því er breytt á gamla stjórnborðinu."); }, (e) => { console.error(e); skilabod("Náði ekki að vista. Reyndu aftur."); }).then(() => rot.querySelector("#nemhond") && teiknaUthlutun(rot)); return true; }
-  if (d.ytt) { const n = nemandi(d.ytt); Object.assign(til, { hverjir: [d.ytt], ...hnipp({ nafn: n.nafn, dagar: dagar(n), runa: reiknaRunu(n.dagar) }), slod: "", viss: false }); fara("stjorn/tilkynning"); return true; }
+  if (d.ytt) { const n = nemandi(d.ytt); Object.assign(til, { hverjir: [d.ytt], ...nyttHnipp(n), slod: "", viss: false }); fara("stjorn/tilkynning"); return true; }
   if (d.til) { const allir = nemendur().map((n) => n.id); til.hverjir = d.til === "*" ? (til.hverjir.length === allir.length ? [] : allir) : til.hverjir.includes(d.til) ? til.hverjir.filter((x) => x !== d.til) : [...til.hverjir, d.til]; til.viss = false; hljod("spil"); endurteikna(); return true; }
   if (d.hugm) { const [t, x, s] = TILBUIN[+d.hugm]; Object.assign(til, { titill: t, texti: x, skap: s, viss: false }); rot.querySelector(".tilk img").src = skapmynd(s); rot.querySelector("#tiltitill").value = t; rot.querySelector("#tiltexti").value = x; hljod("spil"); rot.querySelector(".tilk").animate([{ transform: "translateY(-40px) scale(.9)" }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,1.6,.4,1)" }); return true; }
   if (d.tilslod !== undefined) { til.slod = d.tilslod; til.viss = false; rot.querySelectorAll("[data-tilslod]").forEach((x) => x.setAttribute("aria-pressed", x === b)); hljod("spil"); return true; }
