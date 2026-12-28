@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="vefur/demo.css">
+<link rel="preload" as="image" href="vefur/ikon/opnun.svg">
 <!-- Allt sótt samhliða, annars finnur vafrinn hverja skrá ekki fyrr en sú á undan er komin -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preload" as="fetch" href="data/glaerusafn/index.json" crossorigin>
@@ -75,15 +76,18 @@
 try { document.documentElement.dataset.bid = !Object.keys(localStorage).some((k) => k.startsWith("firebase:authUser:")) ? "inn" : /^#?(heim)?$/.test(location.hash) ? "heim" : "sida"; } catch (e) { document.documentElement.dataset.bid = "inn"; }
 </script>
 <div id="opnun" class="runa" role="status" aria-label="Sæki síðuna">
-<svg class="opbikar" viewBox="70 84 372 352" aria-hidden="true"><path d="M142 140H98q-14 0-14 14 0 96 92 108M370 140h44q14 0 14 14 0 96-92 108" fill="none" stroke="#ffcb1f" stroke-width="28"/><path d="M134 104h244v104q0 124-122 124T134 208zM234 320h44v66h-44z" fill="#ffcb1f"/><rect x="172" y="380" width="168" height="44" rx="10" fill="#ffcb1f"/><path d="M190 196q25-34 50 0M272 196q25-34 50 0" fill="none" stroke="#16261c" stroke-width="13" stroke-linecap="round"/><path d="M206 232h100q-6 54-50 54t-50-54z" fill="#16261c"/><path d="M230 274q26-24 52 0-12 12-26 12t-26-12z" fill="#ff6b5e"/></svg>
-<div class="oplogi"><svg class="logi" viewBox="0 0 28 34" aria-hidden="true"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></svg><b></b></div>
-<p class="L"></p><small></small>
+<img src="vefur/ikon/opnun.svg" alt="" fetchpriority="high">
+<div class="opnedst"><div class="oprodin"><svg class="logi" viewBox="0 0 28 34" aria-hidden="true"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></svg><b></b><span class="L"></span></div>
+<div class="opstika"><i></i><em class="L">0%</em></div><p></p></div>
 </div>
 <script>
-// Opnunin: bikarinn eða loginn fyllir skjáinn á meðan gögnin eru sótt (vefur/opnun.js sér um framhaldið). Runan er sú sem var geymd síðast.
+// Opnunin: teikningin (scripts/opnun/flat.py), runan og hleðslustika á meðan gögnin eru sótt. vefur/opnun.js lokar henni. Runan er sú sem var geymd síðast.
 try { if (document.documentElement.dataset.bid !== "inn") {
   var o = document.getElementById("opnun"), r = JSON.parse(localStorage.getItem("gb-runa") || "null"), bil = r ? Math.floor(Date.now() / 864e5) - r.dag : 9; o.dataset.t = Date.now(); o.classList.add("synd");
-  if (r && r.lengd > 1 && bil < 2) { o.classList.add("medloga", "a" + r.afangi); if (r.buid && !bil) o.classList.add("logar"); o.querySelector("b").textContent = r.lengd; o.querySelector("p").textContent = r.lengd % 10 === 1 && r.lengd % 100 !== 11 ? "dagur í röð" : "dagar í röð"; }
+  if (r && r.lengd > 1 && bil < 2) { o.classList.add("medloga", "a" + r.afangi); if (r.buid && !bil) o.classList.add("logar"); o.querySelector("b").textContent = r.lengd; o.querySelector("span").textContent = r.lengd % 10 === 1 && r.lengd % 100 !== 11 ? "dagur í röð" : "dagar í röð"; }
+  var rad = ["Hlustaðu á alla spurninguna. Nema þú vitir svarið.", "Bjallan bítur ekki.", "Tíu svör á dag halda loganum lifandi.", "Einn frídagur í viku slítur ekki rununni.", "Pass er líka svar. Bara ekki gott svar.", "Það má giska. Bikarinn segir engum frá."];
+  o.querySelector("p").textContent = rad[Math.floor(Math.random() * rad.length)];
+  var p = 0, teljari = setInterval(function () { if (!o.isConnected || o.dataset.p) return clearInterval(teljari); p += (93 - p) * 0.055; o.style.setProperty("--p", p.toFixed(1) + "%"); o.querySelector("em").textContent = Math.round(p) + "%"; }, 80);
 } } catch (e) { /* opnunin er aðeins til skrauts */ }
 </script>
 <div id="app">
