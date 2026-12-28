@@ -27,7 +27,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="vefur/demo.css">
-<link rel="preload" as="image" href="vefur/ikon/opnun.svg">
+<link rel="preload" as="image" href="vefur/ikon/opnun/bikar.webp">
+<link rel="preload" as="image" href="vefur/ikon/opnun/merki.webp">
+<link rel="preload" as="image" href="vefur/ikon/opnun/bjalla.webp">
+<link rel="preload" as="image" href="vefur/ikon/opnun/hnottur.webp">
 <!-- Allt sótt samhliða, annars finnur vafrinn hverja skrá ekki fyrr en sú á undan er komin -->
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preload" as="fetch" href="data/glaerusafn/index.json" crossorigin>
@@ -76,14 +79,13 @@
 try { document.documentElement.dataset.bid = !Object.keys(localStorage).some((k) => k.startsWith("firebase:authUser:")) ? "inn" : /^#?(heim)?$/.test(location.hash) ? "heim" : "sida"; } catch (e) { document.documentElement.dataset.bid = "inn"; }
 </script>
 <div id="opnun" class="runa" role="status" aria-label="Sæki síðuna">
-<svg class="kyndill" viewBox="0 60 500 630" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(196 396) scale(2.5) translate(-14 -33)"><g class="kl kv"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></g></g><g transform="translate(306 396) scale(2.3) translate(-14 -33)"><g class="kl kh"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></g></g><g transform="translate(250 396) scale(3.9) translate(-14 -33)"><g class="kl km"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></g></g></svg>
-<img src="vefur/ikon/opnun.svg" alt="" fetchpriority="high">
+<svg class="opmynd" viewBox="0 60 500 630" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="opsk" x1=".25" y1="0" x2=".95" y2="1"><stop offset=".45" stop-color="#7a1500" stop-opacity="0"/><stop offset="1" stop-color="#7a1500" stop-opacity=".5"/></linearGradient><radialGradient id="oplj" cx=".3" cy=".62" r=".34"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><image class="opbj" href="vefur/ikon/opnun/bjalla.webp" x="25" y="545" width="145" height="145"/><image class="ophn" href="vefur/ikon/opnun/hnottur.webp" x="350" y="570" width="120" height="120"/><g class="kyndill"><g transform="translate(196 396) scale(2.5) translate(-14 -33)"><g class="kl kv"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z" fill="url(#opsk)"/><path d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z" fill="url(#oplj)"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></g></g><g transform="translate(306 396) scale(2.3) translate(-14 -33)"><g class="kl kh"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z" fill="url(#opsk)"/><path d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z" fill="url(#oplj)"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></g></g><g transform="translate(250 396) scale(3.9) translate(-14 -33)"><g class="kl km"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z" fill="url(#opsk)"/><path d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z" fill="url(#oplj)"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></g></g></g><image class="opbi" href="vefur/ikon/opnun/bikar.webp" x="85" y="375" width="330" height="315"/><image class="opme" href="vefur/ikon/opnun/merki.webp" x="35" y="35" width="430" height="245"/></svg>
 <div class="opnedst"><div class="oprodin"><b></b><span class="L"></span></div>
 <ol class="opvika" aria-hidden="true"><li><i></i>M</li><li><i></i>Þ</li><li><i></i>M</li><li><i></i>F</li><li><i></i>F</li><li><i></i>L</li><li><i></i>S</li></ol>
 <div class="opstika"><i></i><em class="L">0%</em></div><p></p></div>
 </div>
 <script>
-// Opnunin: teikningin (scripts/opnun/flat.py), runan og hleðslustika á meðan gögnin eru sótt. vefur/opnun.js lokar henni. Runan er sú sem var geymd síðast.
+// Opnunin: teikningin (scripts/opnun/thrividd), runan og hleðslustika á meðan gögnin eru sótt. vefur/opnun.js lokar henni. Runan er sú sem var geymd síðast.
 try { if (document.documentElement.dataset.bid !== "inn") {
   var o = document.getElementById("opnun"), r = JSON.parse(localStorage.getItem("gb-runa") || "null"), bil = r ? Math.floor(Date.now() / 864e5) - r.dag : 9; o.dataset.t = Date.now(); o.classList.add("synd");
   if (r && r.lengd > 1 && bil < 2) { o.classList.add("medloga", "a" + r.afangi); if (r.buid && !bil) o.classList.add("logar"); o.querySelector("b").textContent = r.lengd; o.querySelector("span").textContent = r.lengd % 10 === 1 && r.lengd % 100 !== 11 ? "dagur í röð" : "dagar í röð";
