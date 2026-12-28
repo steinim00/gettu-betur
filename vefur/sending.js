@@ -79,7 +79,7 @@ async function sendaNemendum(b, rot) {
   r.forEach((y) => y.reason && console.error(y.reason));
   if (ok.length) {
     const s = { t, ...x, lykill: til.lykill, til: ok.map((n) => n.id) }; saga = { ...saga, [id]: s }; sent = true; ok.forEach((n) => stada.ytt.includes(n.id) || stada.ytt.push(n.id)); vista(); hljod("rett"); synaSogu(rot);
-    try { await (await import("./thjalfari.js")).skraTilkynningu(id, s); } catch (e) { console.error(e); return skilabod("Sent, en náði ekki að skrá sendinguna í söguna"); }
+    try { await (await import("./thjalfari.js")).skraTilkynningu(id, s); } catch (e) { console.error(e); uppfaera(rot); return skilabod("Sent, en náði ekki að skrá sendinguna í söguna"); }
   }
   skilabod(ekki.length ? `Náði ekki að senda á ${tilHverra(ekki.map((n) => n.nafn)) || ekki.length}. ${r.find((y) => y.reason).reason.message}` : `Sent á ${tilHverra(ok.map((n) => n.nafn)) || ok.length}`); uppfaera(rot);
 }
