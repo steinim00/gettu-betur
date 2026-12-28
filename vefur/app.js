@@ -71,10 +71,10 @@ export async function senda({ taeki, titill, texti, slod, skap }) {
 }
 export async function appsmellur(hvad, skilabod) {
   if (hvad === "setjaupp") { if (!bod) return; bod.prompt(); await bod.userChoice; bod = null; }
-  if (hvad === "profa") await synaHer("Halló, heyrist í mér?", "Bikarinn hér! Allt virkar og ég er strax byrjaður að hlakka til.");
+  if (hvad === "profa") await synaHer("Halló, heyrist í mér? 📣", "Bikarinn hér! Allt virkar og ég er strax byrjaður að hlakka til.");
   if (hvad === "kveikja") {
     const l = await Notification.requestPermission(); // verður að vera fyrsta kallið eftir smellinn (krafa á iPhone)
-    if (l === "granted") try { if (tilbuid) await skraTaeki(true); muna(true); await synaHer("Jess, við erum vinir!", "Bikarinn lætur þig vita þegar eitthvað skemmtilegt gerist."); } catch (v) { console.error(v); skilabod(v.message === "innskraning" ? "Skráðu þig fyrst inn á síðunni og reyndu svo aftur" : "Náði ekki að kveikja. Reyndu aftur."); }
+    if (l === "granted") try { if (tilbuid) await skraTaeki(true); muna(true); await synaHer("Jess, við erum vinir! 🥳", "Bikarinn lætur þig vita þegar eitthvað skemmtilegt gerist."); } catch (v) { console.error(v); skilabod(v.message === "innskraning" ? "Skráðu þig fyrst inn á síðunni og reyndu svo aftur" : "Náði ekki að kveikja. Reyndu aftur."); }
   }
   if (hvad === "slokkva") try { if (tilbuid) await skraTaeki(false); muna(false); } catch (v) { console.error(v); skilabod("Náði ekki að slökkva. Reyndu aftur."); }
   uppfaera();

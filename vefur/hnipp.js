@@ -1,18 +1,18 @@
 // Textarnir í tilkynningunum. Bikarinn talar sjálfur: hlýr, fyndinn og aðeins of tilfinninganæmur, í anda Duolingo.
 // Hreinn texti, engin tenging (tests/hnipp.test.mjs). skap velur svipinn á bikarnum: ikon/skap-{skap}.png.
 export const SKAP = ["gladur", "hissa", "full", "sofandi", "leidur", "ljoshaerdur", "solgleraugu"];
-export const FYRSTA = { titill: "Bikarinn er að hugsa um þig", texti: "Kíktu í nokkrar spurningar. Hann lofar að fagna hverju réttu svari.", skap: "gladur" };
+export const FYRSTA = { titill: "Bikarinn er að hugsa um þig 💛", texti: "Kíktu í nokkrar spurningar. Hann lofar að fagna hverju réttu svari.", skap: "gladur" };
 export const TILBUIN = [
-  ["Bikarinn saknar þín", "Hann er ekki að gráta. Það fór bara spurning í augað á honum.", "leidur"],
-  ["Æfing á morgun!", "Bikarinn er búinn að pússa sig og getur ekki beðið. Sjáumst!", "gladur"],
-  ["Nýbakaðar spurningar!", "Þær eru enn volgar. Komdu áður en hinir klára þær.", "hissa"],
-  ["Prófið spurði eftir þér", "Það situr eitt úti í horni og langar svo að einhver klári sig fyrir næstu æfingu.", "leidur"],
-  ["Áttu fimm mínútur?", "Það er styttra en röðin í mötuneytinu. Bikarinn er byrjaður að hita upp.", "gladur"],
-  ["Ég er ekki í fýlu", "Ég er bara bikar sem starir á símann og bíður eftir þér. Ein spurning?", "full"],
-  ["Zzz … ha? Er þetta þú?", "Bikarinn sofnaði á meðan hann beið. Tíu spurningar og hann glaðvaknar.", "sofandi"],
-  ["Bikarinn dansar!", "Þú stendur þig svo vel að hann datt af hillunni. Hann sér ekki eftir neinu.", "gladur"],
-  ["Hárið á Steina er í hættu", "Ef þið komist í sjónvarpið þarf hann að aflita það. Þið vitið hvað þarf að gera.", "ljoshaerdur"],
-  ["Bikarinn pantaði aflitunarefni", "Hann hefur fulla trú á ykkur. Steini er aðeins stressaðri.", "ljoshaerdur"]
+  ["Bikarinn saknar þín 🥺", "Hann er ekki að gráta. Það fór bara spurning í augað á honum.", "leidur"],
+  ["Æfing á morgun! 🏆", "Bikarinn er búinn að pússa sig og getur ekki beðið. Sjáumst!", "gladur"],
+  ["Nýbakaðar spurningar! 🥐", "Þær eru enn volgar. Komdu áður en hinir klára þær.", "hissa"],
+  ["Prófið spurði eftir þér 📝", "Það situr eitt úti í horni og langar svo að einhver klári sig fyrir næstu æfingu.", "leidur"],
+  ["Áttu fimm mínútur? ⏰", "Það er styttra en röðin í mötuneytinu. Bikarinn er byrjaður að hita upp.", "gladur"],
+  ["Ég er ekki í fýlu 🙄", "Ég er bara bikar sem starir á símann og bíður eftir þér. Ein spurning?", "full"],
+  ["Zzz … ha? Er þetta þú? 😴", "Bikarinn sofnaði á meðan hann beið. Tíu spurningar og hann glaðvaknar.", "sofandi"],
+  ["Bikarinn dansar! 🕺", "Þú stendur þig svo vel að hann datt af hillunni. Hann sér ekki eftir neinu.", "gladur"],
+  ["Hárið á Steina er í hættu 🚨", "Ef þið komist í sjónvarpið þarf hann að aflita það. Þið vitið hvað þarf að gera.", "ljoshaerdur"],
+  ["Bikarinn pantaði aflitunarefni 🧴", "Hann hefur fulla trú á ykkur. Steini er aðeins stressaðri.", "ljoshaerdur"]
 ];
 
 const eintala = (n) => n % 10 === 1 && n % 100 !== 11;
@@ -23,40 +23,40 @@ const ifyrir = (n) => `${n} ${eintala(n) ? "degi" : "dögum"}`;
 // og það sem hann hefur ekki séð gengur alltaf fyrir, svo það sem er lengst síðan hann sá.
 const HOPAR = {
   runa: (n, d, r) => [
-    [`${dagafjoldi(r)} í röð, ${n}!`, "Bikarinn heldur niðri í sér andanum. Tíu svör í dag og runan er hólpin.", "hissa"],
-    [`${n}, runan þín kallar!`, `Hún er orðin ${dagafjoldi(r)} og langar að verða stór.`, "gladur"],
-    ["Ekki segja rununni frá þessu", `En hún er orðin ansi föl, ${n}. Tíu svör og hún hressist.`, "leidur"],
-    [`${n}. ${dagafjoldi(r)}. Hugsaðu málið.`, "Bikarinn ætlar ekki að segja neitt. Hann horfir bara á þig.", "full"]
+    [`${dagafjoldi(r)} í röð, ${n}! 🔥`, "Bikarinn heldur niðri í sér andanum. Tíu svör í dag og runan er hólpin.", "hissa"],
+    [`${n}, runan þín kallar! 📣`, `Hún er orðin ${dagafjoldi(r)} og langar að verða stór.`, "gladur"],
+    ["Ekki segja rununni frá þessu 🤫", `En hún er orðin ansi föl, ${n}. Tíu svör og hún hressist.`, "leidur"],
+    [`${n}. ${dagafjoldi(r)}. Hugsaðu málið. 👀`, "Bikarinn ætlar ekki að segja neitt. Hann horfir bara á þig.", "full"]
   ],
   stud: (n) => [
-    [`Þú ert í stuði, ${n}!`, "Bikarinn klappar með báðum eyrunum. Eina lotu enn?", "gladur"],
-    [`Psst, ${n}!`, "Bikarinn fann spurningar sem hann heldur að þú getir. Viltu sanna það?", "hissa"],
-    [`${n}, ertu að gera eitthvað?`, "Nú, ekkert merkilegra en spurningar? Frábært, komdu þá.", "gladur"],
-    ["Bikarinn er að monta sig af þér", `Hann er búinn að segja öllum hinum bikurunum frá þér, ${n}. Ekki klikka núna.`, "gladur"]
+    [`Þú ert í stuði, ${n}! ⚡`, "Bikarinn klappar með báðum eyrunum. Eina lotu enn?", "gladur"],
+    [`Psst, ${n}! 🤫`, "Bikarinn fann spurningar sem hann heldur að þú getir. Viltu sanna það?", "hissa"],
+    [`${n}, ertu að gera eitthvað? 🤔`, "Nú, ekkert merkilegra en spurningar? Frábært, komdu þá.", "gladur"],
+    ["Bikarinn er að monta sig af þér 😎", `Hann er búinn að segja öllum hinum bikurunum frá þér, ${n}. Ekki klikka núna.`, "gladur"]
   ],
   dagar: (n, d) => [
-    [`${n}? Halló?`, `Bikarinn sá þig síðast fyrir ${ifyrir(d)} og er farinn að tala við blómin.`, "hissa"],
-    [`Bikarinn saknar þín, ${n}`, "Hann segist vera með ryk í auganu. Það er ekkert ryk hérna.", "leidur"],
-    [`Ég er ekki í fýlu, ${n}`, "Ég sit bara hérna. Einn. Með allar þessar spurningar.", "full"],
-    [`${n}, þetta tekur þrjár mínútur`, "Bikarinn tók tímann. Tvisvar. Hann hafði ekkert annað að gera.", "full"],
-    [`Allt í góðu, ${n}`, `${dagafjoldi(d)}. Hver er svo sem að telja? (Ég. Ég er að telja.)`, "leidur"],
-    ["Haltu bara áfram að skrolla", `Það verður örugglega spurt um þetta myndband í sjónvarpinu, ${n}.`, "full"],
-    ["Spurningarnar svara sér ekki sjálfar", `Bikarinn reyndi, ${n}. Það gekk ekki vel.`, "hissa"]
+    [`${n}? Halló? 👋`, `Bikarinn sá þig síðast fyrir ${ifyrir(d)} og er farinn að tala við blómin.`, "hissa"],
+    [`Bikarinn saknar þín, ${n} 🥺`, "Hann segist vera með ryk í auganu. Það er ekkert ryk hérna.", "leidur"],
+    [`Ég er ekki í fýlu, ${n} 🙄`, "Ég sit bara hérna. Einn. Með allar þessar spurningar.", "full"],
+    [`${n}, þetta tekur þrjár mínútur ⏱️`, "Bikarinn tók tímann. Tvisvar. Hann hafði ekkert annað að gera.", "full"],
+    [`Allt í góðu, ${n} 🙃`, `${dagafjoldi(d)}. Hver er svo sem að telja? (Ég. Ég er að telja.)`, "leidur"],
+    ["Haltu bara áfram að skrolla 📱", `Það verður örugglega spurt um þetta myndband í sjónvarpinu, ${n}.`, "full"],
+    ["Spurningarnar svara sér ekki sjálfar 🤷", `Bikarinn reyndi, ${n}. Það gekk ekki vel.`, "hissa"]
   ],
   lengi: (n) => [
-    [`${n}, manstu eftir mér?`, "Gylltur, með stór eyru, alltaf til í spurningar. Við byrjum rólega.", "leidur"],
-    [`Uss, bikarinn sefur, ${n}`, "Hann sofnaði við að bíða eftir þér. Ein lota og hann vaknar með látum.", "sofandi"],
-    [`Þessi hnipp virka greinilega ekki`, `Bikarinn ætlar að hætta að trufla þig, ${n}. Nema þú kíkir við? Bara smá?`, "leidur"],
-    [`Bikarinn er kominn með nýtt áhugamál`, `Hann safnar ryki. Bjargaðu honum, ${n}.`, "sofandi"],
-    ["Jæja. Bless þá.", `Bikarinn er byrjaður að pakka. Mjög hægt, svo þú náir að stoppa hann, ${n}.`, "leidur"],
-    [`Ertu að ghosta bikar, ${n}?`, "Það hefur enginn gert áður. Hann er eiginlega smá upp með sér.", "hissa"]
+    [`${n}, manstu eftir mér? 💔`, "Gylltur, með stór eyru, alltaf til í spurningar. Við byrjum rólega.", "leidur"],
+    [`Uss, bikarinn sefur, ${n} 😴`, "Hann sofnaði við að bíða eftir þér. Ein lota og hann vaknar með látum.", "sofandi"],
+    [`Þessi hnipp virka greinilega ekki 😔`, `Bikarinn ætlar að hætta að trufla þig, ${n}. Nema þú kíkir við? Bara smá?`, "leidur"],
+    [`Bikarinn er kominn með nýtt áhugamál 🕸️`, `Hann safnar ryki. Bjargaðu honum, ${n}.`, "sofandi"],
+    ["Jæja. Bless þá. 🧳", `Bikarinn er byrjaður að pakka. Mjög hægt, svo þú náir að stoppa hann, ${n}.`, "leidur"],
+    [`Ertu að ghosta bikar, ${n}? 👻`, "Það hefur enginn gert áður. Hann er eiginlega smá upp með sér.", "hissa"]
   ]
 };
 // Komist liðið í sjónvarpið aflitar Steini á sér hárið. Aðeins fyrir þau sem eru í liðinu (lid).
 const HAR = (n) => [
-  ["Steini er farinn að skoða húfur", `Hvert rétt svar færir hann nær aflitun, ${n}. Ekki hætta núna.`, "ljoshaerdur"],
-  [`${n}, hugsaðu um hárið á Steina`, "Ljóst. Mjög ljóst. Í sjónvarpinu. Þetta er allt í þínum höndum.", "ljoshaerdur"],
-  ["Steini sefur rólega í nótt", `Hann heldur að hárið sé öruggt. Tíu svör, ${n}, og hann hrekkur upp.`, "ljoshaerdur"]
+  ["Steini er farinn að skoða húfur 🧢", `Hvert rétt svar færir hann nær aflitun, ${n}. Ekki hætta núna.`, "ljoshaerdur"],
+  [`${n}, hugsaðu um hárið á Steina 👱‍♂️`, "Ljóst. Mjög ljóst. Í sjónvarpinu. Þetta er allt í þínum höndum.", "ljoshaerdur"],
+  ["Steini sefur rólega í nótt 💤", `Hann heldur að hárið sé öruggt. Tíu svör, ${n}, og hann hrekkur upp.`, "ljoshaerdur"]
 ];
 // Fataval fyrir sjónvarpið, aðeins fyrir þessar tvær.
 const OUTFITHOPUR = new Set(["julia", "hekla"]), an = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -66,11 +66,11 @@ const OUTFIT = (n) => [
   [`${n}, outfittið er klárt ✨`, "En eru svörin það? Það er bara annað af þessu sem kemur þér í sjónvarpið.", "solgleraugu"],
   ["Outfit fyrir sjónvarpið: 0 👠", `Spurningar sem bíða: nokkrar. Byrjum á þeim, ${n}, og förum svo í fataskápinn 💖`, "hissa"]
 ];
-const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju`, `„${s}“ situr enn við borðið og bíður eftir þér.`, "hissa"], [`„${s}“ spurði um þig`, `Bikarinn vissi ekki hverju hann ætti að svara, ${n}. Þetta var vandræðalegt.`, "leidur"]];
+const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju 👀`, `„${s}“ situr enn við borðið og bíður eftir þér.`, "hissa"], [`„${s}“ spurði um þig 😳`, `Bikarinn vissi ekki hverju hann ætti að svara, ${n}. Þetta var vandræðalegt.`, "leidur"]];
 export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, sed = [] }, slembi = Math.random) {
   const hopur = runa.lengd >= 2 && !runa.buid ? "runa" : dagar < 2 ? "stud" : dagar < 7 ? "dagar" : "lengi";
   const l = HOPAR[hopur](nafn, dagar, runa.lengd).map((x, i) => [hopur + i, x]); if (safn && safn.length <= 26 && hopur !== "runa") SAFN(nafn, safn).forEach((x, i) => l.push(["safn" + i, x]));
   if (lid) HAR(nafn).forEach((x, i) => l.push(["har" + i, x])); if (OUTFITHOPUR.has(an(nafn.split(" ")[0]))) OUTFIT(nafn.split(" ")[0]).forEach((x, i) => l.push(["outfit" + i, x]));
   const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap]] = val[Math.floor(slembi() * val.length)];
-  return { titill: titill.slice(0, 40), texti, skap, lykill };
+  return { titill, texti, skap, lykill };
 }
