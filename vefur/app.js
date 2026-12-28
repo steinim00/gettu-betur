@@ -37,7 +37,10 @@ function uppsetning() {
   return skref(["Opnaðu síðuna í Chrome eða Edge", "Opnaðu valmynd vafrans, punktana þrjá", "Veldu „Setja upp“ (Install) eða „Bæta á heimaskjá“"]);
 }
 // Síða getur ekki sjálf látið tilkynningu renna niður á skjáinn. Á Android ræður notandinn því í stillingum símans.
-const ANDROID = ["Haltu fingri á GB á heimaskjánum og ýttu á <b>i</b> (App info)", "Veldu Tilkynningar (Notifications) og svo flokkinn sem er þar", "Veldu „Alert“ og kveiktu á „Pop on screen“"];
+const ANDROID = /SM-|SamsungBrowser/i.test(navigator.userAgent) || navigator.userAgentData?.brands?.some((b) => /samsung/i.test(b.brand)) || /; K\)/.test(navigator.userAgent)
+  // Samsung felur flokkana þar til kveikt er á þeim. Chrome gefur ekki upp tegund símans (hann segist heita „K“), svo þau skref fá allir sem gætu verið á Samsung.
+  ? ["Á Samsung: opnaðu Settings, Notifications og Advanced settings og kveiktu á „Manage notification categories for each app“", "Haltu fingri á GB á heimaskjánum, ýttu á <b>i</b> og veldu Notifications", "Veldu Notification categories neðst og svo flokkinn sem er þar", "Veldu Alert og kveiktu á „Show as pop-up“"]
+  : ["Haltu fingri á GB á heimaskjánum og ýttu á <b>i</b> (App info)", "Veldu Tilkynningar (Notifications) og svo flokkinn sem er þar", "Veldu „Alert“ og kveiktu á „Pop on screen“"];
 const birtast = () => (!/Android/i.test(navigator.userAgent) && !ios ? "" : `<p><b>Rennur tilkynningin ekki niður á skjáinn?</b></p>${skref(ios
   ? ["Opnaðu Stillingar (Settings) í símanum og veldu Tilkynningar (Notifications)", "Veldu GB", "Kveiktu á borðum (Banners) og hljóði"]
   : ANDROID)}`);
