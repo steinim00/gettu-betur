@@ -9,3 +9,9 @@ Gert einu sinni, á sama Google-aðgangi og á Firebase-verkefnið.
 5. Settu lykilinn og slóðina í `vefur/stillingar.js`.
 
 Sendingar fara í gegnum `https://fcm.googleapis.com`. Skilaboð með villu 403 þýða oftast að *Firebase Cloud Messaging API (V1)* sé ekki virkt í verkefninu: https://console.cloud.google.com/apis/library/fcm.googleapis.com?project=ms-gettu-betur
+
+## Uppfæra skriptuna (tímasettar tilkynningar, 28.12.2026)
+
+1. Opnaðu verkefnið á https://script.google.com/home og límdu nýja `Code.gs` og `appsscript.json` yfir það sem er þar.
+2. Veldu fallið `heimila`, ýttu á *Run* og samþykktu nýju heimildirnar: lestur á símum nemenda í gagnagrunninum og kveikjur sem keyra á tilteknum tíma.
+3. *Deploy → Manage deployments → blýanturinn → Version: New version → Deploy*. Ekki búa til nýtt deployment, þá breytist slóðin.

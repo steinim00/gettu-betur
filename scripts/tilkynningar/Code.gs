@@ -6,6 +6,9 @@ function doPost(e) {
   try {
     const g = JSON.parse(e.postData.contents);
     if (!erThjalfari(g.idToken)) return svar({ ok: false, villa: 'Aðeins þjálfarinn má senda' });
+    if (g.adgerd === 'timasetja') return svar(timasetja(g));
+    if (g.adgerd === 'bidlisti') return svar({ ok: true, bidur: bidlisti() });
+    if (g.adgerd === 'haetta') return svar(haettaVid(String(g.id || '')));
     const taeki = (g.taeki || []).filter(function (t) { return typeof t === 'string' && t; }).slice(0, 200);
     if (!taeki.length) return svar({ ok: false, villa: 'Ekkert tæki valið' });
     return svar(senda(taeki, String(g.titill || 'Gettu betur').slice(0, 80), String(g.texti || '').slice(0, 300), APP_SLOD.test(g.slod || '') ? g.slod || '' : '', /^[a-z]{1,12}$/.test(g.skap || '') ? g.skap : '', /^[a-z0-9]{1,20}$/.test(g.id || '') ? g.id : ''));
@@ -35,12 +38,93 @@ function senda(taeki, titill, texti, slod, skap, id) {
   return { ok: true, sent: svor.length - villur.length, mistokst: villur.length };
 }
 
+// ---- Tímasettar tilkynningar ----
+// Þær bíða í geymslu skriftunnar og ein kveikja er stillt á þá næstu. Síminn er sóttur þegar sent er, ekki þegar tímasett er,
+// svo nemandi sem skráir sig í millitíðinni fær hana líka. KVÓTI: einn lestur á hvern viðtakanda og eitt skrif í söguna.
+const GRUNNUR = 'https://firestore.googleapis.com/v1/projects/' + VERKEFNI + '/databases/(default)/documents';
+const geymsla = function () { return PropertiesService.getScriptProperties(); };
+
+function bidlisti() {
+  const g = geymsla().getProperties();
+  return Object.keys(g).filter(function (k) { return k.indexOf('bid_') === 0; }).map(function (k) { return JSON.parse(g[k]); }).sort(function (a, b) { return a.t - b.t; });
+}
+
+function timasetja(g) {
+  const t = Number(g.t), nu = Date.now(), til = (g.til || []).filter(function (n) { return n && /^[A-Za-z0-9]{1,128}$/.test(n.id || ''); }).slice(0, 60).map(function (n) { return { id: n.id, nafn: String(n.nafn || '').slice(0, 40) }; });
+  if (!/^[a-z0-9]{1,20}$/.test(g.id || '')) return { ok: false, villa: 'Vantar auðkenni' };
+  if (!(t > nu && t < nu + 60 * 86400000)) return { ok: false, villa: 'Tíminn þarf að vera fram undan og innan 60 daga' };
+  if (!til.length) return { ok: false, villa: 'Enginn valinn' };
+  return medLas(function () {
+    if (bidlisti().length >= 40) return { ok: false, villa: 'Of margar tilkynningar bíða' };
+    const x = { id: g.id, t: t, titill: String(g.titill || 'Gettu betur').slice(0, 80), texti: String(g.texti || '').slice(0, 300), slod: APP_SLOD.test(g.slod || '') ? g.slod || '' : '', skap: /^[a-z]{1,12}$/.test(g.skap || '') ? g.skap : '', lykill: String(g.lykill || '').slice(0, 60), til: til };
+    geymsla().setProperty('bid_' + x.id, JSON.stringify(x));
+    try { stillaKveikju(); } catch (villa) { geymsla().deleteProperty('bid_' + x.id); throw villa; }
+    return { ok: true, bidur: bidlisti() };
+  });
+}
+
+function haettaVid(id) {
+  return medLas(function () {
+    const l = bidlisti().filter(function (x) { return x.id === id; });
+    if (!l.length) return { ok: false, villa: 'Hún er þegar farin', bidur: bidlisti() };
+    geymsla().deleteProperty('bid_' + id); stillaKveikju();
+    return { ok: true, bidur: bidlisti() };
+  });
+}
+
+// Kveikjan kallar á þetta. Hver tilkynning er tekin af listanum áður en hún er send, svo hún fari aldrei tvisvar.
+function sendaTimasettar() {
+  const nuna = medLas(function () {
+    const l = bidlisti().filter(function (x) { return x.t <= Date.now() + 60000; });
+    l.forEach(function (x) { geymsla().deleteProperty('bid_' + x.id); }); stillaKveikju(); return l;
+  });
+  nuna.forEach(function (x) { try { sendaEina(x); } catch (villa) { console.error(villa); skraISogu(x, [], x.til.map(function (n) { return n.id; })); } });
+}
+
+function sendaEina(x) {
+  const taeki = saekjaTaeki(x.til.map(function (n) { return n.id; })), fengu = [], ekki = [];
+  x.til.forEach(function (n) {
+    const l = taeki[n.id] || [], med = function (t) { return t.split('{nafn}').join(n.nafn); };
+    (l.length && senda(l, med(x.titill), med(x.texti), x.slod, x.skap, x.id).ok ? fengu : ekki).push(n.id);
+  });
+  skraISogu(x, fengu, ekki);
+}
+
+function saekjaTaeki(idar) {
+  const r = UrlFetchApp.fetch(GRUNNUR + ':batchGet', { method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: hausar(),
+    payload: JSON.stringify({ documents: idar.map(function (id) { return 'projects/' + VERKEFNI + '/databases/(default)/documents/users/' + id; }), mask: { fieldPaths: ['tilkynningar'] } }) });
+  if (r.getResponseCode() !== 200) throw new Error('Náði ekki í tækin (' + r.getResponseCode() + '): ' + r.getContentText().slice(0, 300));
+  const ut = {};
+  JSON.parse(r.getContentText()).forEach(function (s) {
+    if (!s.found) return; const f = ((((s.found.fields || {}).tilkynningar || {}).mapValue || {}).fields) || {};
+    ut[s.found.name.split('/').pop()] = Object.keys(f).map(function (k) { return ((((f[k].mapValue || {}).fields || {}).token) || {}).stringValue; }).filter(Boolean);
+  });
+  return ut;
+}
+
+// Sama snið og síðan skráir sjálf (skraTilkynningu í vefur/thjalfari.js), að viðbættu ekki: þeir sem voru ekki skráðir þegar sent var
+function skraISogu(x, fengu, ekki) {
+  const str = function (v) { return { stringValue: v }; }, listi = function (l) { return { arrayValue: { values: l.map(str) } }; };
+  const r = UrlFetchApp.fetch(GRUNNUR + '/minnisblod/tilkynningar?updateMask.fieldPaths=' + encodeURIComponent('s.' + x.id), { method: 'patch', contentType: 'application/json', muteHttpExceptions: true, headers: hausar(),
+    payload: JSON.stringify({ fields: { s: { mapValue: { fields: { [x.id]: { mapValue: { fields: { t: { integerValue: String(Date.now()) }, titill: str(x.titill), texti: str(x.texti), slod: str(x.slod), skap: str(x.skap), lykill: str(x.lykill), til: listi(fengu), ekki: listi(ekki) } } } } } } } }) });
+  if (r.getResponseCode() !== 200) console.error('Náði ekki að skrá í söguna: ' + r.getContentText().slice(0, 300));
+}
+
+function stillaKveikju() {
+  ScriptApp.getProjectTriggers().forEach(function (k) { if (k.getHandlerFunction() === 'sendaTimasettar') ScriptApp.deleteTrigger(k); });
+  const l = bidlisti(); if (l.length) ScriptApp.newTrigger('sendaTimasettar').timeBased().at(new Date(Math.max(l[0].t, Date.now() + 30000))).create();
+}
+
+function hausar() { return { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'x-goog-user-project': VERKEFNI }; }
+function medLas(f) { const las = LockService.getScriptLock(); las.waitLock(20000); try { return f(); } finally { las.releaseLock(); } }
+
 function svar(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
 // Keyrðu þetta einu sinni í ritlinum til að samþykkja heimildirnar.
 function heimila() {
-  UrlFetchApp.fetch('https://firestore.googleapis.com/', { muteHttpExceptions: true });
-  Logger.log(ScriptApp.getOAuthToken() ? 'Tilbúið' : 'Vantar heimild');
+  stillaKveikju();
+  saekjaTaeki(['enginn']); // kastar villu ef skriptan kemst ekki í gagnagrunninn
+  Logger.log('Tilbúið');
 }

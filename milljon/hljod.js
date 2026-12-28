@@ -1,4 +1,4 @@
-// Hljóðin í Viltu finna milljón. Allt er búið til í vafranum, engar hljóðskrár.
+// Hljóðin í Viltu vinna milljón. Allt er búið til í vafranum, engar hljóðskrár.
 // Hver tónn fer í annan af tveimur hópum (takt = klukkan, ahrif = allt hitt), fær svolítinn salarhljóm og endar í sameiginlegri þjöppu,
 // svo ekkert stingi í eyrun og klukkan þagni þegar svari er læst. Allt er í d eins og í Skuggabaldri.
 // Bassinn fær alltaf yfirtóna, því símahátalarar skila litlu undir 300 riðum.

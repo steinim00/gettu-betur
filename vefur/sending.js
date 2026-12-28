@@ -2,23 +2,24 @@
 // {nafn} í textanum verður að nafni hvers og eins. KVÓTI: sagan er eitt skjal, lesið einu sinni í hverri heimsókn, og hver sending er eitt skrif.
 import { alvoru, nemendur, nemandi, maLeiki, stada, vista } from "./gogn.js";
 import { hljod, skilabod, nemaruna } from "./leikur.js";
-import { senda, synaHer, hvadVantar, tilbuid } from "./app.js";
+import { senda, timasett, synaHer, hvadVantar, tilbuid } from "./app.js";
 import { FYRSTA, SNID } from "./hnipp.js";
 import { iLidinu, nemlitur } from "./nemspil.js";
+import { tillogur, iReit, urReit, gildur, upplesinn } from "./timasetning.js";
 import { svorun, bidtimi, tilHverra, medNafni } from "./tilksaga.js";
 
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const LEID = "https://github.com/Steinim00/gettu-betur/blob/main/scripts/tilkynningar/LESTU-MIG.md";
 const skapmynd = (s) => (window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.ikon || "" : new URL(`ikon/skap-${s}.png`, import.meta.url).href);
-const OPNAST = [["", "Forsíðan"], ["skrun/horfa", "Random reel á fyp"], ["skrun", "Explore"], ["leikir/skuggabaldur", "Skuggabaldur"], ["leikir/milljon", "Viltu finna milljón?"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]];
-const til = { hverjir: null, ...FYRSTA, slod: "", lykill: "fyrsta", viss: false }; let snid = 0, saga = null, sent = false;
+const OPNAST = [["", "Forsíðan"], ["skrun/horfa", "Random reel á fyp"], ["skrun", "Explore"], ["leikir/skuggabaldur", "Skuggabaldur"], ["leikir/milljon", "Viltu vinna milljón?"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]];
+const til = { hverjir: null, ...FYRSTA, slod: "", lykill: "fyrsta", viss: false, t: 0 }; let snid = 0, saga = null, sent = false, bidur = null, gomul = false;
 const GEYMT = "gb-tilk-til", geyma = () => { try { localStorage.setItem(GEYMT, JSON.stringify(til.hverjir)); } catch { /* skiptir ekki máli */ } };
 // Fyrst sama val og síðast. Í allra fyrsta sinn Júlía og Hekla.
 function hverjir() { if (!til.hverjir) { try { til.hverjir = JSON.parse(localStorage.getItem(GEYMT)); } catch { /* sjálfgefið */ } if (!til.hverjir?.length) til.hverjir = nemendur().filter((n) => ["Júlía", "Hekla"].includes(n.nafn)).map((n) => n.id); } return (til.hverjir = til.hverjir.filter(nemandi)); }
 const rodud = () => { const l = nemendur(); return [...l.filter((n) => iLidinu(n.nafn)), ...l.filter((n) => !iLidinu(n.nafn))]; };
 const valdir = () => { const v = new Set(hverjir()); return rodud().filter((n) => v.has(n.id)); }, faer = (n) => !!n.taeki?.length;
 const daeminafn = () => valdir()[0]?.nafn || "Júlía";
-export function setjaTilkynningu(o) { Object.assign(til, { slod: "", viss: false, ...o }); sent = false; }
+export function setjaTilkynningu(o) { Object.assign(til, { slod: "", viss: false, t: 0, ...o }); sent = false; }
 
 /* ---------- Skjárinn ---------- */
 const spil = ([t, x, s], i) => `<button data-hugm="${i}" aria-pressed="${til.lykill === lykillinn(i)}"><img src="${skapmynd(s)}" alt=""><b>${h(medNafni(t, daeminafn()))}</b><span>${h(medNafni(x, daeminafn()))}</span></button>`;
@@ -26,23 +27,50 @@ const lykillinn = (i) => `${SNID[snid][0]}/${i}`;
 function forskodun() { const n = daeminafn(); return `<img src="${skapmynd(til.skap)}" alt=""><div><small>GB <i>núna</i></small><b>${h(medNafni(til.titill, n)) || "Fyrirsögn"}</b><span>${h(medNafni(til.texti, n))}</span></div>`; }
 function stadan() {
   const v = valdir(), an = v.filter((n) => !faer(n)), leik = til.slod.startsWith("leikir") ? v.filter((n) => !maLeiki(n.id)) : [], nofn = (l) => h(l.map((n) => n.nafn).join(" og "));
-  return [an.length && tilbuid ? `${nofn(an)} ${an.length > 1 ? "þurfa" : "þarf"} að opna GB af heimaskjánum einu sinni svo síminn skráist` : "", leik.length ? `${nofn(leik)} sjá ekki leikina og lenda á forsíðunni` : ""].filter(Boolean).join(". ");
+  if (til.t && !gildur(til.t)) return "Veldu tíma sem er fram undan";
+  return [an.length && tilbuid && til.t ? `${nofn(an)} ${an.length > 1 ? "eru ekki skráð" : "er óskráð"} og fær hana aðeins ef kveikt er á tilkynningum í GB á símanum fyrir þann tíma` : an.length && tilbuid ? `${nofn(an)} ${an.length > 1 ? "þurfa" : "þarf"} að opna GB af heimaskjánum einu sinni svo síminn skráist` : "", leik.length ? `${nofn(leik)} sjá ekki leikina og lenda á forsíðunni` : ""].filter(Boolean).join(". ");
 }
 function takkar() {
+  if (til.t) { // þá má líka velja þá sem eru óskráðir, þeir gætu skráð sig í millitíðinni
+    const v = valdir(), hv = tilHverra(v.map((n) => n.nafn)) || `${v.length} nemendur`, get = tilbuid && alvoru, ma = get && v.length && gildur(til.t) && !sent && !gomul;
+    return `<button class="takki" data-senda="1" ${ma ? "" : "disabled"}>${!get ? "Sendingar ekki tengdar" : gomul ? "Vantar uppfærslu" : !v.length ? "Veldu hver á að fá" : sent ? "Tímasett" : til.viss ? `Já, ${h(upplesinn(til.t))}` : `Tímasetja á ${h(hv)}`}</button><button class="lina-takki" data-senda="mer">Senda mér</button>`;
+  }
   const v = valdir().filter(faer), hv = tilHverra(v.map((n) => n.nafn)) || `${v.length} nemendur`, get = tilbuid && alvoru;
   return `<button class="takki" data-senda="1" ${get && v.length && !sent ? "" : "disabled"}>${!get ? "Sendingar ekki tengdar" : !valdir().length ? "Veldu hver á að fá" : !v.length ? "Enginn getur fengið enn" : sent ? "Sent" : til.viss ? `Já, senda á ${h(hv)}` : `Senda á ${h(hv)}`}</button><button class="lina-takki" data-senda="mer">Senda mér</button>`;
 }
 export const tilkynningasida = () => {
-  const v = new Set(hverjir()); queueMicrotask(saekjaSogu);
+  const v = new Set(hverjir()); queueMicrotask(saekjaSogu); queueMicrotask(saekjaBid);
   return `<div class="tk"><section><h2>Til hverra?</h2><div class="tkhver" role="group" aria-label="Til hverra">${rodud().map((n) => `<button data-til="${h(n.id)}" aria-pressed="${v.has(n.id)}" style="--c:${nemlitur(n.nafn)}"><i class="L" aria-hidden="true">${h([...n.nafn][0])}</i>${nemaruna(n)}<b>${h(n.nafn)}</b>${tilbuid ? `<small>${faer(n) ? "Tilbúin(n)" : "Óskráð"}</small>` : ""}</button>`).join("")}</div></section>
   <section class="tkskil"><h2>Svona lítur hún út</h2><div class="tilk tkfor" id="tkfor">${forskodun()}</div></section>
   <section class="tktil"><h2>Tilbúnir textar</h2><div class="flisar" role="group" aria-label="Flokkur texta">${SNID.map(([n], i) => `<button data-snid="${i}" aria-pressed="${i === snid}">${h(n)}</button>`).join("")}</div><div class="tksnid" id="tksnid">${SNID[snid][1].map(spil).join("")}</div>
 </section>
   <section class="tkbod"><h2>Breyta textanum</h2><label for="tiltitill">Fyrirsögn</label><input id="tiltitill" maxlength="60" value="${h(til.titill)}" autocomplete="off"><label for="tiltexti">Texti</label><textarea id="tiltexti" rows="3" maxlength="180">${h(til.texti)}</textarea><p class="smaletur">{nafn} verður að nafni hvers og eins.</p>
   <h2>Hvað opnast?</h2><div class="flisar" role="group" aria-label="Hvað opnast">${OPNAST.map(([i, n]) => `<button data-tilslod="${i}" aria-pressed="${til.slod === i}">${n}</button>`).join("")}</div></section>
+  <section class="tkhven"><h2>Hvenær?</h2><div id="tkhven">${hvenaerval()}</div></section>
+  <section class="tksent" id="tkbidur" ${bidur?.length || gomul ? "" : "hidden"}>${bidlistinn()}</section>
   <section class="tksent"><h2>Sent áður</h2><div id="tksaga">${sagan()}</div></section>
   <div class="tkbarinn"><p id="tkstada" role="status">${tilbuid ? stadan() : `Það á eftir að <a href="${LEID}" target="_blank" rel="noopener">tengja sendingarnar</a>.`}</p><div id="tktakkar">${takkar()}</div></div></div>`;
 };
+/* ---------- Tímasetning ---------- */
+const hvenaerval = () => `<div class="flisar" role="group" aria-label="Hvenær">${[["Núna", 0], ...tillogur()].map(([n, t]) => `<button data-tilt="${t}" aria-pressed="${til.t === t}">${n}</button>`).join("")}</div><label for="tiltimi">Eða veldu tíma</label><input type="datetime-local" id="tiltimi" min="${iReit(Date.now())}" value="${til.t ? iReit(til.t) : ""}">`;
+const bidlistinn = () => gomul ? `<h2>Bíða sendingar</h2><p>Það á eftir að <a href="${LEID}" target="_blank" rel="noopener">uppfæra skriptuna</a> svo hægt sé að tímasetja.</p>` : `<h2>Bíða sendingar</h2><ul>${(bidur || []).map((x) => `<li><img src="${skapmynd(x.skap || "gladur")}" alt=""><div><b>${h(x.titill)}</b><small>Fer ${h(upplesinn(x.t))}</small><p>${x.til.map((n) => `<span>${h(n.nafn)}${nemandi(n.id) && !faer(nemandi(n.id)) ? ": óskráð" : ""}</span>`).join("")}</p><button class="lina-takki" data-haetta="${h(x.id)}">Hætta við</button></div></li>`).join("")}</ul>`;
+function synaBid(rot = document) { const e = rot.querySelector("#tkbidur"); if (e) { e.innerHTML = bidlistinn(); e.hidden = !bidur?.length && !gomul; } }
+let saekiBid = false;
+async function saekjaBid() {
+  if (!alvoru || !tilbuid || saekiBid) return; saekiBid = true;
+  try { bidur = (await timasett("bidlisti")).bidur; gomul = false; } catch (v) { gomul = v.message === "Ekkert tæki valið"; if (!gomul) console.error(v); } finally { saekiBid = false; } // eldri útgáfa skriftunnar þekkir ekki bidlisti og svarar þessu
+  synaBid(); const e = document.getElementById("tktakkar"); if (e && !til.viss) e.innerHTML = takkar();
+}
+async function haettaVid(b, rot) {
+  b.disabled = true; try { bidur = (await timasett("haetta", { id: b.dataset.haetta })).bidur; skilabod("Hætt við. Hún verður ekki send."); } catch (v) { console.error(v); if (v.bidur) bidur = v.bidur; skilabod(`Náði ekki að hætta við. ${v.message}`); } synaBid(rot);
+}
+async function timasetjaNemendum(b, rot) {
+  if (!gildur(til.t)) { til.viss = false; uppfaera(rot); return skilabod("Veldu tíma sem er fram undan"); }
+  const l = valdir(), t = til.t; b.disabled = true; b.textContent = "Tímaset …"; til.viss = false;
+  try { bidur = (await timasett("timasetja", { id: "t" + Date.now().toString(36), t, titill: til.titill, texti: til.texti, slod: til.slod, skap: til.skap, lykill: til.lykill, til: l.map((n) => ({ id: n.id, nafn: n.nafn })) })).bidur; sent = true; hljod("rett"); synaBid(rot); skilabod(`Fer á ${tilHverra(l.map((n) => n.nafn)) || `${l.length} nemendur`} ${upplesinn(t)}`); } catch (v) { console.error(v); skilabod(`Náði ekki að tímasetja. ${v.message}`); }
+  uppfaera(rot);
+}
+
 const uppfaera = (rot) => { const s = (id, t) => { const e = rot.querySelector(id); if (e) e.innerHTML = t; }; s("#tkfor", forskodun()); if (tilbuid) s("#tkstada", stadan()); s("#tktakkar", takkar()); rot.querySelectorAll("[data-tilslod]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.tilslod === til.slod)); rot.querySelectorAll("[data-hugm]").forEach((x) => x.setAttribute("aria-pressed", til.lykill === lykillinn(+x.dataset.hugm))); };
 
 /* ---------- Það sem var sent ---------- */
@@ -50,20 +78,22 @@ const DAGAR = ["sun", "mán", "þri", "mið", "fim", "fös", "lau"], hvenaer = (
 function sagan() {
   if (!alvoru) return "<p>Hér sést hver opnaði hverja tilkynningu og hve fljótt.</p>"; if (!saga) return "<p>Sæki …</p>";
   const l = Object.entries(saga).sort((a, b) => b[1].t - a[1].t).slice(0, 20); if (!l.length) return "<p>Ekkert enn. Hér sérðu svo hver opnaði hverja tilkynningu og hve fljótt.</p>";
-  return `<ul>${l.map(([id, s]) => `<li><img src="${skapmynd(s.skap || "gladur")}" alt=""><div><b>${h(s.titill)}</b><small>${hvenaer(s.t)}</small><p>${s.til.map((u) => { const n = nemandi(u); if (!n) return ""; const r = svorun(id, s, n); return `<span class="${r.hvad}">${h(n.nafn)}: ${r.hvad === "opnadi" ? `opnaði ${bidtimi(r.eftir)}` : r.hvad === "inn" ? `kom sjálf(ur) inn ${bidtimi(r.eftir)}` : "ekki enn"}</span>`; }).join("")}</p></div></li>`).join("")}</ul>`;
+  return `<ul>${l.map(([id, s]) => `<li><img src="${skapmynd(s.skap || "gladur")}" alt=""><div><b>${h(s.titill)}</b><small>${hvenaer(s.t)}</small><p>${(s.ekki || []).map((u) => (nemandi(u) ? `<span>${h(nemandi(u).nafn)}: náðist ekki</span>` : "")).join("")}${(s.til || []).map((u) => { const n = nemandi(u); if (!n) return ""; const r = svorun(id, s, n); return `<span class="${r.hvad}">${h(n.nafn)}: ${r.hvad === "opnadi" ? `opnaði ${bidtimi(r.eftir)}` : r.hvad === "inn" ? `kom sjálf(ur) inn ${bidtimi(r.eftir)}` : "ekki enn"}</span>`; }).join("")}</p></div></li>`).join("")}</ul>`;
 }
 let saeki = null;
 function saekjaSogu() { if (!alvoru || saga) return; saeki ||= alvoru.tilkynningasaga().then((s) => { saga = { ...s, ...saga }; synaSogu(); }, (e) => { console.error(e); saeki = null; const x = document.getElementById("tksaga"); if (x) x.innerHTML = "<p>Náði ekki í söguna. Opnaðu flipann aftur.</p>"; }); }
 export const synaSogu = (rot = document) => { const e = rot.querySelector("#tksaga"), t = sagan(); if (e && e.dataset.t !== t) { e.dataset.t = t; e.innerHTML = t; } };
 
 /* ---------- Smellir og innsláttur ---------- */
-export function tilkinntak(e, rot) { const k = { tiltitill: "titill", tiltexti: "texti" }[e.id]; if (!k) return; til[k] = e.value; til.lykill = "eigin"; til.viss = sent = false; uppfaera(rot); }
+export function tilkinntak(e, rot) { if (e.id === "tiltimi") { til.t = urReit(e.value); til.viss = sent = false; rot.querySelectorAll("[data-tilt]").forEach((x) => x.setAttribute("aria-pressed", +x.dataset.tilt === til.t)); return uppfaera(rot); } const k = { tiltitill: "titill", tiltexti: "texti" }[e.id]; if (!k) return; til[k] = e.value; til.lykill = "eigin"; til.viss = sent = false; uppfaera(rot); }
 export function tilksmellur(b, rot) {
   const d = b.dataset;
   if (d.til) { til.hverjir = hverjir().includes(d.til) ? til.hverjir.filter((x) => x !== d.til) : [...til.hverjir, d.til]; geyma(); til.viss = sent = false; b.setAttribute("aria-pressed", til.hverjir.includes(d.til)); hljod("spil"); uppfaera(rot); rot.querySelector("#tksnid").innerHTML = SNID[snid][1].map(spil).join(""); return true; }
   if (d.snid) { snid = +d.snid; hljod("spil"); rot.querySelectorAll("[data-snid]").forEach((x) => x.setAttribute("aria-pressed", x === b)); const e = rot.querySelector("#tksnid"); e.innerHTML = SNID[snid][1].map(spil).join(""); e.scrollLeft = 0; return true; }
   if (d.hugm) { const [titill, texti, skap, slod = ""] = SNID[snid][1][+d.hugm]; Object.assign(til, { titill, texti, skap, slod, lykill: lykillinn(+d.hugm), viss: false }); sent = false; rot.querySelector("#tiltitill").value = titill; rot.querySelector("#tiltexti").value = texti; hljod("spil"); uppfaera(rot); const f = rot.querySelector("#tkfor"); if (!matchMedia("(prefers-reduced-motion:reduce)").matches) f.animate([{ transform: "translateY(-18px) scale(.95)" }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,1.6,.4,1)" }); return true; }
   if (d.tilslod !== undefined) { til.slod = d.tilslod; til.viss = sent = false; hljod("spil"); uppfaera(rot); return true; }
+  if (d.tilt !== undefined) { til.t = +d.tilt; til.viss = sent = false; hljod("spil"); rot.querySelector("#tkhven").innerHTML = hvenaerval(); uppfaera(rot); return true; }
+  if (d.haetta) { haettaVid(b, rot); return true; }
   if (d.senda) { (d.senda === "mer" ? sendaMer() : sendaNemendum(b, rot)); return true; }
   return false;
 }
@@ -74,6 +104,7 @@ async function sendaMer() { // á öll tæki þjálfarans séu sendingar tengdar
 }
 async function sendaNemendum(b, rot) {
   if (!til.texti.trim()) return skilabod("Skrifaðu skilaboð fyrst"); if (!til.viss) { til.viss = true; return uppfaera(rot); }
+  if (til.t) return timasetjaNemendum(b, rot);
   const l = valdir().filter(faer), t = Date.now(), id = "t" + t.toString(36), x = { titill: til.titill, texti: til.texti, slod: til.slod, skap: til.skap }; b.disabled = true; b.textContent = "Sendi …"; til.viss = false;
   const r = await Promise.allSettled(l.map((n) => senda({ taeki: n.taeki, ...x, titill: medNafni(x.titill, n.nafn), texti: medNafni(x.texti, n.nafn), id }))), ok = l.filter((_, i) => r[i].status === "fulfilled"), ekki = l.filter((n) => !ok.includes(n));
   r.forEach((y) => y.reason && console.error(y.reason));

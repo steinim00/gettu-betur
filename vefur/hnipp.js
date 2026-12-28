@@ -16,7 +16,7 @@ export const TILBUIN = [
   ["Ég sé að þú ert að doomscrolla 👀", "Afh ekki að gera það hjá mér? 🥺", "leidur", "skrun/horfa"],
   ["Bara eitt reel enn 🍿", "Sagði bikarinn fyrir tveimur tímum. Nú veit hann allt of mikið um Churchill.", "hissa", "skrun/horfa"],
   ["Skuggabaldur er vaknaður 🐾", "Nefndu eins fáránlega staðreynd og þú getur. Ragnarök bíða í lokin.", "hissa", "leikir/skuggabaldur"],
-  ["Viltu finna milljón? 💰", "Fimmtán spurningar. Milljónin er ekki alvöru en montrétturinn er það.", "gladur", "leikir/milljon"]
+  ["Viltu vinna milljón? 💰", "Fimmtán spurningar. Milljónin er ekki alvöru en montrétturinn er það.", "gladur", "leikir/milljon"]
 ];
 // Fjórða gildið er hvað opnast þegar ýtt er á tilkynninguna. Vanti það opnast forsíðan.
 

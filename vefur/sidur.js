@@ -26,7 +26,7 @@ const MERKI = `<img src="${window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.merki ||
 const takn = (n) => `<svg class="takn" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${TAKN[n]}</svg>`;
 const SIDUR = [["heim", "Heim"], ["skrun", "Explore"], ["leikir", "Leikir"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["glosur", "Glósur"], ["ahugavert", "Áhugavert"], ["bio", "Bíólisti"], ["hverer", "Hver er"], ["stjorn", "Stjórnborð"]];
 // [slóð, nafn, lýsing, í reitunum í Explore?]
-const LEIKIR = [["skuggabaldur", "Skuggabaldur", "Nefndu eins fáránlega staðreynd og þú getur"], ["milljon", "Viltu finna milljón?", "Fimmtán spurningar upp í milljón"]];
+const LEIKIR = [["skuggabaldur", "Skuggabaldur", "Nefndu eins fáránlega staðreynd og þú getur"], ["milljon", "Viltu vinna milljón?", "Fimmtán spurningar upp í milljón"]];
 const sjaanlegar = () => SIDUR.filter(([i]) => (i !== "skrun" || serSkrun()) && (i !== "leikir" || serLeiki()) && (i !== "stjorn" || (opin() ? !eg : varThjalfari()))); // stjórnborðið er aðeins fyrir þjálfarann
 // Stikan neðst í símanum: fjórar síður og „Meira“, Heim alltaf í miðjunni. Á breiðum skjá er valmyndin uppi (haus).
 const flipar = () => { const til = sjaanlegar().map(([i]) => i), einn = (...l) => l.find((i) => til.includes(i)); return [einn("stjorn", "verkefni"), einn("skrun", "glosur"), "heim", "glaerur", "meira"]; };

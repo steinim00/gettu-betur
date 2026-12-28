@@ -80,11 +80,14 @@ export async function synaHer(titill, texti, slod = "", skap = "gladur") {
   await (await navigator.serviceWorker.ready).showNotification(titill || "Gettu betur", { body: texti, icon: `${IKON}skap-${skap}.png`, badge: IKON + "takn-96.png", lang: "is", vibrate: [180, 90, 180], data: { slod } }); return true;
 }
 // Sendir á tækin í gegnum Apps Script. Skriptan staðfestir sjálf að sendandinn sé þjálfarinn.
-export async function senda({ taeki, titill, texti, slod, skap, id = "" }) {
+async function skripta(bod) {
   const { u } = await eldur(); if (!u) throw new Error("innskraning");
-  const s = await (await fetch(SENDINGARSLOD, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ idToken: await u.getIdToken(), taeki, titill, texti, slod, skap, id }) })).json();
-  if (!s.ok) throw new Error(s.villa || "Óþekkt villa"); return s;
+  const s = await (await fetch(SENDINGARSLOD, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ idToken: await u.getIdToken(), ...bod }) })).json();
+  if (!s.ok) throw Object.assign(new Error(s.villa || "Óþekkt villa"), { bidur: s.bidur }); return s;
 }
+export const senda = ({ taeki, titill, texti, slod, skap, id = "" }) => skripta({ taeki, titill, texti, slod, skap, id });
+// Tímasettar tilkynningar bíða hjá skriftunni, sem flettir símunum upp þegar tíminn kemur. adgerd: timasetja, bidlisti eða haetta.
+export const timasett = (adgerd, x = {}) => skripta({ adgerd, ...x });
 export async function appsmellur(hvad, skilabod) {
   if (hvad === "setjaupp") { if (!bod) return; bod.prompt(); await bod.userChoice; bod = null; }
   if (hvad === "profa") await synaHer("Halló, heyrist í mér? 📣", "Bikarinn hér! Allt virkar og ég er strax byrjaður að hlakka til.");
