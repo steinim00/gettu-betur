@@ -9,3 +9,4 @@ Myndirnar í `vefur/ikon/opnun/` eru rendraðar með three.js í Chrome (`thrivi
 - `raesing.cjs`: ræsimyndir iPhone, teknar af opnuninni sjálfri. Þarf að keyra aftur ef opnuninni er breytt.
 
 Breytist mynd þarf hún nýtt skráarheiti, því `sw.js` geymir myndir.
+- `ikon.py`: lógó appsins (`vefur/ikon/gb3-*.png`), sett saman úr sömu lögum. `gb3-heil-512` er með meira lofti því Android klippir það til.

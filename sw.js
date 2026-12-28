@@ -1,5 +1,5 @@
 // Þjónustuvinna appsins: tilkynningar, og síðan opnast án nets með því sem var skoðað síðast.
-const GEYMSLA = "gb-app-105", MYNDIR = "gb-myndir-2", HAMARK_MYNDA = 400;
+const GEYMSLA = "gb-app-106", MYNDIR = "gb-myndir-2", HAMARK_MYNDA = 400;
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(GEYMSLA).then((c) => c.addAll(["./", "vefur/demo.css", "vefur/leikur.js", "vefur/sidur.js", "vefur/reitir.js", "vefur/gogn.js", "vefur/faldar.js", "vefur/nyjar.js", "vefur/stjorn.js", "vefur/hnipp.js", "vefur/opnun.js", "vefur/sending.js", "vefur/tilksaga.js", "vefur/timasetning.js", "vefur/aefing.js", "vefur/aefingaval.js", "vefur/tillogur.js", "vefur/teikningar.js", "vefur/glaerur.js", "vefur/fjoldi.js", "vefur/app.js", "vefur/skrun.js", "vefur/straumur.js", "vefur/taktur.js", "vefur/myndir.js", "vefur/nemspil.js", "vefur/stillingar.js", "vefur/runa.js", "vefur/bidrod.js", "vefur/virkni.js", "vefur/ferill.js", "vefur/flokkateikningar.js", "vefur/safnateikningar.js", "vefur/einstakar.js", "vefur/innskraning.js", "vefur/profid.js", "vefur/ikon/merki.svg", "data/glaerusafn/index.json", "js/yfirferd.js", "manifest.webmanifest"])).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((n) => n.startsWith("gb-") && n !== GEYMSLA && n !== MYNDIR).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
@@ -23,7 +23,7 @@ async function nytt(e) {
 // iPhone krefst þess að hver sending sýni tilkynningu, annars er leyfið tekið af.
 self.addEventListener("push", (e) => {
   let d = {}; try { const g = e.data.json(); d = g.data || g; } catch { d = { texti: e.data?.text() }; }
-  e.waitUntil(self.registration.showNotification(d.titill || "Gettu betur", { body: d.texti || "", icon: `vefur/ikon/${/^[a-z]{1,12}$/.test(d.skap || "") ? "skap-" + d.skap : "ikon-192"}.png`, badge: "vefur/ikon/takn-96.png", lang: "is", vibrate: [180, 90, 180], data: { slod: d.slod || "", id: d.id || "" } }));
+  e.waitUntil(self.registration.showNotification(d.titill || "Gettu betur", { body: d.texti || "", icon: `vefur/ikon/${/^[a-z]{1,12}$/.test(d.skap || "") ? "skap-" + d.skap : "gb3-192"}.png`, badge: "vefur/ikon/takn-96.png", lang: "is", vibrate: [180, 90, 180], data: { slod: d.slod || "", id: d.id || "" } }));
 });
 // Opin síða er notuð aftur, en ekki gamli vefurinn sem er undir sömu slóð
 self.addEventListener("notificationclick", (e) => {
