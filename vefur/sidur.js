@@ -12,8 +12,8 @@ import { appsida, appsmellur, raesaAppid } from "./app.js";
 import { hljod, mutatakki, vixlaHljodi, rolegt, litur, framhlid, grafik, flokkspjald, spila, synaHeim, runutexti, rennsli, skilabod, laus, lokaSpurningu, pakkiBidur, afturISpurningar, haldaAfram, takaGlaeruUmSvar } from "./leikur.js";
 
 const TAKN = {
-  leikir: '<path d="M2 15h4v7H2zM7.500 11h4v11h-4zM13 7h4v15h-4zM18.500 2h4v20h-4z"/>',
-  skrun: '<path fill-rule="evenodd" d="M6 7h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM12 0l4 5H8zM12 24l-4-5h8z"/>',
+  leikir: '<path fill-rule="evenodd" d="M7 5h10a6.500 6.500 0 0 1 6.300 5.200l.6 5.300a3.300 3.300 0 0 1-5.700 2.500L15.500 15h-7l-2.700 3A3.300 3.300 0 0 1 .1 15.500l.6-5.300A6.500 6.500 0 0 1 7 5zM6.500 7.500v2h-2v2h2v2h2v-2h2v-2h-2v-2zM17.500 7.300a1.400 1.400 0 1 0 .01 0zM15 10.300a1.400 1.400 0 1 0 .01 0z"/>',
+  skrun: '<path fill-rule="evenodd" d="M10 1a9 9 0 0 1 7.200 14.400l6 6-2.300 2.300-6-6A9 9 0 1 1 10 1zm0 3.200a5.800 5.800 0 1 0 0 11.600 5.800 5.800 0 0 0 0-11.600z"/>',
   heim: '<path d="M12 2 1 12h3v10h6v-6h4v6h6V12h3z"/>', verkefni: '<path d="M3 5l9-3 2 5H9a2 2 0 0 0-2 2v9l-2 .7zM9 8h11a1.500 1.500 0 0 1 1.500 1.500v11A1.500 1.500 0 0 1 20 22H9z"/>', glaerur: '<path fill-rule="evenodd" d="M2 4h20v16H2zM5 17h14l-5-7-3 4-2-2zM8 7a1.800 1.800 0 1 0 .01 0z"/>',
   glosur: '<path d="M16 2l6 6L9 21l-7 1 1-7z"/>', ahugavert: '<path d="M12 1l3 7.500 8 .6-6 5.200 2 7.900L12 18l-7 4.200 2-7.900-6-5.200 8-.6z"/>', bio: '<path fill-rule="evenodd" d="M2 4h20v16H2zM4 6v2h2V6zM4 11v2h2v-2zM4 16v2h2v-2zM18 6v2h2V6zM18 11v2h2v-2zM18 16v2h2v-2zM10 8.500v7l6-3.500z"/>', hverer: '<path d="M12 2a5.500 5.500 0 1 1-.01 0zM1.500 23c0-6 4-9 10.500-9s10.500 3 10.500 9z"/>',
   app: '<path fill-rule="evenodd" d="M7 1h10a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3zM6.500 5v12h11V5zM12 18.500a1.300 1.300 0 1 0 .01 0z"/>',
