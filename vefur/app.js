@@ -41,7 +41,7 @@ function tilkynningar() {
   if (!("Notification" in window) || !("serviceWorker" in navigator)) return `<p>${ios ? "Á iPhone virka tilkynningar aðeins í appinu. Settu það fyrst upp og opnaðu það af heimaskjánum." : "Þessi vafri styður ekki tilkynningar."}</p>`;
   if (Notification.permission === "denied") return "<p>Lokað er á tilkynningar. Opnaðu fyrir þær í stillingum símans eða vafrans.</p>";
   if (Notification.permission === "granted" && kveikt()) return `<p>Kveikt er á tilkynningum í þessu tæki.</p><div class="tvo"><button class="gera" data-app="profa">Prófa</button><button class="gera" data-app="slokkva">Slökkva</button></div>${tilbuid ? "" : '<p class="smaletur">Sendingar frá þjálfaranum eru ekki tengdar enn.</p>'}`;
-  return `<p>Fáðu að vita þegar þjálfarinn sendir skilaboð.</p><button class="takki" data-app="kveikja">Kveikja á tilkynningum</button>`;
+  return `<p>Leyfðu bikarnum að hnippa í þig þegar eitthvað er að gerast. Hann lofar að vera (næstum) aldrei í fýlu.</p><button class="takki" data-app="kveikja">Kveikja á tilkynningum</button>`;
 }
 const SIMI = '<svg viewBox="40 0 120 210" aria-hidden="true">' + LIST.app.ut + "</svg>", BJALLA = '<svg viewBox="0 0 120 120" aria-hidden="true"><g class="bjallan"><path d="M60 8a9 9 0 0 1 9 9c15 4 24 17 24 33v22l11 15H16l11-15V50c0-16 9-29 24-33a9 9 0 0 1 9-9z" fill="#ffcb1f" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M46 96a14 14 0 0 0 28 0z" fill="#fff"/></g></svg>';
 export const appsida = () => `<h1>Appið</h1><div class="appnet"><article class="sp appspil" style="--c:#0a7280"><div class="fr">${SIMI}<h2 class="L">Sækja appið</h2>${uppsetning()}</div></article><article class="sp appspil" style="--c:#7a2f9e"><div class="fr">${BJALLA}<h2 class="L">Tilkynningar</h2>${tilkynningar()}</div></article></div>`;
@@ -58,23 +58,23 @@ async function skraTaeki(a) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)), lykill = [...new Uint8Array(b)].slice(0, 10).map((x) => x.toString(16).padStart(2, "0")).join("");
   await f.updateDoc(f.doc(db, "users", u.uid), { [`tilkynningar.${lykill}`]: a ? { token, timi: Date.now() } : f.deleteField() });
 }
-export async function synaHer(titill, texti, slod = "") {
+export async function synaHer(titill, texti, slod = "", skap = "gladur") {
   if (syni || !("Notification" in window) || !skraning) return false;
   if ((Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission) !== "granted" || !(await skraning)) return false;
-  await (await navigator.serviceWorker.ready).showNotification(titill || "Gettu betur", { body: texti, icon: IKON + "ikon-192.png", badge: IKON + "takn-96.png", lang: "is", data: { slod } }); return true;
+  await (await navigator.serviceWorker.ready).showNotification(titill || "Gettu betur", { body: texti, icon: `${IKON}skap-${skap}.png`, badge: IKON + "takn-96.png", lang: "is", data: { slod } }); return true;
 }
 // Sendir á tækin í gegnum Apps Script. Skriptan staðfestir sjálf að sendandinn sé þjálfarinn.
-export async function senda({ taeki, titill, texti, slod }) {
+export async function senda({ taeki, titill, texti, slod, skap }) {
   const { u } = await eldur(); if (!u) throw new Error("innskraning");
-  const s = await (await fetch(SENDINGARSLOD, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ idToken: await u.getIdToken(), taeki, titill, texti, slod }) })).json();
+  const s = await (await fetch(SENDINGARSLOD, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ idToken: await u.getIdToken(), taeki, titill, texti, slod, skap }) })).json();
   if (!s.ok) throw new Error(s.villa || "Óþekkt villa"); return s;
 }
 export async function appsmellur(hvad, skilabod) {
   if (hvad === "setjaupp") { if (!bod) return; bod.prompt(); await bod.userChoice; bod = null; }
-  if (hvad === "profa") await synaHer("Gettu betur", "Tilkynningar virka í þessu tæki.");
+  if (hvad === "profa") await synaHer("Halló, heyrist í mér?", "Bikarinn hér! Allt virkar og ég er strax byrjaður að hlakka til.");
   if (hvad === "kveikja") {
     const l = await Notification.requestPermission(); // verður að vera fyrsta kallið eftir smellinn (krafa á iPhone)
-    if (l === "granted") try { if (tilbuid) await skraTaeki(true); muna(true); await synaHer("Gettu betur", "Þú færð núna tilkynningar hér."); } catch (v) { console.error(v); skilabod(v.message === "innskraning" ? "Skráðu þig fyrst inn á síðunni og reyndu svo aftur" : "Náði ekki að kveikja. Reyndu aftur."); }
+    if (l === "granted") try { if (tilbuid) await skraTaeki(true); muna(true); await synaHer("Jess, við erum vinir!", "Bikarinn lætur þig vita þegar eitthvað skemmtilegt gerist."); } catch (v) { console.error(v); skilabod(v.message === "innskraning" ? "Skráðu þig fyrst inn á síðunni og reyndu svo aftur" : "Náði ekki að kveikja. Reyndu aftur."); }
   }
   if (hvad === "slokkva") try { if (tilbuid) await skraTaeki(false); muna(false); } catch (v) { console.error(v); skilabod("Náði ekki að slökkva. Reyndu aftur."); }
   uppfaera();
