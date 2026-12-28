@@ -716,3 +716,12 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 /* ===== Runa nemanda hjá þjálfaranum ===== */
 .nruna{display:inline-flex;gap:4px;min-width:0;min-height:0;padding:0;color:inherit;vertical-align:middle}.nruna b{font-size:22px}.nruna .logi{width:20px;height:25px}.nemh .nruna{margin:0 auto 0 10px}
 .tkhver button{position:relative}.tkhver .nruna{position:absolute;top:4px;right:2px;gap:2px;padding:2px 6px 2px 4px;border-radius:12px;background:var(--blek);color:#fff}.tkhver .nruna b{font-size:15px}.tkhver .nruna .logi{width:13px;height:16px}
+
+/* ===== Opnunin: loginn eða bikarinn á meðan gögnin eru sótt (opnun.js) ===== */
+#opnun{display:none}#opnun.synd{position:fixed;inset:0;z-index:200;display:grid;align-content:center;justify-items:center;gap:0;min-width:0;padding:0 24px 24px;border-radius:0;background:repeating-conic-gradient(#12823f 0 8deg,#0f7437 8deg 16deg);color:#fff;text-align:center}
+#opnun p{margin:6px 0 0;font-size:34px}#opnun :is(p,small):empty{display:none}#opnun small{margin-top:10px;font-size:18px;font-weight:800}
+.opbikar{width:min(46vw,210px);height:auto;animation:ophopp .7s cubic-bezier(.4,0,.5,1) infinite alternate}.oplogi{position:relative;display:none}.medloga .opbikar{display:none}.medloga .oplogi{display:grid;justify-items:center}
+#opnun .oplogi .logi{width:min(58vw,250px);height:auto;overflow:visible;animation:logar .9s ease-in-out infinite alternate}#opnun .innri{fill:#fff3c4;transform:translate(14px,31px) scale(1.5,1.38) translate(-14px,-31px)}#opnun .oplogi b{position:absolute;top:58%;font:400 min(18vw,78px)/1 var(--f);color:var(--blek)}
+.medloga .oplogi{animation:opbirtast .55s cubic-bezier(.2,1.7,.4,1)}#opnun.burt{opacity:0;transform:scale(1.08);pointer-events:none;transition:opacity .35s,transform .4s cubic-bezier(.4,0,.8,.4)}
+@keyframes ophopp{from{transform:translateY(8px) scale(1.04,.96)}to{transform:translateY(-14px)}}@keyframes opbirtast{from{transform:scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.opbikar,.oplogi,#opnun .oplogi .logi{animation:none!important}#opnun.burt{transform:none}}
