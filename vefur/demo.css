@@ -661,3 +661,26 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
  #skrun{height:calc(var(--h,100dvh) - var(--bst))}
 }
 @media(prefers-reduced-motion:reduce){#nidri *{transition:none!important}}
+
+/* ===== Reitirnir í Explore (reitir.js): myndbönd og leikir í þremur dálkum, dregið niður til að fá nýtt ===== */
+#skreitir{position:fixed;inset:0 0 auto;height:calc(var(--h,100dvh) - var(--bst));z-index:36;display:flex;flex-direction:column;background:var(--blek);color:#fff;overflow:hidden}
+.rthaus{position:relative;z-index:2;flex:none;display:flex;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--blek)}
+.rthaus button{display:flex;align-items:center;justify-content:center;gap:10px;min-width:46px;min-height:46px;padding:0;border:0;border-radius:14px;background:#38332b;font-weight:800;font-size:17px}.rthaus svg{flex:none;width:20px;height:20px}
+.rthaus .rtleit{flex:1;justify-content:flex-start;padding:0 16px;color:#d5d0c5}.rthaus .rtnytt{display:none}
+.rtflaedi{position:relative;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:0}.rtflaedi::-webkit-scrollbar{display:none}
+.rttog{position:absolute;left:0;right:0;top:0;height:92px;display:grid;place-items:center;opacity:min(1,var(--p,0)*1.6)}
+.rttog svg{width:58px;height:58px;overflow:visible;transform:rotate(calc(var(--p,0)*200deg)) scale(calc(.25 + min(1,var(--p,0))*.75))}
+.nog .rttog b{animation:rtpopp .34s cubic-bezier(.3,1.9,.5,1)}.rttog b{display:block;line-height:0}.hledur .rttog svg{animation:rtsnua .75s linear infinite}.buid .rttog b{animation:rtspring .42s ease-out forwards}
+@keyframes rtpopp{0%{transform:scale(1)}40%{transform:scale(1.42)}to{transform:scale(1)}}@keyframes rtsnua{from{transform:rotate(200deg)}to{transform:rotate(560deg)}}@keyframes rtspring{35%{transform:scale(1.5);opacity:1}to{transform:scale(2.6);opacity:0}}
+.rtinni{position:relative;min-height:100%;background:var(--blek);transform:translateY(var(--d,0));will-change:transform}.sleppt .rtinni{transition:transform .5s cubic-bezier(.25,1.5,.45,1)}
+.rtnet{--n:3;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:calc(min(100vw,1080px)/var(--n)*1.26);grid-auto-flow:dense;gap:3px}
+.rtnet button{position:relative;min-width:0;padding:0;border:0;border-radius:5px;overflow:hidden;background:#2a1450;color:#fff;text-align:left;transition:transform .12s;-webkit-tap-highlight-color:transparent}.rtnet button:active{transform:scale(.95)}
+.rtnet .har{grid-row:span 2}.rtnet .stor{grid-area:span 2/span 2}
+.rtnet img.m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rtnet i.L{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:22px;color:var(--gult);font-size:74px;font-style:normal}
+.rtnet .t{position:absolute;inset:auto 0 0;padding:30px 8px 8px;background:linear-gradient(transparent,rgb(0 0 0/.85) 60%);font-size:13px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.rtnet .t span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.rtnet .har .t{font-size:16px}
+.rtnet .s{position:absolute;left:6px;top:6px;padding:3px 7px;border-radius:7px;background:var(--gult);color:var(--blek);font-size:11.5px;font-weight:800;line-height:1.2}
+.rtnet .rtleikur{display:grid;justify-items:center;align-content:center;gap:12px;padding:16px;text-align:center;background:#4a2bb0 radial-gradient(circle at 50% 34%,#7d5cf0,#4a2bb0 62%)}.rtleikur img{width:min(46%,130px);height:auto}.rtleikur .L{font-size:clamp(25px,7.4vw,38px)}.rtleikur .spila{padding:9px 24px;border-radius:12px;background:var(--gult);color:var(--blek);font:400 20px/1 var(--f);box-shadow:0 4px 0 #b98700}.rtleikur.lv-skuggabaldur{background:#1b2862}
+.rtfotur{height:90px}
+@media(min-width:760px){#skreitir{inset:72px 0 auto;height:calc(var(--h,100dvh) - 72px)}.rthaus{width:min(100%,1080px);margin:0 auto;padding:14px 0}.rthaus .rtnytt{display:flex;padding:0 18px}.rtnet{--n:5;gap:5px}.rtinni{width:min(100%,1080px);margin:0 auto}.rtnet button{border-radius:9px}.rtnet .t{font-size:15px}.rtleikur .L{font-size:38px}}
+@media(min-width:760px) and (max-width:1120px){.rthaus{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.sleppt .rtinni{transition:none!important}}

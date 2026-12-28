@@ -27,7 +27,7 @@ export function vixlaHljodi() {
   document.querySelectorAll("[data-muta]").forEach((b) => { b.setAttribute("aria-pressed", hljodlaust); b.title = hljodlaust ? "Kveikja á hljóði" : "Slökkva á hljóði"; }); hljod("rett"); dispatchEvent(new Event("gb-hljod")); // Skrunið þagnar eða byrjar að lesa
 }
 export const hljod = (teg) => { if (hljodlaust) return; try { hl = hl || new (window.AudioContext || window.webkitAudioContext)(); const t = hl.currentTime;
-  if (teg === "rett") [523, 659, 784, 1047].forEach((f, i) => tonn(f, t + i * 0.075, 0.3, 0.12)); else if (teg === "rangt") [196, 147].forEach((f, i) => tonn(f, t + i * 0.14, 0.24, 0.12, "square"));
+  if (teg === "rett") [523, 659, 784, 1047].forEach((f, i) => tonn(f, t + i * 0.075, 0.3, 0.12)); else if (teg === "nytt") [392, 587, 784, 1175].forEach((f, i) => tonn(f, t + i * 0.055, 0.24, 0.07)); else if (teg === "rangt") [196, 147].forEach((f, i) => tonn(f, t + i * 0.14, 0.24, 0.12, "square"));
   else { const b = hl.createBuffer(1, hl.sampleRate * 0.06, hl.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 3); const s = hl.createBufferSource(), f = hl.createBiquadFilter(), g = hl.createGain(); s.buffer = b; f.type = "bandpass"; f.frequency.value = 2400; g.gain.value = 0.25; s.connect(f).connect(g).connect(hl.destination); s.start(); }
 } catch (e) { /* án hljóðs */ } };
 
