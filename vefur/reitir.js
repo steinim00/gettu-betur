@@ -13,8 +13,8 @@ const MARK = 84, rolegt = () => matchMedia("(prefers-reduced-motion: reduce)").m
 
 let rot = null, leikir = [], uid = null, lotur = [], adur = [], hlid = 0, efst = 0, upptekinn = false; // lotur og efst lifa á milli heimsókna, svo maður lendi á sama stað þegar spilaranum er lokað
 const f = () => rot?.querySelector(".rtflaedi"), net = () => rot?.querySelector(".rtnet");
-// Hver lota er sjö heilar raðir: einn stór reitur með tveimur við hliðina og svo sex raðir. Stóri reiturinn er leikur á meðan þeir endast, annars myndband.
-const lyklar = () => lotur.flat(), naestaLota = (komin) => veljaMyndbond(leikir[lotur.length] ? 20 : 21, komin);
+// Hver lota er sjö heilar raðir: einn stór reitur með tveimur við hliðina og svo sex raðir. Leikirnir eru stórir reitir í fyrstu lotunni, með þremur röðum á milli, svo þeir sjáist allir fljótt. Annars er stóri reiturinn myndband.
+const lyklar = () => lotur.flat(), naestaLota = (komin) => veljaMyndbond(lotur.length || !leikir.length ? 21 : leikir.length * 11, komin);
 const nyttVal = () => { adur = [...adur, ...lyklar()].slice(-120); lotur = []; lotur = [naestaLota(adur)]; hlid = Math.random() < 0.5 ? 0 : 1; efst = 0; };
 // Textinn er í sama letri og í myndbandinu sjálfu og situr á svipuðum stað, svo reiturinn lítur út eins og rammi úr því
 function myndreitur(k, fljott, stor = false) {
@@ -22,8 +22,9 @@ function myndreitur(k, fljott, stor = false) {
 }
 const leikreitur = ([slod, nafn]) => `<button class="stor rtleikur lv-${slod}" data-slod="leikir/${slod}"><img src="${ROT}vefur/ikon/leikur-${slod}.${slod === "milljon" ? "svg" : "png"}" alt=""><span class="L">${h(nafn)}</span><span class="spila">Spila</span></button>`;
 function lotan(nr) {
-  const l = leikir[nr], m = (k) => myndreitur(k, !nr), [a, b, ...rest] = l ? lotur[nr] : lotur[nr].slice(1), stor = l ? leikreitur(l) : myndreitur(lotur[nr][0], !nr, true);
-  return ((hlid + nr) % 2 ? m(a) + stor + m(b) : stor + m(a) + m(b)) + rest.map(m).join("");
+  const m = (k) => myndreitur(k, !nr), rod = (stor, a, b, hinum) => (hinum % 2 ? m(a) + stor + m(b) : stor + m(a) + m(b));
+  if (!nr && leikir.length) return leikir.map((l, i) => { const [a, b, ...rest] = lotur[0].slice(i * 11, i * 11 + 11); return rod(leikreitur(l), a, b, hlid + i) + rest.map(m).join(""); }).join("");
+  const [stor, a, b, ...rest] = lotur[nr]; return rod(myndreitur(stor, !nr, true), a, b, hlid + nr) + rest.map(m).join("");
 }
 
 export async function reitasida(l) {

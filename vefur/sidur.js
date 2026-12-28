@@ -24,7 +24,7 @@ const MERKI = `<img src="${window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.merki ||
 const takn = (n) => `<svg class="takn" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${TAKN[n]}</svg>`;
 const SIDUR = [["heim", "Heim"], ["skrun", "Explore"], ["leikir", "Leikir"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["glosur", "Glósur"], ["ahugavert", "Áhugavert"], ["bio", "Bíólisti"], ["hverer", "Hver er"], ["stjorn", "Stjórnborð"]];
 // [slóð, nafn, lýsing, í reitunum í Explore?]
-const LEIKIR = [["skuggabaldur", "Skuggabaldur", "Nefndu eins fáránlega staðreynd og þú getur", false], ["milljon", "Viltu finna milljón?", "Fimmtán spurningar upp í milljón", true]];
+const LEIKIR = [["skuggabaldur", "Skuggabaldur", "Nefndu eins fáránlega staðreynd og þú getur"], ["milljon", "Viltu finna milljón?", "Fimmtán spurningar upp í milljón"]];
 const sjaanlegar = () => SIDUR.filter(([i]) => (i !== "skrun" || serSkrun()) && (i !== "leikir" || serLeiki()) && (i !== "stjorn" || (opin() ? !eg : varThjalfari()))); // stjórnborðið er aðeins fyrir þjálfarann
 // Stikan neðst í símanum: fjórar síður og „Meira“, Heim alltaf í miðjunni. Á breiðum skjá er valmyndin uppi (haus).
 const flipar = () => { const til = sjaanlegar().map(([i]) => i), einn = (...l) => l.find((i) => til.includes(i)); return [einn("stjorn", "verkefni"), einn("skrun", "glosur"), "heim", "glaerur", "meira"]; };
@@ -111,7 +111,7 @@ export function stillaSidur(app) {
       const sofn = await hladaYfirlit(), sp = await medSpurningum(), fj = sofn.filter((s) => sp.has(s.slug)).length, fl = ["Allt", ...new Set((await hladaYfirlit()).map((s) => s.flokkur.split("/")[0]))];
       return `<h1>Glærur</h1><div class="leit"><label class="sr" for="leit">Leita í glærum</label><input id="leit" type="search" placeholder="Leita, t.d. eldfjöll" value="${h(siad.leit)}"><div class="flokkar" role="group" aria-label="Flokkar">${fl.map((f) => `<button aria-pressed="${f === siad.flokkur}" data-flokkur="${h(f)}" aria-label="${h(f)}">${flokkspjald(f)}</button>`).join("")}</div><div class="utlit" role="group" aria-label="Útlit spjaldanna">${[["", "Grafík"], ["1", "Myndir"]].map(([i, n]) => `<button data-utlit="${i}" aria-pressed="${!!stada.ljosmyndir === !!i}">${n}</button>`).join("")}</div><label class="hak"><input type="checkbox" id="adeinssp" ${stada.adeinsSp ? "checked" : ""}><span>Aðeins með spurningum (${fj})</span></label></div><p class="undir" id="fundust" aria-live="polite"></p><div class="net" id="glnet"></div><button class="takki fleiri">Sýna fleiri</button>`;
     },
-    app: () => appsida(), skrun: (undir) => (undir === "horfa" ? skrunsida() : reitasida(serLeiki() ? LEIKIR.filter((l) => l[3]) : [])),
+    app: () => appsida(), skrun: (undir) => (undir === "horfa" ? skrunsida() : reitasida(serLeiki() ? LEIKIR : [])),
     // KVÓTI: leikirnir eru í eigin ramma og snerta gagnagrunninn aldrei. Heimsóknin er heldur ekki skráð (sjá leid).
     leikir: (undir) => { const l = LEIKIR.find((x) => x[0] === undir); return l ? `<iframe id="leikrammi" data-leikur="#leikir/${l[0]}" src="${ROT}${l[0]}/" title="${l[1]}" allow="autoplay; clipboard-write; web-share"></iframe>` : `<h1>Leikir</h1><div class="leikval">${LEIKIR.map(([i, n, t]) => `<button class="lv-${i}" data-slod="leikir/${i}"><img src="${ROT}vefur/ikon/leikur-${i}.${i === "milljon" ? "svg" : "png"}" alt=""><span class="L">${n}</span><span>${t}</span></button>`).join("")}</div>`; },
     stjorn: (undir) => stjornbord(undir),

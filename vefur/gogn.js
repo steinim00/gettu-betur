@@ -41,9 +41,10 @@ export let tenging = pakki ? "syni" : varInni ? "saeki" : "oinnskradur"; // syni
 export const opin = () => tenging === "syni" || tenging === "tengt";
 // Explore (heitir skrun í kóðanum) er opið öllum nemendum. SKRUN_OPID = false felur það fyrir öllum nema þjálfaranum.
 export const SKRUN_OPID = true, serSkrun = (uid) => SKRUN_OPID || (!uid && !eg && (opin() || varThjalfari()));
-// Leikirnir (milljon/ og skuggabaldur/) eru á sama hátt aðeins fyrir þjálfarann og þá sem eru taldir upp hér
+// Leikirnir (milljon/ og skuggabaldur/) eru líka opnir öllum nemendum. LEIKIR_OPNIR = false felur þá fyrir öllum nema þjálfaranum og þeim sem eru taldir upp hér.
+const LEIKIR_OPNIR = true;
 const LEIKJA_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
-export const maLeiki = (uid) => LEIKJA_NEMENDUR.includes(uid);
+export const maLeiki = (uid) => LEIKIR_OPNIR || LEIKJA_NEMENDUR.includes(uid);
 export const serLeiki = () => (eg ? maLeiki(eg.uid) : opin() || varThjalfari());
 // Það sem þarf ekki notandaskjalið er sótt um leið og innskráningin er staðfest, ekki á eftir skjalinu
 async function flyta() {
