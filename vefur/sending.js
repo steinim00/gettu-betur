@@ -24,7 +24,7 @@ export function setjaTilkynningu(o) { Object.assign(til, { slod: "", viss: false
 
 // Runulínan er reiknuð fyrir hvern og einn og bætist aftan við textann. Tímasettar reikna hana sjálfar þegar þær fara.
 const medRunu = (texti, n) => [texti, til.runa && n ? runulina(n.dagar, til.t || undefined) : ""].filter(Boolean).join("\n");
-const runustada = () => valdir().map((n) => { const r = reiknaRunu(n.dagar); return `${h(n.nafn)}: ${!r.lengd ? "engin runa" : r.buid ? "búin(n) í dag" : `vantar ${Math.max(0, 10 - r.idag)}`}`; }).join(", ") + (til.t ? (eldri ? ". Uppfærðu skriftuna svo þetta fylgi tímasettum" : ". Reiknað aftur þegar hún fer") : "");
+const runustada = () => valdir().map((n) => { const r = reiknaRunu(n.dagar); return `${h(n.nafn)}: ${!r.lengd ? "engin runa" : r.buid ? "búin(n) í dag" : `vantar ${Math.max(0, 10 - r.idag)}`}`; }).join(", ") + (til.t ? (eldri ? ". Uppfærðu skriftuna svo þetta fylgi tímasettum" : "") : "");
 const runuval = () => `<button data-runuval="1" aria-pressed="${til.runa}">${til.runa ? "✓ " : ""}Sýna hvað vantar í rununa</button>`;
 
 /* ---------- Skjárinn ---------- */
@@ -60,8 +60,8 @@ export const tilkynningasida = () => {
 /* ---------- Tímasetning ---------- */
 const hvenaerval = () => `<div class="flisar" role="group" aria-label="Hvenær">${[["Núna", 0], ...tillogur()].map(([n, t]) => `<button data-tilt="${t}" aria-pressed="${til.t === t}">${n}</button>`).join("")}</div><label for="tiltimi">Eða veldu tíma</label><input type="datetime-local" id="tiltimi" min="${iReit(Date.now())}" value="${til.t ? iReit(til.t) : ""}">`;
 // Hvað stendur í þeim sem bíða og hvað hver á eftir, reiknað fyrir daginn sem hún fer. Talan er reiknuð aftur við sendingu.
-const biddulina = (x, n) => { const e = nemandi(n.id); if (!x.runa || !e) return ""; return runulina(e.dagar, x.t) || (reiknaRunu(e.dagar, x.t).buid ? "Búin(n) með daginn, engin lína bætist við" : "Engin runa, engin lína bætist við"); };
-const bidlistinn = () => gomul ? `<h2>Bíða sendingar</h2><p>Það á eftir að <a href="${LEID}" target="_blank" rel="noopener">uppfæra skriptuna</a> svo hægt sé að tímasetja.</p>` : `<h2>Bíða sendingar</h2><ul>${(bidur || []).map((x) => `<li><img src="${skapmynd(x.skap || "gladur")}" alt=""><div><b>${h(medNafni(x.titill, x.til[0].nafn))}</b><small>Fer ${h(upplesinn(x.t))}</small><small>${h(medNafni(x.texti, x.til[0].nafn))}</small><p>${x.til.map((n) => `<span>${h(n.nafn)}${nemandi(n.id) && !faer(nemandi(n.id)) ? ": óskráð" : ""}</span>`).join("")}</p>${x.til.map((n) => [n, biddulina(x, n)]).filter(([, l]) => l).map(([n, l]) => `<small>${h(n.nafn)}: ${h(l)}</small>`).join("")}${x.runa ? "<small>Miðað við stöðuna núna. Talið aftur þegar hún fer.</small>" : `<small>Sýnir ekki hvað vantar í rununa</small>`}<button class="lina-takki" data-haetta="${h(x.id)}">Hætta við</button></div></li>`).join("")}</ul>`;
+const biddulina = (x, n) => { const e = nemandi(n.id); if (!x.runa || !e) return ""; return runulina(e.dagar, x.t) || (reiknaRunu(e.dagar, x.t).buid ? "búin(n) í dag" : "engin runa"); };
+const bidlistinn = () => gomul ? `<h2>Bíða sendingar</h2><p>Það á eftir að <a href="${LEID}" target="_blank" rel="noopener">uppfæra skriptuna</a> svo hægt sé að tímasetja.</p>` : `<h2>Bíða sendingar</h2><ul>${(bidur || []).map((x) => `<li><img src="${skapmynd(x.skap || "gladur")}" alt=""><div><b>${h(medNafni(x.titill, x.til[0].nafn))}</b><small>Fer ${h(upplesinn(x.t))}</small><small>${h(medNafni(x.texti, x.til[0].nafn))}</small><p>${x.til.map((n) => `<span>${h(n.nafn)}${nemandi(n.id) && !faer(nemandi(n.id)) ? ": óskráð" : ""}</span>`).join("")}</p>${x.til.map((n) => [n, biddulina(x, n)]).filter(([, l]) => l).map(([n, l]) => `<small>${h(n.nafn)}: ${h(l)}</small>`).join("")}<button class="lina-takki" data-haetta="${h(x.id)}">Hætta við</button></div></li>`).join("")}</ul>`;
 function synaBid(rot = document) { const e = rot.querySelector("#tkbidur"); if (e) { e.innerHTML = bidlistinn(); e.hidden = !bidur?.length && !gomul; } }
 let saekiBid = false;
 async function saekjaBid() {
@@ -85,7 +85,7 @@ const uppfaera = (rot) => { const s = (id, t) => { const e = rot.querySelector(i
 const DAGAR = ["sun", "mán", "þri", "mið", "fim", "fös", "lau"], hvenaer = (t) => { const d = new Date(t), i = new Date(); return `${d.toDateString() === i.toDateString() ? "Í dag" : `${DAGAR[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`} kl. ${d.toTimeString().slice(0, 5)}`; };
 function sagan() {
   if (!alvoru) return "<p>Hér sést hver opnaði hverja tilkynningu og hve fljótt.</p>"; if (!saga) return "<p>Sæki …</p>";
-  const l = Object.entries(saga).sort((a, b) => b[1].t - a[1].t).slice(0, 20); if (!l.length) return "<p>Ekkert enn. Hér sérðu svo hver opnaði hverja tilkynningu og hve fljótt.</p>";
+  const l = Object.entries(saga).sort((a, b) => b[1].t - a[1].t).slice(0, 20); if (!l.length) return "<p>Ekkert enn</p>";
   return `<ul>${l.map(([id, s]) => `<li><img src="${skapmynd(s.skap || "gladur")}" alt=""><div><b>${h(s.titill)}</b><small>${hvenaer(s.t)}</small><p>${(s.ekki || []).map((u) => (nemandi(u) ? `<span>${h(nemandi(u).nafn)}: náðist ekki</span>` : "")).join("")}${(s.til || []).map((u) => { const n = nemandi(u); if (!n) return ""; const r = svorun(id, s, n); return `<span class="${r.hvad}">${h(n.nafn)}: ${r.hvad === "opnadi" ? `opnaði ${bidtimi(r.eftir)}` : r.hvad === "inn" ? `kom sjálf(ur) inn ${bidtimi(r.eftir)}` : "ekki enn"}</span>`; }).join("")}</p></div></li>`).join("")}</ul>`;
 }
 let saeki = null;
