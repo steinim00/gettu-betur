@@ -1,5 +1,5 @@
 /* Græna útlitið: grunnur, síðurnar og svo það sem demóið bætir við. */
-:root{--f:"Lilita One",sans-serif;--gult:#ffcb1f;--graent:#12823f;--blek:#1d1a16;--hvitt:#fff;color-scheme:light}
+:root{--f:"Lilita One",sans-serif;--gult:#ffcb1f;--graent:#12823f;--blek:#1d1a16;--hvitt:#fff;--sab:env(safe-area-inset-bottom);--bst:0px;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--graent);color:#fff;font:700 17px/1.35 "Nunito Sans",system-ui,sans-serif}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
@@ -18,7 +18,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .haus{position:relative;display:flex;justify-content:space-between;align-items:center;height:60px;flex:none;padding:0 20px;font-size:19px}
 #heim h1{position:relative;margin:0 20px;font-size:min(10.6vw,46px)}
 #hond{position:relative;flex:1;min-height:0;touch-action:pan-y;outline-offset:-6px}
-.barinn{position:relative;z-index:30;flex:none;display:grid;gap:12px;padding:20px 20px calc(26px + env(safe-area-inset-bottom));background:var(--blek);color:var(--hvitt)}
+.barinn{position:relative;z-index:30;flex:none;display:grid;gap:12px;padding:20px 20px calc(26px + var(--sab));background:var(--blek);color:var(--hvitt)}
 .tolur{display:flex;justify-content:space-between}
 .tolur b{display:inline-block;font:400 30px/1 var(--f);color:var(--gult)}
 @media(min-width:760px){
@@ -86,7 +86,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 #spurn{font-size:clamp(22px,min(8.4cqw,8cqh),40px);line-height:1.1;text-wrap:balance;margin-top:12px}
 @container (max-height:250px){#mynd{display:none}#spurn{margin:auto 0}}
 #stimpill{position:absolute;left:50%;top:40%;padding:10px 22px 8px;border:7px solid;border-radius:16px;font:400 58px/1 var(--f);background:#fff;translate:-50% -50%;rotate:-11deg}
-.svarreitur{position:relative;width:min(100%,520px);margin:0 auto;padding:0 20px calc(26px + env(safe-area-inset-bottom))}
+.svarreitur{position:relative;width:min(100%,520px);margin:0 auto;padding:0 20px calc(26px + var(--sab))}
 #form{display:grid;grid-template-columns:1fr auto;gap:12px 10px;margin:0}
 #form label{grid-column:1/-1;margin-bottom:-6px}
 #svar{grid-column:1/-1;height:58px;padding:0 16px;border:0;border-radius:16px;background:#fff;color:var(--blek);font-size:19px}
@@ -108,11 +108,9 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 /* ===== Síðurnar ===== */
 /* Sameiginlegt */
 .haus{z-index:35}.haus nav{display:none}.merki{white-space:nowrap}
-.valbtn{display:grid;place-items:center;min-width:44px;min-height:44px;margin-right:-8px;padding:0;border:0;background:none}
 .haus nav button{min-height:44px;padding:0 15px;border:0;border-radius:12px;background:none;font:800 17px "Nunito Sans",sans-serif;white-space:nowrap}
 .haus nav button[aria-current]{background:var(--na,#1d1a16);color:var(--nt,#ffcb1f)}
 #valmynd{position:absolute;inset:0;z-index:80;padding:8px 20px 20px;overflow:auto;background:#1d1a16;color:#fff}
-#valmynd .loka{margin-left:auto;font-weight:800}
 .valnet{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:6px}
 .valnet button{display:grid;justify-items:center;align-content:center;gap:8px;min-height:138px;border:6px solid #fff;border-radius:18px;background:var(--c);color:#fff;font-size:22px;transform:rotate(var(--r))}
 .valnet button:first-child{grid-column:1/-1;min-height:92px;grid-auto-flow:column;align-items:center;justify-content:center;gap:14px}
@@ -164,7 +162,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
  .nafn{font-size:18.500px}
 }
 @media(min-width:760px){
- .haus nav{display:flex;gap:2px}.haus .valbtn{display:none}
+ .haus nav{display:flex;gap:2px}
  .efni{padding:14px 40px 60px}.efni h1{font-size:64px}.efni h2{font-size:30px}
  .net{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}.net.verk{grid-template-columns:repeat(5,minmax(0,1fr))}.net.bio{grid-template-columns:repeat(5,minmax(0,1fr))}
  .nafn{font-size:24px}.breitt{max-width:620px}.breitt .fr{flex-wrap:nowrap}
@@ -176,7 +174,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 
 /* ===== Demóið ===== */
 .spil .ljosm{transition:transform .6s;transform-origin:100px 165px}.spil.valid .ljosm{transform:scale(1.06)}
-.valbtn{color:inherit}
+
 #mynd{display:grid;place-items:center;overflow:visible}#mynd>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #mynd img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 3px 0 rgb(0 40 40/.25)}
 #mynd{position:relative}#mynd img{position:absolute;inset:0;margin:auto}
@@ -190,7 +188,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .glaera .fr .nafn{align-self:stretch;max-width:none;margin:0 -18px 14px;padding:12px 18px;border-radius:12px 12px 0 0;background:var(--c);color:#fff;font-size:clamp(20px,3.6vw,28px)}
 .glaera p{margin:0;font-size:18px;line-height:1.55;white-space:pre-line;max-width:70ch}
 .glmyndir{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}.glmyndir img{align-self:auto;width:auto;max-width:100%;max-height:46dvh;margin:0;aspect-ratio:auto;object-fit:contain;border-radius:8px}
-.stikan{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px -20px -48px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));background:var(--blek);color:#fff;font-size:18px}
+.stikan{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px -20px -48px;padding:14px 20px calc(16px + var(--sab));background:var(--blek);color:#fff;font-size:18px}
 .stikan .takki{min-width:112px;min-height:52px;font-size:20px;padding:0 14px}.stikan .takki:disabled{opacity:.45}
 .adgerdir{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}.adgerdir .lina-takki{color:inherit}
 .fotur{margin-top:44px;font-size:16px}.fotur a{color:inherit}.fotur button{margin-top:10px;color:inherit}
@@ -333,7 +331,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 
 /* ===== Forsíðustikan: spurningar eða lesefni úr spilinu sem er valið ===== */
 .val{display:flex;gap:12px}.val .takki{flex:1 1 0;padding:0 14px;white-space:nowrap}.takki.ljos{background:#fff;box-shadow:0 6px 0 #a9a49a}.takki.ljos:active{box-shadow:0 1px 0 #a9a49a}
-.aukaval{display:flex;justify-content:center;gap:28px;font-size:17px}.aukaval .textatakki{min-height:44px}.barinn{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.aukaval{display:flex;justify-content:center;gap:28px;font-size:17px}.aukaval .textatakki{min-height:44px}.barinn{padding-bottom:calc(12px + var(--sab))}
 @media(min-width:760px){.barinn{grid-template-columns:1fr minmax(0,500px) 1fr;gap:6px 24px;padding:20px 60px 10px}.tolur>:first-child{grid-column:1;grid-row:1/3;align-self:center}.val{grid-column:2;grid-row:1}.aukaval{grid-column:2;grid-row:2}.tolur>:last-child{grid-column:3;grid-row:1/3;align-self:center}}
 @media(max-height:568px) and (min-width:600px){.barinn{grid-template-columns:auto minmax(0,1fr) auto auto;padding:8px 24px;gap:0 20px}.tolur>:first-child{grid-column:1;grid-row:1}.aukaval{grid-column:3;grid-row:1;gap:16px}.tolur>:last-child{grid-column:4;grid-row:1}}
 /* ===== Engar hreyfingar í spurningum ===== */
@@ -435,8 +433,8 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 @media(prefers-reduced-motion:reduce){.beinspil i,.beina i,[data-bid] .barinn *{animation:none!important}}
 :is(.valid,.flokkar) .a-hnykla{animation:a-hnykla .8s ease-in-out infinite alternate}@keyframes a-hnykla{from{transform:rotate(7deg)}to{transform:rotate(-7deg) scale(1.05)}}
 /* Valmyndin svarar músinni */
-.haus nav button,.haus .merki,.haus .muta,.haus .valbtn,.runa,.valnet button{transition:background-color .15s,transform .18s cubic-bezier(.3,1.7,.5,1)}
-@media(hover:hover){.haus nav button:not([aria-current]):hover{background:rgb(255 255 255/.2);transform:translateY(-2px)}.haus .muta:hover,.haus .valbtn:hover,.runa:hover{background:rgb(255 255 255/.2)}.haus .merki:hover{transform:rotate(-1.5deg) scale(1.03)}.valnet button:hover{transform:rotate(0deg) scale(1.03)}}
+.haus nav button,.haus .merki,.haus .muta,.runa,.valnet button{transition:background-color .15s,transform .18s cubic-bezier(.3,1.7,.5,1)}
+@media(hover:hover){.haus nav button:not([aria-current]):hover{background:rgb(255 255 255/.2);transform:translateY(-2px)}.haus .muta:hover:hover,.runa:hover{background:rgb(255 255 255/.2)}.haus .merki:hover{transform:rotate(-1.5deg) scale(1.03)}.valnet button:hover{transform:rotate(0deg) scale(1.03)}}
 .haus nav button:active,.valnet button:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.haus button,.valnet button{transition:none!important;transform:none!important}.runa.logar .logi{animation:none}}
 /* Hvað er verið að gera núna (stjórnborðið) */
@@ -467,7 +465,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skmynd{grid-template:minmax(0,1fr)/minmax(0,1fr)}.skmynd .graf{display:block;width:min(100%,46cqh);aspect-ratio:182/205;max-height:100%;margin:0}.skmynd .graf svg{display:block;width:100%;height:100%;overflow:visible}
 .skhlid{position:absolute;right:6px;top:calc(100px + env(safe-area-inset-top));display:grid;gap:10px;width:76px}
 .skhlid button{display:grid;justify-items:center;gap:3px;min-height:56px;padding:4px 0;border:0;background:none;font-size:13px;font-weight:800;line-height:1.1}.skhlid svg{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--blek)}.skhlid [aria-pressed=true] svg{background:var(--gult);color:var(--blek)}
-.skblad{position:relative;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-height:58%;padding:18px 20px calc(24px + env(safe-area-inset-bottom));background:var(--blek)}
+.skblad{position:relative;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-height:58%;padding:18px 20px calc(24px + var(--sab));background:var(--blek)}
 .skmidi{padding:4px 12px;border-radius:9px;background:var(--c);font-size:15px;font-weight:800}
 #skrun h2{margin:0}.skblad h2,.skmidja h2{font-size:clamp(25px,8cqw,38px);text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
 .sktexti{min-height:0;max-height:7.250em;overflow:hidden;width:100%}.sktexti p{margin:0;font-size:17px;line-height:1.45;white-space:pre-line;max-width:62ch}
@@ -495,12 +493,12 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skmyndir,.skskuggi{position:absolute;inset:0;overflow:hidden}.skmyndir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:skinn .5s both,skrenna 6s linear both}.skmyndir .v{--a:12%;--b:88%}.skmyndir .h{--a:88%;--b:12%}
 @keyframes skinn{from{opacity:0}}@keyframes skrenna{from{object-position:var(--a) var(--ya,20%);transform:scale(1.03)}to{object-position:var(--b) var(--yb,45%);transform:scale(1.09)}}
 .skskuggi{background:linear-gradient(rgb(0 0 0/.55),transparent 22%,transparent 38%,rgb(0 0 0/.86) 82%)}
-.sklina{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:3px;background:rgb(255 255 255/.28)}.sklina i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0;transition:transform .1s linear}@keyframes skstika{from{transform:scaleX(0)}}
-.sktal{position:absolute;left:0;right:0;bottom:0;display:grid;justify-items:start;gap:12px;padding:0 88px calc(44px + env(safe-area-inset-bottom)) 20px}.sktal .L{font-size:32px;line-height:1.05;color:var(--gult);overflow-wrap:anywhere}.sktal .stort{font-size:clamp(38px,13cqw,60px);color:#fff}
+.sklina{position:absolute;left:0;right:0;bottom:var(--sab);height:3px;background:rgb(255 255 255/.28)}.sklina i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0;transition:transform .1s linear}@keyframes skstika{from{transform:scaleX(0)}}
+.sktal{position:absolute;left:0;right:0;bottom:0;display:grid;justify-items:start;gap:12px;padding:0 88px calc(44px + var(--sab)) 20px}.sktal .L{font-size:32px;line-height:1.05;color:var(--gult);overflow-wrap:anywhere}.sktal .stort{font-size:clamp(38px,13cqw,60px);color:#fff}
 .skord{font-size:clamp(21px,6cqw,27px);font-weight:800;line-height:1.3}.skord i{font-style:normal;animation:skord .25s both}@keyframes skord{from{opacity:.25}}
 .skspila{position:absolute;left:50%;top:42%;display:none;place-items:center;width:84px;height:84px;border-radius:50%;background:rgb(0 0 0/.6);transform:translate(-50%,-50%)}.skspila svg{width:40px;height:40px;margin-left:5px}
 .stopp .skspila{display:grid}.stopp .skvid *{animation-play-state:paused!important}.sklok:not([hidden])~*,.skinni:has(.sklok:not([hidden])) .skspila{display:none}
-.sk-saga .skhlid,.sk-syrpa .skhlid{top:auto;bottom:calc(40px + env(safe-area-inset-bottom))}
+.sk-saga .skhlid,.sk-syrpa .skhlid{top:auto;bottom:calc(40px + var(--sab))}
 .sklok{position:absolute;left:50%;top:38%;display:grid;gap:12px;width:min(260px,70%);transform:translate(-50%,-50%)}.sklok .lina-takki{background:var(--blek);border-color:var(--blek)}
 .skhljod{position:absolute;right:12px;top:calc(60px + env(safe-area-inset-top));z-index:4;display:flex;align-items:center;gap:7px;min-height:36px;padding:0 14px 0 11px;border:0;border-radius:18px;background:var(--gult);color:var(--blek);font:800 15px/1 "Nunito Sans",sans-serif;white-space:nowrap}.skhljod[hidden]{display:none}.skhljod span{display:grid}.skhljod svg{width:22px;height:22px}@media(min-width:760px){.skhljod{top:28px;right:calc(50% - var(--kb)/2 + 12px)}}
 /* Skjátexti, hjarta og hnappar í myndböndunum */
@@ -509,10 +507,10 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skbiti{font:400 clamp(34px,11cqw,50px)/1.08 var(--f);-webkit-text-stroke:9px var(--blek);paint-order:stroke fill;stroke-linejoin:round;text-wrap:balance;overflow-wrap:anywhere;max-width:100%;animation:skpopp .16s cubic-bezier(.2,1.6,.4,1) both}.titill .skbiti{font-size:clamp(40px,13.500cqw,62px)}
 .skbiti i{display:inline-block;font-style:normal;color:#fff}.skbiti .nu{color:var(--gult);transform:scale(1.09)}@keyframes skpopp{from{transform:scale(.7)}}
 .skkrokur{padding:7px 16px;border-radius:12px;background:#fff;color:var(--blek);font:800 18px/1.2 "Nunito Sans",sans-serif;transform:rotate(-3deg)}
-.skum{position:absolute;left:18px;right:96px;bottom:calc(26px + env(safe-area-inset-bottom));display:grid;gap:3px;font-size:15px;line-height:1.3}.skum b{font-size:18px}.skum>*{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.skum{position:absolute;left:18px;right:96px;bottom:calc(26px + var(--sab));display:grid;gap:3px;font-size:15px;line-height:1.3}.skum b{font-size:18px}.skum>*{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .skskuggi{background:linear-gradient(rgb(0 0 0/.5),transparent 24%,transparent 62%,rgb(0 0 0/.75))}
 .skavatar .graf{display:block;width:52px;height:52px;margin:0 0 2px;overflow:hidden;border:3px solid #fff;border-radius:50%;background:var(--c)}.skavatar .graf svg{width:52px;height:58px;padding:0;margin:-6px 0 0 -3px;border-radius:0;background:none}
-.sk-saga .skhlid,.sk-syrpa .skhlid{bottom:calc(20px + env(safe-area-inset-bottom));gap:8px}.skhlid [data-sk=geyma][aria-pressed=true] svg{background:var(--blek);color:#ff3b5c}
+.sk-saga .skhlid,.sk-syrpa .skhlid{bottom:calc(20px + var(--sab));gap:8px}.skhlid [data-sk=geyma][aria-pressed=true] svg{background:var(--blek);color:#ff3b5c}
 .skhjarta{position:absolute;z-index:5;width:120px;height:120px;margin:-60px;color:#ff3b5c;pointer-events:none;animation:skhjarta .8s both}.skhjarta svg{width:100%;height:100%;stroke:#fff;stroke-width:1.500}@keyframes skhjarta{0%{transform:scale(.2) rotate(-14deg)}25%{transform:scale(1.25) rotate(-14deg)}40%{transform:scale(1) rotate(-14deg)}70%{opacity:1}100%{transform:scale(1.3) translateY(-60px) rotate(-14deg);opacity:0}}
 .skinni:has(.sklok:not([hidden])) .sktal{display:none}.sknaest{position:relative;min-height:44px;border:0;border-radius:12px;background:rgb(0 0 0/.55);font-weight:800;overflow:hidden}.sknaest::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:5px;background:var(--gult);transform-origin:0 0;animation:skstika 1.5s linear both}
 @container (max-height:560px){.sktal{bottom:34%}.skbiti{font-size:32px}.sk-saga .skhlid button{min-height:46px}.skhlid button span:not(.graf){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
@@ -533,7 +531,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 /* Niðurtalning */
 .skyfir.bid{top:26%}.skyfir.bid b{font-size:38px;-webkit-text-stroke:8px var(--blek);paint-order:stroke fill}.skteljari{display:grid;place-items:center;width:170px;height:170px;border:12px solid #fff;border-radius:50%;background:var(--blek);color:var(--gult);font-size:100px;line-height:1;animation:skpopp .3s cubic-bezier(.2,1.6,.4,1) both}
 /* Spjall */
-.skspjall{position:absolute;inset:calc(106px + env(safe-area-inset-top)) 0 calc(84px + env(safe-area-inset-bottom));display:flex;flex-direction:column;margin:0 84px 0 12px;border-radius:24px;background:#f3f1ea;color:var(--blek);overflow:hidden}.skspjall[hidden]{display:none}
+.skspjall{position:absolute;inset:calc(106px + env(safe-area-inset-top)) 0 calc(84px + var(--sab));display:flex;flex-direction:column;margin:0 84px 0 12px;border-radius:24px;background:#f3f1ea;color:var(--blek);overflow:hidden}.skspjall[hidden]{display:none}
 .skspjhaus{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;font-weight:800;font-size:16px;border-bottom:2px solid #e0dccf}.skspjhaus i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7a2f9e;color:#fff;font:400 18px var(--f)}
 .skthradur{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:12px;overflow:hidden}.skthradur small{align-self:center;padding:5px 0 1px;font-size:13px;font-weight:800;color:#6b655a}
 .skbola{align-self:flex-start;flex:none;max-width:86%;padding:9px 14px;border-radius:19px 19px 19px 5px;background:#fff;font-weight:700;font-size:17px;line-height:1.28;box-shadow:0 1px 0 #d9d4c5}.skbola.eg{align-self:flex-end;border-radius:19px 19px 5px 19px;background:#2350d8;color:#fff;box-shadow:none}.skbola.ny{transform-origin:0 100%;animation:skpopp .2s cubic-bezier(.2,1.5,.4,1) both}.skbola.eg.ny{transform-origin:100% 100%}.skbola img{display:block;width:150px;height:130px;margin:2px 0 8px;object-fit:contain;border-radius:12px;background:#fff}
@@ -562,7 +560,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skleitb{display:flex;align-items:center;gap:8px;max-width:190px}.skleitb svg{flex:none;width:19px;height:19px}.skleitb span{overflow:hidden;text-overflow:ellipsis}
 .skleit{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:var(--blek)}.skleit[hidden]{display:none}
 .skleitf{flex:none;display:flex;align-items:center;gap:10px;margin:0;padding:calc(10px + env(safe-area-inset-top)) 6px 10px 26px;position:relative}.skleitf>svg{position:absolute;left:30px;width:20px;height:20px;margin-left:8px;color:#6b6459;pointer-events:none}.skleitf input{flex:1;min-width:0;height:52px;margin-left:-14px;padding:0 14px 0 50px;border:0;border-radius:16px;background:#fff;color:var(--blek);font-size:18px;font-weight:700;appearance:none}.skleitloka{flex:none;min-height:48px;padding:0 12px;border:0;background:none;font-weight:800;font-size:16px}
-.skleitskrun{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:2px 12px calc(24px + env(safe-area-inset-bottom))}.skval{display:grid;gap:8px}.skval>div{display:flex;align-items:center;gap:7px;margin:0 -12px;padding:2px 12px;overflow-x:auto;scrollbar-width:none}.skval b{flex:none;width:66px;font-size:14px}.skval button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#3a352d;font-weight:800;font-size:15px;white-space:nowrap}.skval button:disabled{opacity:.38}.skval [aria-pressed=true]{background:var(--gult);color:var(--blek)}
+.skleitskrun{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:2px 12px calc(24px + var(--sab))}.skval{display:grid;gap:8px}.skval>div{display:flex;align-items:center;gap:7px;margin:0 -12px;padding:2px 12px;overflow-x:auto;scrollbar-width:none}.skval b{flex:none;width:66px;font-size:14px}.skval button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#3a352d;font-weight:800;font-size:15px;white-space:nowrap}.skval button:disabled{opacity:.38}.skval [aria-pressed=true]{background:var(--gult);color:var(--blek)}
 .skfjoldi{margin:14px 0 10px;font-size:15px}.sknet{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:8px}.sknet button{position:relative;aspect-ratio:3/4.600;padding:0;border:0;border-radius:14px;background:#2a1450;overflow:hidden;text-align:left}.sknet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}.sknet i{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:40px;color:var(--gult);font-size:72px;font-style:normal}.sknet span{position:absolute;inset:auto 0 0;padding:34px 9px 8px;background:linear-gradient(transparent,rgb(0 0 0/.88) 46%);font-size:12px;line-height:1.25}.sknet span b{display:block;margin-bottom:1px;font-size:14px;line-height:1.18;overflow-wrap:anywhere}
 @media(max-width:759px){.skleitb{padding:0 13px!important}.skleitb[aria-pressed=false] span{display:none}}
 @media(min-width:760px){.skleit{inset:16px 0;width:min(100% - 40px,760px);margin:0 auto;border-radius:26px;overflow:hidden}.skval>div{flex-wrap:wrap;overflow:visible}.sknet{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.skflokkar .skleitb{max-width:100%}}
@@ -584,7 +582,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .skstudio[data-t=A] .B{translate:-9px 0}.skstudio[data-t=B] .A{translate:9px 0}.maelandi{transition:translate .35s}
 .gufa{animation:hvgufa 1.8s ease-in-out infinite alternate}@keyframes hvgufa{to{transform:translateY(-5px);opacity:.2}}
 .f-hlad .sktal,.f-hlad .sktal.titill{top:calc(var(--skil) - 34px);bottom:auto}.f-hlad .skbiti{font-size:min(clamp(28px,9cqw,42px),calc(150cqw/var(--o,1)))}.f-hlad:has([data-t=A]) .nu{color:#ffb35c}.f-hlad:has([data-t=B]) .nu{color:#5fe6d2}
-.skkort{position:absolute;left:14px;right:98px;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:5px}.skkort span{display:flex;align-items:center;gap:8px;max-width:100%;padding:4px 5px 4px 11px;border-radius:10px;background:rgb(20 12 34/.82);color:#fff;font:800 14px/1.25 "Nunito Sans",sans-serif}.skkort i{padding:2px 8px;border-radius:7px;background:var(--gult);color:var(--blek);font-style:normal}.skkort .ny{animation:skpopp .2s cubic-bezier(.2,1.6,.4,1) both}
+.skkort{position:absolute;left:14px;right:98px;bottom:calc(92px + var(--sab));display:flex;flex-direction:column;align-items:flex-start;gap:5px}.skkort span{display:flex;align-items:center;gap:8px;max-width:100%;padding:4px 5px 4px 11px;border-radius:10px;background:rgb(20 12 34/.82);color:#fff;font:800 14px/1.25 "Nunito Sans",sans-serif}.skkort i{padding:2px 8px;border-radius:7px;background:var(--gult);color:var(--blek);font-style:normal}.skkort .ny{animation:skpopp .2s cubic-bezier(.2,1.6,.4,1) both}
 .stopp .skstudio *{animation-play-state:paused!important}@media(prefers-reduced-motion:reduce){.skstudio *{animation:none!important}}@container (max-height:640px){.skkort span:not(.ny){display:none}}
 .f-hlad .skein{--ya:0%;--yb:5%}.f-hlad .skein img{transform-origin:50% 0}
 
@@ -612,7 +610,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 @font-face{font-family:"Titan One";font-weight:400;font-display:swap;src:url(letur/titan-one-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20C0,U+A720-A7FF}
 /* Skjátextinn: letur (l-) og staður (s-) eru valin í utlit() í straumur.js. --lb: hve breitt letrið er miðað við Lilita, --bb: hve breitt plássið er */
 .sktal{--bb:158cqw;--lb:1;--st:clamp(34px,11cqw,50px)}
-.skspj:not(.f-hlad) .sktal.s-nidri,.skspj:not(.f-hlad) .sktal.titill.s-nidri{--bb:120cqw;inset:auto 92px calc(118px + env(safe-area-inset-bottom)) 16px;justify-items:start;text-align:left}
+.skspj:not(.f-hlad) .sktal.s-nidri,.skspj:not(.f-hlad) .sktal.titill.s-nidri{--bb:120cqw;inset:auto 92px calc(118px + var(--sab)) 16px;justify-items:start;text-align:left}
 .skspj:not(.f-hlad) .sktal.s-uppi,.skspj:not(.f-hlad) .sktal.titill.s-uppi{inset:104px 14px auto}
 .sktal .skbiti{font-size:min(var(--st),calc(var(--bb)/var(--o,1)*var(--lb)))}.f-hlad .sktal{--st:clamp(28px,9cqw,42px);--bb:150cqw}
 .l-anton{--lb:1.25;--st:clamp(38px,13cqw,58px)}.l-anton .skbiti{font-family:Anton,var(--f);line-height:1.16;text-transform:uppercase;-webkit-text-stroke-width:8px}
@@ -633,7 +631,7 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .stopp.burt .skspila{display:none}.skspj .skein.fyrst{animation:none}.skein.kyrr img{animation-play-state:paused!important}
 /* Létt krossaspurning úr einhverju sem var horft á */
 .skbak,.skbak::after{position:absolute;inset:0}.skbak img{width:100%;height:100%;object-fit:cover}.skbak::after{content:"";background:rgb(18 16 14/.72)}
-.skkross{position:absolute;inset:calc(100px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));display:grid;align-content:center;justify-items:start;gap:18px}.skkross h2{font-size:clamp(26px,8cqw,38px);line-height:1.12;text-wrap:balance;overflow-wrap:break-word;max-width:100%}
+.skkross{position:absolute;inset:calc(100px + env(safe-area-inset-top)) 20px calc(28px + var(--sab));display:grid;align-content:center;justify-items:start;gap:18px}.skkross h2{font-size:clamp(26px,8cqw,38px);line-height:1.12;text-wrap:balance;overflow-wrap:break-word;max-width:100%}
 .skkostir{display:grid;gap:12px;width:100%}.skkostir button{min-height:62px;padding:12px 18px;border:0;border-radius:16px;background:#fff;color:var(--blek);font-weight:800;font-size:19px;line-height:1.2;text-align:left;overflow-wrap:anywhere}.skkostir .rett{background:var(--gult)}.skkostir .rangt{background:#c62b24;color:#fff}.skkostir .dauft{opacity:.55}.skkross p{margin:0;font-size:17px;font-weight:800}
 @container (max-height:560px){.skkross{gap:10px}.skkross h2{font-size:24px}.skkostir{gap:8px}.skkostir button{min-height:48px;padding:8px 16px}}
 @media(min-width:760px){.skkross{top:44px}}
@@ -641,5 +639,25 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .sk-saga .skhlid span,.skum,.skdagur{text-shadow:0 1px 3px rgb(0 0 0/.75),0 0 10px rgb(0 0 0/.45)}
 /* Myndband af YouTube í Explore: spilarinn fyllir skjáinn, hausinn er falinn á meðan og takkarnir í línu neðst */
 .sk-yt,.sk-yt .skinni{background:#000}.sk-yt .skgeislar,.ytspj .skdagur{display:none}.sk-yt .skinni{padding-top:env(safe-area-inset-top)}.skyt{flex:1;min-height:0;display:grid;place-items:center;container-type:size}.skytkassi{width:min(100cqw,100cqh*9/16);height:min(100cqh,100cqw*16/9);overflow:hidden}.skytkassi iframe{display:block;width:100%;height:100%;border:0}
-.skytum{flex:none;display:flex;align-items:center;gap:4px;min-height:52px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));color:#fff}.skytum span{flex:1;display:grid;min-width:0;padding:0 4px}.skytum b,.skytum small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.3}.skytum b{font-size:15px}.skytum small{font-size:13px}.skytum button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:rgb(255 255 255/.16);color:#fff}.skytum svg{width:20px;height:20px}
+.skytum{flex:none;display:flex;align-items:center;gap:4px;min-height:52px;padding:4px 8px calc(4px + var(--sab));color:#fff}.skytum span{flex:1;display:grid;min-width:0;padding:0 4px}.skytum b,.skytum small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.3}.skytum b{font-size:15px}.skytum small{font-size:13px}.skytum button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:rgb(255 255 255/.16);color:#fff}.skytum svg{width:20px;height:20px}
 @media(max-width:759px){.ytspj .skhaus{display:none}}@media(min-width:760px){.skytloka{display:none!important}}
+
+/* ===== Stikan neðst í símanum (sidur.js, stillaNidri). --bst er hæð hennar og allt annað endar ofan við hana ===== */
+#nidri{display:none}
+@media(max-width:759px){
+ html:is(.nidri,[data-bid=heim],[data-bid=sida]):not(.lyklabord){--bst:calc(60px + env(safe-area-inset-bottom))}
+ html:is(.nidri,[data-bid=heim],[data-bid=sida]):not(.lyklabord) :is(#heim,#sida,#valmynd){--sab:0px;bottom:var(--bst)}
+ html:is(.nidri,[data-bid=heim],[data-bid=sida]):not(.lyklabord) #nidri:not([hidden]){display:flex}
+ #app:has(#spurning:not([hidden])) #nidri{visibility:hidden}
+ #nidri{--e:calc(100%/5.5);position:absolute;inset:auto 0 0;z-index:38;height:var(--bst);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#0a4a25;border-top:3px solid var(--blek);color:#fff;user-select:none;-webkit-user-select:none}
+ #nidri>i{position:absolute;pointer-events:none;left:0;top:-13px;bottom:0;width:calc(var(--e)*1.5);border:solid var(--blek);border-width:3px 3px 0;border-radius:16px 16px 0 0;background:#1d9a4e;box-shadow:inset 0 3px 0 #45c878;transform:translateX(calc(var(--n,2)*100%/1.5));transition:transform .28s cubic-bezier(.3,1.25,.5,1)}
+ #nidri button{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;border:0;background:none;color:#cfe6d6;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:flex-grow .28s cubic-bezier(.3,1.25,.5,1)}
+ #nidri .takn{width:25px;height:25px;transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+ #nidri .valinn{flex-grow:1.5;color:#fff;font-size:13px}#nidri .valinn .takn{color:var(--gult);transform:translateY(-8px) scale(1.4);filter:drop-shadow(0 2px 0 var(--blek))}
+ #nidri button:active .takn{transform:scale(.88)}#nidri :focus-visible{outline-color:var(--gult);outline-offset:-5px}
+ #skilabod{margin-bottom:var(--bst)}
+ #valmynd{z-index:37;padding-top:calc(16px + env(safe-area-inset-top))}#valmynd h2{margin:0 0 14px;font-size:34px}
+ .valnet button:first-child{grid-column:auto;min-height:138px;grid-auto-flow:row;gap:8px}.valnet button:first-child:nth-last-child(odd){grid-column:1/-1;min-height:104px}
+ #skrun{height:calc(var(--h,100dvh) - var(--bst))}.skloka{display:none}
+}
+@media(prefers-reduced-motion:reduce){#nidri *{transition:none!important}}
