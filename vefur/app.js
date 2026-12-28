@@ -36,11 +36,15 @@ function uppsetning() {
   if (ios) return skref(["Ýttu á deilingarhnappinn í Safari", "Veldu „Bæta á heimaskjá“ (Add to Home Screen)", "Opnaðu appið af heimaskjánum og kveiktu á tilkynningum þar"]);
   return skref(["Opnaðu síðuna í Chrome eða Edge", "Opnaðu valmynd vafrans, punktana þrjá", "Veldu „Setja upp“ (Install) eða „Bæta á heimaskjá“"]);
 }
+// Síða getur ekki sjálf látið tilkynningu renna niður á skjáinn. Á Android ræður notandinn því í stillingum símans.
+const birtast = () => (!/Android/i.test(navigator.userAgent) && !ios ? "" : `<p><b>Rennur tilkynningin ekki niður á skjáinn?</b></p>${skref(ios
+  ? ["Opnaðu Stillingar (Settings) í símanum og veldu Tilkynningar (Notifications)", "Veldu GB", "Kveiktu á borðum (Banners) og hljóði"]
+  : ["Haltu fingri á GB á heimaskjánum og ýttu á <b>i</b> (App info)", "Veldu Tilkynningar (Notifications) og svo flokkinn sem er þar", "Veldu „Alert“ og kveiktu á „Pop on screen“"])}`);
 function tilkynningar() {
   if (syni || rammi) return `<p>${syni ? "Tilkynningar virka á síðunni sjálfri, ekki í sýnishorninu." : "Opnaðu síðuna í eigin glugga til að kveikja á tilkynningum."}</p>`;
   if (!("Notification" in window) || !("serviceWorker" in navigator)) return `<p>${ios ? "Á iPhone virka tilkynningar aðeins í appinu. Settu það fyrst upp og opnaðu það af heimaskjánum." : "Þessi vafri styður ekki tilkynningar."}</p>`;
   if (Notification.permission === "denied") return "<p>Lokað er á tilkynningar. Opnaðu fyrir þær í stillingum símans eða vafrans.</p>";
-  if (Notification.permission === "granted" && kveikt()) return `<p>Kveikt er á tilkynningum í þessu tæki.</p><div class="tvo"><button class="gera" data-app="profa">Prófa</button><button class="gera" data-app="slokkva">Slökkva</button></div>${tilbuid ? "" : '<p class="smaletur">Sendingar frá þjálfaranum eru ekki tengdar enn.</p>'}`;
+  if (Notification.permission === "granted" && kveikt()) return `<p>Kveikt er á tilkynningum í þessu tæki.</p><div class="tvo"><button class="gera" data-app="profa">Prófa</button><button class="gera" data-app="slokkva">Slökkva</button></div>${birtast()}${tilbuid ? "" : '<p class="smaletur">Sendingar frá þjálfaranum eru ekki tengdar enn.</p>'}`;
   return `<p>Leyfðu bikarnum að hnippa í þig þegar eitthvað er að gerast. Hann lofar að vera (næstum) aldrei í fýlu.</p><button class="takki" data-app="kveikja">Kveikja á tilkynningum</button>`;
 }
 const SIMI = '<svg viewBox="40 0 120 210" aria-hidden="true">' + LIST.app.ut + "</svg>", BJALLA = '<svg viewBox="0 0 120 120" aria-hidden="true"><g class="bjallan"><path d="M60 8a9 9 0 0 1 9 9c15 4 24 17 24 33v22l11 15H16l11-15V50c0-16 9-29 24-33a9 9 0 0 1 9-9z" fill="#ffcb1f" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M46 96a14 14 0 0 0 28 0z" fill="#fff"/></g></svg>';
@@ -65,7 +69,7 @@ export const hvadVantar = () => syni || rammi ? "Opnaðu síðuna í eigin glugg
 export async function synaHer(titill, texti, slod = "", skap = "gladur") {
   if (syni || !("Notification" in window) || !skraning) return false;
   if ((Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission) !== "granted" || !(await skraning)) return false;
-  await (await navigator.serviceWorker.ready).showNotification(titill || "Gettu betur", { body: texti, icon: `${IKON}skap-${skap}.png`, badge: IKON + "takn-96.png", lang: "is", data: { slod } }); return true;
+  await (await navigator.serviceWorker.ready).showNotification(titill || "Gettu betur", { body: texti, icon: `${IKON}skap-${skap}.png`, badge: IKON + "takn-96.png", lang: "is", vibrate: [180, 90, 180], data: { slod } }); return true;
 }
 // Sendir á tækin í gegnum Apps Script. Skriptan staðfestir sjálf að sendandinn sé þjálfarinn.
 export async function senda({ taeki, titill, texti, slod, skap }) {
