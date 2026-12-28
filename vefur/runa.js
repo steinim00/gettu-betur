@@ -18,6 +18,13 @@ export function reiknaRunu({ heimsoknir = {}, svor = {} } = {}, nu = Date.now())
   return { lengd, buid: nad(nu), idag: svor[daglykill(nu)] || 0, svorTelja: daglykill(nu) >= SVOR_FRA, afangi: AFANGAR.filter((a) => lengd >= a).pop() || 0 };
 }
 
+// Línan sem bætist aftan við tilkynningar: hve margar spurningar vantar í dag til að halda rununni. Tóm sé runan engin eða dagurinn búinn.
+// Sami reikningur er í scripts/tilkynningar/Code.gs fyrir tímasettar tilkynningar (tests/timasetning.test.mjs ber þá saman).
+export function runulina(dagar, nu = Date.now()) {
+  const r = reiknaRunu(dagar, nu), v = MARK - r.idag; if (!r.lengd || r.buid || !r.svorTelja || v < 1) return "";
+  return `${v === 1 ? "Ein spurning" : `${v} spurningar`} eftir í dag til að halda ${r.lengd} ${r.lengd % 10 === 1 && r.lengd % 100 !== 11 ? "dags" : "daga"} rununni 🔥`;
+}
+
 // Heimsóknir voru ekki skráðar áður. Þær eru lesnar úr því sem ber dagsetningu: svörum, opnuðum glærum, síðum og verkefnum.
 // Dagar þar sem nemandinn skoðaði síðuna án þess að neitt af þessu skráðist sjást ekki.
 const ms = (t) => (typeof t === "number" ? t : t?.toMillis?.() || 0);

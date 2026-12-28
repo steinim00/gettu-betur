@@ -9,7 +9,7 @@ export const TILBUIN = [
   ["Prófið var að spyrja um þig 📝", "Það situr eitt úti í horni og langar svo að einhver klári sig fyrir næstu æfingu.", "leidur"],
   ["Áttu fimm mínútur? ⏰", "Það er styttra en röðin í mötuneytinu. Bikarinn er byrjaður að hita upp.", "gladur"],
   ["Ég er ekki í fýlu 🙄", "Ég er bara bikar sem starir á símann og bíður eftir þér. Ein spurning?", "full"],
-  ["Zzz … ha? Er þetta þú? 😴", "Bikarinn sofnaði á meðan hann beið. Tíu spurningar og hann glaðvaknar.", "sofandi"],
+  ["Zzz … ha? Er þetta þú? 😴", "Bikarinn sofnaði á meðan hann beið. Nokkrar spurningar og hann glaðvaknar.", "sofandi"],
   ["Bikarinn dansar! 🕺", "Þú stendur þig svo vel að hann datt af hillunni. Hann sér ekki eftir neinu.", "gladur"],
   ["Hárið á Steina er í hættu 🚨", "Ef þið komist í sjónvarpið þarf hann að aflita það. Þið vitið hvað þarf að gera.", "ljoshaerdur"],
   ["Bikarinn pantaði aflitunarefni 🧴", "Hann hefur fulla trú á ykkur. Steini er aðeins stressaðri.", "ljoshaerdur"],
@@ -29,9 +29,9 @@ const ifyrir = (n) => `${n} ${eintala(n) ? "degi" : "dögum"}`;
 // og það sem hann hefur ekki séð gengur alltaf fyrir, svo það sem er lengst síðan hann sá.
 const HOPAR = {
   runa: (n, d, r) => [
-    [`${dagafjoldi(r)} í röð, ${n}! 🔥`, "Bikarinn heldur niðri í sér andanum. Tíu svör í dag og runan er hólpin.", "hissa"],
+    [`${dagafjoldi(r)} í röð, ${n}! 🔥`, "Bikarinn heldur niðri í sér andanum þangað til runan er hólpin.", "hissa"],
     [`${n}, runan þín kallar! 📣`, `Hún er orðin ${dagaGomul(r)} gömul og hana langar að verða stór.`, "gladur"],
-    ["Ekki segja rununni frá þessu 🤫", `En hún er orðin ansi föl, ${n}. Tíu svör og hún hressist.`, "leidur"],
+    ["Ekki segja rununni frá þessu 🤫", `En hún er orðin ansi föl, ${n}. Aðeins þú getur hresst hana við.`, "leidur"],
     [`${n}. ${dagafjoldi(r)}. Hugsaðu málið. 👀`, "Bikarinn ætlar ekki að segja neitt. Hann horfir bara á þig.", "full"]
   ],
   stud: (n) => [
@@ -62,12 +62,12 @@ const HOPAR = {
 const HAR = (n) => [
   ["Steini er farinn að skoða húfur 🧢", `Hvert rétt svar færir hann nær aflitun, ${n}. Ekki hætta núna.`, "ljoshaerdur"],
   [`${n}, hugsaðu um hárið á Steina 👱‍♂️`, "Ljóst. Mjög ljóst. Í sjónvarpinu. Þetta er allt í þínum höndum.", "ljoshaerdur"],
-  ["Steini sefur rótt í nótt 💤", `Hann heldur að hárið sé öruggt. Tíu svör, ${n}, og hann hrekkur upp.`, "ljoshaerdur"]
+  ["Steini sefur rótt í nótt 💤", `Hann heldur að hárið sé öruggt. Nokkur svör, ${n}, og hann hrekkur upp.`, "ljoshaerdur"]
 ];
 // Fataval fyrir sjónvarpið, aðeins fyrir þessar tvær.
 const OUTFITHOPUR = new Set(["julia", "hekla"]), an = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const OUTFIT = (n) => [
-  ["Hvað þarf maður mörg outfit í sjónvarpið? 👗", `Bikarinn spyr fyrir vinkonu, ${n}. Tíu svör og þú mátt byrja að telja 👀`, "solgleraugu"],
+  ["Hvað þarf maður mörg outfit í sjónvarpið? 👗", `Bikarinn spyr fyrir vinkonu, ${n}. Nokkur svör og þú mátt byrja að telja 👀`, "solgleraugu"],
   [`Jæja, ${n} 💅`, "Ég er farinn að halda að þú þurfir ekkert að spá í hvaða outfit þú átt að velja fyrir sjónvarpið.", "full"],
   [`${n}, outfittið er klárt ✨`, "En eru svörin klár? Aðeins annað af þessu kemur þér í sjónvarpið.", "solgleraugu"],
   ["Outfit fyrir sjónvarpið: 0 👠", `Spurningar sem bíða: nokkrar. Byrjum á þeim, ${n}, og förum svo í fataskápinn 💖`, "hissa"]

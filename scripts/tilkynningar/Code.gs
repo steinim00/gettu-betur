@@ -7,7 +7,7 @@ function doPost(e) {
     const g = JSON.parse(e.postData.contents);
     if (!erThjalfari(g.idToken)) return svar({ ok: false, villa: 'Aðeins þjálfarinn má senda' });
     if (g.adgerd === 'timasetja') return svar(timasetja(g));
-    if (g.adgerd === 'bidlisti') return svar({ ok: true, bidur: bidlisti() });
+    if (g.adgerd === 'bidlisti') return svar({ ok: true, utgafa: 2, bidur: bidlisti() });
     if (g.adgerd === 'haetta') return svar(haettaVid(String(g.id || '')));
     const taeki = (g.taeki || []).filter(function (t) { return typeof t === 'string' && t; }).slice(0, 200);
     if (!taeki.length) return svar({ ok: false, villa: 'Ekkert tæki valið' });
@@ -56,7 +56,7 @@ function timasetja(g) {
   if (!til.length) return { ok: false, villa: 'Enginn valinn' };
   return medLas(function () {
     if (bidlisti().length >= 40) return { ok: false, villa: 'Of margar tilkynningar bíða' };
-    const x = { id: g.id, t: t, titill: String(g.titill || 'Gettu betur').slice(0, 80), texti: String(g.texti || '').slice(0, 300), slod: APP_SLOD.test(g.slod || '') ? g.slod || '' : '', skap: /^[a-z]{1,12}$/.test(g.skap || '') ? g.skap : '', lykill: String(g.lykill || '').slice(0, 60), til: til };
+    const x = { id: g.id, t: t, titill: String(g.titill || 'Gettu betur').slice(0, 80), texti: String(g.texti || '').slice(0, 300), slod: APP_SLOD.test(g.slod || '') ? g.slod || '' : '', skap: /^[a-z]{1,12}$/.test(g.skap || '') ? g.skap : '', lykill: String(g.lykill || '').slice(0, 60), runa: g.runa === true, til: til };
     geymsla().setProperty('bid_' + x.id, JSON.stringify(x));
     try { stillaKveikju(); } catch (villa) { geymsla().deleteProperty('bid_' + x.id); throw villa; }
     return { ok: true, bidur: bidlisti() };
@@ -82,31 +82,42 @@ function sendaTimasettar() {
 }
 
 function sendaEina(x) {
-  const taeki = saekjaTaeki(x.til.map(function (n) { return n.id; })), fengu = [], ekki = [];
+  const gogn = saekjaTaeki(x.til.map(function (n) { return n.id; })), fengu = [], ekki = [];
   x.til.forEach(function (n) {
-    const l = taeki[n.id] || [], med = function (t) { return t.split('{nafn}').join(n.nafn); };
-    (l.length && senda(l, med(x.titill), med(x.texti), x.slod, x.skap, x.id).ok ? fengu : ekki).push(n.id);
+    const g = gogn[n.id] || { taeki: [] }, l = g.taeki, lina = x.runa ? runulina(g.heimsoknir, g.svor, Date.now()) : '', med = function (t) { return t.split('{nafn}').join(n.nafn); };
+    (l.length && senda(l, med(x.titill), med(x.texti) + (lina ? '\n' + lina : ''), x.slod, x.skap, x.id).ok ? fengu : ekki).push(n.id);
   });
   skraISogu(x, fengu, ekki);
 }
 
 function saekjaTaeki(idar) {
   const r = UrlFetchApp.fetch(GRUNNUR + ':batchGet', { method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: hausar(),
-    payload: JSON.stringify({ documents: idar.map(function (id) { return 'projects/' + VERKEFNI + '/databases/(default)/documents/users/' + id; }), mask: { fieldPaths: ['tilkynningar'] } }) });
+    payload: JSON.stringify({ documents: idar.map(function (id) { return 'projects/' + VERKEFNI + '/databases/(default)/documents/users/' + id; }), mask: { fieldPaths: ['tilkynningar', 'heimsoknir', 'svarDagar'] } }) });
   if (r.getResponseCode() !== 200) throw new Error('Náði ekki í tækin (' + r.getResponseCode() + '): ' + r.getContentText().slice(0, 300));
   const ut = {};
   JSON.parse(r.getContentText()).forEach(function (s) {
-    if (!s.found) return; const f = ((((s.found.fields || {}).tilkynningar || {}).mapValue || {}).fields) || {};
-    ut[s.found.name.split('/').pop()] = Object.keys(f).map(function (k) { return ((((f[k].mapValue || {}).fields || {}).token) || {}).stringValue; }).filter(Boolean);
+    if (!s.found) return; const reitur = function (k) { return ((((s.found.fields || {})[k] || {}).mapValue || {}).fields) || {}; }, f = reitur('tilkynningar');
+    const tolur = function (o) { const u = {}; Object.keys(o).forEach(function (k) { u[k] = Number(o[k].integerValue || o[k].doubleValue || 0); }); return u; };
+    ut[s.found.name.split('/').pop()] = { heimsoknir: tolur(reitur('heimsoknir')), svor: tolur(reitur('svarDagar')), taeki: Object.keys(f).map(function (k) { return ((((f[k].mapValue || {}).fields || {}).token) || {}).stringValue; }).filter(Boolean) };
   });
   return ut;
+}
+
+// Hve margar spurningar vantar til að halda rununni. Sömu reglur og í vefur/runa.js, breyttu báðum saman:
+// til og með 23.12.2026 dugði heimsókn, síðan 10 svör á dag, og einn frídagur í viku er fyrirgefinn.
+function runulina(heimsoknir, svor, nu) {
+  const DAGUR = 86400000, MARK = 10, lykill = function (t) { return 'd' + new Date(t).toISOString().slice(0, 10).split('-').join(''); }, vika = function (t) { return Math.floor((Math.floor(t / DAGUR) + 3) / 7); };
+  const nad = function (t) { const d = lykill(t); return d < 'd20261224' ? !!(heimsoknir[d] || svor[d]) : (svor[d] || 0) >= MARK; }, fri = {}, vantar = MARK - (svor[lykill(nu)] || 0);
+  if (vantar < 1) return ''; let lengd = 0;
+  for (let t = nu - DAGUR; ; t -= DAGUR) { if (nad(t)) { lengd++; continue; } if (fri[vika(t)]) break; fri[vika(t)] = true; }
+  return lengd ? (vantar === 1 ? 'Ein spurning' : vantar + ' spurningar') + ' eftir í dag til að halda ' + lengd + (lengd % 10 === 1 && lengd % 100 !== 11 ? ' dags' : ' daga') + ' rununni 🔥' : '';
 }
 
 // Sama snið og síðan skráir sjálf (skraTilkynningu í vefur/thjalfari.js), að viðbættu ekki: þeir sem voru ekki skráðir þegar sent var
 function skraISogu(x, fengu, ekki) {
   const str = function (v) { return { stringValue: v }; }, listi = function (l) { return { arrayValue: { values: l.map(str) } }; };
   const r = UrlFetchApp.fetch(GRUNNUR + '/minnisblod/tilkynningar?updateMask.fieldPaths=' + encodeURIComponent('s.' + x.id), { method: 'patch', contentType: 'application/json', muteHttpExceptions: true, headers: hausar(),
-    payload: JSON.stringify({ fields: { s: { mapValue: { fields: { [x.id]: { mapValue: { fields: { t: { integerValue: String(Date.now()) }, titill: str(x.titill), texti: str(x.texti), slod: str(x.slod), skap: str(x.skap), lykill: str(x.lykill), til: listi(fengu), ekki: listi(ekki) } } } } } } } }) });
+    payload: JSON.stringify({ fields: { s: { mapValue: { fields: { [x.id]: { mapValue: { fields: { t: { integerValue: String(Date.now()) }, titill: str(x.titill), texti: str(x.texti), slod: str(x.slod), skap: str(x.skap), lykill: str(x.lykill), runa: { booleanValue: !!x.runa }, til: listi(fengu), ekki: listi(ekki) } } } } } } } }) });
   if (r.getResponseCode() !== 200) console.error('Náði ekki að skrá í söguna: ' + r.getContentText().slice(0, 300));
 }
 
