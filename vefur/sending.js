@@ -1,7 +1,7 @@
 // Flipinn Tilkynning á stjórnborðinu: hverjir fá, hvað stendur, hvað opnast, og hvað kom út úr því sem var sent.
 // {nafn} í textanum verður að nafni hvers og eins. KVÓTI: sagan er eitt skjal, lesið einu sinni í hverri heimsókn, og hver sending er eitt skrif.
 import { alvoru, nemendur, nemandi, maLeiki, stada, vista } from "./gogn.js";
-import { hljod, skilabod } from "./leikur.js";
+import { hljod, skilabod, nemaruna } from "./leikur.js";
 import { senda, synaHer, hvadVantar, tilbuid } from "./app.js";
 import { FYRSTA, SNID } from "./hnipp.js";
 import { iLidinu, nemlitur } from "./nemspil.js";
@@ -34,7 +34,7 @@ function takkar() {
 }
 export const tilkynningasida = () => {
   const v = new Set(hverjir()); queueMicrotask(saekjaSogu);
-  return `<div class="tk"><section><h2>Til hverra?</h2><div class="tkhver" role="group" aria-label="Til hverra">${rodud().map((n) => `<button data-til="${h(n.id)}" aria-pressed="${v.has(n.id)}" style="--c:${nemlitur(n.nafn)}"><i class="L" aria-hidden="true">${h([...n.nafn][0])}</i><b>${h(n.nafn)}</b>${tilbuid ? `<small>${faer(n) ? "Tilbúin(n)" : "Óskráð"}</small>` : ""}</button>`).join("")}</div></section>
+  return `<div class="tk"><section><h2>Til hverra?</h2><div class="tkhver" role="group" aria-label="Til hverra">${rodud().map((n) => `<button data-til="${h(n.id)}" aria-pressed="${v.has(n.id)}" style="--c:${nemlitur(n.nafn)}"><i class="L" aria-hidden="true">${h([...n.nafn][0])}</i>${nemaruna(n)}<b>${h(n.nafn)}</b>${tilbuid ? `<small>${faer(n) ? "Tilbúin(n)" : "Óskráð"}</small>` : ""}</button>`).join("")}</div></section>
   <section class="tkskil"><h2>Svona lítur hún út</h2><div class="tilk tkfor" id="tkfor">${forskodun()}</div></section>
   <section class="tktil"><h2>Tilbúnir textar</h2><div class="flisar" role="group" aria-label="Flokkur texta">${SNID.map(([n], i) => `<button data-snid="${i}" aria-pressed="${i === snid}">${h(n)}</button>`).join("")}</div><div class="tksnid" id="tksnid">${SNID[snid][1].map(spil).join("")}</div>
 </section>
