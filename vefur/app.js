@@ -96,16 +96,18 @@ async function kveikja(skilabod) {
 const BOD = "gb-bod", simi = ios || /Android/i.test(navigator.userAgent); let buidAdBjoda = false;
 const lesaBod = () => { try { return JSON.parse(localStorage.getItem(BOD)) || {}; } catch { return {}; } };
 const slokkt = () => { try { return localStorage.getItem("gb-tilkynningar") === "0"; } catch { return false; } };
-export function bjodaTilkynningar(ma, skilabod) {
+// medApp = nemandinn hefur þegar opnað appið í síma. Safari sér það ekki sjálft, svo þar er honum þá bent á appið í stað þess að biðja hann að setja það upp aftur.
+export function bjodaTilkynningar(ma, skilabod, medApp = false) {
   if (buidAdBjoda || syni || rammi || !simi || slokkt() || kveikt()) return; const api = "Notification" in window && "serviceWorker" in navigator;
   if (api && Notification.permission === "granted") { buidAdBjoda = true; if (tilbuid) skraTaeki(true).then(() => muna(true), (v) => console.warn(v)); return; } // leyft áður en sendingar voru tengdar: tækið er skráð hljóðlaust
   const { n = 0, t = 0 } = lesaBod(); if (n >= 3 || Date.now() - t < 3 * 86400000 || (api ? Notification.permission !== "default" : !ios || uppsett())) return;
-  buidAdBjoda = true; setTimeout(() => { if (!ma()) return void (buidAdBjoda = false); synaBod(api, skilabod); }, 1200);
+  buidAdBjoda = true; setTimeout(() => { if (!ma()) return void (buidAdBjoda = false); synaBod(api, skilabod, medApp); }, 1200);
 }
-function synaBod(api, skilabod) {
+function synaBod(api, skilabod, medApp) {
   const e = document.createElement("dialog"); e.className = "bodid"; e.setAttribute("aria-labelledby", "bodtitill"); document.body.append(e);
   const teikna = (skap, titill, efni, ja, nei = "") => { e.innerHTML = `<img src="${IKON}skap-${skap}.png" alt=""><h2 class="L" id="bodtitill">${titill}</h2>${efni}${ja}${nei && `<button class="lina-takki" data-bod="loka">${nei}</button>`}`; }, takki = (g, t) => `<button class="takki" data-bod="${g}">${t}</button>`;
   if (api) teikna("leidur", "Má bikarinn hnippa í þig? 🥺", "<p>Hann lofar að vera fyndinn og bara smá uppáþrengjandi.</p>", takki("leyfa", "Já, hann má það"), "Ekki núna");
+  else if (medApp) teikna("hissa", "Þú ert með appið! 👀", "<p>Bikarinn bíður þar. Opnaðu GB af heimaskjánum og segðu já við hann, svo hann megi hnippa í þig.</p>", takki("loka", "Ég kíki á hann"));
   else teikna("leidur", "Bikarinn vill búa á heimaskjánum 🥺", "<p>Á iPhone getur hann aðeins hnippt í þig þaðan.</p>" + skref(["Ýttu á deilingarhnappinn í Safari", "Veldu „Bæta á heimaskjá“ (Add to Home Screen)", "Opnaðu GB þaðan og segðu já við bikarinn"]), takki("loka", "Ég geri það"), "Ekki núna");
   const { n = 0 } = lesaBod(); try { localStorage.setItem(BOD, JSON.stringify({ n: n + 1, t: Date.now() })); } catch { /* spurt aftur næst */ }
   e.addEventListener("click", async (ev) => {
