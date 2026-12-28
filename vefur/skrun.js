@@ -275,7 +275,13 @@ export const skrunhlekkur = () => !!(hlekkur || deilt);
 /* Fyrir reitina: næstu n myndbönd eftir sömu vog og straumurinn, mynd og texti á reit, og að opna spilarann á einu þeirra */
 export function veljaMyndbond(n, komin) { const l = [...komin]; for (let i = 0; i < n; i++) l.push(veljaNaesta(handrit, l, (vog ??= vogin()))); return l.slice(komin.length); }
 export const fjoldiMyndbanda = () => Object.keys(handrit).length;
-export function reitur(k) { const m = handrit[k], fela = m.format === "gettu", mynd = fela ? "" : m.mynd || kyrrmynd(m.senur.flatMap((s) => s.myndir || []).find((y) => !erBrot(y)) || m.senur.find((s) => s.myndir?.length)?.myndir[0]); return { mynd, midja: Math.max(0, midjur[mynd] ?? 50), krokur: fela ? m.krokur.replace(/^(Guess who).*/, "$1?") : m.krokur, snid: SNID[m.format || "saga"], saga: !m.format || m.format === "saga" }; }
+export function reitur(k) { const m = handrit[k], fela = m.format === "gettu", mynd = fela ? "" : m.mynd || kyrrmynd(m.senur.flatMap((s) => s.myndir || []).find((y) => !erBrot(y)) || m.senur.find((s) => s.myndir?.length)?.myndir[0]); return { mynd, midja: Math.max(0, midjur[mynd] ?? 50), krokur: fela ? m.krokur.replace(/^(Guess who).*/, "$1?") : m.krokur }; }
+// Myndefnið sem reitur spilar sjálfur, í sömu röð og í myndbandinu. Getraun spilast ekki, þá sæist svarið.
+export const reitaspil = (k) => (handrit[k].format === "gettu" ? [] : [...new Set(handrit[k].senur.flatMap((s) => s.myndir || []))].slice(0, 6).map((m) => ({ m, brot: erBrot(m), kyrr: kyrrmynd(m), midja: Math.max(0, midjur[m] ?? 50) })));
+// Forskoðun: sama myndband og í spilaranum, eitt sér í spjaldi á meðan reit er haldið inni. Hún telst ekki sem áhorf.
+export async function kikja(k, kassi) { skraHorf(spjold[virkt]); virkt = -1; flokkur = ""; nyr(); const min = lota, x = await myndband(k); if (min !== lota || !x || !kassi.isConnected) return null; spjold = [x]; kassi.innerHTML = spjald(x, 0); forsyna(x, kassi.firstElementChild); virkja(0); return x; }
+export function haettaKikja() { stodva(); virkt = -1; nyr(); }
+export const geymaKikk = (x) => { const a = !erHjarta(x); hjarta(x, a); skilabod(a ? "Geymt" : "Ekki lengur geymt"); }, erGeymdur = (x) => erHjarta(x), sendaKikk = (x) => senda(x);
 export function opnaSkrun(k = "", flokk = "") { flokkur = flokk; nyr(); deilt = k; hljod("spil"); location.hash = "skrun/horfa"; }
 export function tengjaReiti(e) { sjar?.disconnect(); virkt = -1; rot = e; stika(true); }
 const hreinsaSlod = () => history.replaceState(history.state, "", location.pathname + location.hash);
