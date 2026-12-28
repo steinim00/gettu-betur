@@ -75,7 +75,7 @@ const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju 👀`, `„${s}“ situr
 // Reels (á síðunni Explore) mega allir sjá, leikina aðeins þau sem hafa aðgang að þeim (leikir)
 const SKRUN = (n) => [
   [`${n}, ég sé að þú ert að doomscrolla 👀`, "Afh ekki að gera það hjá mér? 🥺", "leidur", "skrun"],
-  ["Hver er þetta TikTok eiginlega? 💔", `Ég er líka með reels, ${n}. Þau eru í Explore. Bara svo þú vitir það.`, "full", "skrun"],
+  ["Hver er þessi TikTok eiginlega? 💔", `Ég er líka með reels, ${n}. Þau eru í Explore. Bara svo þú vitir það.`, "full", "skrun"],
   [`${n}, eitt reel og svo að sofa? 🍿`, "Bikarinn sagði þetta líka í gær. Hann er enn í Explore.", "sofandi", "skrun"]
 ];
 const LEIKIR = (n) => [
