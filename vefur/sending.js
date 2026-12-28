@@ -14,7 +14,7 @@ const OPNAST = [["", "Forsíðan"], ["skrun/horfa", "Random reel á fyp"], ["skr
 const til = { hverjir: null, ...FYRSTA, slod: "", lykill: "fyrsta", viss: false }; let snid = 0, saga = null, sent = false;
 const GEYMT = "gb-tilk-til", geyma = () => { try { localStorage.setItem(GEYMT, JSON.stringify(til.hverjir)); } catch { /* skiptir ekki máli */ } };
 // Fyrst sama val og síðast. Í allra fyrsta sinn Júlía og Hekla.
-function hverjir() { if (!til.hverjir) { try { til.hverjir = JSON.parse(localStorage.getItem(GEYMT)); } catch { /* sjálfgefið */ } til.hverjir ||= nemendur().filter((n) => ["Júlía", "Hekla"].includes(n.nafn)).map((n) => n.id); } return (til.hverjir = til.hverjir.filter(nemandi)); }
+function hverjir() { if (!til.hverjir) { try { til.hverjir = JSON.parse(localStorage.getItem(GEYMT)); } catch { /* sjálfgefið */ } if (!til.hverjir?.length) til.hverjir = nemendur().filter((n) => ["Júlía", "Hekla"].includes(n.nafn)).map((n) => n.id); } return (til.hverjir = til.hverjir.filter(nemandi)); }
 const rodud = () => { const l = nemendur(); return [...l.filter((n) => iLidinu(n.nafn)), ...l.filter((n) => !iLidinu(n.nafn))]; };
 const valdir = () => { const v = new Set(hverjir()); return rodud().filter((n) => v.has(n.id)); }, faer = (n) => !!n.taeki?.length;
 const daeminafn = () => valdir()[0]?.nafn || "Júlía";
