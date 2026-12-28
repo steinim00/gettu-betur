@@ -61,10 +61,10 @@ const HAR = (n) => [
 // Fataval fyrir sjónvarpið, aðeins fyrir þessar tvær.
 const OUTFITHOPUR = new Set(["julia", "hekla"]), an = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const OUTFIT = (n) => [
-  ["Hvað þarf mörg outfit í sjónvarpið?", `Bikarinn spyr fyrir vinkonu, ${n}. Tíu svör og þú mátt byrja að telja.`, "solgleraugu"],
-  [`Jæja, ${n}`, "Ég er byrjaður að halda að þú þurfir ekkert að spá í hvaða outfit þú átt að velja fyrir sjónvarpið.", "full"],
-  [`${n}, outfittið er klárt`, "En eru svörin það? Það er bara annað af þessu sem kemur þér í sjónvarpið.", "solgleraugu"],
-  ["Outfit fyrir sjónvarpið: 0", `Spurningar sem bíða: nokkrar. Byrjum á þeim, ${n}, og förum svo í fataskápinn.`, "hissa"]
+  ["Hvað þarf mörg outfit í sjónvarpið? 👗", `Bikarinn spyr fyrir vinkonu, ${n}. Tíu svör og þú mátt byrja að telja 👀`, "solgleraugu"],
+  [`Jæja, ${n} 💅`, "Ég er byrjaður að halda að þú þurfir ekkert að spá í hvaða outfit þú átt að velja fyrir sjónvarpið.", "full"],
+  [`${n}, outfittið er klárt ✨`, "En eru svörin það? Það er bara annað af þessu sem kemur þér í sjónvarpið.", "solgleraugu"],
+  ["Outfit fyrir sjónvarpið: 0 👠", `Spurningar sem bíða: nokkrar. Byrjum á þeim, ${n}, og förum svo í fataskápinn 💖`, "hissa"]
 ];
 const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju`, `„${s}“ situr enn við borðið og bíður eftir þér.`, "hissa"], [`„${s}“ spurði um þig`, `Bikarinn vissi ekki hverju hann ætti að svara, ${n}. Þetta var vandræðalegt.`, "leidur"]];
 export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, sed = [] }, slembi = Math.random) {
