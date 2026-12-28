@@ -43,7 +43,7 @@ const til = { hverjir: [], ...FYRSTA, slod: "", viss: false };
 function nyttHnipp(n) {
   let m = {}; try { m = JSON.parse(localStorage.getItem("gb-hnipp") || "{}"); } catch { /* byrjað upp á nýtt */ }
   const [slug] = Object.entries(n.virkni || {}).filter(([s, v]) => s !== "hradapakki" && v?.sidast && safnid(s)).sort((a, b) => b[1].sidast - a[1].sidast)[0] || [];
-  const { lykill, ...x } = hnipp({ nafn: n.nafn, dagar: dagar(n), runa: reiknaRunu(n.dagar), safn: slug ? safnid(slug).titill : "", sed: m[n.id] || [] });
+  const { lykill, ...x } = hnipp({ nafn: n.nafn, dagar: dagar(n), runa: reiknaRunu(n.dagar), safn: slug ? safnid(slug).titill : "", lid: iLidinu(n.nafn), sed: m[n.id] || [] });
   m[n.id] = [...(m[n.id] || []).filter((k) => k !== lykill), lykill]; try { localStorage.setItem("gb-hnipp", JSON.stringify(m)); } catch { /* skiptir ekki máli */ } return x;
 }
 const skapmynd = (s) => (window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.ikon || "" : new URL(`ikon/skap-${s}.png`, import.meta.url).href);

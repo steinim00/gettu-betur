@@ -1,6 +1,6 @@
 // Textarnir í tilkynningunum. Bikarinn talar sjálfur: hlýr, fyndinn og aðeins of tilfinninganæmur, í anda Duolingo.
 // Hreinn texti, engin tenging (tests/hnipp.test.mjs). skap velur svipinn á bikarnum: ikon/skap-{skap}.png.
-export const SKAP = ["gladur", "hissa", "full", "sofandi", "leidur"];
+export const SKAP = ["gladur", "hissa", "full", "sofandi", "leidur", "ljoshaerdur", "paeja"];
 export const FYRSTA = { titill: "Bikarinn er að hugsa um þig", texti: "Kíktu í nokkrar spurningar. Hann lofar að fagna hverju réttu svari.", skap: "gladur" };
 export const TILBUIN = [
   ["Bikarinn saknar þín", "Hann er ekki að gráta. Það fór bara spurning í augað á honum.", "leidur"],
@@ -10,7 +10,9 @@ export const TILBUIN = [
   ["Áttu fimm mínútur?", "Það er styttra en röðin í mötuneytinu. Bikarinn er byrjaður að hita upp.", "gladur"],
   ["Ég er ekki í fýlu", "Ég er bara bikar sem starir á símann og bíður eftir þér. Ein spurning?", "full"],
   ["Zzz … ha? Er þetta þú?", "Bikarinn sofnaði á meðan hann beið. Tíu spurningar og hann glaðvaknar.", "sofandi"],
-  ["Bikarinn dansar!", "Þú stendur þig svo vel að hann datt af hillunni. Hann sér ekki eftir neinu.", "gladur"]
+  ["Bikarinn dansar!", "Þú stendur þig svo vel að hann datt af hillunni. Hann sér ekki eftir neinu.", "gladur"],
+  ["Hárið á Steina er í hættu", "Ef þið komist í sjónvarpið þarf hann að aflita það. Þið vitið hvað þarf að gera.", "ljoshaerdur"],
+  ["Bikarinn pantaði aflitunarefni", "Hann hefur fulla trú á ykkur. Steini er aðeins stressaðri.", "ljoshaerdur"]
 ];
 
 const eintala = (n) => n % 10 === 1 && n % 100 !== 11;
@@ -50,10 +52,24 @@ const HOPAR = {
     [`Ertu að ghosta bikar, ${n}?`, "Það hefur enginn gert áður. Hann er eiginlega smá upp með sér.", "hissa"]
   ]
 };
+// Komist liðið í sjónvarpið aflitar Steini á sér hárið. Aðeins fyrir þau sem eru í liðinu (lid).
+const HAR = (n) => [
+  ["Steini er farinn að skoða húfur", `Hvert rétt svar færir hann nær aflitun, ${n}. Ekki hætta núna.`, "ljoshaerdur"],
+  [`${n}, hugsaðu um hárið á Steina`, "Ljóst. Mjög ljóst. Í sjónvarpinu. Þetta er allt í þínum höndum.", "ljoshaerdur"],
+  ["Steini sefur rólega í nótt", `Hann heldur að hárið sé öruggt. Tíu svör, ${n}, og hann hrekkur upp.`, "ljoshaerdur"]
+];
+// Þær sem fá líka skvísuhnipp. Hrósið er um svörin og sjálfstraustið, ekki útlitið.
+const SKVISUR = new Set(["julia", "hekla"]), an = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const SKVISA = (n) => [
+  [`${n}, skvísa!`, "Spurningarnar eru mættar og þær eru smá hræddar við þig.", "paeja"],
+  ["Pæjuviðvörun!", `${n} er á leiðinni og bjallan er strax farin að svitna.`, "paeja"],
+  [`Aðalpæjan óskast, ${n}`, "Bikarinn setti upp sólgleraugun og er til í eina lotu. En þú?", "paeja"]
+];
 const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju`, `„${s}“ situr enn við borðið og bíður eftir þér.`, "hissa"], [`„${s}“ spurði um þig`, `Bikarinn vissi ekki hverju hann ætti að svara, ${n}. Þetta var vandræðalegt.`, "leidur"]];
-export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", sed = [] }, slembi = Math.random) {
+export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, sed = [] }, slembi = Math.random) {
   const hopur = runa.lengd >= 2 && !runa.buid ? "runa" : dagar < 2 ? "stud" : dagar < 7 ? "dagar" : "lengi";
   const l = HOPAR[hopur](nafn, dagar, runa.lengd).map((x, i) => [hopur + i, x]); if (safn && safn.length <= 26 && hopur !== "runa") SAFN(nafn, safn).forEach((x, i) => l.push(["safn" + i, x]));
+  if (lid) HAR(nafn).forEach((x, i) => l.push(["har" + i, x])); if (SKVISUR.has(an(nafn.split(" ")[0]))) SKVISA(nafn.split(" ")[0]).forEach((x, i) => l.push(["skvisa" + i, x]));
   const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap]] = val[Math.floor(slembi() * val.length)];
   return { titill: titill.slice(0, 40), texti, skap, lykill };
 }
