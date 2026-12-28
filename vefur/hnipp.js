@@ -13,8 +13,8 @@ export const TILBUIN = [
   ["Bikarinn dansar! 🕺", "Þú stendur þig svo vel að hann datt af hillunni. Hann sér ekki eftir neinu.", "gladur"],
   ["Hárið á Steina er í hættu 🚨", "Ef þið komist í sjónvarpið þarf hann að aflita það. Þið vitið hvað þarf að gera.", "ljoshaerdur"],
   ["Bikarinn pantaði aflitunarefni 🧴", "Hann hefur fulla trú á ykkur. Steini er aðeins stressaðri.", "ljoshaerdur"],
-  ["Hættu að skrolla. Skrollaðu hér. 📱", "Alveg jafn ávanabindandi, nema þú manst eitthvað á eftir.", "solgleraugu", "skrun"],
-  ["Bara eitt myndband enn 🍿", "Sagði bikarinn fyrir tveimur tímum. Nú veit hann allt of mikið um Churchill.", "hissa", "skrun"],
+  ["Ég sé að þú ert að doomscrolla 👀", "Afh ekki að gera það hjá mér? 🥺", "leidur", "skrun"],
+  ["Bara eitt reel enn 🍿", "Sagði bikarinn fyrir tveimur tímum. Nú veit hann allt of mikið um Churchill.", "hissa", "skrun"],
   ["Skuggabaldur er vaknaður 🐾", "Nefndu eins fáránlega staðreynd og þú getur. Ragnarök bíða á endanum.", "hissa", "leikir/skuggabaldur"],
   ["Viltu finna milljón? 💰", "Fimmtán spurningar. Milljónin er ekki alvöru en montrétturinn er það.", "gladur", "leikir/milljon"]
 ];
@@ -72,11 +72,11 @@ const OUTFIT = (n) => [
   ["Outfit fyrir sjónvarpið: 0 👠", `Spurningar sem bíða: nokkrar. Byrjum á þeim, ${n}, og förum svo í fataskápinn 💖`, "hissa"]
 ];
 const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju 👀`, `„${s}“ situr enn við borðið og bíður eftir þér.`, "hissa"], [`„${s}“ spurði um þig 😳`, `Bikarinn vissi ekki hverju hann ætti að svara, ${n}. Þetta var vandræðalegt.`, "leidur"]];
-// Explore (doomscrollið) mega allir sjá, leikina aðeins þau sem hafa aðgang að þeim (leikir)
+// Reels (á síðunni Explore) mega allir sjá, leikina aðeins þau sem hafa aðgang að þeim (leikir)
 const SKRUN = (n) => [
-  [`Skrollaðu með tilgang, ${n} 📱`, "Bikarinn er búinn að fylla Explore af myndböndum. Þumallinn þinn er tilbúinn.", "solgleraugu", "skrun"],
-  ["Þetta er ekki doomscroll 🧠", `Þetta er undirbúningur, ${n}. Bikarinn kvittar fyrir það ef einhver spyr.`, "gladur", "skrun"],
-  [`${n}, fimm mínútur í Explore? 🍿`, "Bikarinn ætlaði líka að horfa á eitt. Það var í gær.", "sofandi", "skrun"]
+  [`${n}, ég sé að þú ert að doomscrolla 👀`, "Afh ekki að gera það hjá mér? 🥺", "leidur", "skrun"],
+  ["Hver er þetta TikTok eiginlega? 💔", `Ég er líka með reels, ${n}. Þau eru í Explore. Bara svo þú vitir það.`, "full", "skrun"],
+  [`${n}, eitt reel og svo að sofa? 🍿`, "Bikarinn sagði þetta líka í gær. Hann er enn í Explore.", "sofandi", "skrun"]
 ];
 const LEIKIR = (n) => [
   [`Skuggabaldur spurði um þig, ${n} 🐾`, "Hann heldur að þú kunnir enga nógu fáránlega staðreynd. Ætlarðu að taka þessu?", "full", "leikir/skuggabaldur"],
