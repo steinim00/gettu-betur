@@ -1,6 +1,6 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { existsSync } from "node:fs";
 import { SKAP, FYRSTA, TILBUIN, hnipp, dagafjoldi } from "../vefur/hnipp.js";
-const gilt = ({ titill, texti, skap, slod = "" }) => { assert.ok(["", "skrun", "leikir/skuggabaldur", "leikir/milljon"].includes(slod)); assert.ok(titill.length <= 60, titill); assert.match(titill, /\p{Extended_Pictographic}/u); assert.ok(texti.length <= 180, texti); assert.ok(SKAP.includes(skap)); };
+const gilt = ({ titill, texti, skap, slod = "" }) => { assert.ok(["", "skrun/horfa", "leikir/skuggabaldur", "leikir/milljon"].includes(slod)); assert.ok(titill.length <= 60, titill); assert.match(titill, /\p{Extended_Pictographic}/u); assert.ok(texti.length <= 180, texti); assert.ok(SKAP.includes(skap)); };
 test("tilbúnar tilkynningar passa í reitina og eiga svip", () => { gilt(FYRSTA); TILBUIN.forEach(([titill, texti, skap, slod]) => gilt({ titill, texti, skap, slod })); SKAP.forEach((s) => assert.ok(existsSync(new URL(`../vefur/ikon/skap-${s}.png`, import.meta.url)))); });
 test("hnippið fer eftir stöðu nemandans", () => {
   for (const dagar of [0, 3, 21, Infinity]) for (const lengd of [0, 5]) for (const r of [0, 0.5, 0.99]) { const x = hnipp({ nafn: "Kolbrún", dagar, runa: { lengd, buid: false } }, () => r); gilt(x); assert.ok(!/undefined|Infinity|NaN/.test(x.titill + x.texti));  }
@@ -17,5 +17,5 @@ test("outfithnippin fara aðeins á Júlíu og Heklu", () => {
 });
 test("leikjahnipp fara aðeins á þau sem sjá leikina, Explore á alla", () => {
   const slodir = (leikir) => { const sed = [], ut = new Set(); for (let i = 0; i < 30; i++) { const x = hnipp({ nafn: "Sólon", dagar: 0, leikir, sed }); gilt(x); ut.add(x.slod); if (sed.includes(x.lykill)) break; sed.push(x.lykill); } return ut; };
-  assert.ok(slodir(true).has("leikir/skuggabaldur")); assert.ok(!slodir(false).has("leikir/skuggabaldur")); assert.ok(!slodir(false).has("leikir/milljon")); assert.ok(slodir(false).has("skrun"));
+  assert.ok(slodir(true).has("leikir/skuggabaldur")); assert.ok(!slodir(false).has("leikir/skuggabaldur")); assert.ok(!slodir(false).has("leikir/milljon")); assert.ok(slodir(false).has("skrun/horfa"));
 });

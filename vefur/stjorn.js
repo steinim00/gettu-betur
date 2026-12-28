@@ -40,7 +40,7 @@ let val = { nem: "", leit: "" };
 const smaspil = (slugs, n = 5) => `<div class="smaspil" aria-hidden="true">${slugs.slice(0, n).map((s, i, l) => `<span style="--i:${i - (Math.min(n, l.length) - 1) / 2}">${framhlid(safnid(s))}</span>`).join("")}</div>`;
 const til = { hverjir: [], ...FYRSTA, slod: "", viss: false };
 // Hvaða hnipp hver nemandi hefur fengið, svo sami textinn komi ekki strax aftur. Aðeins geymt í þessum vafra.
-const OPNAST = [["", "Forsíðan"], ["skrun", "Explore"], ["leikir/skuggabaldur", "Skuggabaldur"], ["leikir/milljon", "Viltu finna milljón?"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]];
+const OPNAST = [["", "Forsíðan"], ["skrun", "Explore"], ["skrun/horfa", "Eitthvert reel"], ["leikir/skuggabaldur", "Skuggabaldur"], ["leikir/milljon", "Viltu finna milljón?"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]];
 // Leikirnir eru aðeins opnir sumum. Hjá hinum myndi tilkynningin bara opna forsíðuna.
 const anLeikja = () => { const l = til.slod.startsWith("leikir") ? nemendur().filter((n) => til.hverjir.includes(n.id) && !maLeiki(n.id)) : []; return l.length ? `Sjá ekki leikina og lenda á forsíðunni: ${l.map((n) => n.nafn).join(", ")}` : ""; };
 const synaSlod = (rot) => { rot.querySelectorAll("[data-tilslod]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.tilslod === til.slod)); const e = rot.querySelector("#anleikja"); if (e) e.textContent = anLeikja(); };
