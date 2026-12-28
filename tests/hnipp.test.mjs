@@ -11,7 +11,7 @@ test("hnippið fer eftir stöðu nemandans", () => {
 test("sama hnippið kemur ekki aftur fyrr en öll hin eru búin", () => {
   for (const dagar of [0, 4, 30]) { const sed = []; for (let i = 0; i < 40; i++) { const x = hnipp({ nafn: "Kolbrún Anna", dagar, safn: "Hvalir við Ísland", sed }); gilt(x); const j = sed.indexOf(x.lykill); if (j >= 0) { assert.equal(j, 0); sed.shift(); } sed.push(x.lykill); } assert.ok(sed.length >= 5); }
 });
-test("skvísuhnippin fara aðeins á Júlíu og Heklu", () => {
+test("outfithnippin fara aðeins á Júlíu og Heklu", () => {
   const lyklar = (nafn, lid = true) => { const sed = []; for (let i = 0; i < 30; i++) { const x = hnipp({ nafn, dagar: 4, lid, sed }); gilt(x); if (!sed.includes(x.lykill)) sed.push(x.lykill); else break; } return sed; };
-  assert.ok(lyklar("Júlía").includes("skvisa0")); assert.ok(lyklar("Hekla").includes("skvisa2")); assert.ok(!lyklar("Sólon").some((k) => k.startsWith("skvisa"))); assert.ok(lyklar("Hinrik").includes("har0")); assert.ok(!lyklar("Sólon", false).some((k) => k.startsWith("har")));
+  assert.ok(lyklar("Júlía").includes("outfit0")); assert.ok(lyklar("Hekla").includes("outfit2")); assert.ok(!lyklar("Sólon").some((k) => k.startsWith("outfit"))); assert.ok(lyklar("Hinrik").includes("har0")); assert.ok(!lyklar("Sólon", false).some((k) => k.startsWith("har")));
 });

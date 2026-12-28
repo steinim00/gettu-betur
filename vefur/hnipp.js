@@ -1,6 +1,6 @@
 // Textarnir í tilkynningunum. Bikarinn talar sjálfur: hlýr, fyndinn og aðeins of tilfinninganæmur, í anda Duolingo.
 // Hreinn texti, engin tenging (tests/hnipp.test.mjs). skap velur svipinn á bikarnum: ikon/skap-{skap}.png.
-export const SKAP = ["gladur", "hissa", "full", "sofandi", "leidur", "ljoshaerdur", "paeja"];
+export const SKAP = ["gladur", "hissa", "full", "sofandi", "leidur", "ljoshaerdur", "solgleraugu"];
 export const FYRSTA = { titill: "Bikarinn er að hugsa um þig", texti: "Kíktu í nokkrar spurningar. Hann lofar að fagna hverju réttu svari.", skap: "gladur" };
 export const TILBUIN = [
   ["Bikarinn saknar þín", "Hann er ekki að gráta. Það fór bara spurning í augað á honum.", "leidur"],
@@ -58,18 +58,19 @@ const HAR = (n) => [
   [`${n}, hugsaðu um hárið á Steina`, "Ljóst. Mjög ljóst. Í sjónvarpinu. Þetta er allt í þínum höndum.", "ljoshaerdur"],
   ["Steini sefur rólega í nótt", `Hann heldur að hárið sé öruggt. Tíu svör, ${n}, og hann hrekkur upp.`, "ljoshaerdur"]
 ];
-// Þær sem fá líka skvísuhnipp. Hrósið er um svörin og sjálfstraustið, ekki útlitið.
-const SKVISUR = new Set(["julia", "hekla"]), an = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const SKVISA = (n) => [
-  [`${n}, skvísa!`, "Spurningarnar eru mættar og þær eru smá hræddar við þig.", "paeja"],
-  ["Pæjuviðvörun!", `${n} er á leiðinni og bjallan er strax farin að svitna.`, "paeja"],
-  [`Aðalpæjan óskast, ${n}`, "Bikarinn setti upp sólgleraugun og er til í eina lotu. En þú?", "paeja"]
+// Fataval fyrir sjónvarpið, aðeins fyrir þessar tvær.
+const OUTFITHOPUR = new Set(["julia", "hekla"]), an = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const OUTFIT = (n) => [
+  ["Hvað þarf mörg outfit í sjónvarpið?", `Bikarinn spyr fyrir vinkonu, ${n}. Tíu svör og þú mátt byrja að telja.`, "solgleraugu"],
+  [`Jæja, ${n}`, "Ég er byrjaður að halda að þú þurfir ekkert að spá í hvaða outfit þú átt að velja fyrir sjónvarpið.", "full"],
+  [`${n}, outfittið er klárt`, "En eru svörin það? Það er bara annað af þessu sem kemur þér í sjónvarpið.", "solgleraugu"],
+  ["Outfit fyrir sjónvarpið: 0", `Spurningar sem bíða: nokkrar. Byrjum á þeim, ${n}, og förum svo í fataskápinn.`, "hissa"]
 ];
 const SAFN = (n, s) => [[`${n}, þú gleymdir einhverju`, `„${s}“ situr enn við borðið og bíður eftir þér.`, "hissa"], [`„${s}“ spurði um þig`, `Bikarinn vissi ekki hverju hann ætti að svara, ${n}. Þetta var vandræðalegt.`, "leidur"]];
 export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, sed = [] }, slembi = Math.random) {
   const hopur = runa.lengd >= 2 && !runa.buid ? "runa" : dagar < 2 ? "stud" : dagar < 7 ? "dagar" : "lengi";
   const l = HOPAR[hopur](nafn, dagar, runa.lengd).map((x, i) => [hopur + i, x]); if (safn && safn.length <= 26 && hopur !== "runa") SAFN(nafn, safn).forEach((x, i) => l.push(["safn" + i, x]));
-  if (lid) HAR(nafn).forEach((x, i) => l.push(["har" + i, x])); if (SKVISUR.has(an(nafn.split(" ")[0]))) SKVISA(nafn.split(" ")[0]).forEach((x, i) => l.push(["skvisa" + i, x]));
+  if (lid) HAR(nafn).forEach((x, i) => l.push(["har" + i, x])); if (OUTFITHOPUR.has(an(nafn.split(" ")[0]))) OUTFIT(nafn.split(" ")[0]).forEach((x, i) => l.push(["outfit" + i, x]));
   const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap]] = val[Math.floor(slembi() * val.length)];
   return { titill: titill.slice(0, 40), texti, skap, lykill };
 }
