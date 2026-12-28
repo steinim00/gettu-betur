@@ -23,7 +23,7 @@ const daeminafn = () => valdir()[0]?.nafn || "Júlía";
 export function setjaTilkynningu(o) { Object.assign(til, { slod: "", viss: false, t: 0, ...o }); sent = false; }
 
 // Runulínan er reiknuð fyrir hvern og einn og bætist aftan við textann. Tímasettar reikna hana sjálfar þegar þær fara.
-const medRunu = (texti, n) => [texti, til.runa && n ? runulina(n.dagar) : ""].filter(Boolean).join("\n");
+const medRunu = (texti, n) => [texti, til.runa && n ? runulina(n.dagar, til.t || undefined) : ""].filter(Boolean).join("\n");
 const runustada = () => valdir().map((n) => { const r = reiknaRunu(n.dagar); return `${h(n.nafn)}: ${!r.lengd ? "engin runa" : r.buid ? "búin(n) í dag" : `vantar ${Math.max(0, 10 - r.idag)}`}`; }).join(", ") + (til.t ? (eldri ? ". Uppfærðu skriftuna svo þetta fylgi tímasettum" : ". Reiknað aftur þegar hún fer") : "");
 const runuval = () => `<button data-runuval="1" aria-pressed="${til.runa}">${til.runa ? "✓ " : ""}Sýna hvað vantar í rununa</button>`;
 
@@ -59,7 +59,9 @@ export const tilkynningasida = () => {
 };
 /* ---------- Tímasetning ---------- */
 const hvenaerval = () => `<div class="flisar" role="group" aria-label="Hvenær">${[["Núna", 0], ...tillogur()].map(([n, t]) => `<button data-tilt="${t}" aria-pressed="${til.t === t}">${n}</button>`).join("")}</div><label for="tiltimi">Eða veldu tíma</label><input type="datetime-local" id="tiltimi" min="${iReit(Date.now())}" value="${til.t ? iReit(til.t) : ""}">`;
-const bidlistinn = () => gomul ? `<h2>Bíða sendingar</h2><p>Það á eftir að <a href="${LEID}" target="_blank" rel="noopener">uppfæra skriptuna</a> svo hægt sé að tímasetja.</p>` : `<h2>Bíða sendingar</h2><ul>${(bidur || []).map((x) => `<li><img src="${skapmynd(x.skap || "gladur")}" alt=""><div><b>${h(x.titill)}</b><small>Fer ${h(upplesinn(x.t))}</small><p>${x.til.map((n) => `<span>${h(n.nafn)}${nemandi(n.id) && !faer(nemandi(n.id)) ? ": óskráð" : ""}</span>`).join("")}</p><button class="lina-takki" data-haetta="${h(x.id)}">Hætta við</button></div></li>`).join("")}</ul>`;
+// Hvað stendur í þeim sem bíða og hvað hver á eftir, reiknað fyrir daginn sem hún fer. Talan er reiknuð aftur við sendingu.
+const biddulina = (x, n) => { const e = nemandi(n.id); if (!x.runa || !e) return ""; return runulina(e.dagar, x.t) || (reiknaRunu(e.dagar, x.t).buid ? "Búin(n) með daginn, engin lína bætist við" : "Engin runa, engin lína bætist við"); };
+const bidlistinn = () => gomul ? `<h2>Bíða sendingar</h2><p>Það á eftir að <a href="${LEID}" target="_blank" rel="noopener">uppfæra skriptuna</a> svo hægt sé að tímasetja.</p>` : `<h2>Bíða sendingar</h2><ul>${(bidur || []).map((x) => `<li><img src="${skapmynd(x.skap || "gladur")}" alt=""><div><b>${h(medNafni(x.titill, x.til[0].nafn))}</b><small>Fer ${h(upplesinn(x.t))}</small><small>${h(medNafni(x.texti, x.til[0].nafn))}</small><p>${x.til.map((n) => `<span>${h(n.nafn)}${nemandi(n.id) && !faer(nemandi(n.id)) ? ": óskráð" : ""}</span>`).join("")}</p>${x.til.map((n) => [n, biddulina(x, n)]).filter(([, l]) => l).map(([n, l]) => `<small>${h(n.nafn)}: ${h(l)}</small>`).join("")}${x.runa ? "<small>Miðað við stöðuna núna. Talið aftur þegar hún fer.</small>" : `<small>Sýnir ekki hvað vantar í rununa</small>`}<button class="lina-takki" data-haetta="${h(x.id)}">Hætta við</button></div></li>`).join("")}</ul>`;
 function synaBid(rot = document) { const e = rot.querySelector("#tkbidur"); if (e) { e.innerHTML = bidlistinn(); e.hidden = !bidur?.length && !gomul; } }
 let saekiBid = false;
 async function saekjaBid() {
