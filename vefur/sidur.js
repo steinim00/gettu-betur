@@ -27,7 +27,7 @@ const SIDUR = [["heim", "Heim"], ["skrun", "Explore"], ["leikir", "Leikir"], ["v
 const LEIKIR = [["skuggabaldur", "Skuggabaldur", "Nefndu eins fáránlega staðreynd og þú getur", false], ["milljon", "Viltu finna milljón?", "Fimmtán spurningar upp í milljón", true]];
 const sjaanlegar = () => SIDUR.filter(([i]) => (i !== "skrun" || serSkrun()) && (i !== "leikir" || serLeiki()) && (i !== "stjorn" || (opin() ? !eg : varThjalfari()))); // stjórnborðið er aðeins fyrir þjálfarann
 // Stikan neðst í símanum: fjórar síður og „Meira“, Heim alltaf í miðjunni. Á breiðum skjá er valmyndin uppi (haus).
-const flipar = () => { const til = sjaanlegar().map(([i]) => i), einn = (...l) => l.find((i) => til.includes(i)); return [einn("stjorn", "verkefni"), einn("skrun", "glosur"), "heim", einn("leikir", "glaerur"), "meira"]; };
+const flipar = () => { const til = sjaanlegar().map(([i]) => i), einn = (...l) => l.find((i) => til.includes(i)); return [einn("stjorn", "verkefni"), einn("skrun", "glosur"), "heim", "glaerur", "meira"]; };
 const gamli = () => (window.DEMO_PAKKI ? "https://steinim00.github.io/gettu-betur/leikur.html" : ROT + "leikur.html");
 const LITIR = ["#0b7a4c", "#2350d8", "#c62b24", "#7a2f9e", "#d22f6c", "#c4500a", "#0a7280"], lit = (i) => LITIR[i % LITIR.length];
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
