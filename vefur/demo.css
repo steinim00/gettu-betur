@@ -645,9 +645,9 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 /* ===== Stikan neðst í símanum (sidur.js, stillaNidri). --bst er hæð hennar og allt annað endar ofan við hana ===== */
 #nidri{display:none}
 @media(max-width:759px){
- html:is(.nidri,[data-bid=heim],[data-bid=sida]):not(.lyklabord){--bst:calc(60px + env(safe-area-inset-bottom))}
- html:is(.nidri,[data-bid=heim],[data-bid=sida]):not(.lyklabord) :is(#heim,#sida,#valmynd){--sab:0px;bottom:var(--bst)}
- html:is(.nidri,[data-bid=heim],[data-bid=sida]):not(.lyklabord) #nidri:not([hidden]){display:flex}
+ html:is(.nidri,[data-bid=heim],[data-bid=sida]):not(.lyklabord):has(#nidri:not([hidden])){--bst:calc(60px + env(safe-area-inset-bottom))}
+ html:is(.nidri,[data-bid=heim],[data-bid=sida]):not(.lyklabord):has(#nidri:not([hidden])) :is(#heim,#sida,#valmynd){--sab:0px;bottom:var(--bst)}
+ html:is(.nidri,[data-bid=heim],[data-bid=sida]):not(.lyklabord):has(#nidri:not([hidden])) #nidri:not([hidden]){display:flex}
  #app:has(#spurning:not([hidden])) #nidri{visibility:hidden}
  #nidri{--e:calc(100%/5.5);position:absolute;inset:auto 0 0;z-index:38;height:var(--bst);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#0a4a25;border-top:3px solid var(--blek);color:#fff;user-select:none;-webkit-user-select:none}
  #nidri>i{position:absolute;pointer-events:none;left:0;top:-13px;bottom:0;width:calc(var(--e)*1.5);border:solid var(--blek);border-width:3px 3px 0;border-radius:16px 16px 0 0;background:#1d9a4e;box-shadow:inset 0 3px 0 #45c878;transform:translateX(calc(var(--n,2)*100%/1.5));transition:transform .28s cubic-bezier(.3,1.25,.5,1)}
@@ -655,13 +655,9 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
  #nidri .takn{width:25px;height:25px;transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
  #nidri .valinn{flex-grow:1.5;color:#fff;font-size:13px}#nidri .valinn .takn{color:var(--gult);transform:translateY(-8px) scale(1.4);filter:drop-shadow(0 2px 0 var(--blek))}
  #nidri button:active .takn{transform:scale(.88)}#nidri :focus-visible{outline-color:var(--gult);outline-offset:-5px}
- /* Í Explore er stikan svört og flöt, eins og í Reels, svo efnið njóti sín */
- #nidri,#nidri>i{transition:background-color .2s,border-color .2s,opacity .2s,transform .28s cubic-bezier(.3,1.25,.5,1)}
- #app[data-sida=skrun] #nidri{background:#000;border-top-color:#000}#app[data-sida=skrun] #nidri>i{opacity:0}
- #app[data-sida=skrun] #nidri button{color:#b9b5ad}#app[data-sida=skrun] #nidri .valinn{flex-grow:1;color:#fff;font-size:12px}#app[data-sida=skrun] #nidri .valinn .takn{color:#fff;transform:scale(1.14);filter:none}
  #skilabod{margin-bottom:var(--bst)}
  #valmynd{z-index:37;padding-top:calc(16px + env(safe-area-inset-top))}#valmynd h2{margin:0 0 14px;font-size:34px}
  .valnet button:first-child{grid-column:auto;min-height:138px;grid-auto-flow:row;gap:8px}.valnet button:first-child:nth-last-child(odd){grid-column:1/-1;min-height:104px}
- #skrun{height:calc(var(--h,100dvh) - var(--bst))}.skloka{display:none}
+ #skrun{height:calc(var(--h,100dvh) - var(--bst))}
 }
 @media(prefers-reduced-motion:reduce){#nidri *{transition:none!important}}

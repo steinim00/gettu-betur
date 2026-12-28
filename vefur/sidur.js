@@ -65,9 +65,9 @@ export function stillaSidur(app) {
   const heim = app.querySelector("#heim"), sida = app.querySelector("#sida"), q = (s, r = sida) => r.querySelector(s), valm = document.createElement("div");
   valm.id = "valmynd"; valm.hidden = true; app.append(valm); stillaHlid(app, MERKI);
   const nidri = app.querySelector("#nidri") || app.appendChild(Object.assign(document.createElement("nav"), { id: "nidri" })); let sidur5 = "";
-  // Stikan er teiknuð einu sinni og síðan aðeins merkt, svo flipinn renni á milli. Í leik fær leikurinn allan skjáinn.
+  // Stikan er teiknuð einu sinni og síðan aðeins merkt, svo flipinn renni á milli. Explore og leikirnir fá allan skjáinn og þá hverfur stikan.
   function stillaNidri(v, undir) {
-    const syna = (opin() || tenging === "saeki") && !(v === "leikir" && undir), l = flipar(), nr = valm.hidden && l.includes(v) ? l.indexOf(v) : 4; document.documentElement.classList.toggle("nidri", syna); nidri.hidden = !syna; if (!syna) return;
+    const syna = (opin() || tenging === "saeki") && v !== "skrun" && !(v === "leikir" && undir), l = flipar(), nr = valm.hidden && l.includes(v) ? l.indexOf(v) : 4; document.documentElement.classList.toggle("nidri", syna); nidri.hidden = !syna; if (!syna) return;
     if (sidur5 !== l.join()) { sidur5 = l.join(); nidri.innerHTML = `<i aria-hidden="true"></i>${l.map((i) => `<button ${i === "meira" ? 'data-meira="1" aria-controls="valmynd"' : `data-slod="${i}"`}>${takn(i)}<span>${{ stjorn: "Stjórn", meira: "Meira" }[i] || SIDUR.find((x) => x[0] === i)[1]}</span></button>`).join("")}`; }
     nidri.style.setProperty("--n", nr); nidri.querySelectorAll("button").forEach((b, i) => { b.classList.toggle("valinn", i === nr); i === nr && i < 4 ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); if (i === 4) b.setAttribute("aria-expanded", !valm.hidden); });
   }
