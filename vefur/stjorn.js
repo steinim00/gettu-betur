@@ -3,7 +3,7 @@
 import { reiknaRunu } from "./runa.js";
 import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, framvindaISafni, hladaYfirlit, safnid, maLeiki } from "./gogn.js";
 import { framhlid, hljod, skilabod, nemaruna } from "./leikur.js";
-import { tilkynningasida, tilksmellur, setjaTilkynningu, synaSogu } from "./sending.js";
+import { tilkynningasida, tilksmellur, setjaTilkynningu, synaSogu, gleymaSogu } from "./sending.js";
 import { erInni, virknitexti } from "./virkni.js";
 import { iAppinu } from "./ferill.js";
 import { iLidinu, nemlitur, nemspil } from "./nemspil.js";
@@ -26,6 +26,12 @@ export function vaktaVirkni(rot, a) {
   const syna = () => { rot.querySelectorAll("[data-virk]").forEach((e) => { const n = nemandi(e.dataset.virk); if (!n) return; e.textContent = virktexti(n); e.classList.toggle("inni", erInni(n)); }); rot.querySelectorAll("[data-nuna]").forEach((e) => { const n = nemandi(e.dataset.nuna), t = n && nutexti(n); if (t && e.textContent !== t) e.textContent = t; }); const l = rot.querySelector("#innilisti"), t = inni(); if (l && l.dataset.t !== t) { l.dataset.t = t; l.innerHTML = t; } teiknaNotkun(rot); synaSogu(rot); };
   klukka = setInterval(syna, 20000); hlusta(syna);
 }
+// Dregið niður: hlustunin er ræst upp á nýtt svo staðan sé örugglega fersk. KVÓTI: einn lestur á hvern notanda, ekkert annað er sótt.
+export async function endurnyjaVirkni() {
+  const syna = hlusta.syna; gleymaSogu(); if (!alvoru || !klukka) return inniNofn();
+  haetta?.(); haetta = null; await new Promise((r) => { const t = setTimeout(r, 6000); hlusta(() => { syna(); clearTimeout(t); r(); }); hlusta.syna = syna; }); return inniNofn();
+}
+const inniNofn = () => { const l = nemendur().filter((n) => erInni(n)).map((n) => n.nafn); return l.length ? `${l.length > 1 ? l.slice(0, -1).join(", ") + " og " + l.at(-1) : l[0]} á síðunni núna` : "Enginn á síðunni núna"; };
 // Hver breyting hjá nemanda kostar lestur, svo hlustunin hættir þegar stjórnborðið hefur verið í bakgrunni í tvær mínútur og byrjar aftur þegar það sést
 let sofna = 0; const hlusta = (syna) => { haetta ||= alvoru?.vaktaVirkni(syna) || null; hlusta.syna = syna; };
 document.addEventListener("visibilitychange", () => { clearTimeout(sofna); if (!klukka) return; if (document.visibilityState === "hidden") sofna = setTimeout(() => { haetta?.(); haetta = null; }, 120000); else hlusta(hlusta.syna); });

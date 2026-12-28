@@ -4,13 +4,14 @@ import { runan, tenging, varThjalfari, serSkrun, serLeiki, stada, ferill, sem, e
 import { ros } from "./teikningar.js";
 import { hefjaOpnun, lokaOpnun } from "./opnun.js";
 import { tilkinntak } from "./sending.js";
-import { vaktaVirkni, synaSkref, stjornbord, stjornsmellur, stjornleit, teiknaUthlutun } from "./stjorn.js";
+import { vaktaVirkni, synaSkref, stjornbord, stjornsmellur, stjornleit, teiknaUthlutun, endurnyjaVirkni } from "./stjorn.js";
+import { raesaTog } from "./toga.js";
 import { aefingSmellur, aefingInntak, nyttMinnis, lokaUpplestri } from "./aefing.js";
 import { stillaHlid, synaHlid } from "./innskraning.js";
 import { profsida, profInntak, profSkil, profTakki } from "./profid.js";
 import { skrunsida, raesaSkrun, skrunsmellur, skrunsvar, skruntakki, takaSkrunglaeru, skrunhlekkur } from "./skrun.js";
 import { reitasida, raesaReitir, reitasmellur, reitirEfst } from "./reitir.js";
-import { appsida, appsmellur, raesaAppid, bjodaTilkynningar, tengjaOpnun } from "./app.js";
+import { uppsett, appsida, appsmellur, raesaAppid, bjodaTilkynningar, tengjaOpnun } from "./app.js";
 import { hljod, mutatakki, vixlaHljodi, rolegt, litur, framhlid, grafik, flokkspjald, spila, synaHeim, runutexti, rennsli, skilabod, laus, lokaSpurningu, pakkiBidur, afturISpurningar, haldaAfram, takaGlaeruUmSvar } from "./leikur.js";
 
 const TAKN = {
@@ -252,6 +253,14 @@ export function stillaSidur(app) {
   app.addEventListener("input", (e) => { profInntak(e.target); if (e.target.id.startsWith("ae")) aefingInntak(e, sida); if (e.target.id === "leit") { siad.leit = e.target.value; siad.fjoldi = 24; teiknaGlaerur(); clearTimeout(leitTimi); if (siad.leit.trim().length > 1) leitTimi = setTimeout(() => ferill("f", siad.leit.trim(), parseInt(q("#fundust")?.textContent) || 0), 1500); } if (e.target.id === "adeinssp") { stada.adeinsSp = e.target.checked; vista(); siad.fjoldi = 24; teiknaGlaerur(); clearTimeout(leitTimi); if (siad.leit.trim().length > 1) leitTimi = setTimeout(() => ferill("f", siad.leit.trim(), parseInt(q("#fundust")?.textContent) || 0), 1500); } if (e.target.closest(".tkbod")) tilkinntak(e.target, sida); if (e.target.id === "stleit") stjornleit(e.target.value, sida); if (e.target.id === "blokk") { stada.glosur = e.target.value; eg ? eg.vistaGlosur(stada.glosur) : vista(); } });
   addEventListener("keydown", (e) => { skruntakki(e); if (e.key === "Escape") lokaMeira(); if (gl && !e.target.matches("input,textarea")) { if (e.key === "ArrowRight") fletta(1); if (e.key === "ArrowLeft") fletta(-1); } });
   raesaAppid(() => { if (["app", "heim"].includes(app.dataset.sida) && laus()) leid(true); }, fara, () => laus() && !(sida.contains(document.activeElement) && document.activeElement.matches("input,textarea")) && !(["prof", "skrun"].includes(app.dataset.sida) || document.getElementById("upplestur") || /^#stjorn\/(aefing|tilkynning)/.test(location.hash)));
+  // Dregið niður til að endurhlaða. Stjórnborðið sækir aðeins stöðuna á nemendum. Annars er síðan opnuð upp á nýtt, mest einu sinni á mínútu (kvóti).
+  if (uppsett()) raesaTog([heim, sida], { smellur: () => hljod("spil"),
+    ma: () => opin() && laus() && valm.hidden && !document.getElementById("upplestur") && !["skrun", "prof"].includes(app.dataset.sida) && !(app.dataset.sida === "leikir" && location.hash.includes("/")) && !gl,
+    gera: async () => {
+      if (app.dataset.sida === "stjorn") { const t = await endurnyjaVirkni(); await leid(true); return skilabod(t); }
+      let sidast = 0; try { sidast = +sessionStorage.getItem("gb-endurhladid") || 0; sessionStorage.setItem("gb-endurhladid", Date.now()); } catch { /* skiptir ekki máli */ }
+      if (Date.now() - sidast < 60000) return leid(true); location.reload(); await new Promise((r) => setTimeout(r, 8000));
+    } });
   leid();
   return () => leid();
 }

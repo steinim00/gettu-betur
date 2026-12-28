@@ -88,7 +88,7 @@ function sagan() {
   const l = Object.entries(saga).sort((a, b) => b[1].t - a[1].t).slice(0, 20); if (!l.length) return "<p>Ekkert enn</p>";
   return `<ul>${l.map(([id, s]) => `<li><img src="${skapmynd(s.skap || "gladur")}" alt=""><div><b>${h(s.titill)}</b><small>${hvenaer(s.t)}</small><p>${(s.ekki || []).map((u) => (nemandi(u) ? `<span>${h(nemandi(u).nafn)}: náðist ekki</span>` : "")).join("")}${(s.til || []).map((u) => { const n = nemandi(u); if (!n) return ""; const r = svorun(id, s, n); return `<span class="${r.hvad}">${h(n.nafn)}: ${r.hvad === "opnadi" ? `opnaði ${bidtimi(r.eftir)}` : r.hvad === "inn" ? `kom sjálf(ur) inn ${bidtimi(r.eftir)}` : "ekki enn"}</span>`; }).join("")}</p></div></li>`).join("")}</ul>`;
 }
-let saeki = null;
+let saeki = null; export const gleymaSogu = () => { saga = saeki = null; };
 function saekjaSogu() { if (!alvoru || saga) return; saeki ||= alvoru.tilkynningasaga().then((s) => { saga = { ...s, ...saga }; synaSogu(); }, (e) => { console.error(e); saeki = null; const x = document.getElementById("tksaga"); if (x) x.innerHTML = "<p>Náði ekki í söguna. Opnaðu flipann aftur.</p>"; }); }
 export const synaSogu = (rot = document) => { const e = rot.querySelector("#tksaga"), t = sagan(); if (e && e.dataset.t !== t) { e.dataset.t = t; e.innerHTML = t; } };
 

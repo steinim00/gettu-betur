@@ -158,6 +158,7 @@ spilval.addEventListener("click", (e) => { const v = e.target.dataset.val, p = v
 hond.addEventListener("contextmenu", (e) => { const p = spil.find((x) => x.e === e.target.closest(".spil")); if (!p) return; e.preventDefault(); if (!spilval.hidden) return; const r = p.e.getBoundingClientRect(); opnaVal(p, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); });
 // iPhone sendir engan „contextmenu“ atburð, svo þar er talið hve lengi er haldið inni
 hond.addEventListener("pointerdown", (e) => { clearTimeout(halda); if (e.pointerType === "mouse") return; const p = spil.find((x) => x.e === e.target.closest(".spil")), { clientX: x, clientY: y } = e; if (p) halda = setTimeout(() => { if (haldid && !haldid.faert && spilval.hidden) opnaVal(p, x, y); }, 480); });
+let haldY = 0; hond.addEventListener("pointerdown", (e) => { haldY = e.clientY; }); addEventListener("pointermove", (e) => { if (halda && Math.abs(e.clientY - haldY) > 10) clearTimeout(halda); }); // dregið niður til að endurhlaða er ekki að halda inni
 for (const a of ["pointerup", "pointercancel"]) addEventListener(a, () => { clearTimeout(halda); if (!spilval.hidden) setTimeout(() => delete hond.dataset.faert, 60); });
 addEventListener("pointerdown", (e) => { if (!spilval.hidden && !spilval.contains(e.target)) lokaVali(); }, true);
 addEventListener("keydown", (e) => {
