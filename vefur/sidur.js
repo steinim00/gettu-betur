@@ -187,7 +187,7 @@ export function stillaSidur(app) {
     const rot = document.documentElement; heim.inert = !opin();
     if (!opin()) {
       if (tenging !== "saeki") { delete rot.dataset.bid; heim.hidden = sida.hidden = true; valm.hidden = true; stillaNidri(); return; }
-      const [n, undir] = decodeURIComponent(location.hash.slice(1) || "heim").split("/"), v = S[n] && (n !== "skrun" || serSkrun()) && (n !== "leikir" || serLeiki()) ? n : "heim"; rot.dataset.bid = v === "heim" ? "heim" : "sida"; valm.hidden = true; stillaNidri(v, undir); heim.hidden = v !== "heim"; sida.hidden = !heim.hidden;
+      const [n, undir] = decodeURIComponent(location.hash.slice(1) || "heim").split("/"), v = S[n] && (n !== "skrun" || serSkrun()) && (n !== "leikir" || serLeiki()) ? n : "heim"; rot.dataset.bid = v === "heim" ? "heim" : "sida"; valm.hidden = true; app.dataset.sida = v; stillaNidri(v, undir); heim.hidden = v !== "heim"; sida.hidden = !heim.hidden;
       if (v === "heim") q(".haus", heim).innerHTML = haus("heim"); else sida.innerHTML = `<div class="haus">${haus(v)}</div><main class="efni s-${v}">${beinagrind}</main>`; return;
     } delete rot.dataset.bid; q(".haus", heim).innerHTML = haus("heim"); // valmyndin ræðst af því hver er innskráður
     kyrr = kyrr === true; const skrun = sida.scrollTop; if (kyrr && document.getElementById("leikrammi")?.dataset.leikur === location.hash && serLeiki()) return; // leikurinn má ekki byrja upp á nýtt
