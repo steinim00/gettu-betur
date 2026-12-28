@@ -76,15 +76,18 @@
 try { document.documentElement.dataset.bid = !Object.keys(localStorage).some((k) => k.startsWith("firebase:authUser:")) ? "inn" : /^#?(heim)?$/.test(location.hash) ? "heim" : "sida"; } catch (e) { document.documentElement.dataset.bid = "inn"; }
 </script>
 <div id="opnun" class="runa" role="status" aria-label="Sæki síðuna">
+<svg class="kyndill" viewBox="0 60 500 630" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(196 396) scale(2.5) translate(-14 -33)"><g class="kl kv"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></g></g><g transform="translate(306 396) scale(2.3) translate(-14 -33)"><g class="kl kh"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></g></g><g transform="translate(250 396) scale(3.9) translate(-14 -33)"><g class="kl km"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></g></g></svg>
 <img src="vefur/ikon/opnun.svg" alt="" fetchpriority="high">
-<div class="opnedst"><div class="oprodin"><svg class="logi" viewBox="0 0 28 34" aria-hidden="true"><path class="ytri" d="M15 1c1 6 11 10 11 20a12 12 0 0 1-24 0c0-5 3-8 5-11 1 3 2 4 3 5 1-5 1-9 5-14z"/><path class="innri" d="M14 17c1 3 5 5 5 9a5 5 0 0 1-10 0c0-4 4-5 5-9z"/></svg><b></b><span class="L"></span></div>
+<div class="opnedst"><div class="oprodin"><b></b><span class="L"></span></div>
+<ol class="opvika" aria-hidden="true"><li><i></i>M</li><li><i></i>Þ</li><li><i></i>M</li><li><i></i>F</li><li><i></i>F</li><li><i></i>L</li><li><i></i>S</li></ol>
 <div class="opstika"><i></i><em class="L">0%</em></div><p></p></div>
 </div>
 <script>
 // Opnunin: teikningin (scripts/opnun/flat.py), runan og hleðslustika á meðan gögnin eru sótt. vefur/opnun.js lokar henni. Runan er sú sem var geymd síðast.
 try { if (document.documentElement.dataset.bid !== "inn") {
   var o = document.getElementById("opnun"), r = JSON.parse(localStorage.getItem("gb-runa") || "null"), bil = r ? Math.floor(Date.now() / 864e5) - r.dag : 9; o.dataset.t = Date.now(); o.classList.add("synd");
-  if (r && r.lengd > 1 && bil < 2) { o.classList.add("medloga", "a" + r.afangi); if (r.buid && !bil) o.classList.add("logar"); o.querySelector("b").textContent = r.lengd; o.querySelector("span").textContent = r.lengd % 10 === 1 && r.lengd % 100 !== 11 ? "dagur í röð" : "dagar í röð"; }
+  if (r && r.lengd > 1 && bil < 2) { o.classList.add("medloga", "a" + r.afangi); if (r.buid && !bil) o.classList.add("logar"); o.querySelector("b").textContent = r.lengd; o.querySelector("span").textContent = r.lengd % 10 === 1 && r.lengd % 100 !== 11 ? "dagur í röð" : "dagar í röð";
+    var d = (Math.floor(Date.now() / 864e5) + 3) % 7, w = r.vika || "eeeeeee".split(""); if (bil) { if (!d) w = "ieeeeee".split(""); else { if (w[d - 1] === "i") w[d - 1] = "m"; w[d] = "i"; } } o.querySelectorAll("li").forEach(function (e, k) { e.className = w[k]; }); }
   var rad = ["Hlustaðu á alla spurninguna. Nema þú vitir svarið.", "Bjallan bítur ekki.", "Tíu svör á dag halda loganum lifandi.", "Einn frídagur í viku slítur ekki rununni.", "Pass er líka svar. Bara ekki gott svar.", "Það má giska. Bikarinn segir engum frá."];
   o.querySelector("p").textContent = rad[Math.floor(Math.random() * rad.length)];
   var p = 0, teljari = setInterval(function () { if (!o.isConnected || o.dataset.p) return clearInterval(teljari); p += (93 - p) * 0.055; o.style.setProperty("--p", p.toFixed(1) + "%"); o.querySelector("em").textContent = Math.round(p) + "%"; }, 80);

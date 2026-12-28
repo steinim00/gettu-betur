@@ -5,7 +5,7 @@ import { samraema, erSvarRett } from "../js/yfirferd.js";
 import { reiknaHond, thrjuSpil, telja, framvindutexti } from "./tillogur.js";
 import { FJOLDI, FAERRI } from "./fjoldi.js";
 import { hreinarGlaerur } from "./glaerur.js";
-import { daglykill, reiknaRunu } from "./runa.js";
+import { daglykill, reiknaRunu, vikan } from "./runa.js";
 import { lina } from "./ferill.js";
 
 const pakki = window.DEMO_PAKKI; // aðeins til í sýnishorni utan síðunnar
@@ -116,7 +116,7 @@ export async function svara(q, hratt) { if (eg) return eg.svara(q, hratt); const
 // Þjálfarinn sér sömu uppsetningu og nemendur en aðeins sínar eigin tölur, geymdar í vafranum hans. Síðu nemanda sér hann með „Skoða síðuna“.
 export const falid = (slug) => !!stada.falin[slug];
 export const tolurnar = () => eg?.tolur() || { unnin: unninAlls(), metin: stada.svorud, rett: stada.rett };
-export const runan = () => reiknaRunu(eg ? eg.dagar() : { heimsoknir: { [daglykill()]: 1 }, svor: stada.dagar });
+export const runan = () => { const d = eg ? eg.dagar() : { heimsoknir: { [daglykill()]: 1 }, svor: stada.dagar }; return { ...reiknaRunu(d), vika: vikan(d) }; };
 function skra(q, rett, pass) {
   if (!pass) { const d = daglykill(); stada.dagar[d] = (stada.dagar[d] || 0) + 1; }
   if (!pass) stada.sinnum[q.id] = (stada.sinnum[q.id] || 0) + 1;

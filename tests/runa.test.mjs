@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { reiknaRunu, eldriHeimsoknir, daglykill } from "../vefur/runa.js";
+import { vikan, reiknaRunu, eldriHeimsoknir, daglykill } from "../vefur/runa.js";
 import { telja, framvindutexti } from "../vefur/tillogur.js";
 
 const NU = Date.UTC(2026, 11, 23, 15), D = 86400000; // miðvikudagur
@@ -20,4 +20,8 @@ test("frá og með 24. des. þarf tíu svör", () => {
   assert.deepEqual(r({ [k(0)]: 9 }), { lengd: 3, buid: false, idag: 9, svorTelja: true, afangi: 0 }, "níu svör duga ekki en slíta engu samdægurs");
   assert.equal(r({ [k(0)]: 10 }).lengd, 4); assert.equal(r({ [k(0)]: 10, [k(1)]: 30 }, A + D).lengd, 5);
   assert.equal(r({ [k(0)]: 3, [k(1)]: 4, [k(2)]: 10 }, A + 2 * D).lengd, 1, "tveir dagar undir tíu svörum í sömu viku slíta");
+});
+test("vikan: mánudagur fyrst, náð, í dag, datt út og eftir", () => {
+  const nu = Date.UTC(2027, 0, 7, 12), d = (n) => "d202701" + String(n).padStart(2, "0"); // fimmtudagur
+  assert.equal(vikan({ svor: { [d(4)]: 12, [d(6)]: 10, [d(7)]: 3 } }, nu).join(""), "nmnieee"); assert.equal(vikan({ svor: { [d(7)]: 10 } }, nu)[3], "n");
 });

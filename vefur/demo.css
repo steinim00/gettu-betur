@@ -723,6 +723,12 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .opnedst{position:absolute;inset:auto 0 0;display:grid;align-content:center;justify-items:center;gap:12px;height:var(--opn);padding:0 24px env(safe-area-inset-bottom);background:var(--blek)}
 .opstika{position:relative;width:100%;max-width:420px;height:26px;border-radius:13px;background:#3b362f;overflow:hidden}.opstika i{display:block;width:var(--p,0%);height:100%;border-radius:13px;background:var(--gult);transition:width .25s ease-out}.opstika em{display:none}
 #opnun p{margin:0;max-width:420px;font-size:16px;font-weight:700;line-height:1.3}
-.oprodin{display:none}.medloga .oprodin{display:flex;align-items:center;gap:8px;font-size:22px}.oprodin .logi{width:24px;height:30px;overflow:visible;animation:logar .9s ease-in-out infinite alternate}.oprodin b{font:400 28px/1 var(--f)}.oprodin span{white-space:nowrap}
+.oprodin,.opvika,.kyndill{display:none}#opnun.medloga{--opn:calc(236px + env(safe-area-inset-bottom))}
+.medloga .oprodin{display:flex;align-items:baseline;gap:9px;font-size:24px}.oprodin b{font:400 46px/1 var(--f);color:var(--gult)}.haekkar .oprodin b{animation:optala .5s cubic-bezier(.2,1.8,.4,1)}.oprodin span{white-space:nowrap}
+.medloga .opvika{display:flex;gap:10px;margin:0 0 4px;padding:0;list-style:none;font-size:14px;font-weight:800}.opvika li{display:grid;justify-items:center;gap:4px;width:30px;color:#a59d90}.opvika i{display:block;width:26px;height:26px;border-radius:50%;background:#3b362f}.opvika .n{color:#fff}.opvika .n i{background:var(--gult) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7 13.500l4 4 8-9' fill='none' stroke='%231d1a16' stroke-width='3.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.opvika .i{color:var(--gult)}.opvika .i i{background:none;box-shadow:inset 0 0 0 3px var(--gult)}
+.medloga .kyndill{position:absolute;left:12px;bottom:calc(var(--opn) - 1px);display:block;width:calc(100% - 24px);height:min(600px,100% - var(--opn) - 60px)}
+.kyndill .ytri{fill:#ffa62b}.kl{transform-origin:14px 33px;transform:scale(.55);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}.logar .kl{transform:none}.kyndill .innri{fill:#fff3c4}:is(.kv,.kh){display:none}:is(.a7,.a30,.a100) :is(.kv,.kh){display:block}.kyndill g:has(>.kl){transform-box:view-box}
+.kl path{transform-origin:14px 33px;animation:opsveifla .7s ease-in-out infinite alternate}.kv path{animation-delay:-.25s}.kh path{animation-delay:-.45s}
+@keyframes opsveifla{from{transform:scale(1.03,.94) skewX(-4deg)}to{transform:scale(.97,1.07) skewX(4deg)}}@keyframes optala{from{transform:scale(1.7)}}
 #opnun.burt{opacity:0;pointer-events:none;transition:opacity .3s}
-@media(prefers-reduced-motion:reduce){.oprodin .logi{animation:none}}
+@media(prefers-reduced-motion:reduce){.kl path,.haekkar .oprodin b{animation:none}}

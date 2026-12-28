@@ -7,9 +7,13 @@ const DAGUR = 86400000;
 export const daglykill = (t = Date.now()) => "d" + new Date(t).toISOString().slice(0, 10).replaceAll("-", ""); // UTC er íslenskur tími
 const vika = (t) => Math.floor((Math.floor(t / DAGUR) + 3) / 7); // 1. jan. 1970 var fimmtudagur, svo vikan byrjar á mánudegi
 
+const naddur = ({ heimsoknir = {}, svor = {} }, t) => { const d = daglykill(t); return d < SVOR_FRA ? !!(heimsoknir[d] || svor[d]) : (svor[d] || 0) >= MARK; };
+// Vikan sem stendur yfir, mánudagur fyrst: n = náðist, i = í dag og ekki komið enn, m = datt út, e = á eftir að koma
+export function vikan(dagar = {}, nu = Date.now()) { const d = (Math.floor(nu / DAGUR) + 3) % 7; return Array.from({ length: 7 }, (_, i) => (i > d ? "e" : naddur(dagar, nu + (i - d) * DAGUR) ? "n" : i === d ? "i" : "m")); }
+
 // heimsoknir: { d20261223: 1 }   svor: { d20261224: 12 }
 export function reiknaRunu({ heimsoknir = {}, svor = {} } = {}, nu = Date.now()) {
-  const nad = (t) => { const d = daglykill(t); return d < SVOR_FRA ? !!(heimsoknir[d] || svor[d]) : (svor[d] || 0) >= MARK; }, fri = new Set(); let lengd = nad(nu) ? 1 : 0;
+  const nad = (t) => naddur({ heimsoknir, svor }, t), fri = new Set(); let lengd = nad(nu) ? 1 : 0;
   for (let t = nu - DAGUR; ; t -= DAGUR) { if (nad(t)) { lengd++; continue; } if (fri.has(vika(t))) break; fri.add(vika(t)); }
   return { lengd, buid: nad(nu), idag: svor[daglykill(nu)] || 0, svorTelja: daglykill(nu) >= SVOR_FRA, afangi: AFANGAR.filter((a) => lengd >= a).pop() || 0 };
 }
