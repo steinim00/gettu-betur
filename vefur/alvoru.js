@@ -8,6 +8,7 @@ import { erSvarRett, samraema } from "../js/yfirferd.js";
 import { telja } from "./tillogur.js";
 import { daglykill, eldriHeimsoknir } from "./runa.js";
 import { HVER_ER, ms, stort, erHradi, aukasafn, glaerurVerkefnis } from "./reglur.js";
+import { erFalin } from "./faldar.js";
 
 const EKKI_NEMENDUR = ["dQIDb0KRNWUx0oIB4e2kgJUk7nd2"]; // prufuaðgangur, sjá SN_EKKI_NEMENDUR í js/admin.js
 const FLIPAHEITI = { heim: "Forsíða", verkefni: "Verkefni", glaerusafn: "Glærur", glosur: "Glósur", ahugavert: "Áhugavert", biolisti: "Bíó", hverer: "Hver er?" };
@@ -41,7 +42,7 @@ export async function saekjaAlvoru() {
   const [[safn, verkefni, notendur, lid, aefingar, svorin], spv] = await Promise.all([undirbua(), fetch(new URL("../data/glaerusafn/spurningaverkefni.json", import.meta.url)).then((r) => (r.ok ? r.json() : {}))]);
   // Spurningar eftir verkefni
   const eftirVerkefni = new Map();
-  safn.q.forEach((q, id) => { if (q.active === false || !q.verkefniId || !q.text) return; const rett = safn.a?.get(id) || []; if (!rett.length) return; const x = { id, texti: q.text, svar: stort(rett[0]), rett: rett.map(samraema), slodMynd: q.image || "", heimild: q.imageCredit || "", myndStrax: HVER_ER.has(q.text), grNr: q.grNr || null, forgangur: !!q.aefingForgangur, verkefniId: q.verkefniId }; if (!eftirVerkefni.has(q.verkefniId)) eftirVerkefni.set(q.verkefniId, []); eftirVerkefni.get(q.verkefniId).push(x); });
+  safn.q.forEach((q, id) => { if (q.active === false || !q.verkefniId || !q.text || erFalin(q.text)) return; const rett = safn.a?.get(id) || []; if (!rett.length) return; const x = { id, texti: q.text, svar: stort(rett[0]), rett: rett.map(samraema), slodMynd: q.image || "", heimild: q.imageCredit || "", myndStrax: HVER_ER.has(q.text), grNr: q.grNr || null, forgangur: !!q.aefingForgangur, verkefniId: q.verkefniId }; if (!eftirVerkefni.has(q.verkefniId)) eftirVerkefni.set(q.verkefniId, []); eftirVerkefni.get(q.verkefniId).push(x); });
   // Hvaða spil á verkefnið: glærusafnið ef spurningarnar eru úr því, annars verkefnið sjálft
   const slugFyrir = new Map(Object.entries(spv).flatMap(([slug, ids]) => ids.map((id) => [id, slug])));
   const hradiId = [...verkefni].find(([, v]) => erHradi(v.title))?.[0] || "";
