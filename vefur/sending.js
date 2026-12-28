@@ -26,7 +26,7 @@ const lykillinn = (i) => `${SNID[snid][0]}/${i}`;
 function forskodun() { const n = daeminafn(); return `<img src="${skapmynd(til.skap)}" alt=""><div><small>GB <i>núna</i></small><b>${h(medNafni(til.titill, n)) || "Fyrirsögn"}</b><span>${h(medNafni(til.texti, n))}</span></div>`; }
 function stadan() {
   const v = valdir(), an = v.filter((n) => !faer(n)), leik = til.slod.startsWith("leikir") ? v.filter((n) => !maLeiki(n.id)) : [], nofn = (l) => h(l.map((n) => n.nafn).join(" og "));
-  return [an.length && tilbuid ? `${nofn(an)} ${an.length > 1 ? "hafa" : "hefur"} ekki leyft tilkynningar í appinu enn` : "", leik.length ? `${nofn(leik)} sjá ekki leikina og lenda á forsíðunni` : ""].filter(Boolean).join(". ");
+  return [an.length && tilbuid ? `${nofn(an)} ${an.length > 1 ? "þurfa" : "þarf"} að opna GB af heimaskjánum einu sinni svo síminn skráist` : "", leik.length ? `${nofn(leik)} sjá ekki leikina og lenda á forsíðunni` : ""].filter(Boolean).join(". ");
 }
 function takkar() {
   const v = valdir().filter(faer), hv = tilHverra(v.map((n) => n.nafn)) || `${v.length} nemendur`, get = tilbuid && alvoru;
@@ -34,7 +34,7 @@ function takkar() {
 }
 export const tilkynningasida = () => {
   const v = new Set(hverjir()); queueMicrotask(saekjaSogu);
-  return `<div class="tk"><section><h2>Til hverra?</h2><div class="tkhver" role="group" aria-label="Til hverra">${rodud().map((n) => `<button data-til="${h(n.id)}" aria-pressed="${v.has(n.id)}" style="--c:${nemlitur(n.nafn)}"><i class="L" aria-hidden="true">${h([...n.nafn][0])}</i><b>${h(n.nafn)}</b>${tilbuid ? `<small>${faer(n) ? "Leyfir" : "Ekki leyft"}</small>` : ""}</button>`).join("")}</div></section>
+  return `<div class="tk"><section><h2>Til hverra?</h2><div class="tkhver" role="group" aria-label="Til hverra">${rodud().map((n) => `<button data-til="${h(n.id)}" aria-pressed="${v.has(n.id)}" style="--c:${nemlitur(n.nafn)}"><i class="L" aria-hidden="true">${h([...n.nafn][0])}</i><b>${h(n.nafn)}</b>${tilbuid ? `<small>${faer(n) ? "Tilbúin(n)" : "Óskráð"}</small>` : ""}</button>`).join("")}</div></section>
   <section class="tkskil"><h2>Svona lítur hún út</h2><div class="tilk tkfor" id="tkfor">${forskodun()}</div></section>
   <section class="tktil"><h2>Tilbúnir textar</h2><div class="flisar" role="group" aria-label="Flokkur texta">${SNID.map(([n], i) => `<button data-snid="${i}" aria-pressed="${i === snid}">${h(n)}</button>`).join("")}</div><div class="tksnid" id="tksnid">${SNID[snid][1].map(spil).join("")}</div>
 </section>
