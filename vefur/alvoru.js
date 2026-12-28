@@ -1,6 +1,6 @@
 // Allt sem þjálfarinn sér, AÐEINS LESIÐ. Aðeins fyrir þjálfarann (reglur gagnagrunnsins
 // hleypa engum öðrum í svörin). Skrif þjálfarans eru í thjalfari.js. Hér má aldrei bæta við skrifum: engin setDoc, updateDoc, addDoc eða deleteDoc.
-import { db } from "../js/firebase-config.js";
+import { db, auth } from "../js/firebase-config.js";
 import { samstillaSpurningasafn } from "../js/spurningaGeymsla.js";
 import { vekjaVerkefni } from "../js/verkefnayfirlit.js";
 import { collection, doc, getDoc, getDocs, query, where, orderBy, limit, onSnapshot, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
@@ -97,5 +97,7 @@ export async function saekjaAlvoru() {
   const framvinda = (n, slug) => { const l = sinVerkefni(n, slug), q = l.flatMap((id) => eftirVerkefni.get(id)), gert = l.reduce((a, id) => a + Math.min(n.stada[id]?.svarad || 0, eftirVerkefni.get(id).length), 0); if (!q.length || gert < q.length) return { alls: q.length, umferdir: 0, nu: gert, gert }; return telja(q.map((x) => 1 + (n.endursvor[x.id] || 0))); };
   // Fylgst með því hver er á síðunni, aðeins á meðan stjórnborðið er opið. Skilar falli sem hættir.
   const vaktaVirkni = (breytt) => onSnapshot(collection(db, "users"), (s) => { s.docs.forEach((d) => { const n = nemendur.find((x) => x.id === d.id), g = d.data({ serverTimestamps: "estimate" }); if (n) Object.assign(n, { sidast: ms(g.lastActive), farinn: ms(g.farinnKl), dagar: { heimsoknir: g.heimsoknir || n.dagar.heimsoknir, svor: g.svarDagar || {} }, ferill: g.ferill || {}, oskir: oskir(g), opnun: opnanir(g), appOpnad: { simi: ms(g.appOpnad?.simi), tolva: ms(g.appOpnad?.tolva) }, endursvor: g.endursvor || {}, stada: g.verkefnaStada || {}, svarad: g.fjoldiSvarad || 0, rett: g.fjoldiRett || 0, pass: g.fjoldiPass || 0 }); }); breytt(); }, (e) => console.warn("Virknivakt", e));
-  return { vaktaVirkni, framvinda, glaerur: glaerurVerkefnis, nemendur: nemendur.sort((a, b) => b.sidast - a.sidast), aukasofn, spurningar, hradi: eftirVerkefni.get(hradiId) || [], lidsmenn, saga, profVillur, fjoldi: [...eftirVerkefni.values()].reduce((a, l) => a + l.length, 0), erRett: (s, q) => erSvarRett(samraema(s), q.rett) };
+  // Tæki þjálfarans sjálfs, svo hann geti sent sér tilkynningu. Notendalistinn er þegar sóttur, þetta kostar engan lestur.
+  const minTaeki = Object.values(notendur.docs.find((d) => d.id === auth.currentUser?.uid)?.data().tilkynningar || {}).map((x) => x.token).filter(Boolean);
+  return { minTaeki, vaktaVirkni, framvinda, glaerur: glaerurVerkefnis, nemendur: nemendur.sort((a, b) => b.sidast - a.sidast), aukasofn, spurningar, hradi: eftirVerkefni.get(hradiId) || [], lidsmenn, saga, profVillur, fjoldi: [...eftirVerkefni.values()].reduce((a, l) => a + l.length, 0), erRett: (s, q) => erSvarRett(samraema(s), q.rett) };
 }

@@ -58,6 +58,10 @@ async function skraTaeki(a) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)), lykill = [...new Uint8Array(b)].slice(0, 10).map((x) => x.toString(16).padStart(2, "0")).join("");
   await f.updateDoc(f.doc(db, "users", u.uid), { [`tilkynningar.${lykill}`]: a ? { token, timi: Date.now() } : f.deleteField() });
 }
+// Hvers vegna birtist tilkynning ekki hér? Svarið segir líka hvað á að gera í því.
+export const hvadVantar = () => syni || rammi ? "Opnaðu síðuna í eigin glugga til að fá tilkynningar"
+  : !("Notification" in window) ? (ios ? "Á iPhone virkar þetta aðeins í appinu. Opnaðu það af heimaskjánum og reyndu aftur." : "Þessi vafri styður ekki tilkynningar")
+  : Notification.permission === "denied" ? "Lokað er á tilkynningar. Opnaðu fyrir þær í stillingum símans eða vafrans." : "Leyfðu tilkynningar og reyndu svo aftur";
 export async function synaHer(titill, texti, slod = "", skap = "gladur") {
   if (syni || !("Notification" in window) || !skraning) return false;
   if ((Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission) !== "granted" || !(await skraning)) return false;

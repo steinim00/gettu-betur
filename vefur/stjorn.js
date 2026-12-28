@@ -3,7 +3,7 @@
 import { reiknaRunu } from "./runa.js";
 import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, framvindaISafni, hladaYfirlit, safnid, maLeiki } from "./gogn.js";
 import { framhlid, hljod, skilabod } from "./leikur.js";
-import { senda, synaHer, tilbuid } from "./app.js";
+import { senda, synaHer, hvadVantar, tilbuid } from "./app.js";
 import { erInni, virknitexti } from "./virkni.js";
 import { iAppinu } from "./ferill.js";
 import { iLidinu, nemlitur, nemspil } from "./nemspil.js";
@@ -74,7 +74,7 @@ const S = {
     return `<h2>Til hverra?</h2><div class="nemrod">${[...lidid(), ...adrir()].map((n) => nemspil(n.nafn, til.hverjir.includes(n.id), `data-til="${h(n.id)}"`, "Fær")).join("")}<button class="textatakki" data-til="*">${valdir.length === nemendur().length ? "Velja engan" : "Velja alla"}</button></div>${an.length ? `<p>Ekki með kveikt á tilkynningum: ${h(an.map((n) => n.nafn).join(", "))}</p>` : ""}
     <div class="tilkbord tilkform"><div class="siminn"><div class="skjar"><span class="hak1" aria-hidden="true"></span><b class="L klukkan" aria-hidden="true">${new Date().toTimeString().slice(0, 5)}</b><div class="tilk"><img src="${skapmynd(til.skap)}" alt=""><div><label class="sr" for="tiltitill">Fyrirsögn</label><input id="tiltitill" maxlength="60" value="${h(til.titill)}"><label class="sr" for="tiltexti">Skilaboð</label><textarea id="tiltexti" rows="3" maxlength="180">${h(til.texti)}</textarea></div></div><p class="smaletur">Skrifaðu beint í tilkynninguna</p></div></div>
     <div class="tilkval"><h2>Eða veldu tilbúna</h2><div class="hugm">${TILBUIN.map(([t, x, s], i) => `<button data-hugm="${i}" style="--c:${["#c62b24", "#2350d8", "#7a2f9e", "#c4500a"][(i + (i >> 2)) % 4]};--r:${[-2, 1.5, 1, -1.5][i % 4]}deg"><img src="${skapmynd(s)}" alt=""><b class="L">${t}</b><span>${x}</span></button>`).join("")}</div><h2>Hvað opnast?</h2><div class="flisar" role="group" aria-label="Hvað opnast">${OPNAST.map(([i, n]) => `<button data-tilslod="${i}" aria-pressed="${til.slod === i}">${n}</button>`).join("")}</div><p id="anleikja" role="status">${h(anLeikja())}</p>
-    <div class="tilksenda">${tilbuid && alvoru ? `<button class="takki" data-senda="1" ${valdir.length > an.length ? "" : "disabled"}>${til.viss ? `Já, senda á ${valdir.length - an.length}` : "Senda"}</button>` : ""}<button class="${tilbuid ? "lina-takki" : "takki"}" data-senda="her">Prófa á þessu tæki</button></div>${tilbuid ? "" : "<p>Sendingar til nemenda eru ekki tengdar enn.</p>"}</div></div>`;
+    <div class="tilksenda">${tilbuid && alvoru ? `<button class="takki" data-senda="1" ${valdir.length > an.length ? "" : "disabled"}>${til.viss ? `Já, senda á ${valdir.length - an.length}` : "Senda"}</button>` : ""}<button class="${tilbuid ? "lina-takki" : "takki"}" data-senda="mer">Senda mér</button></div>${tilbuid ? "" : "<p>Sendingar til nemenda eru ekki tengdar enn.</p>"}</div></div>`;
   }
 };
 
@@ -115,7 +115,10 @@ export const stjornleit = (t, rot) => { val.leit = t; teiknaUthlutun(rot); };
 
 async function sendaTilkynningu(hvad, b, endurteikna) {
   if (!til.texti.trim()) return skilabod("Skrifaðu skilaboð fyrst");
-  if (hvad === "her") return skilabod((await synaHer(til.titill, til.texti, til.slod, til.skap)) ? "Tilkynningin birtist í þessu tæki" : "Tilkynningar virka ekki hér. Prófaðu í eigin glugga á síðunni eða í appinu.");
+  if (hvad === "mer") { // á öll tæki þjálfarans séu sendingar tengdar og tækin skráð, annars beint í þetta tæki
+    if (tilbuid && alvoru?.minTaeki.length) try { const s = await senda({ taeki: alvoru.minTaeki, titill: til.titill, texti: til.texti, slod: til.slod, skap: til.skap }); return skilabod(s.sent === 1 ? "Sent í tækið þitt" : `Sent í ${s.sent} tæki hjá þér`); } catch (v) { console.error(v); }
+    return skilabod((await synaHer(til.titill, til.texti, til.slod, til.skap)) ? "Sent. Tilkynningin er komin í þetta tæki." : hvadVantar());
+  }
   if (!til.viss) { til.viss = true; return endurteikna(); }
   const valdir = nemendur().filter((n) => til.hverjir.includes(n.id) && n.taeki?.length); b.disabled = true; b.textContent = "Sendi …";
   try { const s = await senda({ taeki: valdir.flatMap((n) => n.taeki), titill: til.titill, texti: til.texti, slod: til.slod, skap: til.skap }); valdir.forEach((n) => stada.ytt.includes(n.id) || stada.ytt.push(n.id)); vista(); hljod("rett"); skilabod(s.mistokst ? `Sent á ${s.sent} tæki, ${s.mistokst} svöruðu ekki` : `Sent á ${s.sent} tæki`); }
