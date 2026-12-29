@@ -83,7 +83,9 @@ const SKRUN = (n) => [
 const LEIKIR = (n) => [
   [`Skuggabaldur spurði um þig, ${n} 🐾`, "Hann heldur að þú kunnir enga nógu fáránlega staðreynd. Ætlarðu að sætta þig við það?", "full", "leikir/skuggabaldur"],
   [`${n}, ragnarök eru í dag 🌋`, "Sjö staðreyndir í Skuggabaldri og þú nærð þangað. Taktu með þér nesti.", "hissa", "leikir/skuggabaldur"],
-  [`${n}, þín bíður milljón 💰`, "Hún er ekki alvöru. En bikarinn lofar að vera mjög hrifinn.", "gladur", "leikir/milljon"]
+  [`${n}, þín bíður milljón 💰`, "Hún er ekki alvöru. En bikarinn lofar að vera mjög hrifinn.", "gladur", "leikir/milljon"],
+  ["Ég veit að þér leiðist í tíma 🥱", "Viltu ekki taka Viltu vinna milljón? 💰", "gladur", "leikir/milljon"],
+  ["Ég veit að þér leiðist í tíma 🥱", "Viltu ekki taka Skuggabaldur? 🐾", "hissa", "leikir/skuggabaldur"]
 ];
 export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, leikir = false, skugga = false, sed = [] }, slembi = Math.random) {
   const hopur = runa.lengd >= 2 && !runa.buid ? "runa" : dagar < 2 ? "stud" : dagar < 7 ? "dagar" : "lengi";
@@ -97,7 +99,7 @@ export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = fals
 // Hver færsla: [titill, texti, skap, slóð, lykill]
 export function sjalfvirktSafn() {
   const l = (heiti, listi) => listi.map(([t, x, skap, slod = ""], i) => [t, x, skap, slod, heiti + i]).filter(([t, x]) => !/\d/.test(t + x)), N = "{nafn}";
-  return { stud: [...l("stud", HOPAR.stud(N)), ...l("skrun", SKRUN(N))], dagar: [...l("dagar", HOPAR.dagar(N, 3)), ...l("skrun", SKRUN(N))], lengi: l("lengi", HOPAR.lengi(N)), har: l("har", HAR(N)), outfit: l("outfit", OUTFIT(N)), leikir: l("leikir", LEIKIR(N).filter((x) => x[3] !== "leikir/skuggabaldur")) };
+  return { stud: [...l("stud", HOPAR.stud(N)), ...l("skrun", SKRUN(N))], dagar: [...l("dagar", HOPAR.dagar(N, 3)), ...l("skrun", SKRUN(N))], lengi: l("lengi", HOPAR.lengi(N)), har: l("har", HAR(N)), outfit: l("outfit", OUTFIT(N)), leikir: l("leikir", LEIKIR(N).filter((x) => x[3] !== "leikir/skuggabaldur" && !x[0].includes("í tíma"))) };
 }
 export const faerOutfit = (nafn) => OUTFITHOPUR.has(an(String(nafn).split(" ")[0]));
 // Sömu textar sem snið fyrir handvirkar sendingar. {nafn} er sett inn við sendingu. Textar sem þurfa dagafjölda eða runu eru aðeins í „Ýta við“.
