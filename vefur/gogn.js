@@ -46,6 +46,9 @@ const LEIKIR_OPNIR = true;
 const LEIKJA_NEMENDUR = ["WyTCijBobZX7nuUGLEVdEYGqgAF3"]; // Sólon
 export const maLeiki = (uid) => LEIKIR_OPNIR || LEIKJA_NEMENDUR.includes(uid);
 export const serLeiki = () => (eg ? maLeiki(eg.uid) : opin() || varThjalfari());
+// Skuggabaldur sjá aðeins þjálfarinn og þau sem talin eru upp hér að ofan (ekki heldur sýnigögnin)
+export const maSkugga = (uid) => LEIKJA_NEMENDUR.includes(uid);
+export const serLeik = (slod) => serLeiki() && (slod !== "skuggabaldur" || (eg ? maSkugga(eg.uid) : tenging !== "syni"));
 // Það sem þarf ekki notandaskjalið er sótt um leið og innskráningin er staðfest, ekki á eftir skjalinu
 async function flyta() {
   const [m, { auth }] = await Promise.all([varThjalfari() ? import("./alvoru.js") : import("./nemandi.js"), import("../js/firebase-config.js")]);

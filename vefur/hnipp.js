@@ -85,10 +85,10 @@ const LEIKIR = (n) => [
   [`${n}, ragnarök eru í dag 🌋`, "Sjö staðreyndir í Skuggabaldri og þú nærð þangað. Taktu með þér nesti.", "hissa", "leikir/skuggabaldur"],
   [`${n}, þín bíður milljón 💰`, "Hún er ekki alvöru. En bikarinn lofar að vera mjög hrifinn.", "gladur", "leikir/milljon"]
 ];
-export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, leikir = false, sed = [] }, slembi = Math.random) {
+export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, leikir = false, skugga = false, sed = [] }, slembi = Math.random) {
   const hopur = runa.lengd >= 2 && !runa.buid ? "runa" : dagar < 2 ? "stud" : dagar < 7 ? "dagar" : "lengi";
   const l = HOPAR[hopur](nafn, dagar, runa.lengd).map((x, i) => [hopur + i, x]); if (safn && safn.length <= 26 && hopur !== "runa") SAFN(nafn, safn).forEach((x, i) => l.push(["safn" + i, x]));
-  if (hopur !== "runa") SKRUN(nafn).forEach((x, i) => l.push(["skrun" + i, x])); if (leikir && hopur !== "runa") LEIKIR(nafn).forEach((x, i) => l.push(["leikir" + i, x]));
+  if (hopur !== "runa") SKRUN(nafn).forEach((x, i) => l.push(["skrun" + i, x])); if (leikir && hopur !== "runa") LEIKIR(nafn).filter((x) => skugga || x[3] !== "leikir/skuggabaldur").forEach((x, i) => l.push(["leikir" + i, x]));
   if (lid) HAR(nafn).forEach((x, i) => l.push(["har" + i, x])); if (OUTFITHOPUR.has(an(nafn.split(" ")[0]))) OUTFIT(nafn.split(" ")[0]).forEach((x, i) => l.push(["outfit" + i, x]));
   const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap, slod = ""]] = val[Math.floor(slembi() * val.length)];
   return { titill, texti, skap, slod, lykill };
@@ -97,7 +97,7 @@ export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = fals
 // Hver færsla: [titill, texti, skap, slóð, lykill]
 export function sjalfvirktSafn() {
   const l = (heiti, listi) => listi.map(([t, x, skap, slod = ""], i) => [t, x, skap, slod, heiti + i]).filter(([t, x]) => !/\d/.test(t + x)), N = "{nafn}";
-  return { stud: [...l("stud", HOPAR.stud(N)), ...l("skrun", SKRUN(N))], dagar: [...l("dagar", HOPAR.dagar(N, 3)), ...l("skrun", SKRUN(N))], lengi: l("lengi", HOPAR.lengi(N)), har: l("har", HAR(N)), outfit: l("outfit", OUTFIT(N)), leikir: l("leikir", LEIKIR(N)) };
+  return { stud: [...l("stud", HOPAR.stud(N)), ...l("skrun", SKRUN(N))], dagar: [...l("dagar", HOPAR.dagar(N, 3)), ...l("skrun", SKRUN(N))], lengi: l("lengi", HOPAR.lengi(N)), har: l("har", HAR(N)), outfit: l("outfit", OUTFIT(N)), leikir: l("leikir", LEIKIR(N).filter((x) => x[3] !== "leikir/skuggabaldur")) };
 }
 export const faerOutfit = (nafn) => OUTFITHOPUR.has(an(String(nafn).split(" ")[0]));
 // Sömu textar sem snið fyrir handvirkar sendingar. {nafn} er sett inn við sendingu. Textar sem þurfa dagafjölda eða runu eru aðeins í „Ýta við“.

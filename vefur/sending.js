@@ -1,6 +1,6 @@
 // Flipinn Tilkynning á stjórnborðinu: hverjir fá, hvað stendur, hvað opnast, og hvað kom út úr því sem var sent.
 // {nafn} í textanum verður að nafni hvers og eins. KVÓTI: sagan er eitt skjal, lesið einu sinni í hverri heimsókn, og hver sending er eitt skrif.
-import { alvoru, nemendur, nemandi, maLeiki, stada, vista } from "./gogn.js";
+import { alvoru, nemendur, nemandi, maLeiki, maSkugga, stada, vista } from "./gogn.js";
 import { hljod, skilabod, nemaruna } from "./leikur.js";
 import { senda, timasett, synaHer, hvadVantar, tilbuid } from "./app.js";
 import { FYRSTA, SNID, sjalfvirktSafn, faerOutfit } from "./hnipp.js";
@@ -32,9 +32,9 @@ const spil = ([t, x, s], i) => `<button data-hugm="${i}" aria-pressed="${til.lyk
 const lykillinn = (i) => `${SNID[snid][0]}/${i}`;
 function forskodun() { const n = daeminafn(); return `<img src="${skapmynd(til.skap)}" alt=""><div><small>GB <i>núna</i></small><b>${h(medNafni(til.titill, n)) || "Fyrirsögn"}</b><span>${h(medRunu(medNafni(til.texti, n), valdir()[0]))}</span></div>`; }
 function stadan() {
-  const v = valdir(), an = v.filter((n) => !faer(n)), leik = til.slod.startsWith("leikir") ? v.filter((n) => !maLeiki(n.id)) : [], nofn = (l) => h(l.map((n) => n.nafn).join(" og "));
+  const v = valdir(), an = v.filter((n) => !faer(n)), leik = til.slod.startsWith("leikir") ? v.filter((n) => !maLeiki(n.id) || (til.slod === "leikir/skuggabaldur" && !maSkugga(n.id))) : [], nofn = (l) => h(l.map((n) => n.nafn).join(" og "));
   if (til.t && !gildur(til.t)) return "Veldu tíma sem er fram undan";
-  return [an.length && tilbuid && til.t ? `${nofn(an)} ${an.length > 1 ? "eru ekki skráð" : "er óskráð"} og fær hana aðeins ef kveikt er á tilkynningum í GB á símanum fyrir þann tíma` : an.length && tilbuid ? `${nofn(an)} ${an.length > 1 ? "þurfa" : "þarf"} að opna GB af heimaskjánum einu sinni svo síminn skráist` : "", leik.length ? `${nofn(leik)} sjá ekki leikina og lenda á forsíðunni` : ""].filter(Boolean).join(". ");
+  return [an.length && tilbuid && til.t ? `${nofn(an)} ${an.length > 1 ? "eru ekki skráð" : "er óskráð"} og fær hana aðeins ef kveikt er á tilkynningum í GB á símanum fyrir þann tíma` : an.length && tilbuid ? `${nofn(an)} ${an.length > 1 ? "þurfa" : "þarf"} að opna GB af heimaskjánum einu sinni svo síminn skráist` : "", leik.length ? `${nofn(leik)} sjá ekki leikinn og lenda á forsíðunni` : ""].filter(Boolean).join(". ");
 }
 function takkar() {
   if (til.t) { // þá má líka velja þá sem eru óskráðir, þeir gætu skráð sig í millitíðinni

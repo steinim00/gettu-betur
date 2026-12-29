@@ -1,7 +1,7 @@
 // Stjórnborðið. Alvöru nemendur þegar þjálfarinn er innskráður, sýnigögn í sýnishorninu.
 // Tilkynningar fara aðeins út ef stillingar.js er útfyllt og þjálfarinn staðfestir.
 import { reiknaRunu } from "./runa.js";
-import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, hladaYfirlit, safnid, maLeiki } from "./gogn.js";
+import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, hladaYfirlit, safnid, maLeiki, maSkugga } from "./gogn.js";
 import { framhlid, hljod, skilabod, nemaruna } from "./leikur.js";
 import { tilkynningasida, tilksmellur, setjaTilkynningu, synaSogu, gleymaSogu } from "./sending.js";
 import { erInni, virknitexti } from "./virkni.js";
@@ -48,7 +48,7 @@ const smaspil = (slugs, n = 5) => `<div class="smaspil" aria-hidden="true">${slu
 function nyttHnipp(n) {
   let m = {}; try { m = JSON.parse(localStorage.getItem("gb-hnipp") || "{}"); } catch { /* byrjað upp á nýtt */ }
   const [slug] = Object.entries(n.virkni || {}).filter(([s, v]) => s !== "hradapakki" && v?.sidast && safnid(s)).sort((a, b) => b[1].sidast - a[1].sidast)[0] || [];
-  const x = hnipp({ nafn: n.nafn, dagar: dagar(n), runa: reiknaRunu(n.dagar), safn: slug ? safnid(slug).titill : "", lid: iLidinu(n.nafn), leikir: maLeiki(n.id), sed: m[n.id] || [] });
+  const x = hnipp({ nafn: n.nafn, dagar: dagar(n), runa: reiknaRunu(n.dagar), safn: slug ? safnid(slug).titill : "", lid: iLidinu(n.nafn), leikir: maLeiki(n.id), skugga: maSkugga(n.id), sed: m[n.id] || [] });
   m[n.id] = [...(m[n.id] || []).filter((k) => k !== x.lykill), x.lykill]; try { localStorage.setItem("gb-hnipp", JSON.stringify(m)); } catch { /* skiptir ekki máli */ } return x;
 }
 const domar = (p) => (stada.prof[p.id] ??= p.svor.map(([, r, s]) => (r === s ? 1 : null)));

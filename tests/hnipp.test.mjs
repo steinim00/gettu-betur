@@ -16,8 +16,8 @@ test("outfithnippin fara aðeins á Júlíu og Heklu", () => {
   assert.ok(lyklar("Júlía").includes("outfit0")); assert.ok(lyklar("Hekla").includes("outfit2")); assert.ok(!lyklar("Sólon").some((k) => k.startsWith("outfit"))); assert.ok(lyklar("Hinrik").includes("har0")); assert.ok(!lyklar("Sólon", false).some((k) => k.startsWith("har")));
 });
 test("leikjahnipp fara aðeins á þau sem sjá leikina, Explore á alla", () => {
-  const slodir = (leikir) => { const sed = [], ut = new Set(); for (let i = 0; i < 30; i++) { const x = hnipp({ nafn: "Sólon", dagar: 0, leikir, sed }); gilt(x); ut.add(x.slod); if (sed.includes(x.lykill)) break; sed.push(x.lykill); } return ut; };
-  assert.ok(slodir(true).has("leikir/skuggabaldur")); assert.ok(!slodir(false).has("leikir/skuggabaldur")); assert.ok(!slodir(false).has("leikir/milljon")); assert.ok(slodir(false).has("skrun/horfa"));
+  const slodir = (leikir, skugga = false) => { const sed = [], ut = new Set(); for (let i = 0; i < 30; i++) { const x = hnipp({ nafn: "Sólon", dagar: 0, leikir, skugga, sed }); gilt(x); ut.add(x.slod); if (sed.includes(x.lykill)) break; sed.push(x.lykill); } return ut; };
+  assert.ok(slodir(true, true).has("leikir/skuggabaldur")); assert.ok(!slodir(true).has("leikir/skuggabaldur")); assert.ok(slodir(true).has("leikir/milljon")); assert.ok(!slodir(false).has("leikir/skuggabaldur")); assert.ok(!slodir(false).has("leikir/milljon")); assert.ok(slodir(false).has("skrun/horfa"));
 });
 test("sjálfvirka safnið er án talna og lyklarnir einstakir í hverjum hópi", async () => {
   const s = (await import("../vefur/hnipp.js")).sjalfvirktSafn();
