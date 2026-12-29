@@ -19,3 +19,7 @@ test("leikjahnipp fara aðeins á þau sem sjá leikina, Explore á alla", () =>
   const slodir = (leikir) => { const sed = [], ut = new Set(); for (let i = 0; i < 30; i++) { const x = hnipp({ nafn: "Sólon", dagar: 0, leikir, sed }); gilt(x); ut.add(x.slod); if (sed.includes(x.lykill)) break; sed.push(x.lykill); } return ut; };
   assert.ok(slodir(true).has("leikir/skuggabaldur")); assert.ok(!slodir(false).has("leikir/skuggabaldur")); assert.ok(!slodir(false).has("leikir/milljon")); assert.ok(slodir(false).has("skrun/horfa"));
 });
+test("sjálfvirka safnið er án talna og lyklarnir einstakir í hverjum hópi", async () => {
+  const s = (await import("../vefur/hnipp.js")).sjalfvirktSafn();
+  for (const [hopur, l] of Object.entries(s)) { assert.ok(l.length, hopur); assert.equal(new Set(l.map((x) => x[4])).size, l.length); l.forEach(([titill, texti, skap, slod]) => { gilt({ titill, texti, skap, slod }); assert.doesNotMatch(titill + texti, /\d/); }); }
+});

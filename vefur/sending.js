@@ -3,7 +3,7 @@
 import { alvoru, nemendur, nemandi, maLeiki, stada, vista } from "./gogn.js";
 import { hljod, skilabod, nemaruna } from "./leikur.js";
 import { senda, timasett, synaHer, hvadVantar, tilbuid } from "./app.js";
-import { FYRSTA, SNID } from "./hnipp.js";
+import { FYRSTA, SNID, sjalfvirktSafn, faerOutfit } from "./hnipp.js";
 import { iLidinu, nemlitur } from "./nemspil.js";
 import { tillogur, iReit, urReit, gildur, upplesinn } from "./timasetning.js";
 import { runulina, reiknaRunu } from "./runa.js";
@@ -13,7 +13,7 @@ const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<":
 const LEID = "https://github.com/Steinim00/gettu-betur/blob/main/scripts/tilkynningar/LESTU-MIG.md";
 const skapmynd = (s) => (window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.ikon || "" : new URL(`ikon/skap-${s}.png`, import.meta.url).href);
 const OPNAST = [["", "Forsíðan"], ["skrun/horfa", "Random reel á fyp"], ["skrun", "Explore"], ["leikir/skuggabaldur", "Skuggabaldur"], ["leikir/milljon", "Viltu vinna milljón?"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]];
-const til = { hverjir: null, ...FYRSTA, slod: "", lykill: "fyrsta", viss: false, t: 0, runa: true }; let snid = 0, saga = null, sent = false, bidur = null, gomul = false, eldri = false;
+const til = { hverjir: null, ...FYRSTA, slod: "", lykill: "fyrsta", viss: false, t: 0, runa: true }; let snid = 0, saga = null, sent = false, bidur = null, gomul = false, eldri = false, sjalf = null, utg = 0, kveiki = false;
 const GEYMT = "gb-tilk-til", geyma = () => { try { localStorage.setItem(GEYMT, JSON.stringify(til.hverjir)); } catch { /* skiptir ekki máli */ } };
 // Fyrst sama val og síðast. Í allra fyrsta sinn Júlía og Hekla.
 function hverjir() { if (!til.hverjir) { try { til.hverjir = JSON.parse(localStorage.getItem(GEYMT)); } catch { /* sjálfgefið */ } if (!til.hverjir?.length) til.hverjir = nemendur().filter((n) => ["Júlía", "Hekla"].includes(n.nafn)).map((n) => n.id); } return (til.hverjir = til.hverjir.filter(nemandi)); }
@@ -53,10 +53,27 @@ export const tilkynningasida = () => {
   <section class="tkbod"><h2>Breyta textanum</h2><label for="tiltitill">Fyrirsögn</label><input id="tiltitill" maxlength="60" value="${h(til.titill)}" autocomplete="off"><label for="tiltexti">Texti</label><textarea id="tiltexti" rows="3" maxlength="180">${h(til.texti)}</textarea><p class="smaletur">{nafn} verður að nafni hvers og eins.</p>
   <h2>Hvað opnast?</h2><div class="flisar" role="group" aria-label="Hvað opnast">${OPNAST.map(([i, n]) => `<button data-tilslod="${i}" aria-pressed="${til.slod === i}">${n}</button>`).join("")}</div></section>
   <section class="tkhven"><h2>Hvenær?</h2><div id="tkhven">${hvenaerval()}</div></section>
+  <section class="tksent"><h2>Sjálfvirkt</h2><div id="tksjalf">${sjalfvirktval()}</div></section>
   <section class="tksent" id="tkbidur" ${bidur?.length || gomul ? "" : "hidden"}>${bidlistinn()}</section>
   <section class="tksent"><h2>Sent áður</h2><div id="tksaga">${sagan()}</div></section>
   <div class="tkbarinn"><p id="tkstada" role="status">${tilbuid ? stadan() : `Það á eftir að <a href="${LEID}" target="_blank" rel="noopener">tengja sendingarnar</a>.`}</p><div id="tktakkar">${takkar()}</div></div></div>`;
 };
+/* ---------- Sjálfvirkt: skriftan sendir 1 til 3 á dag eftir virkni (Code.gs) ---------- */
+function sjalfvirktval() {
+  if (!alvoru || !tilbuid) return ""; if (gomul || (utg && utg < 3)) return `<p><a href="${LEID}" target="_blank" rel="noopener">Uppfærðu skriptuna</a></p>`;
+  if (!utg) return "<p>Sæki …</p>";
+  const v = valdir(), nofn = (l) => h(tilHverra(l.map((n) => n.nafn)) || `${l.length} nemendur`), dis = kveiki ? "disabled" : "";
+  if (!sjalf) return `<p>1–3 á dag eftir virkni</p><button class="takki" data-sjalf="a" ${dis || (v.length ? "" : "disabled")}>${v.length ? `Kveikja fyrir ${nofn(v)}` : "Veldu hver á að fá"}</button>`;
+  const inni = sjalf.til.map(nemandi).filter(Boolean), breytt = v.length && v.map((n) => n.id).sort().join() !== [...sjalf.til].sort().join();
+  return `<p>Kveikt fyrir ${nofn(inni)}</p>${breytt ? `<button class="takki" data-sjalf="a" ${dis}>Breyta í ${nofn(v)}</button>` : ""}<button class="lina-takki" data-sjalf="af" ${dis}>Slökkva</button>`;
+}
+const synaSjalf = (rot = document) => { const e = rot.querySelector("#tksjalf"); if (e) e.innerHTML = sjalfvirktval(); };
+async function sjalfvirkt(a, rot) {
+  const l = valdir().map((n) => ({ id: n.id, nafn: n.nafn, lid: iLidinu(n.nafn), outfit: faerOutfit(n.nafn), leikir: maLeiki(n.id) }));
+  kveiki = true; synaSjalf(rot);
+  try { sjalf = (await timasett("sjalfvirkt", a ? { a: true, til: l, textar: sjalfvirktSafn() } : { a: false })).sjalfvirkt; hljod("rett"); skilabod(a ? "Kveikt á sjálfvirkum tilkynningum" : "Slökkt á sjálfvirkum tilkynningum"); } catch (v) { console.error(v); skilabod(`Það tókst ekki. ${v.message}`); }
+  kveiki = false; synaSjalf(rot);
+}
 /* ---------- Tímasetning ---------- */
 const hvenaerval = () => `<div class="flisar" role="group" aria-label="Hvenær">${[["Núna", 0], ...tillogur()].map(([n, t]) => `<button data-tilt="${t}" aria-pressed="${til.t === t}">${n}</button>`).join("")}</div><label for="tiltimi">Eða veldu tíma</label><input type="datetime-local" id="tiltimi" min="${iReit(Date.now())}" value="${til.t ? iReit(til.t) : ""}">`;
 // Hvað stendur í þeim sem bíða og hvað hver á eftir, reiknað fyrir daginn sem hún fer. Talan er reiknuð aftur við sendingu.
@@ -66,8 +83,8 @@ function synaBid(rot = document) { const e = rot.querySelector("#tkbidur"); if (
 let saekiBid = false;
 async function saekjaBid() {
   if (!alvoru || !tilbuid || saekiBid) return; saekiBid = true;
-  try { const s = await timasett("bidlisti"); bidur = s.bidur; gomul = false; eldri = !(s.utgafa >= 2); } catch (v) { gomul = v.message === "Ekkert tæki valið"; if (!gomul) console.error(v); } finally { saekiBid = false; } // eldri útgáfa skriftunnar þekkir ekki bidlisti og svarar þessu
-  synaBid(); const e = document.getElementById("tktakkar"); if (e && !til.viss) e.innerHTML = takkar(); const r = document.getElementById("tkrunust"); if (r) r.innerHTML = til.runa ? runustada() : "";
+  try { const s = await timasett("bidlisti"); bidur = s.bidur; gomul = false; utg = s.utgafa || 1; sjalf = s.sjalfvirkt || null; eldri = !(utg >= 2); } catch (v) { gomul = v.message === "Ekkert tæki valið"; if (!gomul) console.error(v); } finally { saekiBid = false; } // eldri útgáfa skriftunnar þekkir ekki bidlisti og svarar þessu
+  synaBid(); synaSjalf(); const e = document.getElementById("tktakkar"); if (e && !til.viss) e.innerHTML = takkar(); const r = document.getElementById("tkrunust"); if (r) r.innerHTML = til.runa ? runustada() : "";
 }
 async function haettaVid(b, rot) {
   b.disabled = true; try { bidur = (await timasett("haetta", { id: b.dataset.haetta })).bidur; skilabod("Hætt við. Hún verður ekki send."); } catch (v) { console.error(v); if (v.bidur) bidur = v.bidur; skilabod(`Náði ekki að hætta við. ${v.message}`); } synaBid(rot);
@@ -79,7 +96,7 @@ async function timasetjaNemendum(b, rot) {
   uppfaera(rot);
 }
 
-const uppfaera = (rot) => { const s = (id, t) => { const e = rot.querySelector(id); if (e) e.innerHTML = t; }; s("#tkfor", forskodun()); s("#tkruna", runuval()); s("#tkrunust", til.runa ? runustada() : ""); if (tilbuid) s("#tkstada", stadan()); s("#tktakkar", takkar()); rot.querySelectorAll("[data-tilslod]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.tilslod === til.slod)); rot.querySelectorAll("[data-hugm]").forEach((x) => x.setAttribute("aria-pressed", til.lykill === lykillinn(+x.dataset.hugm))); };
+const uppfaera = (rot) => { const s = (id, t) => { const e = rot.querySelector(id); if (e) e.innerHTML = t; }; s("#tkfor", forskodun()); s("#tkruna", runuval()); s("#tkrunust", til.runa ? runustada() : ""); if (tilbuid) s("#tkstada", stadan()); s("#tktakkar", takkar()); s("#tksjalf", sjalfvirktval()); rot.querySelectorAll("[data-tilslod]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.tilslod === til.slod)); rot.querySelectorAll("[data-hugm]").forEach((x) => x.setAttribute("aria-pressed", til.lykill === lykillinn(+x.dataset.hugm))); };
 
 /* ---------- Það sem var sent ---------- */
 const DAGAR = ["sun", "mán", "þri", "mið", "fim", "fös", "lau"], hvenaer = (t) => { const d = new Date(t), i = new Date(); return `${d.toDateString() === i.toDateString() ? "Í dag" : `${DAGAR[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`} kl. ${d.toTimeString().slice(0, 5)}`; };
@@ -103,6 +120,7 @@ export function tilksmellur(b, rot) {
   if (d.tilt !== undefined) { til.t = +d.tilt; til.viss = sent = false; hljod("spil"); rot.querySelector("#tkhven").innerHTML = hvenaerval(); uppfaera(rot); return true; }
   if (d.runuval) { til.runa = !til.runa; til.viss = sent = false; hljod("spil"); uppfaera(rot); return true; }
   if (d.haetta) { haettaVid(b, rot); return true; }
+  if (d.sjalf) { sjalfvirkt(d.sjalf === "a", rot); return true; }
   if (d.senda) { (d.senda === "mer" ? sendaMer() : sendaNemendum(b, rot)); return true; }
   return false;
 }

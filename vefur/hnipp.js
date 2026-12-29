@@ -93,6 +93,13 @@ export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = fals
   const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap, slod = ""]] = val[Math.floor(slembi() * val.length)];
   return { titill, texti, skap, slod, lykill };
 }
+// Textarnir sem skriftan velur úr þegar hún sendir sjálf (scripts/tilkynningar/Code.gs). Hún telur ekki daga, svo textar með tölum eru ekki með.
+// Hver færsla: [titill, texti, skap, slóð, lykill]
+export function sjalfvirktSafn() {
+  const l = (heiti, listi) => listi.map(([t, x, skap, slod = ""], i) => [t, x, skap, slod, heiti + i]).filter(([t, x]) => !/\d/.test(t + x)), N = "{nafn}";
+  return { stud: [...l("stud", HOPAR.stud(N)), ...l("skrun", SKRUN(N))], dagar: [...l("dagar", HOPAR.dagar(N, 3)), ...l("skrun", SKRUN(N))], lengi: l("lengi", HOPAR.lengi(N)), har: l("har", HAR(N)), outfit: l("outfit", OUTFIT(N)), leikir: l("leikir", LEIKIR(N)) };
+}
+export const faerOutfit = (nafn) => OUTFITHOPUR.has(an(String(nafn).split(" ")[0]));
 // Sömu textar sem snið fyrir handvirkar sendingar. {nafn} er sett inn við sendingu. Textar sem þurfa dagafjölda eða runu eru aðeins í „Ýta við“.
 const N = "{nafn}", harid = TILBUIN.filter((x) => x[2] === "ljoshaerdur"), reels = TILBUIN.filter((x) => x[3] === "skrun/horfa"), leikir = TILBUIN.filter((x) => String(x[3]).startsWith("leikir"));
 export const SNID = [["Outfit", OUTFIT(N)], ["Hárið", [...HAR(N), ...harid]], ["Reels", [...SKRUN(N), ...reels]], ["Leikir", [...LEIKIR(N), ...leikir]], ["Sakna þín", [...HOPAR.dagar(N, 3).filter(([t, x]) => !/\d/.test(t + x)), ...HOPAR.lengi(N)]], ["Hrós", HOPAR.stud(N)], ["Annað", TILBUIN.filter((x) => ![...harid, ...reels, ...leikir].includes(x))]];

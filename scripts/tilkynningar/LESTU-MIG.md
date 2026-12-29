@@ -10,6 +10,10 @@ Gert einu sinni, á sama Google-aðgangi og á Firebase-verkefnið.
 
 Sendingar fara í gegnum `https://fcm.googleapis.com`. Skilaboð með villu 403 þýða oftast að *Firebase Cloud Messaging API (V1)* sé ekki virkt í verkefninu: https://console.cloud.google.com/apis/library/fcm.googleapis.com?project=ms-gettu-betur
 
+## Sjálfvirkar tilkynningar (29.12.2026)
+
+Uppfærðu skriftuna eins og lýst er hér fyrir neðan (ný `Code.gs`, `heimila`, ný útgáfa af sama deployment). Kveiktu svo undir *Sjálfvirkt* á flipanum Tilkynning.
+
 ## Uppfæra skriptuna (tímasettar tilkynningar, 28.12.2026)
 
 1. Opnaðu verkefnið á https://script.google.com/home og límdu nýja `Code.gs` og `appsscript.json` yfir það sem er þar.

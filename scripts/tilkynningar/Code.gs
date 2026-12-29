@@ -7,7 +7,8 @@ function doPost(e) {
     const g = JSON.parse(e.postData.contents);
     if (!erThjalfari(g.idToken)) return svar({ ok: false, villa: 'Aðeins þjálfarinn má senda' });
     if (g.adgerd === 'timasetja') return svar(timasetja(g));
-    if (g.adgerd === 'bidlisti') return svar({ ok: true, utgafa: 2, bidur: bidlisti() });
+    if (g.adgerd === 'bidlisti') return svar({ ok: true, utgafa: 3, bidur: bidlisti(), sjalfvirkt: sjalfvirktStada() });
+    if (g.adgerd === 'sjalfvirkt') return svar(stillaSjalfvirkt(g));
     if (g.adgerd === 'haetta') return svar(haettaVid(String(g.id || '')));
     const taeki = (g.taeki || []).filter(function (t) { return typeof t === 'string' && t; }).slice(0, 200);
     if (!taeki.length) return svar({ ok: false, villa: 'Ekkert tæki valið' });
@@ -124,6 +125,99 @@ function skraISogu(x, fengu, ekki) {
 function stillaKveikju() {
   ScriptApp.getProjectTriggers().forEach(function (k) { if (k.getHandlerFunction() === 'sendaTimasettar') ScriptApp.deleteTrigger(k); });
   const l = bidlisti(); if (l.length) ScriptApp.newTrigger('sendaTimasettar').timeBased().at(new Date(Math.max(l[0].t, Date.now() + 30000))).create();
+}
+
+// ---- Sjálfvirkar tilkynningar ----
+// 1 til 3 á dag á hvern valinn nemanda, fleiri eftir því sem lengra er síðan hann sást, engin eftir 10 svör í dag. Textinn og tíminn eru af handahófi.
+// Textana sendir stjórnborðið þegar kveikt er (vefur/hnipp.js). KVÓTI: í mesta lagi fjórir lestrar og þrjú skrif á hvern nemanda á dag.
+const GLUGGAR = [[11, 13], [15, 17], [19, 21]]; // klukkan á Íslandi, sem er sama og UTC
+const HOPNOFN = ['stud', 'dagar', 'lengi', 'har', 'outfit', 'leikir'];
+const lesaGildi = function (k) { return JSON.parse(geymsla().getProperty(k) || 'null'); };
+
+function sjalfvirktStada() { const s = lesaGildi('sj_stada'); return s ? { til: s.til.map(function (n) { return n.id; }) } : null; }
+
+function stillaSjalfvirkt(g) {
+  return medLas(function () {
+    const kveikjur = ScriptApp.getProjectTriggers().filter(function (k) { return k.getHandlerFunction() === 'sjalfvirktTikk'; });
+    if (!g.a) {
+      kveikjur.forEach(function (k) { ScriptApp.deleteTrigger(k); });
+      ['sj_stada', 'sj_plan'].concat(HOPNOFN.map(function (h) { return 'sj_t_' + h; })).forEach(function (k) { geymsla().deleteProperty(k); });
+      return { ok: true, sjalfvirkt: null };
+    }
+    const til = (g.til || []).filter(function (n) { return n && /^[A-Za-z0-9]{1,128}$/.test(n.id || ''); }).slice(0, 40).map(function (n) { return { id: n.id, nafn: String(n.nafn || '').slice(0, 40), lid: n.lid === true, outfit: n.outfit === true, leikir: n.leikir === true }; });
+    if (!til.length) return { ok: false, villa: 'Enginn valinn' };
+    HOPNOFN.forEach(function (h) {
+      const l = ((g.textar || {})[h] || []).slice(0, 30).map(function (x) { return [String(x[0]).slice(0, 80), String(x[1]).slice(0, 200), /^[a-z]{1,12}$/.test(x[2]) ? x[2] : '', APP_SLOD.test(x[3] || '') ? x[3] || '' : '', String(x[4] || '').slice(0, 20)]; });
+      geymsla().setProperty('sj_t_' + h, JSON.stringify(l));
+    });
+    const s = lesaGildi('sj_stada') || { sed: {} };
+    geymsla().setProperty('sj_stada', JSON.stringify({ til: til, sed: s.sed }));
+    geymsla().deleteProperty('sj_plan');
+    if (!kveikjur.length) ScriptApp.newTrigger('sjalfvirktTikk').timeBased().everyMinutes(30).create();
+    return { ok: true, sjalfvirkt: sjalfvirktStada() };
+  });
+}
+
+const dagslykill = function (t) { return 'd' + new Date(t).toISOString().slice(0, 10).split('-').join(''); };
+// Hve margar í dag: 0 ef 10 svör eru komin, 1 ef hann sást í dag eða í gær, 2 eftir 2 til 6 daga, annars 3.
+function fjoldiIDag(g, nu) {
+  if ((g.svor[dagslykill(nu)] || 0) >= 10) return 0;
+  for (let d = 0; d < 7; d++) { const k = dagslykill(nu - d * 86400000); if (g.heimsoknir[k] || g.svor[k]) return d < 2 ? 1 : 2; }
+  return 3;
+}
+
+// Kveikjan keyrir á hálftíma fresti. Fyrsta keyrsla eftir kl. 9 raðar deginum niður, hinar senda það sem er komið að.
+function sjalfvirktTikk() {
+  medLas(function () {
+    const s = lesaGildi('sj_stada'), nu = Date.now(), klst = new Date(nu).getUTCHours();
+    if (!s || klst < 9 || klst >= 22) return;
+    let plan = lesaGildi('sj_plan');
+    if (!plan || plan.dagur !== dagslykill(nu)) {
+      const gogn = saekjaTaeki(s.til.map(function (n) { return n.id; })), dagur = Math.floor(nu / 86400000) * 86400000;
+      plan = { dagur: dagslykill(nu), bidur: [] };
+      s.til.forEach(function (n) {
+        const g = gogn[n.id]; if (!g || !g.taeki.length) return;
+        const fj = fjoldiIDag(g, nu), gluggar = fj >= 3 ? GLUGGAR : fj === 2 ? [GLUGGAR[0], GLUGGAR[2]] : fj === 1 ? [GLUGGAR[1]] : [];
+        gluggar.forEach(function (gl) { const t = dagur + (gl[0] + Math.random() * (gl[1] - gl[0])) * 3600000; if (t > nu) plan.bidur.push({ id: n.id, t: Math.round(t) }); });
+      });
+      hreinsaSogu(nu);
+    }
+    const komid = plan.bidur.filter(function (x) { return x.t <= nu; });
+    plan.bidur = plan.bidur.filter(function (x) { return x.t > nu; });
+    geymsla().setProperty('sj_plan', JSON.stringify(plan)); // tekið af listanum áður en sent er, svo ekkert fari tvisvar
+    if (!komid.length) return;
+    const gogn = saekjaTaeki(komid.map(function (x) { return x.id; })), sendir = {};
+    komid.forEach(function (x, i) {
+      const n = s.til.filter(function (m) { return m.id === x.id; })[0], g = gogn[x.id];
+      if (!n || !g || !g.taeki.length || sendir[x.id] || !fjoldiIDag(g, nu)) return;
+      sendir[x.id] = true;
+      try { sendaSjalfvirka(n, g, s, 'a' + nu.toString(36) + i); } catch (villa) { console.error(villa); }
+    });
+    geymsla().setProperty('sj_stada', JSON.stringify(s));
+  });
+}
+
+// Það sem nemandinn hefur ekki fengið gengur fyrir, svo það sem er lengst síðan hann fékk.
+function sendaSjalfvirka(n, g, s, id) {
+  const h = fjoldiIDag(g, Date.now()), hopar = [h === 1 ? 'stud' : h === 2 ? 'dagar' : 'lengi'];
+  if (n.lid) hopar.push('har'); if (n.outfit) hopar.push('outfit'); if (n.leikir) hopar.push('leikir');
+  const l = hopar.reduce(function (a, k) { return a.concat(lesaGildi('sj_t_' + k) || []); }, []); if (!l.length) return;
+  const sed = s.sed[n.id] || [], stada = function (x) { return sed.lastIndexOf(x[4]); }, elst = Math.min.apply(null, l.map(stada));
+  const val = l.filter(function (x) { return stada(x) === elst; }), x = val[Math.floor(Math.random() * val.length)];
+  const med = function (t) { return t.split('{nafn}').join(n.nafn); }, lina = runulina(g.heimsoknir, g.svor, Date.now());
+  const titill = med(x[0]), texti = med(x[1]) + (lina ? '\n' + lina : '');
+  if (!senda(g.taeki, titill, texti, x[3], x[2], id).ok) return;
+  s.sed[n.id] = sed.filter(function (k) { return k !== x[4]; }).concat(x[4]).slice(-30);
+  skraISogu({ id: id, titill: titill, texti: texti, slod: x[3], skap: x[2], lykill: x[4], runa: !!lina }, [n.id], []);
+}
+
+// Sagan er eitt skjal og má ekki vaxa endalaust: sjálfvirkar sendingar eldri en viku eru teknar út.
+function hreinsaSogu(nu) {
+  const slod = GRUNNUR + '/minnisblod/tilkynningar', r = UrlFetchApp.fetch(slod, { headers: hausar(), muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return;
+  const s = ((((JSON.parse(r.getContentText()).fields || {}).s || {}).mapValue || {}).fields) || {};
+  const gamlar = Object.keys(s).filter(function (k) { return /^a[a-z0-9]+$/.test(k) && Number(((s[k].mapValue.fields || {}).t || {}).integerValue || 0) < nu - 7 * 86400000; }).slice(0, 100);
+  if (gamlar.length) UrlFetchApp.fetch(slod + '?' + gamlar.map(function (k) { return 'updateMask.fieldPaths=s.' + k; }).join('&'), { method: 'patch', contentType: 'application/json', muteHttpExceptions: true, headers: hausar(), payload: JSON.stringify({ fields: {} }) });
 }
 
 function hausar() { return { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'x-goog-user-project': VERKEFNI }; }
