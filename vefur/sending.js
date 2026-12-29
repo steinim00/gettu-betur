@@ -12,7 +12,7 @@ import { svorun, bidtimi, tilHverra, medNafni } from "./tilksaga.js";
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const LEID = "https://github.com/Steinim00/gettu-betur/blob/main/scripts/tilkynningar/LESTU-MIG.md";
 const skapmynd = (s) => (window.DEMO_PAKKI ? window.DEMO_PAKKI.myndir.ikon || "" : new URL(`ikon/skap-${s}.png`, import.meta.url).href);
-const OPNAST = [["", "Forsíðan"], ["skrun/horfa", "Random reel á fyp"], ["skrun", "Explore"], ["leikir/skuggabaldur", "Skuggabaldur"], ["leikir/milljon", "Viltu vinna milljón?"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]];
+const OPNAST = [["", "Forsíðan"], ["skrun/horfa", "Random reel á fyp"], ["skrun", "Explore"], ["leikir/skuggabaldur", "Skuggabaldur"], ["leikir/milljon", "Viltu vinna milljón?"], ["leikir/timalina", "Timeline"], ["verkefni", "Verkefni"], ["glaerur", "Glærur"], ["ahugavert", "Áhugavert"]];
 const til = { hverjir: null, ...FYRSTA, slod: "", lykill: "fyrsta", viss: false, t: 0, runa: true }; let snid = 0, saga = null, sent = false, bidur = null, gomul = false, eldri = false, sjalf = null, utg = 0, kveiki = false;
 const GEYMT = "gb-tilk-til", geyma = () => { try { localStorage.setItem(GEYMT, JSON.stringify(til.hverjir)); } catch { /* skiptir ekki máli */ } };
 // Fyrst sama val og síðast. Í allra fyrsta sinn Júlía og Hekla.

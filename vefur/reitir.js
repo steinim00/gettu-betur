@@ -20,7 +20,7 @@ const nyttVal = () => { adur = [...adur, ...lyklar()].slice(-120); lotur = []; l
 function myndreitur(k, fljott, stor = false) {
   const r = reitur(k), sess = [...k].reduce((a, c) => a + c.charCodeAt(0), 0) % 3; return `<button data-reitur="${h(k)}" class="${stor ? "stor" : ""} ${r.fela ? "fela" : ""}"><img class="m" src="${h(myndaslod(r.mynd))}" alt="" ${fljott ? "" : 'loading="lazy"'} decoding="async" style="object-position:${r.midja}% 25%">${r.fela ? '<i class="L">?</i>' : ""}<span class="t s${sess} r-${r.letur}"><span>${h(r.krokur)}</span></span></button>`;
 }
-const leikreitur = ([slod, nafn]) => `<button class="stor rtleikur lv-${slod}" data-slod="leikir/${slod}"><img src="${ROT}vefur/ikon/leikur-${slod}.${slod === "milljon" ? "svg" : "png"}" alt=""><span class="L">${h(nafn)}</span><span class="spila">Spila</span></button>`;
+const leikreitur = ([slod, nafn]) => `<button class="stor rtleikur lv-${slod}" data-slod="leikir/${slod}"><img src="${ROT}vefur/ikon/leikur-${slod}.${slod === "skuggabaldur" ? "png" : "svg"}" alt=""><span class="L">${h(nafn)}</span><span class="spila">Spila</span></button>`;
 function lotan(nr) {
   const m = (k) => myndreitur(k, !nr), rod = (stor, a, b, hinum) => (hinum % 2 ? m(a) + stor + m(b) : stor + m(a) + m(b));
   if (!nr && leikir.length) return leikir.map((l, i) => { const [a, b, ...rest] = lotur[0].slice(i * 11, i * 11 + 11); return rod(leikreitur(l), a, b, hlid + i) + rest.map(m).join(""); }).join("");
