@@ -13,17 +13,18 @@ const MARK = 84, rolegt = () => matchMedia("(prefers-reduced-motion: reduce)").m
 
 let rot = null, leikir = [], uid = null, lotur = [], adur = [], hlid = 0, efst = 0, upptekinn = false; // lotur og efst lifa á milli heimsókna, svo maður lendi á sama stað þegar spilaranum er lokað
 const f = () => rot?.querySelector(".rtflaedi"), net = () => rot?.querySelector(".rtnet");
-// Hver lota er sjö heilar raðir: einn stór reitur með tveimur við hliðina og svo sex raðir. Leikirnir eru stórir reitir í fyrstu lotunni, með þremur röðum á milli, svo þeir sjáist allir fljótt. Annars er stóri reiturinn myndband.
-const lyklar = () => lotur.flat(), naestaLota = (komin) => veljaMyndbond(lotur.length || !leikir.length ? 21 : leikir.length * 11, komin);
+// Hver lota er sjö heilar raðir: einn stór reitur með tveimur við hliðina og svo sex raðir. Í fyrstu lotunni fær hver leikur háan reit, til skiptis vinstra og hægra megin, svo þeir sjáist allir fljótt.
+const lyklar = () => lotur.flat(), naestaLota = (komin) => veljaMyndbond(lotur.length || !leikir.length ? 21 : leikir.length * 10, komin);
 const nyttVal = () => { adur = [...adur, ...lyklar()].slice(-120); lotur = []; lotur = [naestaLota(adur)]; hlid = Math.random() < 0.5 ? 0 : 1; efst = 0; };
 // Textinn er í sama letri og í myndbandinu sjálfu og situr á svipuðum stað, svo reiturinn lítur út eins og rammi úr því
 function myndreitur(k, fljott, stor = false) {
   const r = reitur(k), sess = [...k].reduce((a, c) => a + c.charCodeAt(0), 0) % 3; return `<button data-reitur="${h(k)}" class="${stor ? "stor" : ""} ${r.fela ? "fela" : ""}"><img class="m" src="${h(myndaslod(r.mynd))}" alt="" ${fljott ? "" : 'loading="lazy"'} decoding="async" style="object-position:${r.midja}% 25%">${r.fela ? '<i class="L">?</i>' : ""}<span class="t s${sess} r-${r.letur}"><span>${h(r.krokur)}</span></span></button>`;
 }
-const leikreitur = ([slod, nafn]) => `<button class="stor rtleikur lv-${slod}" data-slod="leikir/${slod}"><img src="${ROT}vefur/ikon/leikur-${slod}.${slod === "skuggabaldur" ? "png" : "svg"}" alt=""><span class="L">${h(nafn)}</span><span class="spila">Spila</span></button>`;
+// Leikirnir eru háir reitir eins og reels í Instagram, með stuttri hljóðlausri kitlu úr leiknum (vefur/kitlur, tekin upp úr leiknum sjálfum)
+const leikreitur = ([slod, nafn]) => `<button class="rtleikur" data-slod="leikir/${slod}"><video src="${ROT}vefur/kitlur/${slod}.mp4" poster="${ROT}vefur/kitlur/${slod}.jpg" muted loop playsinline preload="none"></video><span class="L">${h(nafn)}</span></button>`;
 function lotan(nr) {
-  const m = (k) => myndreitur(k, !nr), rod = (stor, a, b, hinum) => (hinum % 2 ? m(a) + stor + m(b) : stor + m(a) + m(b));
-  if (!nr && leikir.length) return leikir.map((l, i) => { const [a, b, ...rest] = lotur[0].slice(i * 11, i * 11 + 11); return rod(leikreitur(l), a, b, hlid + i) + rest.map(m).join(""); }).join("");
+  const m = (k) => myndreitur(k, !nr), allir = (k) => k.map(m).join(""), rod = (stor, a, b, hinum) => (hinum % 2 ? m(a) + stor + m(b) : stor + m(a) + m(b));
+  if (!nr && leikir.length) return leikir.map((l, i) => { const k = lotur[0].slice(i * 10, i * 10 + 10), til = (hlid + i) % 2 ? 2 : 0; return allir(k.slice(0, til)) + leikreitur(l) + allir(k.slice(til)); }).join("");
   const [stor, a, b, ...rest] = lotur[nr]; return rod(myndreitur(stor, !nr, true), a, b, hlid + nr) + rest.map(m).join("");
 }
 
@@ -65,7 +66,9 @@ export async function endurhlada() {
 /* ---------- Tveir reitir á skjánum spilast sjálfir, valdir af handahófi: myndirnar úr myndbandinu renna hjá án hljóðs og svo taka aðrir við ---------- */
 let spil = new Set(), spiltimi = 0, sidast = [];
 const maSpila = () => rot?.isConnected && !document.hidden && !upptekinn && !hald?.opid && !rolegt() && !navigator.connection?.saveData && rot.querySelector(".skleit").hidden;
-function byrjaSpil() { clearInterval(spiltimi); spil.clear(); spiltimi = setInterval(() => { if (!rot?.isConnected) return clearInterval(spiltimi); if (maSpila()) { if (spil.size < 2) velja(); } else haettaSpili(); }, 700); }
+function byrjaSpil() { clearInterval(spiltimi); spil.clear(); spiltimi = setInterval(() => { if (!rot?.isConnected) return clearInterval(spiltimi); kitlur(); if (maSpila()) { if (spil.size < 2) velja(); } else haettaSpili(); }, 700); }
+// Kitlurnar á leikjareitunum spilast á meðan þeir sjást
+function kitlur() { rot.querySelectorAll(".rtleikur video").forEach((v) => { if (maSpila() && sest(v.parentElement)) { v.muted = true; if (v.paused) v.play().catch(() => {}); } else v.pause(); }); }
 function haettaSpili() { for (const s of spil) s.haett = true; spil.clear(); rot?.querySelectorAll(".rtlif").forEach((e) => e.remove()); }
 const sest = (b) => { const r = b.getBoundingClientRect(), k = f().getBoundingClientRect(), y = Math.min(r.bottom, k.bottom) - Math.max(r.top, k.top); return y > r.height * 0.7; };
 function velja() {
