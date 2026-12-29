@@ -106,7 +106,7 @@ const HVERSDAGS = (n) => [
 ];
 // Passa hvenær dags sem er, svo sjálfvirka sendingin má velja þá.
 const ALLTAF = (n) => [
-  [`Netflix og hraði, ${n}? 📺⚡`, "Þátturinn rúllar og þú tekur hraðaspurningar á meðan. Bæði í einu.", "solgleraugu"],
+  [`Netflix og hraði, ${n}? 📺⚡`, "Netflix rúllar og þú tekur nokkrar spurningar á meðan. Bæði í einu!", "solgleraugu"],
   [`Bikarinn æfði brosið, ${n} 😁`, "Hann þarf bara ástæðu til að nota það. Eitt rétt svar?", "gladur"],
   ["Bikarinn er smá móðgaður 😤", `Hann jafnar sig við fyrsta rétta svarið, ${n}.`, "full"],
   [`${n}, bikarinn skrifaði ljóð 📜`, "Það er um þig. Þú færð ekki að heyra það fyrr en eftir eina lotu.", "leidur"],
