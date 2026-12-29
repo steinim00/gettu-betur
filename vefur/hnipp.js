@@ -83,14 +83,27 @@ const SKRUN = (n) => [
 const LEIKIR = (n) => [
   [`Skuggabaldur spurði um þig, ${n} 🐾`, "Hann heldur að þú kunnir enga nógu fáránlega staðreynd. Ætlarðu að sætta þig við það?", "full", "leikir/skuggabaldur"],
   [`${n}, ragnarök eru í dag 🌋`, "Sjö staðreyndir í Skuggabaldri og þú nærð þangað. Taktu með þér nesti.", "hissa", "leikir/skuggabaldur"],
-  [`${n}, þín bíður milljón 💰`, "Hún er ekki alvöru. En bikarinn lofar að vera mjög hrifinn.", "gladur", "leikir/milljon"],
+  [`${n}, þín bíður milljón 💰`, "Hún er ekki alvöru. En bikarinn lofar að vera mjög hrifinn.", "gladur", "leikir/milljon"]
+];
+// Í skólanum. Aðeins sent með höndunum: sjálfvirka sendingin veit ekki hvenær er tími.
+const SKOLI = (n) => [
   ["Ég veit að þér leiðist í tíma 🥱", "Viltu ekki taka Viltu vinna milljón? 💰", "gladur", "leikir/milljon"],
-  ["Ég veit að þér leiðist í tíma 🥱", "Viltu ekki taka Skuggabaldur? 🐾", "hissa", "leikir/skuggabaldur"]
+  ["Ég veit að þér leiðist í tíma 🥱", "Viltu ekki taka Skuggabaldur? 🐾", "hissa", "leikir/skuggabaldur"],
+  ["Ég veit að þér leiðist í tíma 🥱", "Viltu ekki taka eitt reel? 🍿 Hljóðið af samt 🤫", "gladur", "skrun/horfa"],
+  [`Psst, ${n}, kennarinn sér ekki 🤫`, "Nokkrar spurningar undir borði? Bikarinn segir engum.", "solgleraugu"],
+  [`Ertu að glósa, ${n}? ✍️`, "Nei, hélt ekki. Komdu þá frekar í spurningar 👀", "full"],
+  ["Frímínútur! 🔔", `Tíu mínútur duga í nokkrar spurningar, ${n}. Bikarinn er þegar sestur.`, "gladur"],
+  ["Gat í stundatöflunni? 🕳️", `Bikarinn kann að fylla það, ${n}. Ein lota?`, "hissa"],
+  [`Röðin í mötuneytinu er löng, ${n} 🍲`, "Þú nærð heilli lotu áður en kemur að þér.", "gladur"],
+  ["Er þetta enn sama glæran? 😵‍💫", `Bikarinn á nýjar handa þér, ${n}. Með spurningum.`, "sofandi"],
+  [`${n}, klukkan í stofunni er ekki biluð 🕰️`, "Hún er bara svona hæg. Eitt reel á meðan? 🍿", "sofandi", "skrun/horfa"],
+  [`Þú horfir út um gluggann, ${n} 🪟`, "Það er ekkert þar. Hér eru hins vegar spurningar.", "full"]
 ];
 export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, leikir = false, skugga = false, sed = [] }, slembi = Math.random) {
   const hopur = runa.lengd >= 2 && !runa.buid ? "runa" : dagar < 2 ? "stud" : dagar < 7 ? "dagar" : "lengi";
   const l = HOPAR[hopur](nafn, dagar, runa.lengd).map((x, i) => [hopur + i, x]); if (safn && safn.length <= 26 && hopur !== "runa") SAFN(nafn, safn).forEach((x, i) => l.push(["safn" + i, x]));
   if (hopur !== "runa") SKRUN(nafn).forEach((x, i) => l.push(["skrun" + i, x])); if (leikir && hopur !== "runa") LEIKIR(nafn).filter((x) => skugga || x[3] !== "leikir/skuggabaldur").forEach((x, i) => l.push(["leikir" + i, x]));
+  if (hopur !== "runa") SKOLI(nafn).forEach((x, i) => { if (!String(x[3]).startsWith("leikir") || (leikir && (skugga || x[3] !== "leikir/skuggabaldur"))) l.push(["skoli" + i, x]); });
   if (lid) HAR(nafn).forEach((x, i) => l.push(["har" + i, x])); if (OUTFITHOPUR.has(an(nafn.split(" ")[0]))) OUTFIT(nafn.split(" ")[0]).forEach((x, i) => l.push(["outfit" + i, x]));
   const elst = Math.min(...l.map(([k]) => sed.lastIndexOf(k))), val = l.filter(([k]) => sed.lastIndexOf(k) === elst), [lykill, [titill, texti, skap, slod = ""]] = val[Math.floor(slembi() * val.length)];
   return { titill, texti, skap, slod, lykill };
@@ -99,9 +112,9 @@ export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = fals
 // Hver færsla: [titill, texti, skap, slóð, lykill]
 export function sjalfvirktSafn() {
   const l = (heiti, listi) => listi.map(([t, x, skap, slod = ""], i) => [t, x, skap, slod, heiti + i]).filter(([t, x]) => !/\d/.test(t + x)), N = "{nafn}";
-  return { stud: [...l("stud", HOPAR.stud(N)), ...l("skrun", SKRUN(N))], dagar: [...l("dagar", HOPAR.dagar(N, 3)), ...l("skrun", SKRUN(N))], lengi: l("lengi", HOPAR.lengi(N)), har: l("har", HAR(N)), outfit: l("outfit", OUTFIT(N)), leikir: l("leikir", LEIKIR(N).filter((x) => x[3] !== "leikir/skuggabaldur" && !x[0].includes("í tíma"))) };
+  return { stud: [...l("stud", HOPAR.stud(N)), ...l("skrun", SKRUN(N))], dagar: [...l("dagar", HOPAR.dagar(N, 3)), ...l("skrun", SKRUN(N))], lengi: l("lengi", HOPAR.lengi(N)), har: l("har", HAR(N)), outfit: l("outfit", OUTFIT(N)), leikir: l("leikir", LEIKIR(N).filter((x) => x[3] !== "leikir/skuggabaldur")) };
 }
 export const faerOutfit = (nafn) => OUTFITHOPUR.has(an(String(nafn).split(" ")[0]));
 // Sömu textar sem snið fyrir handvirkar sendingar. {nafn} er sett inn við sendingu. Textar sem þurfa dagafjölda eða runu eru aðeins í „Ýta við“.
 const N = "{nafn}", harid = TILBUIN.filter((x) => x[2] === "ljoshaerdur"), reels = TILBUIN.filter((x) => x[3] === "skrun/horfa"), leikir = TILBUIN.filter((x) => String(x[3]).startsWith("leikir"));
-export const SNID = [["Outfit", OUTFIT(N)], ["Hárið", [...HAR(N), ...harid]], ["Reels", [...SKRUN(N), ...reels]], ["Leikir", [...LEIKIR(N), ...leikir]], ["Sakna þín", [...HOPAR.dagar(N, 3).filter(([t, x]) => !/\d/.test(t + x)), ...HOPAR.lengi(N)]], ["Hrós", HOPAR.stud(N)], ["Annað", TILBUIN.filter((x) => ![...harid, ...reels, ...leikir].includes(x))]];
+export const SNID = [["Outfit", OUTFIT(N)], ["Hárið", [...HAR(N), ...harid]], ["Reels", [...SKRUN(N), ...reels]], ["Leikir", [...LEIKIR(N), ...leikir]], ["Skólinn", SKOLI(N)], ["Sakna þín", [...HOPAR.dagar(N, 3).filter(([t, x]) => !/\d/.test(t + x)), ...HOPAR.lengi(N)]], ["Hrós", HOPAR.stud(N)], ["Annað", TILBUIN.filter((x) => ![...harid, ...reels, ...leikir].includes(x))]];
