@@ -129,3 +129,17 @@ html[data-l=skuggabaldur]{--f:"Jersey 10",monospace;--t:"VT323",monospace;--grae
 .lagt .spjald small{display:block;margin-top:3px;font-size:20px}.lagt .spjald small i{display:none}
 
 #heim{border:0;background:none}
+
+/* Fyrsti skjár niðurstöðunnar: allt sem skiptir máli án þess að skruna */
+[data-hamur=lok] .hud{display:none}[data-hamur=lok] .fyrsti{min-height:calc(var(--vh,100dvh) - 74px - env(safe-area-inset-bottom))}
+.lokin{justify-content:flex-start;padding:0 8px;text-shadow:0 2px #04060e,2px 0 #04060e,-2px 0 #04060e}.lokin .alls{justify-content:flex-start;align-items:flex-end;margin:10px 0 0}.lokin .alls strong{font-size:min(150px,36vw);font-variant-numeric:tabular-nums}.lokin .alls em{display:block;font-style:normal;color:#d8f23c}
+[data-l=skuggabaldur] .lokin .komst{margin:0;font:400 29px/1 var(--f);color:#dfe6ff}.lokin .komst b{font-weight:400;color:#d8f23c}
+.talar{display:flex;align-items:center;gap:16px}.talar .vera{width:104px;height:72px;background-size:208px 72px;animation:hlaupa 1.1s steps(2) infinite}.talar p{position:relative;flex:1;min-width:0;padding:12px 14px 14px;font-size:25px;line-height:1.05;text-shadow:none}.talar p::before{content:"";position:absolute;left:-14px;top:calc(50% - 6px);width:10px;height:12px;background:var(--rammi)}
+.lokin .kurfa{margin-top:4px}.lokin .kurfa text{font-size:17px}.lokin .betra{margin-top:-4px}
+.lokin .afram{margin-top:auto}.lokin .deiling .takki{margin:0}[data-l=skuggabaldur] .lokin .deiling .lina{margin:0;min-width:112px}.nidur{min-height:44px;border:0;background:none;color:inherit;font-size:25px;text-shadow:inherit}.nidur i{font-style:normal;font-size:.7em}
+.meira>summary{display:grid;place-items:center;min-height:52px;cursor:pointer;list-style:none;font:400 28px/1 var(--f)}.meira>summary::-webkit-details-marker{display:none}.meira>section{margin-top:22px}
+@media(max-height:700px){.lokin{gap:9px}.lokin .alls strong{font-size:min(110px,28vw)}.lokin .kurfa{max-height:120px}}
+@media(prefers-reduced-motion:reduce){.talar .vera{animation:none}}
+.lokin .kurfa{filter:drop-shadow(0 2px 0 #04060e) drop-shadow(0 -1px 0 #04060e)}
+@media(max-width:430px){.fimm small{font-size:14px;letter-spacing:-.5px}}
+.lokin .deiling .takki{white-space:nowrap}@media(max-width:380px){.lokin .stor{gap:10px;padding-inline:10px;font-size:30px!important}[data-l=skuggabaldur] .lokin .deiling .lina{min-width:96px}}

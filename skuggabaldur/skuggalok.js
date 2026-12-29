@@ -47,7 +47,7 @@ function kurfa(l, stig) {
   const merki = []; for (let i = 0; i <= hamark; i += 100) if (Math.abs(X(i) - X(stig)) > 24) merki.push(`<text x="${X(i)}" y="134">${i}</text>`);
   const pr = Math.min(99, Math.round(D.undir(stig) * 100));
   return `<svg class="kurfa" viewBox="0 0 360 140" role="img" aria-label="Stigin þín, ${stig}, á kúrfu frá 0 upp í ${hamark}"><defs><linearGradient id="kf" x2="0" y2="1"><stop stop-color="#5be8a0" stop-opacity=".5"/><stop offset="1" stop-color="#5be8a0" stop-opacity=".05"/></linearGradient></defs><path d="M10 118L${pk.join("L")}L350 118z" fill="url(#kf)"/><path d="M${pk.join("L")}" fill="none" stroke="#5be8a0" stroke-width="2"/><path d="M10 118h340" stroke="#5a68a8"/><path d="M${X(stig)} 118V${Y(stig)}" stroke="#d8f23c" stroke-width="2"/><rect x="${X(stig) - 4}" y="${Y(stig) - 4}" width="8" height="8" fill="#d8f23c"/>${merki.join("")}<text class="thu" x="${X(stig)}" y="134">ÞÚ</text></svg>
-<p class="betra">Hærra en ${pr}% af slembisvörum</p><p class="smatt">Kúrfan sýnir hvernig stigin dreifast ef staðreyndir eru valdar af handahófi.</p>`;
+<p class="betra">Betra en ${pr}% af slembisvörum</p>`;
 }
 
 // ---- Stigatafla dagsins: allir sem hafa spilað leik dagsins í þessum vafra
@@ -95,22 +95,31 @@ function lokadomur(k, stig, sidasta) {
   el("spjaldid").innerHTML = `<div class="fyrsti">${domur(k)}<p class="stadreynd">${k.svar ? `„${k.svar}“` : k.x.q}</p>${k.nanar ? `<p class="nanar">${k.nanar}${heimild(k.x.l.find((f) => f.t === k.svar))}</p>` : ""}</div><div class="afram"><button class="takki stor" data-afram>${sidasta ? "Sjá niðurstöðu" : "Næsta spurning"} <i aria-hidden="true">▶</i></button></div></div>`;
   framvinda(GB.svid, k, 1); scrollTo(0, 0); GB.svid.querySelector("[data-afram]").focus({ preventScroll: true }); GB.segja(`${k.s} stig. ${vidbragd(k)} ${k.svar} ${k.nanar || ""} ${stig} stig alls. ${ALDIR.LISTI[ALDIR.nr(stig)].nafn}.`);
 }
+// Það sem skuggabaldurinn segir í lokin
+const ORD = [[550, "Úlfurinn biður að heilsa. Hann er saddur."], [475, "Nú er ég orðinn smá hræddur við þig."], [375, "Þetta var furðulegra en ég átti von á."], [225, "Sumt af þessu hafði ég aldrei heyrt."], [100, "Amma mín vissi þetta. Hún var refur."], [0, "Þetta vissu allir í hellinum."]];
+function telja(e, stig) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches || !stig) return; const t0 = performance.now();
+  const f = (t) => { if (!e.isConnected) return; const p = Math.min(1, (t - t0) / 900); e.textContent = Math.round(stig * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+}
 function syna(k) {
   const stig = k.svor.reduce((a, v) => a + v.s, 0), n = k.svor.length, o = ALDIR.LISTI[ALDIR.nr(stig)], kafli = (h, x, u = "") => `<section><h2>${h}${u ? `<small> · ${u}</small>` : ""}</h2>${x}</section>`;
-  el("spjaldid").innerHTML = `<div class="fyrsti"><div class="rammi efst"><p>Þú komst</p><h2>${o.a}</h2><div class="alls"><strong>${stig}</strong><span>stig af ${n * 100}${k.met ? "<br>Nýtt met!" : ""}</span></div><ol class="sjo">${k.svor.map((v) => `<li class="l${v.s}" title="${v.x.q}">${vera(v.s)}<b>${v.s}</b></li>`).join("")}</ol></div>
-<div class="afram"><button class="takki stor" data-nyr>Nýr leikur <i aria-hidden="true">▶</i></button><button class="lina" data-nidur>Sjá öll svörin <i aria-hidden="true">▼</i></button></div></div>
-<div class="uppgjor">
-${kafli("Svörin", `<p class="smatt">Ýttu á spurningu til að sjá öll svörin.</p><div class="svorin">${k.svor.map(svarid).join("")}</div>`)}
+  // Fyrsti skjárinn segir alla söguna: stigin, hvert þú komst, hvað skuggabaldrinum finnst, kúrfan og deilingin. Hitt er fyrir neðan og það sem fæstir skoða undir „Meira“.
+  el("spjaldid").innerHTML = `<div class="fyrsti lokin"><div class="alls"><strong data-telja="${stig}">${stig}</strong><span>af ${n * 100}${k.met ? "<em>Nýtt met!</em>" : ""}</span></div><p class="komst">Þú komst <b>${o.a}</b></p>
+<div class="talar">${vera(100)}<p class="rammi">${ORD.find(([m]) => stig >= m)[1]}</p></div>
 ${kurfa(k.svor.map((v) => v.x), stig)}
-<div class="deiling"><button class="takki" data-afrita>Afrita niðurstöðu</button>${navigator.share ? `<button class="lina" data-deila>Deila</button>` : ""}</div>
+<div class="afram"><div class="deiling"><button class="takki stor" data-nyr>Nýr leikur <i aria-hidden="true">▶</i></button><button class="lina" ${navigator.share ? "data-deila" : "data-afrita"}>${navigator.share ? "Deila" : "Afrita"}</button></div><button class="nidur" data-nidur>Sjá öll svörin <i aria-hidden="true">▼</i></button></div></div>
+<div class="uppgjor">
+${kafli("Svörin", `<div class="svorin">${k.svor.map(svarid).join("")}</div>`)}
 <div class="tolur fimm">${tolur().map(([h, x]) => `<div><small>${h}</small><b>${x}</b></div>`).join("")}</div>
-${k.dagur ? kafli("Stigatafla dagsins", `<div id="stigatafla">${tafla(k)}</div>${k.id ? `<form id="nafnform" class="ein"><label class="sr" for="nafnid">Nafnið þitt</label><input id="nafnid" maxlength="20" autocomplete="off" placeholder="Nafnið þitt" value="${hreint(spil(k.dagur).find((x) => x.id === k.id)?.n ?? saekja("nafn", ""))}"><button class="takki">Vista</button></form>` : ""}<p class="smatt">Taflan sýnir þá sem hafa spilað í þessum vafra.</p><button class="lina" data-aftur-dagur="${k.dagur}">Næsti leikmaður</button>`) : ""}
-${kafli("Slóðin", slod(k), "lengra er fáránlegra")}
-${kafli("Aldirnar", aldirnar(stig, n), "ragnarök eru síðust")}
-${kafli("Tilkynna villu", `<form class="abending" data-efni="Villa í Skuggabaldri"><select aria-label="Spurning"><option value="">Veldu spurningu</option>${k.svor.map((v) => `<option>${v.x.q}</option>`).join("")}</select><div class="ein"><input maxlength="300" autocomplete="off" aria-label="Hvað vantar eða er rangt?" placeholder="Hvað vantar eða er rangt?"><button class="takki">Senda</button></div><p role="status"></p></form>`)}
 ${kafli("Fyrri leikir", dagatal(k.dagur))}
-${kafli("Ertu með hugmynd að spurningu?", `<form class="abending" data-efni="Hugmynd fyrir Skuggabaldur"><div class="ein"><input maxlength="300" autocomplete="off" aria-label="Hugmyndin þín" placeholder="Skrifaðu hugmyndina hér"><button class="takki">Senda</button></div><p role="status"></p></form>`)}
-<p class="midnaetti">Nýr leikur dagsins á miðnætti.</p></div>`;
+<details class="meira"><summary class="rammi">Meira</summary>
+${kafli("Slóðin", slod(k))}
+${kafli("Aldirnar", aldirnar(stig, n))}
+${k.dagur ? kafli("Stigatafla í þessum síma", `<div id="stigatafla">${tafla(k)}</div>${k.id ? `<form id="nafnform" class="ein"><label class="sr" for="nafnid">Nafnið þitt</label><input id="nafnid" maxlength="20" autocomplete="off" placeholder="Nafnið þitt" value="${hreint(spil(k.dagur).find((x) => x.id === k.id)?.n ?? saekja("nafn", ""))}"><button class="takki">Vista</button></form>` : ""}<button class="lina" data-aftur-dagur="${k.dagur}">Næsti leikmaður</button>`) : ""}
+${kafli("Tilkynna villu", `<form class="abending" data-efni="Villa í Skuggabaldri"><select aria-label="Spurning"><option value="">Veldu spurningu</option>${k.svor.map((v) => `<option>${v.x.q}</option>`).join("")}</select><div class="ein"><input maxlength="300" autocomplete="off" aria-label="Hvað vantar eða er rangt?" placeholder="Hvað vantar eða er rangt?"><button class="takki">Senda</button></div><p role="status"></p></form>`)}
+${kafli("Hugmynd að spurningu", `<form class="abending" data-efni="Hugmynd fyrir Skuggabaldur"><div class="ein"><input maxlength="300" autocomplete="off" aria-label="Hugmyndin þín" placeholder="Hugmyndin þín"><button class="takki">Senda</button></div><p role="status"></p></form>`)}
+</details></div>`;
+  telja(el("spjaldid").querySelector("[data-telja]"), stig); el("spjaldid").querySelector(".meira").addEventListener("toggle", synaMig);
   GB.svid.querySelectorAll(".nott").forEach((c) => PIXLAR.tungl(c, 0.45));
   GB.svid.querySelectorAll(".svarid").forEach((d) => d.addEventListener("toggle", () => d.open && opnaSvar(d, k)));
   el("nafnform")?.addEventListener("submit", (e) => { e.preventDefault(); const nafn = el("nafnid").value.trim(); geyma("nafn", nafn); geyma("spil", saekja("spil", []).map((x) => (x.id === k.id ? { ...x, n: nafn } : x))); el("stigatafla").innerHTML = tafla(k); synaMig(); el("nafnid").blur(); GB.segja("Nafnið er vistað"); });
