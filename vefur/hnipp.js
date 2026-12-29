@@ -101,17 +101,8 @@ const SKOLI = (n) => [
 ];
 // Úr daglega lífinu. Líka aðeins sent með höndunum, því flestir eiga við ákveðna stund.
 const HVERSDAGS = (n) => [
-  [`Pása í vinnunni, ${n}? ⏸️`, "Ein lota áður en yfirmaðurinn finnur þig 👀", "solgleraugu"],
-  [`Enginn viðskiptavinur, ${n}? 🧍`, "Bikarinn skal vera viðskiptavinur. Hann ætlar að fá eina spurningu.", "gladur"],
   [`${n}, ræktin eða heilinn? 🏋️`, "Annað má bíða til morguns. Bikarinn er hlutdrægur.", "solgleraugu"],
-  [`Hvíld á milli setta, ${n}? 💪`, "Ein spurning. Heilinn þarf líka að taka á því.", "hissa"],
-  [`Vinirnir allir í símanum, ${n}? 📱`, "Þá máttu það líka. Komdu í eina lotu.", "full"],
-  [`Ertu í röð í ísbúðinni, ${n}? 🍦`, "Ein spurning áður en þú þarft að velja dýfu.", "gladur"],
-  [`Byrjar myndin ekki strax, ${n}? 🍿`, "Nokkrar spurningar á meðan auglýsingarnar rúlla.", "gladur"],
-  [`Hálfleikur, ${n}! ⚽`, "Þú hefur korter. Bikarinn þarf bara þrjár mínútur.", "hissa"],
-  [`Lentirðu á leiðinlegu lagi, ${n}? 🎧`, "Skiptu yfir í spurningar. Bikarinn syngur ekki. Lofar.", "full"],
-  [`${n}, ertu að ofhugsa skilaboðin? 💬`, "Sendu þau bara. Svo kemurðu í spurningar og gleymir þessu.", "hissa"],
-  ["Áramótaheit í boði bikarsins 🎆", `Ein spurning á dag, ${n}. Þú mátt byrja snemma og monta þig.`, "gladur"]
+  [`Ertu í röð í ísbúðinni, ${n}? 🍦`, "Ein spurning áður en þú þarft að velja dýfu.", "gladur"]
 ];
 export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, leikir = false, skugga = false, sed = [] }, slembi = Math.random) {
   const hopur = runa.lengd >= 2 && !runa.buid ? "runa" : dagar < 2 ? "stud" : dagar < 7 ? "dagar" : "lengi";
