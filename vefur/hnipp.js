@@ -101,17 +101,16 @@ const SKOLI = (n) => [
 ];
 // Úr daglega lífinu. Líka aðeins sent með höndunum, því flestir eiga við ákveðna stund.
 const HVERSDAGS = (n) => [
-  [`Ertu í strætó, ${n}? 🚌`, "Þrjú stopp duga í nokkrar spurningar. Ekki gleyma að fara út.", "gladur"],
   [`Enn vakandi, ${n}? 🌙`, "Bikarinn getur ekki sofnað heldur. Eitt reel og svo góða nótt?", "sofandi", "skrun/horfa"],
   [`Góðan daginn, ${n} ☕`, "Heilinn er að hitna. Ein spurning með morgunmatnum?", "gladur"],
+  [`Maturinn er alveg að koma, ${n} 🍝`, "Eða það segir mamma. Þú nærð einni lotu.", "gladur"],
+  [`${n}, þykistu vera að taka til? 🧹`, "Lokaðu hurðinni. Bikarinn segir ekki mömmu og pabba.", "solgleraugu"],
+  [`Pabbi með spurningu aftur, ${n}? 🧔`, "Æfðu þig hér og svaraðu honum næst áður en hann klárar.", "hissa"],
   [`Ertu að bíða eftir svari, ${n}? 💬`, "Það kemur ekkert strax. Ég svara alltaf 🥺", "leidur"],
   [`Kláraðirðu þáttaröðina, ${n}? 📺`, "Hér er spurningaþáttur þar sem þú ert aðalpersónan.", "hissa"],
   [`${n}, ræktin eða heilinn? 🏋️`, "Annað má bíða til morguns. Bikarinn er hlutdrægur.", "solgleraugu"],
   ["Jólaboð númer fjögur? 🎄", `Feldu þig inni á baði, ${n}. Bikarinn er með spurningar.`, "full"],
   ["Áramótaheit í boði bikarsins 🎆", `Ein spurning á dag, ${n}. Þú mátt byrja snemma og monta þig.`, "gladur"],
-  [`Bíllinn er ekki orðinn heitur, ${n} 🥶`, "Ein spurning á meðan rúðurnar þiðna?", "hissa"],
-  [`${n}, þvottavélin á 40 mínútur eftir 🧺`, "Bikarinn veit hvernig á að drepa tímann.", "full"],
-  [`Heita vatnið klárast, ${n} 🚿`, "Komdu úr sturtunni. Spurningarnar eru að kólna.", "hissa"],
   [`Ertu í röð einhvers staðar, ${n}? 🛒`, "Fullkomið. Bikarinn kemst fremst.", "solgleraugu"]
 ];
 export function hnipp({ nafn, dagar = Infinity, runa = {}, safn = "", lid = false, leikir = false, skugga = false, sed = [] }, slembi = Math.random) {
