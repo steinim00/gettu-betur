@@ -5,7 +5,7 @@ import { SAFNAMYNDIR, SOFN } from "./safnateikningar.js";
 import { EINSTAKAR } from "./einstakar.js";
 import { saekjaMynd } from "./myndir.js";
 import { uppsett, saekjaApp } from "./app.js";
-import { serSkrun, stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, uppbodFast, runan, framvindaISafni, fjoldiNyrra, profspil, myndaslod } from "./gogn.js";
+import { serSkrun, stada, ferill, sem, alvoru, eg, opin, takaAf, hondFyrir, nemandi, tengja, hladaYfirlit, safnid, spurningar, fjoldiSp, umferd, blanda, svara, tolurnar, uppbodFast, uppbodSaeti, runan, framvindaISafni, fjoldiNyrra, profspil, myndaslod } from "./gogn.js";
 import { stillaSidur } from "./sidur.js";
 import { synaHlid } from "./innskraning.js";
 import { geymaRunu } from "./opnun.js";
@@ -74,7 +74,7 @@ export function fyllaHond() {
   // Á síðu nemanda sést spilið eins og hjá honum: ekki ef hann tók það af eða er þegar með appið í eins tæki
   if (!falin.app && !(n ? appid(n)[innerWidth < 760 ? "simi" : "tolva"] : uppsett())) rodin.unshift({ slug: "app", astaeda: "Beint á heimaskjáinn" }); // fremst, og það fyrsta sem sést í síma
   if (!sem.id) rodin.unshift(...profspil().map((s) => ({ slug: s.slug, astaeda: "Prófið er opið" }))); // opið próf er á undan öllu
-  if (uppbodFast()) rodin.unshift({ slug: "uppbod", astaeda: "Partýleikur fyrir tvö lið" }); // fast fremst um kvöldið
+  if (uppbodFast() || !falin.uppbod) rodin.splice(Math.min(uppbodSaeti(), rodin.length), 0, { slug: "uppbod", astaeda: "Partýleikur fyrir tvö lið" }); // fast fremst um áramótin
   spil = rodin.map((x) => ({ ...x, s: safnid(x.slug) })).filter((x) => x.s).map(({ s, astaeda: a }, i) => { const ny = fjoldiNyrra(s.slug), astaeda = ["app", "skrun", "uppbod"].includes(s.slug) || erProf(s) ? a : ny ? `${ny === 1 ? "1 ný spurning" : `${ny} nýjar spurningar`}` : framvindaISafni(s.slug, sem.id) || (s.fjoldi ? "Lesefni" : a), e = document.createElement("button"); e.className = "spil " + (TEIKNING[s.slug] || ""); e.setAttribute("aria-label", s.titill); e.innerHTML = `<div class="i"><div class="h">${framhlid(s)}${ny ? '<span class="spmerki">Nýjar spurningar</span>' : ""}</div><div class="h b">${bakhlid}</div></div>`; hond.append(e);
     return { s, astaeda, e, i: e.firstChild, x: B0 / 2, y: H0 + 300 + i * 90, r: 0, k: 0.9, f: 180, hx: 0, hy: 0, v: { x: 0, y: 0, r: 0, k: 0, f: 0, hx: 0, hy: 0 }, m: { x: 0, y: 0, r: 0, k: 1, f: 0, hx: 0, hy: 0 } }; });
   // Í fyrsta sinn: í síma er „Sækja appið“ í miðjunni, annars Hraðapakkinn
@@ -144,7 +144,7 @@ let halda = 0, valspil = null;
 const lokaVali = () => { spilval.hidden = true; valspil = null; };
 function opnaVal(p, x, y) {
   if (ham !== "hond") return; if (sem.id) return skilabod("Nemandinn ræður sinni forsíðu. Þú festir og tekur af í Úthluta.");
-  if (p.s.slug === "uppbod") return; // fast
+  if (p.s.slug === "uppbod" && uppbodFast()) return; // fast
   if (erProf(p.s)) return skilabod("Prófið hverfur af forsíðunni þegar þú hefur skilað því."); clearTimeout(halda); if (haldid) hond.dataset.faert = 1; haldid = null; if (ham === "hond") velja(spil.indexOf(p), true); valspil = p;
   spilval.innerHTML = `${barLesefni(p.s) ? "" : `<button role="menuitem" data-val="opna">${p.s.slug === "app" ? "Sækja appið" : p.s.slug === "skrun" ? "Opna Explore" : "Spurningar"}</button>`}${!p.s.fjoldi ? "" : '<button role="menuitem" data-val="lesa">Lesefni</button>'}<button role="menuitem" data-val="af">Taka af forsíðunni</button>`; spilval.hidden = false; hljod("spil");
   const r = app.getBoundingClientRect(), b = spilval.getBoundingClientRect(); spilval.style.left = Math.max(10, Math.min(r.width - b.width - 10, x - r.left)) + "px"; spilval.style.top = Math.max(10, Math.min(r.height - b.height - 10, y - r.top)) + "px"; spilval.querySelector("[data-val=af]").focus({ preventScroll: true });
@@ -166,7 +166,7 @@ addEventListener("pointerdown", (e) => { if (!spilval.hidden && !spilval.contain
 addEventListener("keydown", (e) => {
   if (!spilval.hidden) { const l = [...spilval.children], i = l.indexOf(document.activeElement); if (e.key === "Escape") { const p = valspil; lokaVali(); p?.e.focus(); } if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); l[(i + 1) % l.length].focus(); } return; }
   if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && ham === "hond" && !$("heim").hidden && $("valmynd")?.hidden !== false) { velja(valid + (e.key === "ArrowLeft" ? -1 : 1)); if (document.activeElement?.matches(".spil")) spil[valid]?.e.focus({ preventScroll: true }); return; }
-  if (e.key === "Delete" && !sem.id && laus() && e.target.matches?.(".spil")) { const p = spil.find((x) => x.e === e.target); if (p && !erProf(p.s) && p.s.slug !== "uppbod") takaSpilAf(p); }
+  if (e.key === "Delete" && !sem.id && laus() && e.target.matches?.(".spil")) { const p = spil.find((x) => x.e === e.target); if (p && !erProf(p.s) && !(p.s.slug === "uppbod" && uppbodFast())) takaSpilAf(p); }
 });
 // Öll glærusöfnin: ný síða sem rennur upp að neðan, eins og flett sé niður forsíðuna (sjá leid í sidur.js)
 // Nemendum er sagt einu sinni frá því að notkunin sé skráð (nánar neðst á Verkefni)

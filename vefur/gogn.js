@@ -30,10 +30,12 @@ let yBid; export const hladaYfirlit = async () => yfirlit || (yBid ??= saekja("d
 export const HRADI = { slug: "hradapakki", titill: "Hraðapakki", flokkur: "Hraðapakki" };
 export const APPSPIL = { slug: "app", titill: "Sækja appið", flokkur: "Appið" };
 export const SKRUN = { slug: "skrun", titill: "Explore", flokkur: "Explore" };
-// Uppboðið er fast fremst á forsíðunni frá kl. 21 til 5 (30.-31. desember 2026)
+// Uppboðið er fast fremst á forsíðunni frá kl. 21 á gamlárskvöld til kl. 5 á nýársdag. Annars er það neðar og má taka það af.
 export const UPPBOD = { slug: "uppbod", titill: "Uppboðið", flokkur: "Uppboðið" };
-const UPPBOD_FRA = Date.UTC(2026, 11, 30, 21), UPPBOD_TIL = Date.UTC(2026, 11, 31, 5); // íslenskur tími
+const UPPBOD_FRA = Date.UTC(2026, 11, 31, 21), UPPBOD_TIL = Date.UTC(2027, 0, 1, 5); // íslenskur tími
 export const uppbodFast = (nu = Date.now()) => nu >= UPPBOD_FRA && nu < UPPBOD_TIL;
+// Sætið á forsíðunni (0 er fremst): ofarlega fyrir kvöldið, fremst um kvöldið og neðar eftir það
+export const uppbodSaeti = (nu = Date.now()) => (uppbodFast(nu) ? 0 : nu < UPPBOD_FRA ? 3 : 6);
 export const safnid = (slug) => slug === "uppbod" ? UPPBOD : slug === HRADI.slug ? HRADI : slug === "skrun" ? SKRUN : slug === "app" ? APPSPIL : slug.startsWith("p:") ? profspil().find((s) => s.slug === slug) : yfirlit.find((s) => s.slug === slug) || (eg || alvoru)?.aukasofn.find((s) => s.slug === slug);
 
 /* ---------- Innskráning ---------- */
