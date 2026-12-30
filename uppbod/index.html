@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="is"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uppboðið</title>
+<meta name="claude:search" content="Uppboðið er partýleikur á íslensku fyrir tvö lið og einn síma. Liðin bjóða í hve mörg atriði þau geta nefnt í spurningaflokki og þurfa að sanna boðið áður en tíminn rennur út. Vínrautt uppboðshús með flugeldum, boðspöðum, skrauti og óvæntum áskorunum. A family trivia bidding party game, like Name That Many or a quiz auction.">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4b0b24;--deep:#33061a;--lift:#6d1536;--a:#ffc83d;--b:#4fd6cb;--ink:#fff;--dark:#26040f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Rubik,system-ui,sans-serif;color-scheme:dark;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.num,.big{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:14px;min-height:48px;padding:10px 16px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#app{min-height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column;padding:16px;gap:16px}
+.t0{--c:var(--a)}.t1{--c:var(--b)}
+.big{background:var(--c,#fff);color:var(--dark);font-size:23px;min-height:64px;width:100%;box-shadow:0 5px 0 #0005}
+.quiet{background:none;color:#ffd9e4;min-height:44px}
+.score{display:grid;grid-template-columns:1fr 1fr}
+.score div{background:var(--deep);color:var(--c);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.score div.on{background:var(--c);color:var(--dark)}
+.score span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score .num{font-size:30px}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.mid h2{font-size:clamp(28px,8.5vw,42px);text-wrap:balance;overflow-wrap:break-word;max-width:100%}
+.hero{display:block;width:calc(100% + 32px);margin:-16px -16px 0;max-height:46vh}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.names input{width:100%;background:var(--c);color:var(--dark);border:0;border-radius:14px;padding:14px;font-weight:700;text-align:center}
+.seg{display:flex;align-items:center;gap:8px}.seg b{flex:1;font-weight:500}
+.seg button{background:var(--deep);min-width:58px}.seg button[aria-pressed=true]{background:#fff;color:var(--dark);font-weight:700}
+.lots{display:grid;gap:14px;width:100%;flex:1;grid-template-rows:1fr 1fr}
+.lots button{background:var(--lift);border-radius:20px;padding:20px;box-shadow:0 6px 0 var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.lots h2{font-size:clamp(24px,7vw,34px);text-wrap:balance;max-width:100%;overflow-wrap:break-word}
+.lots small{font-size:15px;color:#ffd9e4}
+.pad{width:min(210px,50vw);max-height:34vh}
+.step{display:grid;grid-template-columns:64px 1fr 64px;gap:10px}
+.step button{font-size:30px;padding:0}.step .s{background:var(--deep)}
+.clock{height:16px;background:var(--deep);border-radius:8px;overflow:hidden}.clock i{display:block;height:100%;background:var(--c);width:100%}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.row .num{font-size:44px}.row h2{font-size:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;flex:1}
+.chips button,.left span{background:var(--lift);padding:8px;font-weight:500;overflow-wrap:anywhere}
+.chips button[aria-pressed=true]{background:var(--c);color:var(--dark)}
+.top{position:sticky;top:0;background:var(--bg);margin:-16px -16px 0;padding:10px 16px;display:grid;gap:6px;z-index:2}.top .row{align-items:center}.top .num{flex:none}
+.many{grid-template-columns:repeat(3,1fr);gap:6px}.many button{font-size:14px;line-height:1.2;padding:6px 4px;border-radius:10px;min-height:44px}
+.left{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.left span{border-radius:10px;font-size:15px;padding:5px 10px}.left .hit{background:var(--c);color:var(--dark)}
+.two{display:flex;justify-content:space-between}
+@keyframes hit{0%{transform:rotate(-28deg)}60%{transform:rotate(7deg)}100%{transform:none}}
+.pad g{transform-origin:100px 230px;animation:hit .35s ease-out}
+@keyframes pop{from{transform:scale(.1);opacity:0}40%{opacity:1}to{transform:scale(1)}}
+.fw{transform-box:fill-box;transform-origin:center;animation:pop .8s ease-out both}
+main{position:relative}
+.i{width:44px;min-height:44px;padding:0;border-radius:50%;background:#fff;color:var(--dark);font:400 22px "Alfa Slab One",Georgia,serif}
+main>.i{position:absolute;top:12px;right:12px;z-index:1}main>.loka{right:auto;left:12px;font-size:30px;line-height:1}
+.score{grid-template-columns:1fr auto 1fr;background:var(--deep);align-items:stretch}.score .i{align-self:center;margin:0 6px}
+dialog{border:0;border-radius:24px;background:#fff;color:var(--dark);width:min(440px,calc(100vw - 32px));max-height:86vh;overflow:auto;padding:22px}dialog::backdrop{background:#1a0209cc}
+dialog h2{font-size:28px}dialog ol,dialog ul{padding-left:22px;margin:14px 0}dialog li{margin-bottom:8px}dialog h3{margin:16px 0 0;font-size:18px}
+dialog button{background:var(--a);width:100%;font-family:"Alfa Slab One",Georgia,serif;font-size:21px}
+.say{background:#fff;color:var(--dark);border-radius:16px;padding:8px 18px;font-weight:700;font-size:20px;margin:0;animation:bounce .5s ease-out both}
+.twist{background:#ff5d8f;color:var(--dark);border-radius:14px;padding:10px 18px;font:400 22px/1.15 "Alfa Slab One",Georgia,serif;margin:0;rotate:-3deg;animation:bounce .6s .15s ease-out both}
+@keyframes bounce{0%{transform:scale(0)}55%{transform:scale(1.18)}75%{transform:scale(.94)}100%{transform:none}}
+.mid h2{animation:bounce .45s ease-out}
+
+.hurry .clock i{background:#ff5d8f}.hurry #sec{color:#ff8db0;animation:beat .5s infinite alternate}.hurry{animation:shake .25s infinite}
+@keyframes beat{to{transform:scale(1.35)}}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.slam{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:#33061a;color:#fff;font:400 clamp(44px,14vw,76px)/1 "Alfa Slab One",Georgia,serif;text-align:center;animation:slam 1.1s both}
+.slam svg{width:min(340px,86vw)}.sw{transform-box:fill-box;transform-origin:100% 50%;animation:swing .45s ease-in both}
+@keyframes slam{0%,80%{opacity:1}100%{opacity:0}}@keyframes swing{0%{transform:rotate(60deg)}70%{transform:none}84%{transform:rotate(9deg)}100%{transform:none}}
+.cf{position:absolute;top:-20px;width:11px;height:17px;border-radius:2px;animation:fall 2.6s linear both}@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"></div><div id="fx" aria-hidden="true"></div>
+<dialog id="info" aria-labelledby="it"><h2 id="it" tabindex="-1" autofocus style="outline:0">Svona er spilað</h2>
+<ol><li>Skiptið í tvö lið og blandið saman ungum og eldri.</li><li>Liðið sem er undir velur flokk og byrjar að bjóða.</li><li>Bjóðið til skiptis í hve mörg atriði þið getið nefnt.</li><li>Trúið þið ekki hinum? Ýtið á <b>Sannið það!</b></li><li>Þau telja upp en þið haldið á símanum og ýtið við hvert rétt svar.</li><li>Náist boðið í tíma fá þau stigið, annars þið.</li></ol>
+<h3>Gott að vita</h3>
+<ul><li>Sá yngsti í liðinu svarar fyrst.</li><li>Stundum dúkkar upp <b>óvænt áskorun</b>, t.d. að syngja svörin.</li><li>Allir flokkar hafa tæmandi svarlista, sem birtist hjá þeim sem dæma.</li><li>Vilja bæði liðin annan flokk? Ýtið á <b>Sleppa</b>.</li><li>Ósammála? <b>Snúa dómnum</b> færir stigið yfir.</li></ul>
+<button id="b-close" onclick="this.closest('dialog').close()">Koma svo!</button><button id="b-haetta" style="background:none;font:500 16px Rubik,sans-serif;margin-top:4px">Hætta leik</button></dialog>
+<script>
+{
+// Hver flokkur er tæmandi listi: [heiti, svör]. Raðað í stafrófsröð hér að neðan.
+const L=s=>s.split(',');
+const ESB='Austurríki,Belgía,Búlgaría,Danmörk,Eistland,Finnland,Frakkland,Grikkland,Holland,Írland,Ítalía,Kýpur,Króatía,Lettland,Litáen,Lúxemborg,Malta,Portúgal,Pólland,Rúmenía,Slóvakía,Slóvenía,Spánn,Svíþjóð,Tékkland,Ungverjaland,Þýskaland';
+const EASY=[
+['Jólasveinarnir',L('Askasleikir,Bjúgnakrækir,Giljagaur,Gluggagægir,Gáttaþefur,Hurðaskellir,Kertasníkir,Ketkrókur,Pottaskefill,Skyrgámur,Stekkjarstaur,Stúfur,Þvörusleikir')],
+['Reikistjörnur sólkerfisins',L('Jörðin,Júpíter,Mars,Merkúríus,Neptúnus,Satúrnus,Úranus,Venus')],
+['Stjörnumerki dýrahringsins',L('Bogmaður,Fiskar,Hrútur,Krabbi,Ljón,Meyja,Naut,Sporðdreki,Steingeit,Tvíburar,Vatnsberi,Vog')],
+['Dýr í kínverska dýrahringnum',L('Api,Dreki,Geit,Hani,Hestur,Hundur,Kanína,Rotta,Snákur,Svín,Tígur,Uxi')],
+['Harry Potter-bækurnar sjö',L('Viskusteinninn,Leyniklefinn,Fanginn frá Azkaban,Eldbikarinn,Fönixreglan,Blendingsprinsinn,Dauðadjásnin')],
+['Heimsálfurnar',L('Afríka,Asía,Evrópa,Eyjaálfa,Norður-Ameríka,Suður-Ameríka,Suðurskautslandið')],
+['Borgarhlutar Reykjavíkur',L('Árbær,Breiðholt,Grafarholt og Úlfarsárdalur,Grafarvogur,Háaleiti og Bústaðir,Hlíðar,Kjalarnes,Laugardalur,Miðborg,Vesturbær')],
+['Sveitarfélög á höfuðborgarsvæðinu',L('Garðabær,Hafnarfjörður,Kjósarhreppur,Kópavogur,Mosfellsbær,Reykjavík,Seltjarnarnes')],
+['Lögbundnir frídagar á Íslandi',L('Nýársdagur,Skírdagur,Föstudagurinn langi,Páskadagur,Annar í páskum,Sumardagurinn fyrsti,1. maí,Uppstigningardagur,Hvítasunnudagur,Annar í hvítasunnu,17. júní,Frídagur verslunarmanna,Aðfangadagur (hálfur),Jóladagur,Annar í jólum,Gamlársdagur (hálfur)')],
+['Lönd í Evrópusambandinu',L(ESB)],
+['Heimsmeistarar karla í fótbolta',L('Argentína,Brasilía,England,Frakkland,Ítalía,Spánn,Úrúgvæ,Þýskaland')],
+['Lið í ensku úrvalsdeildinni 2026–27',L('Arsenal,Aston Villa,Bournemouth,Brentford,Brighton,Chelsea,Coventry,Crystal Palace,Everton,Fulham,Hull,Ipswich,Leeds,Liverpool,Man. City,Man. United,Newcastle,Nottingham Forest,Sunderland,Tottenham')],
+['Íþróttagreinar á ÓL í París 2024',L('Sund og dýfingar,Bogfimi,Frjálsar íþróttir,Badminton,Körfubolti,Hnefaleikar,Breikdans,Kajak og kanó,Hjólreiðar,Hestaíþróttir,Skylmingar,Hokkí á grasi,Fótbolti,Golf,Fimleikar,Handbolti,Júdó,Nútíma­fimmtarþraut,Róður,Rúgbí,Siglingar,Skotfimi,Hjólabretti,Klifur,Brimbretti,Borðtennis,Taekwondo,Tennis,Þríþraut,Blak og strandblak,Lyftingar,Glíma')],
+['15 vinsælustu á Instagram',L('Instagram,Cristiano Ronaldo,Lionel Messi,Selena Gomez,Kylie Jenner,Dwayne Johnson (The Rock),Ariana Grande,Kim Kardashian,Beyoncé,Khloé Kardashian,Nike,Justin Bieber,Kendall Jenner,Taylor Swift,Virat Kohli')],
+['15 vinsælustu á TikTok',L("Khaby Lame,Charli D’Amelio,MrBeast,TikTok,Bella Poarch,Addison Rae,Willie Salim,Zach King,FIFA World Cup,Kimberly Loaiza,BTS,Dwayne Johnson (The Rock),Real Madrid,Will Smith,Domelipa")],
+['Stúdíóplötur Taylor Swift',L('Taylor Swift,Fearless,Speak Now,Red,1989,Reputation,Lover,Folklore,Evermore,Midnights,The Tortured Poets Department,The Life of a Showgirl')],
+['James Bond á hvíta tjaldinu',L('Sean Connery,David Niven,George Lazenby,Roger Moore,Timothy Dalton,Pierce Brosnan,Daniel Craig,Robert Pattinson (næstur)')],
+['15 fjölmennustu sveitarfélög Íslands',L('Reykjavík,Kópavogur,Hafnarfjörður,Reykjanesbær,Garðabær,Akureyri,Mosfellsbær,Árborg,Akranes,Múlaþing,Fjarðabyggð,Seltjarnarnes,Vestmannaeyjar,Skagafjörður,Suðurnesjabær')],
+['15 fjölmennustu lönd heims',L('Indland,Kína,Bandaríkin,Indónesía,Pakistan,Nígería,Brasilía,Bangladess,Rússland,Mexíkó,Eþíópía,Japan,Filippseyjar,Egyptaland,Austur-Kongó')],
+['15 mest spiluðu lögin á Spotify',L("Blinding Lights,Shape of You,Sweater Weather,Starboy,As It Was,One Dance,Sunflower,Someone You Loved,Die With A Smile,Perfect,I Wanna Be Yours,Birds of a Feather,Stay,Yellow,The Night We Met")],
+['Aðalnúmer í hálfleik Super Bowl frá 2010',L("The Who,Black Eyed Peas,Madonna,Beyoncé,Bruno Mars,Katy Perry,Coldplay,Lady Gaga,Justin Timberlake,Maroon 5,Shakira,Jennifer Lopez,The Weeknd,Dr. Dre,Snoop Dogg,Eminem,Mary J. Blige,Kendrick Lamar,Rihanna,Usher,Bad Bunny")],
+['15 tekjuhæstu bíómyndirnar',L("Avengers: Endgame,Avatar,Spider-Man: Brand New Day,Avatar: The Way of Water,Titanic,Ne Zha 2,Star Wars: The Force Awakens,Avengers: Infinity War,Spider-Man: No Way Home,Zootopia 2,The Odyssey,Inside Out 2,Jurassic World,The Lion King (2019),Avengers: Doomsday")],
+['15 vinsælustu YouTube-rásirnar',L("MrBeast,T-Series,Cocomelon,SET India,Vlad and Niki,Stokes Twins,Kids Diana Show,KIMPRO,Like Nastya,Alejo Igoa,Zee Music,WWE,Goldmines,PewDiePie,Sony SAB")],
+['10 algengustu karlanöfnin á Íslandi',L("Jón,Sigurður,Guðmundur,Gunnar,Ólafur,Kristján,Einar,Magnús,Stefán,Jóhann")],
+['10 algengustu kvennanöfnin á Íslandi',L("Anna,Guðrún,Kristín,Sigríður,Margrét,Helga,Sigrún,Ingibjörg,María,Jóhanna")],
+['Litir regnbogans',L("Rauður,Appelsínugulur,Gulur,Grænn,Blár,Dimmblár (indígó),Fjólublár")],
+['Mánuðir með 31 dag',L("Janúar,Mars,Maí,Júlí,Ágúst,Október,Desember")],
+['Norðurlöndin og sjálfstjórnarsvæðin',L("Ísland,Noregur,Svíþjóð,Danmörk,Finnland,Færeyjar,Grænland,Álandseyjar")],
+['Vinirnir í Friends',L("Rachel,Monica,Phoebe,Ross,Chandler,Joey")],
+['Kardashian- og Jenner-systkinin',L("Kourtney,Kim,Khloé,Rob,Kendall,Kylie")],
+['15 mest seldu tölvuleikirnir',L("Tetris,Minecraft,GTA V,Red Dead Redemption 2,Wii Sports,Mario Kart 8,PUBG,Terraria,Skyrim,The Witcher 3,Super Mario Bros.,Human: Fall Flat,Animal Crossing: New Horizons,Stardew Valley,Overwatch")],
+['10 mest heimsóttu lönd heims',L("Frakkland,Spánn,Bandaríkin,Tyrkland,Ítalía,Mexíkó,Bretland,Þýskaland,Japan,Grikkland")],
+['Börnin í Modern Family og Simpsons',L("Haley,Alex,Luke,Manny,Joe,Lily,Bart,Lisa,Maggie")],
+['Leikarar sem hafa leikið Batman í bíó frá 1966',L("Adam West,Michael Keaton,Val Kilmer,George Clooney,Christian Bale,Ben Affleck,Robert Pattinson")],
+['Spider-Man og Superman í bíó frá 1980',L("Tobey Maguire,Andrew Garfield,Tom Holland,Christopher Reeve,Brandon Routh,Henry Cavill,David Corenswet")],
+['Vinsælustu strákanöfnin 2025',L("Birnir,Matthías,Jökull,Emil,Aron,Ýmir,Óliver,Jón,Björn,Stefán,Heiðar")],
+['Vinsælustu stelpunöfnin 2025',L("Matthildur,Embla,Salka,Emma,Sóldís,Andrea,Viktoría,Hildur,Sóley,Emilía")],
+['10 stærstu skyndibitakeðjur heims',L("Mixue,McDonald’s,Starbucks,Luckin Coffee,Subway,KFC,Domino’s,Pizza Hut,Burger King,Cotti Coffee")],
+['10 verðmætustu vörumerki heims',L("Apple,Microsoft,Google,Amazon,Samsung,NVIDIA,Instagram,Coca-Cola,Toyota,YouTube")],
+['10 mest töluðu tungumál heims',L("Enska,Mandarín (kínverska),Hindí,Spænska,Arabíska,Franska,Bengalska,Portúgalska,Indónesíska,Úrdú")],
+['10 fjölmennustu borgir Evrópu',L("Istanbúl,Moskva,London,Sankti Pétursborg,Berlín,Madríd,Kænugarður,Róm,Bakú,París")],
+['Opinberu Disney-prinsessurnar',L("Mjallhvít,Öskubuska,Þyrnirós (Áróra),Aríel,Fríða,Jasmín,Pocahontas,Mulan,Tiana,Garðabrúða,Merida,Vaiana,Raya")],
+['Eurovision-lög Íslands',L("Gleðibankinn,Hægt og hljótt,Sókrates,Það sem enginn sér,Eitt lag enn,Nína,Nei eða já,Þá veistu svarið,Nætur,Núna,Sjúbídú,Minn hinsti dans,All Out of Luck,Tell Me!,Angel,Open Your Heart,Heaven,If I Had Your Love,Congratu­lations,Valentine Lost,This Is My Life,Is It True?,Je ne sais quoi,Coming Home,Never Forget,Ég á líf,No Prejudice,Unbroken,Hear Them Calling,Paper,Our Choice,Hatrið mun sigra,10 Years,Með hækkandi sól,Power,Scared of Heights,Róa")]];
+const HARD=[
+['Forsetar Bandaríkjanna',L('Washington,Adams J.,Jefferson,Madison,Monroe,Adams J.Q.,Jackson,Van Buren,Harrison W.H.,Tyler,Polk,Taylor,Fillmore,Pierce,Buchanan,Lincoln,Johnson A.,Grant,Hayes,Garfield,Arthur,Cleveland,Harrison B.,McKinley,Roosevelt T.,Taft,Wilson,Harding,Coolidge,Hoover,Roosevelt F.D.,Truman,Eisenhower,Kennedy,Johnson L.B.,Nixon,Ford,Carter,Reagan,Bush eldri,Clinton,Bush yngri,Obama,Trump,Biden')],
+['Forsætisráðherrar Breta frá 1945',L('Churchill,Attlee,Eden,Macmillan,Douglas-Home,Wilson,Heath,Callaghan,Thatcher,Major,Blair,Brown,Cameron,May,Johnson,Truss,Sunak,Starmer,Burnham')],
+['Fylki Bandaríkjanna',L('Alabama,Alaska,Arizona,Arkansas,Colorado,Connecticut,Delaware,Flórída,Georgía,Hawaii,Idaho,Illinois,Indiana,Iowa,Kalifornía,Kansas,Kentucky,Louisiana,Maine,Maryland,Massa­chusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New York,Norður-Dakóta,Norður-Karólína,Nýja-Mexíkó,Ohio,Oklahoma,Oregon,Pennsyl­vanía,Rhode Island,Suður-Dakóta,Suður-Karólína,Tennessee,Texas,Utah,Vermont,Vestur-Virginía,Virginía,Washington,Wisconsin,Wyoming')],
+['Forsetar Íslands',L('Sveinn Björnsson,Ásgeir Ásgeirsson,Kristján Eldjárn,Vigdís Finnbogadóttir,Ólafur Ragnar Grímsson,Guðni Th. Jóhannesson,Halla Tómasdóttir')],
+['Forsætisráðherrar Íslands frá 1944',L('Björn Þórðarson,Ólafur Thors,Stefán Jóhann Stefánsson,Steingrímur Steinþórsson,Hermann Jónasson,Emil Jónsson,Bjarni Benediktsson eldri,Jóhann Hafstein,Ólafur Jóhannesson,Geir Hallgrímsson,Benedikt Gröndal,Gunnar Thoroddsen,Steingrímur Hermannsson,Þorsteinn Pálsson,Davíð Oddsson,Halldór Ásgrímsson,Geir H. Haarde,Jóhanna Sigurðardóttir,Sigmundur Davíð Gunnlaugsson,Sigurður Ingi Jóhannsson,Bjarni Benediktsson yngri,Katrín Jakobsdóttir,Kristrún Frostadóttir')],
+['Lönd í NATO',[...L(ESB).filter(x=>!['Austurríki','Írland','Kýpur','Malta'].includes(x)),...L('Albanía,Bandaríkin,Bretland,Ísland,Kanada,Norður-Makedónía,Noregur,Svartfjallaland,Tyrkland')]],
+['Sambandslönd Þýskalands',L('Baden-Württemberg,Bæjaraland,Berlín,Brandenborg,Bremen,Hamborg,Hessen,Mecklenburg-Vorpommern,Neðra-Saxland,Norðurrín-Vestfalía,Rínarland-Pfalz,Saarland,Saxland,Saxland-Anhalt,Slésvík-Holtsetaland,Þýringaland')],
+['Frumefni með eins stafs efnatákn',L('Bór B,Brennisteinn S,Flúor F,Fosfór P,Joð I,Kalín K,Kolefni C,Nitur N,Súrefni O,Úran U,Vanadín V,Vetni H,Volfram W,Yttrín Y')],
+['Sjálfstæð ríki í Suður-Ameríku',L('Argentína,Bólivía,Brasilía,Ekvador,Gvæjana,Kólumbía,Paragvæ,Perú,Síle,Súrínam,Úrúgvæ,Venesúela')],
+['Ríki í Mið-Ameríku',L('Belís,El Salvador,Gvatemala,Hondúras,Kosta Ríka,Níkaragva,Panama')],
+['Ríki á Arabíuskaga',L('Barein,Jemen,Katar,Kúveit,Óman,Sameinuðu arabísku furstadæmin,Sádi-Arabía')],
+['Lönd sem liggja að Þýskalandi',L('Austurríki,Belgía,Danmörk,Frakkland,Holland,Lúxemborg,Pólland,Sviss,Tékkland')],
+['Gömlu íslensku mánuðirnir',L('Einmánuður,Gormánuður,Góa,Harpa,Haustmánuður,Heyannir,Mörsugur,Skerpla,Sólmánuður,Tvímánuður,Ýlir,Þorri')],
+['Sjö undur fornaldar',L('Pýramídinn mikli í Giza,Hengigarðarnir í Babýlon,Seifsstyttan í Ólympíu,Artemisarhofið í Efesos,Grafhýsið í Halikarnassos,Kólossos á Ródos,Vitinn í Alexandríu')],
+['Dauðasyndirnar sjö',L('Ágirnd,Hroki,Leti,Losti,Ofát,Reiði,Öfund')],
+['Postularnir tólf',L('Símon Pétur,Andrés,Jakob Sebedeusson,Jóhannes,Filippus,Bartólómeus,Tómas,Matteus,Jakob Alfeusson,Taddeus,Símon vandlætari,Júdas Ískaríot')],
+['Greinar í tugþraut karla',L('100 m hlaup,Langstökk,Kúluvarp,Hástökk,400 m hlaup,110 m grindahlaup,Kringlukast,Stangarstökk,Spjótkast,1500 m hlaup')],
+['Íþróttamenn ársins á Íslandi',L('Vilhjálmur Einarsson,Valbjörn Þorláksson,Guðmundur Gíslason,Jón Þ. Ólafsson,Sigríður Sigurðardóttir,Kolbeinn Pálsson,Guðmundur Hermannsson,Geir Hallsteinsson,Erlendur Valdimarsson,Hjalti Einarsson,Guðjón Guðmundsson,Guðni Kjartansson,Ásgeir Sigurvinsson,Jóhannes Eðvaldsson,Hreinn Halldórsson,Skúli Óskarsson,Jón Páll Sigmarsson,Óskar Jakobsson,Einar Vilhjálmsson,Eðvarð Þór Eðvarðsson,Arnór Guðjohnsen,Alfreð Gíslason,Bjarni Friðriksson,Ragnheiður Runólfsdóttir,Sigurður Einarsson,Sigurbjörn Bárðarson,Magnús Scheving,Jón Arnar Magnússon,Geir Sveinsson,Örn Arnarson,Vala Flosadóttir,Ólafur Stefánsson,Eiður Smári Guðjohnsen,Guðjón Valur Sigurðsson,Margrét Lára Viðarsdóttir,Alexander Petersson,Heiðar Helguson,Aron Pálmarsson,Gylfi Þór Sigurðsson,Jón Arnór Stefánsson,Eygló Ósk Gústafsdóttir,Ólafía Þórunn Kristinsdóttir,Sara Björk Gunnarsdóttir,Júlían J.K. Jóhannsson,Ómar Ingi Magnússon,Gísli Þorgeir Kristjánsson,Glódís Perla Viggósdóttir,Eygló Fanndal Sturludóttir')],
+['Íþróttamenn ársins oftar en einu sinni',L('Vilhjálmur Einarsson,Valbjörn Þorláksson,Guðmundur Gíslason,Hreinn Halldórsson,Skúli Óskarsson,Ásgeir Sigurvinsson,Einar Vilhjálmsson,Jón Arnar Magnússon,Örn Arnarson,Ólafur Stefánsson,Eiður Smári Guðjohnsen,Gylfi Þór Sigurðsson,Sara Björk Gunnarsdóttir,Ómar Ingi Magnússon')],
+['Borgir sem hafa haldið sumar-ÓL',L('Aþena,París,St. Louis,London,Stokkhólmur,Antwerpen,Amsterdam,Los Angeles,Berlín,Helsinki,Melbourne,Róm,Tókýó,Mexíkóborg,München,Montréal,Moskva,Seúl,Barcelona,Atlanta,Sydney,Peking,Ríó de Janeiro')],
+['Skólar sem hafa unnið Gettu betur',L('FSu,FB,MR,MK,MS,MA,Verzló,Borgó,Kvennó,MH,FG')],
+['Ráðherrar í ríkisstjórn Íslands',L('Kristrún Frostadóttir,Þorgerður Katrín Gunnarsdóttir,Inga Sæland,Hanna Katrín Friðriksson,Logi Einarsson,Þorbjörg Sigríður Gunnlaugsdóttir,Eyjólfur Ármannsson,Jóhann Páll Jóhannsson,Alma D. Möller,Daði Már Kristófersson,Ragnar Þór Ingólfsson')],
+['10 hæstu fjöll Íslands',L('Hvannadalshnjúkur,Bárðarbunga,Kverkfjöll,Snæfell,Hofsjökull,Herðubreið,Eiríksjökull,Eyjafjallajökull,Tungnafellsjökull,Kerling')],
+['Lönd sem hafa unnið Eurovision',L('Írland,Svíþjóð,Frakkland,Lúxemborg,Bretland,Holland,Ísrael,Noregur,Danmörk,Ítalía,Úkraína,Sviss,Austurríki,Spánn,Þýskaland,Mónakó,Belgía,Júgóslavía,Eistland,Lettland,Tyrkland,Grikkland,Finnland,Serbía,Rússland,Aserbaídsjan,Portúgal,Búlgaría')],
+['Handhafar Gullboltans frá 2000 (karlar)',L("Luís Figo,Michael Owen,Ronaldo (Brasilía),Pavel Nedvěd,Andriy Shevchenko,Ronaldinho,Fabio Cannavaro,Kaká,Cristiano Ronaldo,Lionel Messi,Luka Modrić,Karim Benzema,Rodri,Ousmane Dembélé,Harry Kane")],
+['Félög sem hafa unnið Meistaradeild karla',L("Real Madrid,AC Milan,Bayern München,Liverpool,Barcelona,Ajax,Inter,Man. United,Juventus,Benfica,Chelsea,PSG,Nottingham Forest,Porto,Dortmund,Celtic,Hamburger SV,Steaua Búkarest,Marseille,Man. City,Feyenoord,Aston Villa,PSV,Rauða stjarnan")],
+['Óskarinn fyrir bestu mynd frá 2010',L("The Hurt Locker,The King’s Speech,The Artist,Argo,12 Years a Slave,Birdman,Spotlight,Moonlight,The Shape of Water,Green Book,Parasite,Nomadland,CODA,Everything Everywhere All at Once,Oppenheimer,Anora,One Battle After Another")],
+['Heimsmeistarar í Formúlu 1 frá 2000',L("Michael Schumacher,Fernando Alonso,Kimi Räikkönen,Lewis Hamilton,Jenson Button,Sebastian Vettel,Nico Rosberg,Max Verstappen,Lando Norris,Kimi Antonelli")]];
+const ABC='aábcdðeéfghiíjklmnoópqrstuúvwxyýzþæö',key=s=>[...s.toLowerCase()].map(c=>String.fromCharCode(ABC.includes(c)?200+ABC.indexOf(c):c.charCodeAt(0))).join('');
+for(const c of[...EASY,...HARD])c[1].sort((a,b)=>key(a)<key(b)?-1:1);
+const TW=[['Syngið svörin!'],['Hvíslið svörin!'],['Hendur á höfuð!'],['Svarið eins og vélmenni!'],['Dansið á meðan!'],['Svarið með lokuð augu!'],['Svarið eins og fréttaþulur!'],['Tvöfalt stig!',2],['Tvöfalt stig!',2]];
+const RAISE=['Hærra!','Úúú, djarft!','Eruð þið viss?','Nú er hiti!','Ætlið þið að láta þetta viðgangast?','Þetta er bara mont!','Amma trúir þessu ekki!'],YES=['Selt!','Negla!','Snillingar!','Þvílík veisla!','Sannað!'],NO=['Æ, æ, æ!','Búmm!','Of djarft!','Allt í steik!','Þar fór það!'];
+const any=a=>a[Math.floor(Math.random()*a.length)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fx=document.getElementById('fx');
+const buzz=x=>{try{navigator.vibrate?.(x)}catch{}};
+const show=(html,ms)=>{if(calm)return;const d=document.createElement('div');d.innerHTML=html;fx.append(d);setTimeout(()=>d.remove(),ms)};
+const confetti=()=>show([...Array(70)].map(()=>`<i class="cf" style="left:${Math.random()*100}%;background:${any(['#ffc83d','#4fd6cb','#ff5d8f','#fff'])};--x:${Math.random()*120-60}px;--r:${Math.random()*1400-700}deg;animation-delay:${Math.random()*.7}s"></i>`).join(''),3500);
+const app=document.getElementById('app'),KEY='uppbod1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fresh=()=>({v:'start',names:['Lið A','Lið B'],goal:5,time:30,pts:[0,0],used:[],last:1});
+let S,past=[],iv,ac;
+const boot=d=>{S=d&&d.v?d:null;if(!S)try{S=JSON.parse(localStorage.getItem(KEY))}catch{}if(!S||!S.v)S=fresh();if(S.v!='start'&&![...(S.opts||[]),...(S.cat?[S.cat]:[])].every(n=>[...EASY,...HARD].some(c=>c[0]==n))){const o=S;S=fresh();S.names=o.names}S.names=S.names.map((n,i)=>['Flugeldar','Stjörnuljós','Lið 1','Lið 2'].includes(n)?'Lið '+'AB'[i]:n);draw()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const beep=(f,t=.12,type='square',g=.12)=>{try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(type=='sine')o.frequency.exponentialRampToValueAtTime(45,n+t);v.gain.setValueAtTime(g,n);v.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(v).connect(ac.destination);o.start();o.stop(n+t)}catch{}};
+const gavel=()=>{beep(190,.22,'sine',.9);setTimeout(()=>beep(170,.22,'sine',.9),190)};
+const pick=list=>{let f=list.filter(c=>!S.used.includes(c[0]));if(!f.length){S.used=S.used.filter(n=>!list.some(c=>c[0]==n));f=list}return f[Math.floor(Math.random()*f.length)][0]};
+const cat=()=>[...EASY,...HARD].find(c=>c[0]==S.cat);
+const cap=()=>cat()[1].length;
+const deal=()=>{const[a,b]=S.pts;S.team=a<b?0:b<a?1:1-S.last;S.last=S.team;S.opts=[pick(EASY),pick(HARD)];S.v='pick'};
+const end=ok=>{clearInterval(iv);S.ok=ok;S.w=ok?S.team:1-S.team;S.pts[S.w]+=S.mul||1;S.msg=any(ok?YES:NO);if(ok)confetti();buzz(ok?[60,50,60,50,160]:500);S.v='res';past=[];ok?[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.25,'triangle',.3),i*120)):beep(130,.6,'sawtooth',.2)};
+const act={
+ go(){S.pts=[0,0];S.last=Math.random()<.5?0:1;deal()},
+ goal(x){S.goal=+x},time(x){S.time=+x},
+ cat(i){S.cat=S.opts[i];S.used.push(S.cat);S.bid=0;const t=Math.random()<.45?any(TW):[];S.tw=t[0]||'';S.mul=t[1]||1;S.n=Math.min(3,cap());S.v='bid';gavel()},
+ swap(){S.used.push(...S.opts);S.opts=[pick(EASY),pick(HARD)]},
+ skip(){S.team=S.last;act.swap();S.v='pick';past=[]},
+ less(){if(S.n>S.bid+1)S.n--},more(){if(S.n<cap())S.n++},
+ bid(){S.bid=S.n;S.n=Math.min(S.bid+1,cap());S.team=1-S.team;S.msg=any(RAISE.filter(x=>x!=S.msg));beep(330+S.bid*25,.14);buzz(40)},
+ call(){S.team=1-S.team;S.v='ready';setTimeout(gavel,calm?0:300);buzz([0,300,120]);show(`<div class="slam"><svg viewBox="60 20 370 260">${hammer.replace("<g ",'<g class="sw"><g ')}</g></svg>Sannið það!</div>`,1100)},
+ run(){S.got=0;S.hits=[];S.end=Date.now()+S.time*1000;S.v='prove';beep(880,.2)},
+ chip(i){i=+i;S.hits=S.hits.includes(i)?S.hits.filter(x=>x!=i):[...S.hits,i];S.got=S.hits.length;beep(700,.08);if(S.got>=S.bid)end(true)},
+ quit(){end(false)},
+ flip(){const m=S.mul||1;S.pts[S.w]-=m;S.w=1-S.w;S.ok=!S.ok;S.pts[S.w]+=m;S.msg=any(S.ok?YES:NO)},
+ next(){if(S.pts[S.w]>=S.goal){S.v='win';gavel();confetti();setTimeout(confetti,900)}else deal()},
+ again(){S.v='start';S.pts=[0,0]},
+ back(){S=JSON.parse(past.pop())}
+};
+const N=i=>esc(S.names[i]);
+const burst=(x,y,r,c,d=0)=>`<g class="fw" style="animation-delay:${d}s" stroke="${c}" stroke-width="4" stroke-linecap="round">${[...Array(14)].map((_,i)=>{const a=i*Math.PI/7,q=i%2?.72:1,p=(k)=>[x+Math.cos(a)*r*k*q,y+Math.sin(a)*r*k*q].map(v=>v.toFixed(1)).join();return`<path d="M${p(.3)}L${p(.85)}"/><path d="M${p(1)}l.1 0" stroke-width="8"/>`}).join('')}</g>`;
+const hammer=`<ellipse cx="205" cy="262" rx="120" ry="14" fill="#33061a"/><path d="M105 232h200v22q0 8-8 8H113q-8 0-8-8z" fill="#8a3f1d"/><path d="M105 232h200v9H105z" fill="#c8682f"/><g transform="rotate(-28 200 165)"><path d="M225 155h170q12 0 12 11t-12 11H225z" fill="#c8682f"/><path d="M225 167h181q-1 10-11 10H225z" fill="#8a3f1d"/><rect x="150" y="100" width="88" height="132" rx="10" fill="#c8682f"/><path d="M206 100h22q10 0 10 10v112q0 10-10 10h-22z" fill="#8a3f1d"/><path d="M144 116h100v16H144zM144 200h100v16H144z" fill="#ffc83d"/><path d="M206 116h38v16h-38zM206 200h38v16h-38z" fill="#d6951a"/><rect x="142" y="92" width="104" height="18" rx="7" fill="#e08a4c"/><rect x="142" y="222" width="104" height="18" rx="7" fill="#e08a4c"/></g>`;
+const hero=win=>`<svg class="hero" viewBox="0 0 440 290" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Uppboðshamar og flugeldar"><rect width="440" height="290" fill="#33061a"/><path d="M0 0h60q-4 150-60 215zM440 0h-60q4 150 60 215z" fill="#a31d4d"/><path d="M0 0h26q0 140-26 190zM440 0h-26q0 140 26 190z" fill="#7d1339"/>${burst(110,82,58,'#ffc83d')}${burst(330,66,48,'#4fd6cb',.2)}${burst(222,40,30,'#ff7fa5',.35)}<path d="M0 250q220-34 440 0v40H0z" fill="#4b0b24"/>${hammer}</svg>`;
+const paddle=(n,t)=>`<svg class="pad t${t}" viewBox="0 0 200 240" role="img" aria-label="Boð: ${n}"><g><path d="M88 150h24v76q0 10-12 10t-12-10z" fill="#c8682f"/><path d="M100 150h12v76q0 10-12 10z" fill="#8a3f1d"/><circle cx="100" cy="92" r="88" fill="#26040f"/><circle cx="100" cy="88" r="86" style="fill:var(--c)"/><circle cx="100" cy="88" r="75" fill="none" stroke="#26040f" stroke-width="3"/><text x="100" y="118" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="84" fill="#26040f">${n}</text></g></svg>`;
+const b=(a,txt,cls='',v='',x='')=>`<button id="b-${a}${v}" data-a="${a}" data-v="${v}" class="${cls}" ${x}>${txt}</button>`;
+const seg=(k,l,o,u)=>`<div class="seg"><b>${l}</b>${o.map(v=>b(k,v+u,'',v,`aria-pressed="${S[k]==v}"`)).join('')}</div>`;
+const inf=b('info','i','i','','aria-label="Leikreglur"');
+let inni=false;try{inni=window.frameElement?.id=='leikrammi'}catch{}
+const score=on=>`<div class="score">${[0,1].map(i=>`<div class="t${i} ${on==i?'on':''}"><span>${N(i)}</span><b class="num">${S.pts[i]}</b></div>`).join(S.v=='prove'?'<i></i>':inf)}</div>`;
+const view={
+ start:()=>`<main>${inni?b('loka','×','i loka','','aria-label="Loka"'):''}${inf}${hero()}<h1 style="font-size:44px;text-align:center">Uppboðið</h1><div class="names">${[0,1].map(i=>`<input class="t${i}" id="n${i}" maxlength="16" aria-label="Nafn liðs ${i+1}" value="${N(i)}">`).join('')}</div>${seg('goal','Stig til sigurs',[3,5,7],'')}${seg('time','Sekúndur',[30,45,60],'')}<div style="flex:1"></div>${b('go','Byrja','big')}</main>`,
+ pick:()=>score(S.team)+`<main><div class="lots">${S.opts.map((c,i)=>b('cat',`<h2>${esc(c)}</h2><small>${i?'Þyngri':'Léttari'}</small>`,'',i)).join('')}</div>${b('swap','Sleppa','quiet')}</main>`,
+ bid:()=>score(S.team)+`<main class="t${S.team}"><div class="mid"><h2>${esc(S.cat)}</h2>${S.bid?paddle(S.bid,1-S.team)+`<p class="say">${S.msg||''}</p>`:''}</div>${S.bid<cap()?`<div class="step">${b('less','−','s','','aria-label="Lækka"')}${b('bid','Bjóða '+S.n,'big')}${b('more','+','s','','aria-label="Hækka"')}</div>`:''}${S.bid?b('call','Sannið það!','big','','style="background:#fff"'):''}</main>`,
+ ready:()=>score(S.team)+`<main class="t${S.team}"><div class="mid"><h2>${esc(S.cat)}</h2>${paddle(S.bid,S.team)}${S.tw?`<p class="twist">${S.tw}</p>`:''}<p style="margin:0">Sá yngsti byrjar!</p></div>${b('run','Ræsa klukkuna','big')}</main>`,
+ prove:()=>{const l=cat()[1];return score(S.team)+`<main class="t${S.team}"><div class="top"><div class="row"><h2>${esc(S.cat)}</h2><b class="num" id="sec"></b></div>${S.tw?`<p class="twist" style="font-size:17px;padding:5px 14px;align-self:center">${S.tw}</p>`:''}<div class="row"><div class="clock" style="flex:1"><i id="bar"></i></div><b class="num" style="font-size:26px">${S.got}/${S.bid}</b></div></div><div class="chips${l.length>20?' many':''}">${l.map((x,i)=>b('chip',esc(x),'',i,`aria-pressed="${S.hits.includes(i)}"`)).join('')}</div><div class="two"><span></span>${b('quit','Gefast upp','quiet')}</div></main>`},
+ res:()=>{const l=cat()[1];return score(S.w)+`<main class="t${S.w}"><div class="mid"><h2 style="font-size:46px">${S.msg}</h2><p style="margin:0;font-size:20px">${S.got} af ${S.bid}. ${S.mul==2?'Tvö stig fær':'Stigið fær'} <b style="color:var(--c)">${N(S.w)}</b></p>${l?`<div class="left">${l.map((x,i)=>`<span class="${S.hits.includes(i)?'hit':''}">${esc(x)}</span>`).join('')}</div>`:''}</div>${b('flip','Snúa dómnum','quiet')}${b('next','Áfram','big')}</main>`},
+ win:()=>`<main class="t${S.w}">${hero(1)}<div class="mid"><h2 style="color:var(--c);font-size:44px">${N(S.w)}</h2><p style="margin:0;font-size:22px">Sigur, ${S.pts[S.w]}–${S.pts[1-S.w]}</p></div>${b('again','Nýr leikur','big')}</main>`
+};
+let lastSec;
+const tick=()=>{const ms=S.end-Date.now(),s=Math.max(0,Math.ceil(ms/1000)),e=document.getElementById('sec');if(e){e.textContent=s;document.getElementById('bar').style.width=Math.max(0,Math.min(100,ms/S.time/10))+'%'}app.querySelector('main').classList.toggle('hurry',s<=5);if(s!=lastSec&&s<=5&&s>0){beep(1240-s*60,.09);buzz(60)};lastSec=s;if(ms<=0){end(false);draw()}};
+function draw(){clearInterval(iv);app.innerHTML=view[S.v]()+(past.length&&['bid','ready'].includes(S.v)?`<div class="two" style="padding:0 16px 12px">${b('back','Til baka','quiet')}${b('skip','Sleppa','quiet')}</div>`:'');save();if(S.v=='prove'){iv=setInterval(tick,100);tick()}}
+app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;if(a=='loka'){parent.location.hash='heim';return}if(a=='info'){document.getElementById('b-haetta').hidden=S.v=='start';document.getElementById('info').showModal();return}if(['cat','bid','call'].includes(a))past.push(JSON.stringify(S));if(a=='run'||a=='go')past=[];const v=S.v,id=t.id;act[a](t.dataset.v);draw();if(v==S.v)document.getElementById(id)?.focus({preventScroll:true});else scrollTo(0,0)});
+app.addEventListener('input',e=>{const i=e.target.id;if(/^n[01]$/.test(i)){S.names[+i[1]]=e.target.value.trim()||'Lið '+'AB'[+i[1]];save()}});
+document.getElementById('b-haetta').onclick=()=>{document.getElementById('info').close();past=[];act.again();draw()};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>

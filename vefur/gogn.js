@@ -30,7 +30,11 @@ let yBid; export const hladaYfirlit = async () => yfirlit || (yBid ??= saekja("d
 export const HRADI = { slug: "hradapakki", titill: "Hraðapakki", flokkur: "Hraðapakki" };
 export const APPSPIL = { slug: "app", titill: "Sækja appið", flokkur: "Appið" };
 export const SKRUN = { slug: "skrun", titill: "Explore", flokkur: "Explore" };
-export const safnid = (slug) => slug === HRADI.slug ? HRADI : slug === "skrun" ? SKRUN : slug === "app" ? APPSPIL : slug.startsWith("p:") ? profspil().find((s) => s.slug === slug) : yfirlit.find((s) => s.slug === slug) || (eg || alvoru)?.aukasofn.find((s) => s.slug === slug);
+// Uppboðið er fast fremst á forsíðunni frá kl. 21 til 5 (30.-31. desember 2026)
+export const UPPBOD = { slug: "uppbod", titill: "Uppboðið", flokkur: "Uppboðið" };
+const UPPBOD_FRA = Date.UTC(2026, 11, 30, 21), UPPBOD_TIL = Date.UTC(2026, 11, 31, 5); // íslenskur tími
+export const uppbodFast = (nu = Date.now()) => nu >= UPPBOD_FRA && nu < UPPBOD_TIL;
+export const safnid = (slug) => slug === "uppbod" ? UPPBOD : slug === HRADI.slug ? HRADI : slug === "skrun" ? SKRUN : slug === "app" ? APPSPIL : slug.startsWith("p:") ? profspil().find((s) => s.slug === slug) : yfirlit.find((s) => s.slug === slug) || (eg || alvoru)?.aukasofn.find((s) => s.slug === slug);
 
 /* ---------- Innskráning ---------- */
 export let alvoru = null, eg = null; // þjálfarinn eða nemandinn, aldrei bæði
