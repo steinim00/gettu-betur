@@ -9,6 +9,7 @@ import { iAppinu } from "./ferill.js";
 import { iLidinu, nemlitur, nemspil } from "./nemspil.js";
 import { hnipp } from "./hnipp.js";
 import { aefingSida } from "./aefing.js";
+import { spegilSida, veljaHofund } from "./spegill.js";
 import { notkunSida, teiknaNotkun, nutexti, val as notval } from "./notkun.js";
 
 const h = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -40,7 +41,7 @@ const PROF = [
   { id: "p1", nem: "Sunna", heiti: "Fræg skip", svor: [["Hvaða skip rakst á ísjaka árið 1912?", "Titanic", "Titanic"], ["Hvaða sænska herskip sökk 1628?", "Vasa", "Vaasa"], ["Á hvaða skipi sigldi Darwin?", "Beagle", "Bounty"], ["Hvaða skip flutti pílagrímana 1620?", "Mayflower", "Mayflower"]] },
   { id: "p2", nem: "Birkir", heiti: "Norðurlönd", svor: [["Hver er höfuðborg Færeyja?", "Þórshöfn", "Þórshöfn"], ["Í hvaða landi er Tampere?", "Finnland", "Svíþjóð"], ["Hver er höfuðborg Svíþjóðar?", "Stokkhólmur", "Stokhólmur"]] }
 ];
-const FLIPAR = [["", "Yfirlit"], ["aefing", "Æfing"], ["notkun", "Notkun"], ["tilkynning", "Tilkynning"]];
+const FLIPAR = [["", "Yfirlit"], ["aefing", "Æfing"], ["notkun", "Notkun"], ["spegill", "Spegill"], ["tilkynning", "Tilkynning"]];
 let val = { nem: "", leit: "" };
 
 const smaspil = (slugs, n = 5) => `<div class="smaspil" aria-hidden="true">${slugs.slice(0, n).map((s, i, l) => `<span style="--i:${i - (Math.min(n, l.length) - 1) / 2}">${framhlid(safnid(s))}</span>`).join("")}</div>`;
@@ -67,6 +68,7 @@ const S = {
   prof: () => alvoru ? `<h2>Próf</h2><p><a class="takki tengt" href="${ROT}stjornbord.html#yfirlit" target="_top">Opna á gamla stjórnborðinu</a></p>` : `${obuin().map((p) => { const d = domar(p), r = d.filter((x) => x === 1).length; return `<h2>${h(p.heiti)}, ${h(p.nem)}</h2><article class="spj profid"><ol>${p.svor.map(([sp, re, sv], i) => `<li><div><b>${h(sp)}</b><p>Svar: <strong class="${d[i] === 1 ? "ok" : d[i] === 0 ? "ekki" : ""}">${h(sv)}</strong>${sv === re ? "" : `, rétt svar er ${h(re)}`}</p></div><div class="domur"><button data-dom="${p.id}/${i}/1" aria-pressed="${d[i] === 1}">Rétt</button><button data-dom="${p.id}/${i}/0" aria-pressed="${d[i] === 0}">Rangt</button></div></li>`).join("")}</ol><div class="profl"><span class="L">${r} af ${d.length} rétt</span><button class="takki" data-skila="${p.id}" ${d.includes(null) ? "disabled" : ""}>Birta fyrir nemanda</button></div></article>`; }).join("") || `<h2>Engin próf bíða</h2><p>Nemendur sjá niðurstöðurnar næst þegar þeir opna síðuna.</p>`}`,
   notkun: () => notkunSida(),
   aefing: () => aefingSida(),
+  spegill: () => spegilSida(),
   tilkynning: () => tilkynningasida()
 };
 
@@ -88,6 +90,7 @@ export async function teiknaUthlutun(rot) {
 // Skilar true ef smellurinn átti heima hér
 export function stjornsmellur(b, { fara, endurteikna, rot }) {
   const d = b.dataset;
+  if (d.hofundur) { veljaHofund(d.hofundur); endurteikna(); return true; }
   if (d.skref) { notval.nem = d.skref; notval.nidur = true; fara("stjorn/notkun"); return true; }
   if (d.notdagar || d.notnem) { if (d.notdagar) notval.dagar = +d.notdagar; else notval.nem = d.notnem; teiknaNotkun(rot); return true; }
   if (d.nem) { val.nem = d.nem; if (rot.querySelector("#nemhond")) { rot.querySelectorAll("[data-nem]").forEach((x) => x.setAttribute("aria-pressed", x === b)); teiknaUthlutun(rot); } else fara("stjorn/uthluta"); return true; }
