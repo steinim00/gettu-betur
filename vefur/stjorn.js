@@ -1,7 +1,7 @@
 // Stjórnborðið. Alvöru nemendur þegar þjálfarinn er innskráður, sýnigögn í sýnishorninu.
 // Tilkynningar fara aðeins út ef stillingar.js er útfyllt og þjálfarinn staðfestir.
 import { reiknaRunu } from "./runa.js";
-import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, hladaYfirlit, safnid, maLeiki, maSkugga } from "./gogn.js";
+import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, hladaYfirlit, safnid, maLeiki, maSkugga, myndaslod } from "./gogn.js";
 import { framhlid, hljod, skilabod, nemaruna } from "./leikur.js";
 import { tilkynningasida, tilksmellur, setjaTilkynningu, synaSogu, gleymaSogu } from "./sending.js";
 import { erInni, virknitexti } from "./virkni.js";
@@ -68,7 +68,7 @@ const S = {
   prof: () => alvoru ? `<h2>Próf</h2><p><a class="takki tengt" href="${ROT}stjornbord.html#yfirlit" target="_top">Opna á gamla stjórnborðinu</a></p>` : `${obuin().map((p) => { const d = domar(p), r = d.filter((x) => x === 1).length; return `<h2>${h(p.heiti)}, ${h(p.nem)}</h2><article class="spj profid"><ol>${p.svor.map(([sp, re, sv], i) => `<li><div><b>${h(sp)}</b><p>Svar: <strong class="${d[i] === 1 ? "ok" : d[i] === 0 ? "ekki" : ""}">${h(sv)}</strong>${sv === re ? "" : `, rétt svar er ${h(re)}`}</p></div><div class="domur"><button data-dom="${p.id}/${i}/1" aria-pressed="${d[i] === 1}">Rétt</button><button data-dom="${p.id}/${i}/0" aria-pressed="${d[i] === 0}">Rangt</button></div></li>`).join("")}</ol><div class="profl"><span class="L">${r} af ${d.length} rétt</span><button class="takki" data-skila="${p.id}" ${d.includes(null) ? "disabled" : ""}>Birta fyrir nemanda</button></div></article>`; }).join("") || `<h2>Engin próf bíða</h2><p>Nemendur sjá niðurstöðurnar næst þegar þeir opna síðuna.</p>`}`,
   notkun: () => notkunSida(),
   aefing: () => aefingSida(),
-  spegill: () => spegilSida(),
+  spegill: () => spegilSida(myndaslod),
   tilkynning: () => tilkynningasida()
 };
 
