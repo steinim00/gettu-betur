@@ -108,6 +108,26 @@ function endurskra() {
   buidAdBjoda = true; skraTaeki(true).then(() => localStorage.setItem("gb-skrad", dagur), (v) => { buidAdBjoda = false; console.warn(v); });
 }
 
+// Skilti fyrir nemanda sem þjálfarinn nær ekki í: sýnt í hverri heimsókn þar til sími er skráður. Í tölvu er bent á appið.
+export function skiltiOskrad(ma, skilabod) {
+  if (buidAdBjoda || syni || rammi) return; buidAdBjoda = true;
+  const syna = () => setTimeout(() => { if (!ma()) return void (buidAdBjoda = false); teiknaSkilti(skilabod); }, 1200);
+  // Hafi þegar verið leyft nægir oft að skrá símann aftur, án skiltis
+  if (simi && tilbuid && "Notification" in window && Notification.permission === "granted" && !slokkt()) skraTaeki(true).then(() => muna(true), (v) => { console.warn(v); syna(); }); else syna();
+}
+function teiknaSkilti(skilabod) {
+  const e = document.createElement("dialog"); e.className = "bodid"; e.setAttribute("aria-labelledby", "bodtitill"); document.body.append(e);
+  const api = "Notification" in window && "serviceWorker" in navigator, lokad = api && Notification.permission === "denied", iAppid = simi && api && (!ios || uppsett());
+  const [titill, efni] = !simi ? ["Farðu í appið 📱", "<p>Opnaðu GB í símanum og kveiktu á tilkynningum þar.</p>"]
+    : !iAppid ? ["Farðu í appið 📱", skref(["Ýttu á deilingarhnappinn í Safari", "Veldu „Bæta á heimaskjá“ (Add to Home Screen)", "Opnaðu GB þaðan og kveiktu á tilkynningum"])]
+    : lokad ? ["Kveiktu á tilkynningum 🔔", skref(["Opnaðu Stillingar (Settings) í símanum", "Veldu Tilkynningar (Notifications) og svo GB", "Leyfðu tilkynningar og opnaðu GB aftur"])]
+    : ["Kveiktu á tilkynningum 🔔", ""];
+  const ma = iAppid && !lokad;
+  e.innerHTML = `<img src="${IKON}skap-leidur.png" alt=""><h2 class="L" id="bodtitill">${titill}</h2>${efni}${ma ? '<button class="takki" data-bod="leyfa">Kveikja á tilkynningum</button><button class="lina-takki" data-bod="loka">Ekki núna</button>' : '<button class="takki" data-bod="loka">Allt í lagi</button>'}`;
+  e.addEventListener("click", async (ev) => { const g = ev.target.closest("[data-bod]")?.dataset.bod; if (!g) return; if (g === "leyfa") await kveikja(skilabod); e.close(); uppfaera(); });
+  e.addEventListener("close", () => e.remove()); e.showModal();
+}
+
 /* ---------- Spurt að fyrra bragði í símanum: má senda tilkynningar? ---------- */
 // Aðeins á forsíðunni, einu sinni í hverri heimsókn, aftur eftir þrjá daga sé sagt nei og aldrei oftar en þrisvar.
 const BOD = "gb-bod", simi = ios || /Android/i.test(navigator.userAgent); let buidAdBjoda = false;
