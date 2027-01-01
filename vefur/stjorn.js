@@ -3,7 +3,7 @@
 import { reiknaRunu } from "./runa.js";
 import { ROT, stada, vista, alvoru, tenging, sem, nemendur, nemandi, setjaUthlutun, hondFyrir, hladaYfirlit, safnid, maLeiki, maSkugga, myndaslod } from "./gogn.js";
 import { framhlid, hljod, skilabod, nemaruna } from "./leikur.js";
-import { tilkynningasida, tilksmellur, setjaTilkynningu, synaSogu, gleymaSogu } from "./sending.js";
+import { tilkynningasida, tilksmellur, setjaTilkynningu, synaSogu, gleymaSogu, synaTaeki } from "./sending.js";
 import { erInni, virknitexti } from "./virkni.js";
 import { iAppinu } from "./ferill.js";
 import { iLidinu, nemlitur, nemspil } from "./nemspil.js";
@@ -24,7 +24,7 @@ const inni = () => { const l = nemendur().filter((n) => erInni(n)); return l.len
 let haetta = null, klukka = 0;
 export function vaktaVirkni(rot, a) {
   if (!a) { haetta?.(); haetta = null; clearInterval(klukka); klukka = 0; return; } if (klukka) return;
-  const syna = () => { rot.querySelectorAll("[data-virk]").forEach((e) => { const n = nemandi(e.dataset.virk); if (!n) return; e.textContent = virktexti(n); e.classList.toggle("inni", erInni(n)); }); rot.querySelectorAll("[data-nuna]").forEach((e) => { const n = nemandi(e.dataset.nuna), t = n && nutexti(n); if (t && e.textContent !== t) e.textContent = t; }); const l = rot.querySelector("#innilisti"), t = inni(); if (l && l.dataset.t !== t) { l.dataset.t = t; l.innerHTML = t; } teiknaNotkun(rot); synaSogu(rot); };
+  const syna = () => { rot.querySelectorAll("[data-virk]").forEach((e) => { const n = nemandi(e.dataset.virk); if (!n) return; e.textContent = virktexti(n); e.classList.toggle("inni", erInni(n)); }); rot.querySelectorAll("[data-nuna]").forEach((e) => { const n = nemandi(e.dataset.nuna), t = n && nutexti(n); if (t && e.textContent !== t) e.textContent = t; }); const l = rot.querySelector("#innilisti"), t = inni(); if (l && l.dataset.t !== t) { l.dataset.t = t; l.innerHTML = t; } teiknaNotkun(rot); synaSogu(rot); synaTaeki(rot); };
   klukka = setInterval(syna, 20000); hlusta(syna);
 }
 // Dregið niður: hlustunin er ræst upp á nýtt svo staðan sé örugglega fersk. KVÓTI: einn lestur á hvern notanda, ekkert annað er sótt.

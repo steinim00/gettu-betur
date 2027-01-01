@@ -98,6 +98,13 @@ async function timasetjaNemendum(b, rot) {
 
 const uppfaera = (rot) => { const s = (id, t) => { const e = rot.querySelector(id); if (e) e.innerHTML = t; }; s("#tkfor", forskodun()); s("#tkruna", runuval()); s("#tkrunust", til.runa ? runustada() : ""); if (tilbuid) s("#tkstada", stadan()); s("#tktakkar", takkar()); s("#tksjalf", sjalfvirktval()); rot.querySelectorAll("[data-tilslod]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.tilslod === til.slod)); rot.querySelectorAll("[data-hugm]").forEach((x) => x.setAttribute("aria-pressed", til.lykill === lykillinn(+x.dataset.hugm))); };
 
+// Nemandi getur skráð símann á meðan flipinn er opinn: merkin og sendihnappurinn uppfærast þá strax. Enginn aukalestur.
+export function synaTaeki(rot = document) {
+  let breytt = false;
+  rot.querySelectorAll(".tkhver [data-til]").forEach((b) => { const n = nemandi(b.dataset.til), e = b.querySelector("small"), t = n && (faer(n) ? "Tilbúin(n)" : "Óskráð"); if (e && t && e.textContent !== t) { e.textContent = t; breytt = true; } });
+  if (!breytt || til.viss) return; const s = rot.querySelector("#tkstada"), k = rot.querySelector("#tktakkar"); if (s) s.innerHTML = stadan(); if (k) k.innerHTML = takkar();
+}
+
 /* ---------- Það sem var sent ---------- */
 const DAGAR = ["sun", "mán", "þri", "mið", "fim", "fös", "lau"], hvenaer = (t) => { const d = new Date(t), i = new Date(); return `${d.toDateString() === i.toDateString() ? "Í dag" : `${DAGAR[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`} kl. ${d.toTimeString().slice(0, 5)}`; };
 function sagan() {

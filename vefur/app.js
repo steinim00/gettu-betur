@@ -101,6 +101,13 @@ async function kveikja(skilabod) {
   return l;
 }
 
+// Síminn getur skipt um auðkenni án þess að láta vita, svo tækið er skráð aftur einu sinni á dag. KVÓTI: eitt skrif á tæki á dag.
+function endurskra() {
+  const dagur = new Date().toISOString().slice(0, 10);
+  try { if (!tilbuid || localStorage.getItem("gb-skrad") === dagur) return; } catch { return; }
+  buidAdBjoda = true; skraTaeki(true).then(() => localStorage.setItem("gb-skrad", dagur), (v) => { buidAdBjoda = false; console.warn(v); });
+}
+
 /* ---------- Spurt að fyrra bragði í símanum: má senda tilkynningar? ---------- */
 // Aðeins á forsíðunni, einu sinni í hverri heimsókn, aftur eftir þrjá daga sé sagt nei og aldrei oftar en þrisvar.
 const BOD = "gb-bod", simi = ios || /Android/i.test(navigator.userAgent); let buidAdBjoda = false;
@@ -108,7 +115,8 @@ const lesaBod = () => { try { return JSON.parse(localStorage.getItem(BOD)) || {}
 const slokkt = () => { try { return localStorage.getItem("gb-tilkynningar") === "0"; } catch { return false; } };
 // medApp = nemandinn hefur þegar opnað appið í síma. Safari sér það ekki sjálft, svo þar er honum þá bent á appið í stað þess að biðja hann að setja það upp aftur.
 export function bjodaTilkynningar(ma, skilabod, medApp = false) {
-  if (buidAdBjoda || syni || rammi || !simi || slokkt() || kveikt()) return; const api = "Notification" in window && "serviceWorker" in navigator;
+  if (buidAdBjoda || syni || rammi || !simi || slokkt()) return; const api = "Notification" in window && "serviceWorker" in navigator;
+  if (kveikt()) { if (api && Notification.permission === "granted") endurskra(); return; }
   if (api && Notification.permission === "granted") { buidAdBjoda = true; if (tilbuid) skraTaeki(true).then(() => muna(true), (v) => console.warn(v)); return; } // leyft áður en sendingar voru tengdar: tækið er skráð hljóðlaust
   const { n = 0, t = 0 } = lesaBod(); if (n >= 3 || Date.now() - t < 3 * 86400000 || (api ? Notification.permission !== "default" : !ios || uppsett())) return;
   buidAdBjoda = true; setTimeout(() => { if (!ma()) return void (buidAdBjoda = false); synaBod(api, skilabod, medApp); }, 1200);
