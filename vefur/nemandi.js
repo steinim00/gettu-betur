@@ -7,7 +7,7 @@ import { anGlaera, vekjaVerkefni } from "../js/verkefnayfirlit.js";
 import { samraema, erSvarRett } from "../js/yfirferd.js";
 import { collection, doc, getDoc, getDocs, getCountFromServer, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, query, where, orderBy, limit, increment, arrayUnion, deleteField, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 import { HVER_ER, ms, stort, erHradi, erProfid, erYfirfarid, aukasafn, glaeruslug, verkefnidUrSlug, yfirlitVerkefna, glaerurVerkefnis } from "./reglur.js";
-import { erFalin } from "./faldar.js";
+import { medFram } from "./fram.js";
 import { daglykill, eldriHeimsoknir, SVOR_FRA } from "./runa.js";
 import { lina, gamlirDagar, appid } from "./ferill.js";
 import { telja as teljaUmferdir } from "./tillogur.js";
@@ -128,7 +128,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   async function umferd(l, n) {
     const ny = new Set([...new Set(l.map((q) => q.slug))].flatMap(nyjar)), e = gogn.endurtaka, nu = gogn.fjoldiSvarad || 0, rod = (q) => (ny.has(q.id) ? -1 : !ids.has(q.id) ? 1 : e[q.id] !== undefined ? (e[q.id] <= nu ? 0 : 2) : domar.get(q.id) === false ? 2 : 3), ut = [];
     const r = blanda(l).map((q) => [rod(q) + Math.min(999, endursvor[q.id] || 0) / 1000, q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-    for (let i = 0, lotur = 0; i < r.length && ut.length < n && lotur < 6; lotur++) { const b = r.slice(i, i + n - ut.length); i += b.length; (await Promise.all(b.map((q) => einSpurning(q.id)))).forEach((g, k) => { if (g.text && g.active !== false && !erFalin(g.text) && (!g.handvirk || domar.has(b[k].id))) ut.push(spurning(b[k].id, g, b[k].slug)); }); }
+    for (let i = 0, lotur = 0; i < r.length && ut.length < n && lotur < 6; lotur++) { const b = r.slice(i, i + n - ut.length); i += b.length; (await Promise.all(b.map((q) => einSpurning(q.id)))).forEach((g, k) => { if (g.text && g.active !== false && (!g.handvirk || domar.has(b[k].id))) ut.push(spurning(b[k].id, g, b[k].slug)); }); }
     return ut;
   }
   const rettsvor = new Map();
@@ -139,7 +139,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
     const pass = hratt === null, svar = pass ? SLEPPT : samraema(hratt).slice(0, 199); if (!svar) return null;
     const r = doc(db, "users", uid, "attempts", q.id), vid = q.vid, stada = (k) => `verkefnaStada.${vid}.${k}`, b = {};
     if (!skrad.has(q.id)) { await setDoc(r, { svar, answeredAt: serverTimestamp() }); skrad.add(q.id); }
-    const rs = await rettSvor(q.id), rett = !pass && rs.length > 0 && erSvarRett(svar, rs), nytt = !ids.has(q.id), endurtekin = gogn.endurtaka[q.id] !== undefined;
+    const rs = medFram(q.texti, await rettSvor(q.id)), rett = !pass && rs.length > 0 && erSvarRett(svar, rs), nytt = !ids.has(q.id), endurtekin = gogn.endurtaka[q.id] !== undefined;
     const v = vid ? ((gogn.verkefnaStada ??= {})[vid] ??= {}) : {}, teljari = (k, reitur) => { b[k] = plus(1); gogn[k] = (gogn[k] || 0) + 1; if (reitur && vid) { b[stada(reitur)] = plus(1); v[reitur] = (v[reitur] || 0) + 1; } };
     if (nytt) {
       ids.add(q.id); teljari("fjoldiSvarad", "svarad"); b.sidastSvaradAt = serverTimestamp(); if (pass) teljari("fjoldiPass", "pass"); else if (rett) teljari("fjoldiRett", "rett");
@@ -154,7 +154,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   }
   async function rangar(n = 24) {
     const l = Object.entries(gogn.endurtaka).sort((a, b) => b[1] - a[1]).slice(0, n).map(([id]) => id);
-    return (await Promise.all(l.map(async (id) => { const g = await einSpurning(id); if (!g?.text || g.active === false || erFalin(g.text)) return null; const s = slugFyrir.get(g.verkefniId); return { ...spurning(id, g, s || "hradapakki"), svar: stort((await rettSvor(id))[0]) }; }))).filter(Boolean);
+    return (await Promise.all(l.map(async (id) => { const g = await einSpurning(id); if (!g?.text || g.active === false) return null; const s = slugFyrir.get(g.verkefniId); return { ...spurning(id, g, s || "hradapakki"), svar: stort(medFram(g.text, await rettSvor(id))[0]) }; }))).filter(Boolean);
   }
 
   /* ---------- Það sem nemandinn velur sjálfur ---------- */
