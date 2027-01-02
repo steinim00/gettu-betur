@@ -230,7 +230,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
     if (hreyfing || s >= 1) { b.lastActive = serverTimestamp(); online(); } if (!sjaanleg()) b.farinnKl = b.lastActive = serverTimestamp(); // fer strax af listanum yfir þá sem eru á síðunni
     hreyfing = false; sidastSkrifad = nu(); baetaVid(rod, b); if (sjaanleg()) fra = nu();
   };
-  for (const a of ["click", "touchstart", "keydown", "scroll", "mousemove"]) addEventListener(a, () => { if (sjaanleg() && nu() - snerting > 30000) { stodva(); fra = nu(); } snerting = nu(); hreyfing = true; }, { passive: true, capture: true });
+  for (const a of ["click", "touchstart", "keydown", "scroll", "mousemove", "gb-virkni"]) addEventListener(a, () => { if (sjaanleg() && nu() - snerting > 30000) { stodva(); fra = nu(); } snerting = nu(); hreyfing = true; }, { passive: true, capture: true });
   // Merki um að nemandinn sé enn við: á tveggja mínútna fresti og aðeins ef hann hefur gert eitthvað síðan síðast
   setInterval(() => sjaanleg() && hreyfing && nu() - sidastSkrifad >= 110000 && senda(), 120000);
   document.addEventListener("visibilitychange", () => { if (sjaanleg()) { fra = snerting = nu(); hreyfing = true; } });
@@ -243,7 +243,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   /* ---------- Ferillinn: hvað er gert á síðunni (sjá ferill.js). Safnað saman og vistað í einu, 14 dagar geymdir. ---------- */
   const HAMARK = 600, talid = {};
   gamlirDagar(gogn.ferill).forEach((d) => baetaVid(rod, { [`ferill.${d}`]: deleteField() })); // fer með næsta skrifi
-  function ferill(k, ...a) { const d = daglykill(); talid[d] ??= (gogn.ferill?.[d] || []).length; if (++talid[d] <= HAMARK) skrifa({ [`ferill.${d}`]: { baeta: [lina(k, a)] } }); }
+  function ferill(k, ...a) { const d = daglykill(); talid[d] ??= (gogn.ferill?.[d] || []).length; if (++talid[d] <= HAMARK) skrifa({ [`ferill.${d}`]: { baeta: [lina(k, a)] } }, k === "s" && /^(leikir\/|skrun\/horfa)/.test(a[0]) ? 5000 : MINUTA); } // leikur eða reels: sent fljótt svo þjálfarinn sjái það strax
   const semApp = matchMedia("(display-mode: standalone)").matches || !!navigator.standalone;
   ferill("inn", simi, semApp ? "app" : "vafri", Math.round(performance.now())); skrifa(semApp ? { [`appOpnad.${simi}`]: serverTimestamp() } : {}, 1500); // geymist lengur en ferillinn
   addEventListener("appinstalled", () => ferill("t", "Sótti appið"));

@@ -3,6 +3,7 @@
 // (tests/ferill.test.mjs). Aldrei er skráð hvað stendur í glósum eða hvað er skrifað í svarreiti.
 //   inn tæki app ms   kom á síðuna (ms = hve lengi hún var að opnast)     ut / aftur   fór úr glugganum / kom aftur
 //   s slóð            opnaði síðu                                          l slug nr af  las glærur, komst á glæru nr af af
+//   r titill          reel sem kom á skjáinn
 //   b slug            byrjaði á spurningum     k slug rétt af              kláraði       h slug svarað af   hætti í miðju
 //   f orð fjöldi      leitaði í glærum         t takki                     v texti       villa eða eitthvað sem tókst ekki
 import { daglykill } from "./runa.js";
@@ -20,7 +21,7 @@ export function heimsoknir(atburdir) {
   const ut = []; let h = null;
   atburdir.forEach((x, i) => { if (!h || x.k === "inn" || x.t - h.til > HLE) ut.push((h = { fra: x.t, til: x.t, sek: 0, taeki: "", atburdir: [] })); if (x.k === "inn") h.taeki = x.a[0] || ""; const n = atburdir[i + 1], sek = x.k === "ut" || !n || n.k === "inn" || n.t - x.t > HLE ? 0 : Math.min(300, (n.t - x.t) / 1000); h.til = x.t; h.sek += sek; h.atburdir.push({ ...x, sek }); }); return ut;
 }
-const SIDUR = ["heim", "skrun", "verkefni", "glaerur", "glosur", "ahugavert", "bio", "hverer", "app", "prof"];
+const SIDUR = ["heim", "skrun", "verkefni", "glaerur", "glosur", "ahugavert", "bio", "hverer", "app", "prof", "leikir"];
 // Allt saman, yfir alla nemendur: [{ id, ferill }]
 export function samantekt(nemendur, fra = 0) {
   const sidur = Object.fromEntries(SIDUR.map((s) => [s, { fjoldi: 0, sek: 0, hverjir: new Set() }])), sofn = {}, leit = {}, villur = {}, takkar = {}, hle = []; let heims = 0, sek = 0; const taeki = { simi: 0, tolva: 0 };
@@ -42,7 +43,7 @@ export function iAppinu({ ferill = {}, sidast = 0 }) { const l = lesaFeril(feril
 // Hvað er nemandinn að gera (eða gerði síðast)? opnun: [{ t, k, a }] er það sem gamli vefurinn skráir líka: opnaðar síður, glærur og spurningar.
 // slitrott = skrefin vantar, þ.e. nemandinn er á gamla vefnum eða með síðu opna sem var sótt áður en skráningin byrjaði.
 export function sidastGert({ ferill = {}, opnun = [], sidast = 0 }, nu = Date.now()) {
-  const l = lesaFeril(ferill), sein = l.at(-1), op = opnun.reduce((a, x) => (x.t > (a?.t || 0) ? x : a), null), her = l.findLast((x) => "sbkhl".includes(x.k));
+  const l = lesaFeril(ferill), sein = l.at(-1), op = opnun.reduce((a, x) => (x.t > (a?.t || 0) ? x : a), null), her = l.findLast((x) => "sbkhlr".includes(x.k));
   const vantar = sidast > 0 && nu - sidast < DAGUR && (!sein || (op && op.t > sein.t + 60000 && nu - op.t > 30000) || (sein.k === "ut" && sidast - sein.t > 60000 && nu - sidast > 30000));
   if (vantar) return op ? { ...op, slitrott: true } : { t: 0, k: "", a: [], slitrott: true };
   return her ? { ...her, slitrott: false } : null;

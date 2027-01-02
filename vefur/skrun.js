@@ -186,6 +186,7 @@ const brotin = (e, spila) => e?.querySelectorAll(".skein video").forEach((v) => 
 function stodva(burt) { clearTimeout(timi); timi = 0; spilari.pause(); takturAf(); ytSkipun("pauseVideo"); if (spjaldid()) { spjaldid().classList.add("stopp"); spjaldid().classList.toggle("burt", !!burt); brotin(spjaldid(), false); } }
 function virkja(nr) {
   if (nr === virkt) return; stodva(true); ytRammi()?.remove(); rot?.classList.toggle("ytspj", spjold[nr]?.teg === "yt"); skraHorf(spjold[virkt]); virkt = nr; stopp = false; const x = spjold[nr], e = spjaldid(); if (!x || !e) return;
+  if (x.titill) eg?.ferill("r", x.titill); // hvaða reel er á skjánum
   if (x.teg === "yt") ytSpila(e, x);
   if (x.senur) { if (!x.sest) { x.sest = true; fraKross++; } if (x.buid) { x.sena = 0; x.buid = false; } spilaSenu(); }
   synaHljodtakka();
