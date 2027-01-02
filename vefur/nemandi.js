@@ -148,7 +148,9 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
     if (!pass) { const d = daglykill(); b[`svarDagar.${d}`] = plus(1); gogn.svarDagar[d] = (gogn.svarDagar[d] || 0) + 1; }
     if (!nytt && !pass) { b[`endursvor.${q.id}`] = plus(1); endursvor[q.id] = (endursvor[q.id] || 0) + 1; } // svo sjáist hve oft er búið að fara í gegnum safnið
     if (nytt || (endurtekin && rett)) nyleg.set(q.id, Date.now());
-    if (Object.keys(b).length) skrifa(b); return { rett, svar: stort(rs[0]) || "–" };
+    if (Object.keys(b).length) skrifa(b);
+    ferill("q", q.slug, pass ? "p" : rett ? 1 : 0, q.texti, stort(rs[0])); // spurningin og rétta svarið, aldrei það sem var skrifað
+    return { rett, svar: stort(rs[0]) || "–" };
   }
   async function rangar(n = 24) {
     const l = Object.entries(gogn.endurtaka).sort((a, b) => b[1] - a[1]).slice(0, n).map(([id]) => id);
@@ -243,7 +245,7 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   /* ---------- Ferillinn: hvað er gert á síðunni (sjá ferill.js). Safnað saman og vistað í einu, 14 dagar geymdir. ---------- */
   const HAMARK = 600, talid = {};
   gamlirDagar(gogn.ferill).forEach((d) => baetaVid(rod, { [`ferill.${d}`]: deleteField() })); // fer með næsta skrifi
-  function ferill(k, ...a) { const d = daglykill(); talid[d] ??= (gogn.ferill?.[d] || []).length; if (++talid[d] <= HAMARK) skrifa({ [`ferill.${d}`]: { baeta: [lina(k, a)] } }, k === "s" && /^(leikir\/|skrun\/horfa)/.test(a[0]) ? 5000 : MINUTA); } // leikur eða reels: sent fljótt svo þjálfarinn sjái það strax
+  function ferill(k, ...a) { const d = daglykill(); talid[d] ??= (gogn.ferill?.[d] || []).length; if (++talid[d] <= HAMARK) skrifa({ [`ferill.${d}`]: { baeta: [lina(k, a)] } }, k === "q" || (k === "s" && /^(leikir\/|skrun\/horfa)/.test(a[0])) ? 5000 : MINUTA); } // svar, leikur eða reels: sent fljótt svo þjálfarinn sjái það strax
   const semApp = matchMedia("(display-mode: standalone)").matches || !!navigator.standalone;
   ferill("inn", simi, semApp ? "app" : "vafri", Math.round(performance.now())); skrifa(semApp ? { [`appOpnad.${simi}`]: serverTimestamp() } : {}, 1500); // geymist lengur en ferillinn
   addEventListener("appinstalled", () => ferill("t", "Sótti appið"));

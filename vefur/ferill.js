@@ -4,12 +4,13 @@
 //   inn tæki app ms   kom á síðuna (ms = hve lengi hún var að opnast)     ut / aftur   fór úr glugganum / kom aftur
 //   s slóð            opnaði síðu                                          l slug nr af  las glærur, komst á glæru nr af af
 //   r titill          reel sem kom á skjáinn
+//   q slug 1/0/p spurning svar    svaraði spurningu (rétt, rangt, pass); svar er rétta svarið
 //   b slug            byrjaði á spurningum     k slug rétt af              kláraði       h slug svarað af   hætti í miðju
 //   f orð fjöldi      leitaði í glærum         t takki                     v texti       villa eða eitthvað sem tókst ekki
 import { daglykill } from "./runa.js";
 export const DAGAR = 14, HLE = 30 * 60000, DAGUR = 86400000;
-const hreint = (x) => String(x ?? "").replace(/[|\n]/g, " ").slice(0, 90);
-export const lina = (k, a, t = Date.now()) => [new Date(t).toISOString().slice(11, 19).replaceAll(":", ""), k, ...a.map(hreint)].join("|");
+const hreint = (x, mest) => String(x ?? "").replace(/[|\n]/g, " ").slice(0, mest);
+export const lina = (k, a, t = Date.now()) => [new Date(t).toISOString().slice(11, 19).replaceAll(":", ""), k, ...a.map((x) => hreint(x, k === "q" ? 200 : 90))].join("|");
 export const gamlirDagar = (ferill, nu = Date.now()) => { const mork = daglykill(nu - DAGAR * DAGUR); return Object.keys(ferill || {}).filter((d) => d < mork); };
 
 export function lesaFeril(ferill = {}) {
@@ -43,7 +44,7 @@ export function iAppinu({ ferill = {}, sidast = 0 }) { const l = lesaFeril(feril
 // Hvað er nemandinn að gera (eða gerði síðast)? opnun: [{ t, k, a }] er það sem gamli vefurinn skráir líka: opnaðar síður, glærur og spurningar.
 // slitrott = skrefin vantar, þ.e. nemandinn er á gamla vefnum eða með síðu opna sem var sótt áður en skráningin byrjaði.
 export function sidastGert({ ferill = {}, opnun = [], sidast = 0 }, nu = Date.now()) {
-  const l = lesaFeril(ferill), sein = l.at(-1), op = opnun.reduce((a, x) => (x.t > (a?.t || 0) ? x : a), null), her = l.findLast((x) => "sbkhlr".includes(x.k));
+  const l = lesaFeril(ferill), sein = l.at(-1), op = opnun.reduce((a, x) => (x.t > (a?.t || 0) ? x : a), null), her = l.findLast((x) => "sbkhlrq".includes(x.k));
   const vantar = sidast > 0 && nu - sidast < DAGUR && (!sein || (op && op.t > sein.t + 60000 && nu - op.t > 30000) || (sein.k === "ut" && sidast - sein.t > 60000 && nu - sidast > 30000));
   if (vantar) return op ? { ...op, slitrott: true } : { t: 0, k: "", a: [], slitrott: true };
   return her ? { ...her, slitrott: false } : null;
