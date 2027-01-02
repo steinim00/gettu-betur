@@ -100,9 +100,10 @@ export async function saekjaNemanda(uid, gogn, { breytt = () => {}, villa = () =
   aukasofn.forEach((s) => slugFyrir.set(s.slug.slice(2), s.slug));
   const verkefnin_ = (slug) => (slug.startsWith("v:") ? [slug.slice(2)] : urSafni[slug] || []);
   const domar = new Map();
-  // Hraðapakkinn: bankinn sjálfur, söfnin sem nemandinn valdi í hann, það sem honum var úthlutað og yfirfarin próf
+  // Hraðapakkinn: bankinn sjálfur, söfnin sem nemandinn valdi í hann, það sem honum var úthlutað og yfirfarin próf.
+  // Verkefni merkt hradapakki: true (t.d. Bókalistinn) eru í pakkanum hjá öllum, þótt safnið sjálft sjáist aðeins sumum.
   const iHrada = () => { const valin = new Set(Object.keys(gogn.glaeruHrada || {}).flatMap((s) => urSafni[s] || []));
-    return [...hradaverk, ...[...verkefni].filter(([id, v]) => { if (!v.active || erHradaverk(v)) return false; if (valin.has(id)) return !erProfid(v); if (v.serverkefni || !minn(v)) return false; if (!v.profHopur) return v.tegund !== "prof"; if (!erYfirfarid(v)) return false; Object.entries(v.yfirferd).forEach(([q, d]) => domar.set(q, d)); return true; }).map(([id]) => id)]; };
+    return [...hradaverk, ...[...verkefni].filter(([id, v]) => { if (!v.active || erHradaverk(v)) return false; if (valin.has(id) || v.hradapakki) return !erProfid(v); if (v.serverkefni || !minn(v)) return false; if (!v.profHopur) return v.tegund !== "prof"; if (!erYfirfarid(v)) return false; Object.entries(v.yfirferd).forEach(([q, d]) => domar.set(q, d)); return true; }).map(([id]) => id)]; };
 
   /* ---------- Virkni, fyrir röðina á forsíðunni ---------- */
   gogn.endurtaka ??= {}; const endursvor = (gogn.endursvor ??= {}), sinnum = (q) => (ids.has(q) ? 1 + (endursvor[q] || 0) : 0);

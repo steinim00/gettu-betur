@@ -48,6 +48,8 @@ export async function saekjaAlvoru() {
   const hradiId = [...verkefni].find(([, v]) => erHradi(v.title))?.[0] || "";
   const aukasofn = [...verkefni].filter(([id, v]) => !slugFyrir.has(id) && id !== hradiId && v.active && v.tegund !== "prof" && !v.profHopur && eftirVerkefni.has(id)).map(([id, v]) => ({ ...aukasafn(id, { ...v, fjoldiGlaera: v.slides ? v.slides.length : v.fjoldiGlaera }), leyfdir: v.leyfdirNotendur || [] }));
   aukasofn.forEach((s) => slugFyrir.set(s.slug.slice(2), s.slug));
+  // Verkefni merkt hradapakki: true eru í hraðapakkanum hjá öllum (sama regla og í nemandi.js)
+  const merkt = [...verkefni].filter(([, v]) => v.hradapakki && v.active && v.tegund !== "prof" && !v.profHopur).map(([id]) => id);
   const spurningar = (slug) => (slug.startsWith("v:") ? [slug.slice(2)] : spv[slug] || []).flatMap((id) => eftirVerkefni.get(id) || []);
 
   const nemar = notendur.docs.map((d) => ({ id: d.id, ...d.data() })).filter(erNemi); fyrirfram = null;
@@ -91,14 +93,14 @@ export async function saekjaAlvoru() {
     return ut;
   };
   // Sama tala og nemandinn sér sjálfur: aðeins verkefni sem hann hefur aðgang að
-  const sinVerkefni = (n, slug) => { const ma = (id) => { const v = verkefni.get(id); return v?.active && !v.profHopur && v.tegund !== "prof" && (!v.leyfdirNotendur?.length || v.leyfdirNotendur.includes(n.id)) && eftirVerkefni.has(id); };
+  const sinVerkefni = (n, slug) => { const ma = (id) => { const v = verkefni.get(id); return v?.active && !v.profHopur && v.tegund !== "prof" && (!v.leyfdirNotendur?.length || v.leyfdirNotendur.includes(n.id) || (slug === "hradapakki" && v.hradapakki)) && eftirVerkefni.has(id); };
     if (slug.startsWith("v:")) return [slug.slice(2)].filter(ma); if (slug !== "hradapakki") return (spv[slug] || []).filter(ma);
-    return [...new Set([hradiId, ...n.hradi.flatMap((s) => spv[s] || []), ...[...verkefni].filter(([, v]) => !v.serverkefni && (v.leyfdirNotendur || []).includes(n.id)).map(([id]) => id)])].filter(ma); };
+    return [...new Set([hradiId, ...merkt, ...n.hradi.flatMap((s) => spv[s] || []), ...[...verkefni].filter(([, v]) => !v.serverkefni && (v.leyfdirNotendur || []).includes(n.id)).map(([id]) => id)])].filter(ma); };
   const framvinda = (n, slug) => { const l = sinVerkefni(n, slug), q = l.flatMap((id) => eftirVerkefni.get(id)), gert = l.reduce((a, id) => a + Math.min(n.stada[id]?.svarad || 0, eftirVerkefni.get(id).length), 0); if (!q.length || gert < q.length) return { alls: q.length, umferdir: 0, nu: gert, gert }; return telja(q.map((x) => 1 + (n.endursvor[x.id] || 0))); };
   // Fylgst með því hver er á síðunni, aðeins á meðan stjórnborðið er opið. Skilar falli sem hættir.
   const vaktaVirkni = (breytt) => onSnapshot(collection(db, "users"), (s) => { s.docs.forEach((d) => { const n = nemendur.find((x) => x.id === d.id), g = d.data({ serverTimestamps: "estimate" }); if (n) Object.assign(n, { tilkOpnad: g.tilkOpnad || {}, taeki: Object.values(g.tilkynningar || {}).map((t) => t.token).filter(Boolean), sidast: ms(g.lastActive), farinn: ms(g.farinnKl), dagar: { heimsoknir: g.heimsoknir || n.dagar.heimsoknir, svor: g.svarDagar || {} }, ferill: g.ferill || {}, oskir: oskir(g), opnun: opnanir(g), appOpnad: { simi: ms(g.appOpnad?.simi), tolva: ms(g.appOpnad?.tolva) }, endursvor: g.endursvor || {}, stada: g.verkefnaStada || {}, svarad: g.fjoldiSvarad || 0, rett: g.fjoldiRett || 0, pass: g.fjoldiPass || 0 }); }); breytt(); }, (e) => console.warn("Virknivakt", e));
   // Tæki þjálfarans sjálfs, svo hann geti sent sér tilkynningu. Notendalistinn er þegar sóttur, þetta kostar engan lestur.
   const minTaeki = Object.values(notendur.docs.find((d) => d.id === auth.currentUser?.uid)?.data().tilkynningar || {}).map((x) => x.token).filter(Boolean);
   const tilkynningasaga = async () => (await getDoc(doc(db, "minnisblod", "tilkynningar"))).data()?.s || {};
-  return { minTaeki, tilkynningasaga, vaktaVirkni, framvinda, glaerur: glaerurVerkefnis, nemendur: nemendur.sort((a, b) => b.sidast - a.sidast), aukasofn, spurningar, hradi: eftirVerkefni.get(hradiId) || [], lidsmenn, saga, profVillur, fjoldi: [...eftirVerkefni.values()].reduce((a, l) => a + l.length, 0), erRett: (s, q) => erSvarRett(samraema(s), q.rett) };
+  return { minTaeki, tilkynningasaga, vaktaVirkni, framvinda, glaerur: glaerurVerkefnis, nemendur: nemendur.sort((a, b) => b.sidast - a.sidast), aukasofn, spurningar, hradi: [...new Set([hradiId, ...merkt])].flatMap((id) => eftirVerkefni.get(id) || []), lidsmenn, saga, profVillur, fjoldi: [...eftirVerkefni.values()].reduce((a, l) => a + l.length, 0), erRett: (s, q) => erSvarRett(samraema(s), q.rett) };
 }

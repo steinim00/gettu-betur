@@ -205,7 +205,7 @@ function uthlutadVerkefniFyrirNotanda(verkefniDocs) {
   return verkefniDocs.filter((d) => {
     const v = d.data();
     // Glærusöfn sem nemandinn (eða þjálfarinn fyrir hann) setti í hraðapakkann (⚡ Hraðapakki í Glærum)
-    if (iHradapakka.has(d.id)) return v.active && !erHradaVerkefni(v) && v.tegund !== "prof" && !v.profHopur;
+    if (iHradapakka.has(d.id) || v.hradapakki) return v.active && !erHradaVerkefni(v) && v.tegund !== "prof" && !v.profHopur;
     if (!(v.active && !erHradaVerkefni(v) && !v.serverkefni && (v.leyfdirNotendur || []).includes(notandi.uid))) return false;
     // Próf blandast ekki inn í Hraðaspurningar fyrr en þjálfarinn hefur farið yfir það - þá fara spurningarnar
     // í persónulega hraðapakkann með dómi þjálfarans og réttu svari.
